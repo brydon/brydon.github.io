@@ -1,0 +1,577 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,tabularx}
+\usepackage[english]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Brydon Eastman},pdftitle={Jet-order structural sensitivity in planar predator--prey systems}}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\divg}{\operatorname{div}}
+
+\title{Jet-order structural sensitivity in planar predator--prey systems}
+\author{Brydon Eastman}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Can two predator feeding laws agree in value, slope, and curvature at a coexistence equilibrium and still predict different onsets of oscillation? For a family containing a reduced predator--prey chemostat and the Rosenzweig--MacArthur model, we show that either Hopf criticality can be realized by an arbitrarily small $C^2$ perturbation of a smooth, increasing, strictly concave, saturating response. The equilibrium and the physical parameters are fixed. Near a supercritical point, a single perturbed law gives a subcritical Hopf arc with two nondegenerate Bautin endpoints. An explicit rational perturbation of Monod realizes this arc with uniform response error below $1.05\times10^{-11}$. Numerical continuation traces a fold of cycles between the endpoints and resolves a narrow region of bistability. We also construct arbitrarily many nondegenerate prey-nullcline extrema at one parameter value by an arbitrarily small $C^1$ perturbation.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} structural sensitivity; Holling Type II functional response; chemostat; Rosenzweig--MacArthur model; Hopf bifurcation; Bautin bifurcation; jet spaces; shape-constrained nonlinearities.
+
+\medskip
+\noindent\textbf{MSC 2020:} 34C23, 37G15, 92D25, 34C07.
+
+\section{Introduction}
+
+A predator feeding trial estimates consumption as a function of prey density. A bifurcation diagram asks a different question about the same curve: as enrichment or dilution changes, does a stable cycle emerge continuously from coexistence, or is the small cycle at onset unstable? Closely fitted feeding laws can give different answers. Fussmann and Blasius demonstrated this sensitivity to the choice of response, and Seo and Wolkowicz analyzed the bifurcations of the generalized Rosenzweig--MacArthur model \cite{fussmann2005,seo2018}. For the predator--prey chemostat, earlier work derived a cubic sign test and showed that Hopf bifurcations at prey-nullcline maxima are supercritical for the Monod, Ivlev, arctangent, and hyperbolic tangent responses studied there \cite[Theorem~4.1.1 and Corollary~4.1.1]{eastman2017}. The Monod case also admits a global classification \cite{bolger2020}.
+
+One approach to an uncertain function is to bound its admissible values and derivatives. Adamson and Morozov developed this framework for structural sensitivity and applied it to Hopf criticality when the prey growth function is uncertain \cite{adamson2013,adamson2014,adamsonHopf}. Another approach follows the bifurcations along a continuous interpolation between selected predation laws \cite{aldebert}. We ask how much freedom remains in \emph{every} neighborhood of one feeding law when the biological shape constraints and the lower derivatives at a chosen equilibrium are prescribed. We write $J^k_x q=(q(x),q'(x),\ldots,q^{(k)}(x))$ for the value and first $k$ derivatives of a feeding law at density $x$.
+
+The distinction is visible in a single chemostat. At $(K,D)=(7,1/2)$, Monod and the rational response in Section~\ref{sec:monod-bautin-example} have the same equilibrium, Jacobian, and local maximum of the prey nullcline up to second order. Their first Lyapunov coefficients have opposite signs. Theorem~\ref{thm:c2-density} identifies exactly which derivative produces this change. Corollary~\ref{cor:bautin-fixed} realizes the transition in the two physical parameters for one fixed response. Theorem~\ref{thm:c1-density} gives the corresponding result for the number of nullcline extrema. Density here is an existence statement for a specified class of functions. The frequency with which such responses occur in feeding data would require a model for those data.
+
+The geometry and coefficient formulas are derived in Section~\ref{sec:gause}. After the constructions we compare Hopf criticality with competitive exclusion, whose outcome is fixed by a gap between break-even concentrations.
+
+\section{Nullclines and Hopf coefficients}
+\label{sec:gause}
+
+Consider the planar dynamical system on the open first quadrant $\R_+^2 = \{(x,y) \in \R^2 : x > 0,\, y > 0\}$ given by
+\begin{equation}
+\label{eq:gause}
+\dot{x} = \phi(x)\bigl(F(x;\mu) - y\bigr), \qquad \dot{y} = y\,\psi(x),
+\end{equation}
+where $\mu \in \R$ is a scalar bifurcation parameter, and $\phi, \psi, A, B \in C^\infty((0,\infty))$ satisfy:
+\begin{enumerate}
+    \item[(H1)] $\phi(x) > 0$ and $\psi'(x) > 0$ for all $x > 0$, with a unique positive root $x^* > 0$ of $\psi(x^*) = 0$;
+    \item[(H2)] the $x$-nullcline $F(x;\mu)$ is affine in $\mu$:
+    \begin{equation}
+    \label{eq:affine-nullcline}
+    F(x;\mu) = \frac{\mu A(x) + B(x)}{\phi(x)},
+    \end{equation}
+    with $A(x) > 0$ for all $x > 0$.
+\end{enumerate}
+
+\begin{remark}
+In the nondimensionalized chemostat with mass-action nutrient uptake, reduction to the invariant simplex $s+x+y=S_0$ gives \eqref{eq:gause} with
+\[
+\phi(x) = x + a q(x), \quad \psi(x) = a q(x) - D, \quad \mu = K = S_0 - D, \quad A(x) = x, \quad B(x) = -x^2,
+\]
+so that $F(x; K) = \frac{x(K - x)}{x + a q(x)}$.
+\end{remark}
+
+\begin{proposition}[Linear stability and the Hopf condition]
+\label{prop:hopf-locus}
+Assume (H1)--(H2) and suppose $F(x^*; \mu) > 0$ so that $E_I = (x^*, F(x^*;\mu)) \in \R_+^2$ is the unique interior equilibrium of \eqref{eq:gause}. Then $E_I$ is locally asymptotically stable if $F'(x^*;\mu) < 0$ and unstable if $F'(x^*;\mu) > 0$. A Hopf bifurcation can occur only at parameter values $\mu$ for which $F'(x^*;\mu) = 0$.
+\end{proposition}
+
+\begin{proof}
+Evaluating the Jacobian matrix of \eqref{eq:gause} at $E_I$ and using $\psi(x^*) = 0$ gives
+\[
+J(E_I) = \begin{pmatrix} \phi(x^*) F'(x^*;\mu) & -\phi(x^*) \\ F(x^*;\mu)\psi'(x^*) & 0 \end{pmatrix}.
+\]
+By (H1) and $F(x^*;\mu) > 0$, the determinant $\det J(E_I) = \phi(x^*) F(x^*;\mu)\psi'(x^*)$ is strictly positive. Away from zero trace, linear stability is determined by $\operatorname{tr} J(E_I) = \phi(x^*) F'(x^*;\mu)$, whose sign coincides with $\sgn(F'(x^*;\mu))$. Purely imaginary eigenvalues occur precisely when $F'(x^*;\mu) = 0$. At fixed $x^*$ the trace derivative with respect to $\mu$ equals $\phi(A/\phi)'$. A nonzero value gives transverse crossing of the imaginary axis.
+\end{proof}
+
+\begin{theorem}[Counting nullcline critical points]
+\label{thm:stratification}
+Assume (H1)--(H2) and define the Wronskian-type quantity
+\[
+W_A(x) = A'(x)\phi(x) - A(x)\phi'(x).
+\]
+Suppose $W_A(x) \neq 0$ on an open interval $I \subset (0,\infty)$, and define
+\[
+\hat{\mu}(x) = -\frac{B'(x)\phi(x) - B(x)\phi'(x)}{W_A(x)}.
+\]
+If $\hat{\mu}'(x)$ has at most $k$ roots in $I$, then for every $\mu \in \R$, the nullcline $F(\cdot\,;\mu)$ has at most $k+1$ critical points in $I$.
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{eq:affine-nullcline} with respect to $x$ yields
+\[
+\phi(x)^2 F'(x;\mu) = \mu\bigl(A'(x)\phi(x) - A(x)\phi'(x)\bigr) + \bigl(B'(x)\phi(x) - B(x)\phi'(x)\bigr) = W_A(x)\bigl(\mu - \hat{\mu}(x)\bigr).
+\]
+Since $W_A(x) \neq 0$ on $I$, the critical points of $F(\cdot\,;\mu)$ in $I$ are precisely the solutions of $\hat{\mu}(x) = \mu$. By Rolle's theorem, if $\hat{\mu}'$ has at most $k$ roots in $I$, then $\hat{\mu}$ can take any given value $\mu$ at most $k+1$ times in $I$.
+\end{proof}
+
+\begin{theorem}[Enclosure of periodic orbits]
+\label{thm:enclosure}
+Assume (H1)--(H2). Every nonconstant periodic orbit $\Gamma \subset \R_+^2$ of \eqref{eq:gause} encloses the interior equilibrium $E_I$ and intersects at least one vertical line $x = \bar{x}$ where $F'(\bar{x};\mu) = 0$.
+\end{theorem}
+
+\begin{proof}
+The index of $\Gamma$ is $+1$. Its interior lies in the positive quadrant, where the only possible equilibrium is $(x^*,F(x^*;\mu))$. The index therefore forces this equilibrium to exist in the interior. Consider the smooth Dulac function $D(x,y) = \bigl(\phi(x) y\bigr)^{-1}$ on $\R_+^2$. The divergence of the rescaled vector field is
+\[
+\divg\bigl(D(x,y)\dot{x},\, D(x,y)\dot{y}\bigr) = \frac{\partial}{\partial x}\!\left(\frac{F(x;\mu)}{y} - 1\right) + \frac{\partial}{\partial y}\!\left(\frac{\psi(x)}{\phi(x)}\right) = \frac{F'(x;\mu)}{y}.
+\]
+Let $\Omega \subset \R_+^2$ be the bounded region enclosed by $\Gamma$. By Green's theorem,
+\[
+\iint_{\Omega} \frac{F'(x;\mu)}{y}\,dx\,dy = \oint_{\Gamma} D(x,y)\bigl(\dot{x}\,dy - \dot{y}\,dx\bigr) = 0.
+\]
+Because $y > 0$ on $\Omega$, the continuous function $F'(x;\mu)$ cannot maintain a strict sign on $\Omega$; hence $F'(x;\mu)$ must vanish at some point $(\bar{x},\bar{y})\in\Omega$. The vertical line through this interior point meets the boundary $\Gamma$.
+\end{proof}
+
+\begin{remark}[Liénard equivalence]
+The Dulac function $D(x,y) = (\phi(x)y)^{-1}$ admits a transparent geometric interpretation. Under the logarithmic change of variable $u = \ln y$ and the strictly positive time rescaling $d\tau = \phi(x)\,dt$, system \eqref{eq:gause} is orbitally equivalent on $\R_+^2$ to the generalized Liénard system on $(0,\infty) \times \R$:
+\begin{equation}
+\label{eq:lienard}
+\frac{dx}{d\tau} = F(x;\mu) - e^u, \qquad \frac{du}{d\tau} = g(x), \qquad \text{where } g(x) := \frac{\psi(x)}{\phi(x)}.
+\end{equation}
+In $(x,u)$ coordinates the divergence is $F'(x;\mu)$. We use this representation for both Lyapunov coefficients below. Liénard reductions have also been used to compute higher focus quantities in predator--prey systems with nonmonotonic responses \cite{xiaoZhu}.
+\end{remark}
+
+\begin{proposition}[First Lyapunov coefficient]
+\label{prop:lyapunov-gause}
+Assume (H1)--(H2), and let $E_I = (x^*, y^*)$ with $y^* = F(x^*;\mu) > 0$ be an equilibrium of \eqref{eq:gause} with $\psi(x^*) = 0$ and $F'(x^*;\mu) = 0$. Let $g(x) = \psi(x)/\phi(x)$. Then the first Lyapunov coefficient $\ell_1(x^*)$ of the orbitally equivalent Liénard system \eqref{eq:lienard} at $(x^*, \ln y^*)$ is given by
+\begin{equation}
+\label{eq:lyapunov-gause}
+\ell_1(x^*) = \frac{y^*}{16}\left(F'''(x^*;\mu) - \frac{F''(x^*;\mu)\,g''(x^*)}{g'(x^*)}\right).
+\end{equation}
+If $(A/\phi)'(x^*)\ne0$, the eigenvalues cross transversely in $\mu$. The crossing is a supercritical Hopf bifurcation for $\ell_1<0$ and a subcritical one for $\ell_1>0$.
+\end{proposition}
+
+\begin{proof}
+Since $\phi(x) > 0$ on $(0,\infty)$, the time rescaling $d\tau = \phi(x)\,dt$ is an orientation-preserving smooth orbital equivalence on $\R_+^2$, so the stability of $E_I$ and the criticality of the Hopf bifurcation coincide for \eqref{eq:gause} and \eqref{eq:lienard}. Suppressing $\mu$ from the notation and shifting the equilibrium of \eqref{eq:lienard} to the origin via $\xi = x - x^*$ and $\eta = u - \ln y^*$ (so $e^u = y^* e^\eta$), we use $F(x^*) = y^*$, $F'(x^*) = 0$, and $g(x^*) = 0$ to expand \eqref{eq:lienard} to third order:
+\begin{align*}
+\xi' &= -y^*\eta + \frac{1}{2} F'' \xi^2 - \frac{1}{2} y^*\eta^2 + \frac{1}{6} F''' \xi^3 - \frac{1}{6} y^*\eta^3 + O\bigl((\xi,\eta)^4\bigr), \\
+\eta' &= g'\xi + \frac{1}{2} g'' \xi^2 + \frac{1}{6} g''' \xi^3 + O\bigl((\xi,\eta)^4\bigr),
+\end{align*}
+where all derivatives of $F$ and $g$ are evaluated at $x^*$, and $g'(x^*) = \psi'(x^*)/\phi(x^*) > 0$ by (H1). Setting $\omega = \sqrt{y^* g'} > 0$ and rescaling $\xi = \sqrt{y^*}\,X$, $\eta = \sqrt{g'}\,Y$ brings the system to canonical form
+\[
+X' = -\omega Y + P(X,Y), \qquad Y' = \omega X + Q(X,Y).
+\]
+The separated dependence on $X$ and $Y$ makes all mixed derivatives vanish, and $Q$ depends only on $X$. In the planar Hopf formula for $z=X+iY$ \cite{kuznetsov2004,marsden1976}, the surviving terms are
+\[
+ \ell_1=\frac{P_{XXX}}{16}-\frac{P_{XX}Q_{XX}}{16\omega}.
+\]
+Here $P_{XXX}=y^*F'''$, $P_{XX}=\sqrt{y^*}F''$, and $Q_{XX}=y^*g''/\sqrt{g'}$. Substitution gives
+\[
+ \ell_1=\frac{y^*}{16}\left(F'''-F''\frac{g''}{g'}\right),
+\]
+which establishes \eqref{eq:lyapunov-gause}.
+\end{proof}
+
+\subsection{The feeding-response family}
+Consider
+\begin{equation}
+ \phi(x)=cx+aq(x),\qquad \psi(x)=aq(x)-D,\qquad
+ F(x;K)=\frac{x(K-x)}{\phi(x)} . \label{eq:unified-family}
+\end{equation}
+Here $c\ge0$, $a,D,K>0$, and $q$ is smooth with $q(0)=0$, $q'>0$ and $q''<0$ on $(0,\infty)$. The positive equilibrium requires $D/a$ in the range of $q$ and $x^*=q^{-1}(D/a)<K$. The chemostat has $c=1$ and $K=S_0-D$. In the Rosenzweig--MacArthur model with logistic prey growth $rx(1-x/K)$, attack coefficient $a_0$, and predator loss $D_0$, the time change $\tau=rt/K$ gives $c=0$, $a=Ka_0/r$, and $D=KD_0/r$ in the original population coordinates \cite{seo2018}. Thus a sweep in the physical carrying capacity at fixed $r,a_0,D_0$ changes both rescaled rates.
+
+\begin{corollary}[Geometry and criticality on the Hopf curve]
+\label{cor:lyapunov-chemostat}
+Define
+\begin{equation}
+ P_q(x)=q(x)-xq'(x),\qquad H_q(x)=x^2 q''(x)+2P_q(x).
+ \label{eq:H-chemostat}
+\end{equation}
+The Hopf candidate with equilibrium density $x>0$ lies at $D=aq(x)$ and
+\begin{equation}
+ K=\hat K_q(x)=x+\frac{x\phi(x)}{a P_q(x)} .
+ \label{eq:Khat-chemostat}
+\end{equation}
+Along this curve the equilibrium height and nullcline curvature satisfy
+\[
+ y^*=\frac{x^2}{aP_q(x)},\qquad \phi(x) F''(x;\hat K_q(x))=-\frac{H_q(x)}{P_q(x)},\qquad
+ \partial_K\operatorname{tr}J=\frac{aP_q(x)}{\phi(x)}>0 .
+\]
+The derivative of the critical-point curve and the rescaled Hopf coefficient are
+\begin{align}
+ \hat K_q'(x)&=\frac{\phi(x)}{aP_q(x)^2}\,H_q(x), \label{eq:Khat-prime}\\
+ \widehat\Omega_c(q;x)
+ :=\frac{16\phi(x)}{y^*}\ell_1
+ &=\frac{H_q(x)}{P_q(x)}
+ \left(\frac{\phi'(x)}{\phi(x)}+\frac{q''(x)}{q'(x)}\right)
+ -\frac{x^2}{P_q(x)}\,q^{(3)}(x). \label{eq:vague-attractor}
+\end{align}
+\end{corollary}
+\begin{proof}
+As in \cite[Lemma~1.4.1]{eastman2017}, $P_q(0)=0$ and $P_q'=-xq''>0$. At a critical point of $F$, differentiating $\phi F=x(K-x)$ gives $\phi'F=K-2x$. Elimination of $K$ yields $(\phi-x\phi')F=x^2$. Since $\phi-x\phi'=aP_q$, this gives $y^*$ and \eqref{eq:Khat-chemostat}. A second differentiation at the critical point gives $\phi F''=-2-aq''y^*=-H_q/P_q$. Also $F'_K=(x/\phi)'=aP_q/\phi^2$, where the subscript denotes differentiation with respect to $K$. Differentiating $F'(x;\hat K_q(x))=0$ along the curve now gives \eqref{eq:Khat-prime}.
+
+At fixed $K$, one further differentiation at the equilibrium gives $\phi F^{(3)}=-3\phi'F''-ay^*q^{(3)}$. At fixed $D$, differentiating $\phi g=aq-D$ gives $g''/g'=q''/q'-2\phi'/\phi$ there. Substitution in \eqref{eq:lyapunov-gause} gives \eqref{eq:vague-attractor}. At $c=1$ the sign test agrees with the chemostat calculation in \cite[Appendix~D]{eastman2017}.
+\end{proof}
+
+\begin{remark}[The Monod baseline]
+For the Monod response $q_M(x) = x/(1+x)$, direct substitution into Corollary~\ref{cor:lyapunov-chemostat} yields $H_{q_M}(x) = 2x^3/(1+x)^3 > 0$ (so $F$ has at most one local extremum, a local maximum, for all $c \ge 0$), $y^* = (1+x^*)^2/a$, $-\phi(x^*) F''(x^*) = 2x^*/(1+x^*)$, and
+\[
+\hat\Omega_c(q_M;x^*)=-\frac{2\{c(x^*+2)+2a\}}{(1+x^*)\{c(1+x^*)+a\}}<0.
+\]
+Thus every such crossing is supercritical. In particular, for $c=0$ the expression reduces to $-4/(1+x^*)$.
+\end{remark}
+
+\section{Perturbations of a Holling type II response}
+\label{sec:density}
+
+Throughout this section $a$ and $c$ are fixed. We compare feeding laws in the following normalized class.
+
+\begin{definition}[Normalized Holling type II responses]
+Let $\cH$ be the class of smooth, increasing, strictly concave feeding laws with unit saturation level,
+\[
+\cH = \Bigl\{ q \in C^\infty([0,\infty)) : q(0) = 0,\; q'(x) > 0 \text{ and } q''(x) < 0 \text{ for all } x > 0,\; \lim_{x\to\infty} q(x) = 1 \Bigr\}.
+\]
+For $m\ge0$ we measure perturbations by $\|\Delta\|_{C^m}=\sum_{j=0}^m\sup_{x\ge0}|\Delta^{(j)}(x)|$. A neighborhood of $q_0$ is defined by a bound on this difference. This convention also permits baselines with unbounded higher derivatives.
+\end{definition}
+
+\begin{lemma}[Compactly supported jet perturbations]
+\label{lem:bump}
+For every integer $k \ge 1$, there exists a smooth bump function $\eta_k \in C_c^\infty((-1,1))$ such that
+\[
+\eta_k^{(j)}(0) = 0 \quad (0 \le j \le k-1), \qquad \eta_k^{(k)}(0) = 1.
+\]
+For any $x_0\in\R$, $c\in\R$, and $\delta>0$, the rescaled perturbation $\Delta(x) = c\,\delta^k\,\eta_k\!\left(\frac{x - x_0}{\delta}\right)$ satisfies $\operatorname{supp}(\Delta) \subset (x_0 - \delta, x_0 + \delta)$, $\Delta^{(j)}(x_0) = 0$ for $0 \le j \le k-1$, $\Delta^{(k)}(x_0) = c$, and
+\[
+\|\Delta\|_{C^{k-1}} = O(\delta) \quad \text{as } \delta \to 0^+.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho \in C_c^\infty((-1,1))$ satisfy $\rho(u) = 1$ for $|u| \le \frac{1}{2}$, and set $\eta_k(u) = \frac{u^k}{k!}\rho(u)$. The derivative conditions at $u=0$ are immediate. For $0 \le j \le k-1$, $\Delta^{(j)}(x) = c\,\delta^{k-j}\eta_k^{(j)}\!\left(\frac{x-x_0}{\delta}\right)$, so $\|\Delta^{(j)}\|_\infty = |c|\,\delta^{k-j}\|\eta_k^{(j)}\|_\infty = O(\delta)$ since $k - j \ge 1$.
+\end{proof}
+
+\subsection{Opposite criticalities at the same Hopf point}
+
+The perturbations below preserve the $2$-jet at one equilibrium. The resulting Hopf curves may differ away from that equilibrium.
+
+\begin{theorem}[Prescribing the cubic coefficient]
+\label{thm:c2-density}
+Fix $q_0\in\cH$, $x^*>0$, $D=aq_0(x^*)$, and $K_*=\hat K_{q_0}(x^*)$. For each $w\in\R$ and $\varepsilon>0$ there exists $q\in\cH$ with $\|q-q_0\|_{C^2}<\varepsilon$ and $J^2_{x^*}q=J^2_{x^*}q_0$ such that $\widehat\Omega_c(q;x^*)=w$. Its difference from $q_0$ may be supported in any prescribed neighborhood of $x^*$. In particular, either Hopf criticality occurs with the same equilibrium, linearization, and prey-nullcline curvature.
+\end{theorem}
+\begin{proof}
+Let $P=P_{q_0}(x^*)>0$. Equation~\eqref{eq:vague-attractor} gives, at fixed $2$-jet,
+\begin{equation}
+ \widehat\Omega_c(q;x^*)-\widehat\Omega_c(q_0;x^*)
+ =-\frac{(x^*)^2}{P}\bigl(q^{(3)}(x^*)-q_0^{(3)}(x^*)\bigr).
+ \label{eq:cubic-increment}
+\end{equation}
+Prescribe the third-derivative increment that gives $w$ and realize it by Lemma~\ref{lem:bump} with $k=3$. On a compact interior neighborhood of $x^*$, $q_0'$ and $-q_0''$ have positive lower bounds. The $C^2$ norm of the bump tends to zero with its support width, so all shape conditions hold for sufficiently small width. Equation~\eqref{eq:Khat-chemostat} fixes the crossing at the original $(K_*,D)$, and $\partial_K\operatorname{tr}J>0$ gives transversality.
+\end{proof}
+
+\begin{lemma}[The fifth derivative at a degenerate Hopf point]
+\label{lem:quintic}
+In \eqref{eq:unified-family} fix an interior Hopf point with $\ell_1=0$. In the normalization below, keeping the response $4$-jet fixed gives
+\[
+ \frac{\partial\ell_2}{\partial q^{(5)}(x^*)}
+   =-\frac{5a(y^*)^3}{16\cdot 5!\,\phi(x^*)}\ne0 .
+\]
+\end{lemma}
+\begin{proof}
+Put $b=g'(x^*)>0$ and $t=x-x^*$. Define $s$ near zero by
+\[
+ s=t\left(\frac{2}{bt^2}\int_0^t g(x^*+v)\,dv\right)^{1/2}.
+\]
+The factor in parentheses extends smoothly with value one. Write $F(x^*+t(s);K)=y^*+\sum_{j=2}^5 A_j s^j+O(s^6)$. In \eqref{eq:lienard}, shift $u$ by $\log y^*$ to obtain $\eta$, and multiply the vector field by $dt/ds>0$. The equations become $\dot s=F(x^*+t(s);K)-y^*e^\eta$, $\dot\eta=bs$. Replacing $F(x^*+t(s);K)$ by its even part in $s$ gives a system reversible under $(s,\eta)\mapsto(-s,\eta)$. Each sufficiently small trajectory starting on the fixed line $s=0$ meets that line again after a half turn and closes by reflection. Its local return map is the identity.
+
+Scale $s=\sqrt{y^*}X$ and $\eta=\sqrt{b}\,Y$. If the first odd term is $A_j s^j$, its leading contribution to radial displacement over a revolution is the linear period times $(y^*)^{(j-1)/2} A_j r^j$ times the mean of $\cos^{j+1}\theta$. Indeed the even system contributes zero return displacement, and replacing its orbit and variational flow by their linear approximations in this degree-$j$ variation changes the displacement by $O(r^{j+1})$. The means for $j=3,5$ are $3/8$ and $5/16$. It follows that $\ell_1=3y^*A_3/8$ and, at $A_3=0$,
+\begin{equation}
+ \ell_2=5(y^*)^2 A_5/16 . \label{eq:ell2}
+\end{equation}
+Since $F'(x^*)=0$ and $t'(0)=1$, $A_5$ contains $F^{(5)}(x^*)/5!$ with coefficient one. Its other terms use derivatives of $F$ through order four and of $t(s)$ through order four. The latter use $g$ only through order four by the defining integral. Five differentiations of $\phi F=x(K-x)$ at fixed $K$ give the coefficient $-a y^*/\phi(x^*)$ of $q^{(5)}$ in $F^{(5)}$. Combining these identities proves the assertion.
+\end{proof}
+
+For example, choosing a negative and a positive $w$ in Theorem~\ref{thm:c2-density} gives a convex interpolation in $\cH$ along which $\ell_1$ crosses zero transversely at the same $(K_*,D)$. If necessary a common fifth-order bump at $x^*$ makes $\ell_2$ nonzero there by Lemma~\ref{lem:quintic}. This gives a Bautin unfolding in the interpolation weight and $K$. The following result instead holds the feeding law fixed throughout the physical parameter sweep.
+
+\begin{corollary}[A subcritical arc for one fixed response]
+\label{cor:bautin-fixed}
+Fix $a>0$, $c\ge0$, $q_0\in\cH$, and $x_0>0$ with $\widehat\Omega_c(q_0;x_0)<0$. Every $C^2$ neighborhood of $q_0$ contains a single response for which the $(K,D)$ Hopf curve has a subcritical arc containing the point indexed by $x_0$ and bounded by two nondegenerate Bautin points. Both endpoint densities can be placed in any prescribed neighborhood of $x_0$. If $H_{q_0}(x_0)>0$, the equilibria on the closed arc lie at local maxima of their respective prey nullclines.
+\end{corollary}
+\begin{proof}
+Along the Hopf curve write \eqref{eq:vague-attractor} as $\widehat\Omega_c=B(x,J^2q)-C(x,J^1q)q^{(3)}$, where $C=x^2/(q-xq')>0$. Set $M=-\widehat\Omega_c(q_0;x_0)>0$, $C_0=C(x_0,J^1q_0)$, and $d=-16M/(15C_0)$. Multiply $u^3/6-u^5/60$ by a smooth cutoff equal to one for $|u|\le1/2$ and supported in $(-1,1)$ to form a profile $P$. For small $\delta>0$ let
+\[
+ q_1(x)=q_0(x)+d\delta^3 P((x-x_0)/\delta).
+\]
+This perturbation is $O(\delta)$ in $C^2$ and preserves shape. On $|u|\le1/2$, the $2$-jet at $x=x_0+\delta u$ converges to the constant $2$-jet of $q_0$ at $x_0$ in $C^1$ with respect to $u$. There $q_1^{(3)}=q_0^{(3)}+d(1-u^2)$. Consequently
+\[
+ \widehat\Omega_c(q_1;x_0+\delta u)
+ \longrightarrow -M-C_0d(1-u^2)
+   =\frac{M}{15}(1-16u^2)
+ \quad\text{in }C^1([-1/2,1/2]).
+\]
+The limit has simple zeros at $u=\pm1/4$ and is positive between them. Persistence on small disjoint intervals around these zeros, together with a sign margin on their complement, gives two simple zeros bounding a positive arc. When $H_{q_0}(x_0)>0$, the $C^2$ bound gives $H_{q_1}>0$ throughout the core for small $\delta$.
+
+Fix this $\delta$. At each endpoint with $\ell_2=0$, add a fifth-order bump supported near that endpoint, using disjoint supports. Lemma~\ref{lem:quintic} makes $\ell_2\ne0$ after any nonzero fifth-jet adjustment. The $4$-jets, hence also the slopes of $\widehat\Omega_c$ along the branch, are preserved at the endpoints. The bumps can be arbitrarily small in $C^4$, so $\widehat\Omega_c$ varies arbitrarily little in $C^1$ on the fixed core and the arc persists. Finally, $D'(x)=a q'(x)>0$ parametrizes the branch regularly, and $\partial_K\operatorname{tr}J=a(q-xq')/\phi>0$ supplies an independent transverse direction. The map from $(K,D)$ to the real part of the eigenvalue and $\ell_1$ has rank two at each zero. The Bautin unfolding theorem gives a local fold of periodic orbits at each endpoint \cite{kuznetsov2004}.
+\end{proof}
+\subsection{Two Bautin points near the Monod response}
+\label{sec:monod-bautin-example}
+
+Take $a=c=1$, $q_M(x)=x/(1+x)$, and $\delta=10^{-3}$. Consider the localized rational perturbation
+\[
+ q_\delta(x)=q_M(x)-
+ \frac{x(x-1)^3}{12\{1+[(x-1)/\delta]^2\}^3}.
+\]
+The factor $x$ preserves $q_\delta(0)=0$, and the perturbation decays as $x^{-2}$ at infinity. The rational form permits exact polynomial root counts on the entire positive half-line. Using $u=(x-1)/\delta$, real-root isolation on $u>-1/\delta$ for the numerators of $q_\delta'$ and $q_\delta''$ gives no roots in this interval. Their signs at $x=1$ establish strict increase and strict concavity, respectively. Thus $q_\delta\in\mathcal H$. Evaluating each derivative of the perturbation at its stationary points and the two domain endpoints gives
+\[
+ \|q_\delta-q_M\|_\infty<1.05\times10^{-11},\qquad
+ \|q_\delta'-q_M'\|_\infty<1.94\times10^{-8},\qquad
+ \|q_\delta''-q_M''\|_\infty<6.64\times10^{-5}.
+\]
+The sum of the outward-rounded upper bounds is below $6.64\times10^{-5}$, which also bounds the $C^2$ error.
+
+At $x^*=1$ the two responses have identical $2$-jets, while
+$q_\delta'''(1)-q_M'''(1)=-1/2$. Both models have the same Hopf equilibrium $(x^*,y^*)=(1,4)$ at $(K,D)=(7,1/2)$, with $F''=-2/3$. In the normalization of \eqref{eq:vague-attractor} the coefficient of $q'''$ in $\widehat\Omega_1$ equals $-4$ there. Consequently
+\[
+  \widehat\Omega_1(q_M;1)=-5/3,\qquad
+  \widehat\Omega_1(q_\delta;1)=1/3 .
+\]
+The perturbed response gives a subcritical Hopf bifurcation at a local maximum of the same height and curvature.
+
+To locate its endpoints, parameterize the perturbed Hopf branch by $x=x^*>0$:
+\[
+ D=q_\delta(x),\qquad K=x+\frac{x(x+q_\delta(x))}{q_\delta(x)-xq_\delta'(x)}.
+\]
+The rational function $x\mapsto\widehat\Omega_1(q_\delta;x)$ has exactly two positive zeros, both simple. The accompanying script establishes the count by applying Descartes' rule of signs on rational subintervals, isolates the zeros by bisection, and evaluates the following quantities by interval arithmetic. Primes on $\widehat\Omega_1$ denote derivatives along the branch with respect to $x$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$x^*$ & $K$ & $D$ & $\widehat\Omega_1'$ & $\ell_2$ \\
+\midrule
+0.999924021 & 6.999544099 & 0.499981005 & $+8412.28$ & $-2.568\times10^6$ \\
+1.000076132 & 7.000456765 & 0.500019032 & $-8413.02$ & $-2.570\times10^6$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the fifth-order calculation the script fixes $K,D$ at each root and expands $F$ in the coordinate $s$ of Lemma~\ref{lem:quintic}. Series inversion gives $A_5$ and \eqref{eq:ell2} gives the displayed $\ell_2$. As a separate check using the same Taylor data, the script solves the polynomial equations for $V=(X^2+Y^2)/2+O(r^3)$ in the rotation coordinates of Proposition~\ref{prop:lyapunov-gause}, where $r^2=X^2+Y^2$. Imposing $\dot V=k_4 r^4+k_6 r^6+O(r^7)$ gives $k_4=\ell_1$ and, when $k_4=0$, $k_6=\ell_2$. Both interval computations put the left value in $(-2567694,-2567692)$ and the right value in $(-2570104,-2570101)$. Both roots lie in $|u|<1$. On $|u|\le1$, the numerator of $H_{q_\delta}$ has no real root and $H_{q_\delta}(1)=1/4$ in the original $x$ coordinate. Thus $F''<0$ at every Hopf point of the closed arc. Moreover $0<y^*=x(K-x)/(x+q_\delta(x))<K-x$, so the equilibrium and its sufficiently small cycles lie inside the physical simplex $x+y<S_0=K+D$. The nonzero slopes in the table, together with $\partial_K\operatorname{tr}J>0$, verify the physical unfolding condition. The two points bound the subcritical arc in Figure~\ref{fig:monod-bautin}. At each endpoint $\ell_2<0$. The Bautin unfolding therefore contains a local region with a stable equilibrium, a small unstable inner cycle and a stable outer cycle \cite{kuznetsov2004}. Each endpoint has a local fold at which the two cycles coalesce. Section~\ref{sec:cycle-folds} follows these folds away from the endpoints.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{monod_bautin.pdf}
+\caption{A localized change to the Monod feeding response (left) creates a subcritical segment on the Hopf branch (right). The black markers are the two nondegenerate Bautin points. The horizontal scale resolves prey densities within $0.002$ of the shared equilibrium.}
+\label{fig:monod-bautin}
+\end{figure}
+\subsection{Numerical continuation of the fold of cycles}
+\label{sec:cycle-folds}
+
+For $q_\delta$, continuation from opposite Bautin points traces a single fold between them (Figure~\ref{fig:cycle-folds}a). Set $K_H(D)=\hat K_{q_\delta}(q_\delta^{-1}(D))$ and $\Delta K=K-K_H(D)$. At $D=1/2$ the fold lies $4.43158\times10^{-9}$ below Hopf in $K$, whereas $K_H$ changes by $9.13\times10^{-4}$ between the endpoints. Plotting $\Delta K$ resolves the bistable region.
+
+At fixed $D$, put $e=q_\delta^{-1}(D)$ and $y_e=F(e;K)$. Starting at $(e+r,y_e)$, $r>0$, let $P(r)$ be the prey displacement from $e$ at the next upward crossing of $y=y_e$. The fold equations are
+\[
+ G(r,\Delta K;D)=\log\!\frac{P(r)}{r}=0,\qquad r\,\partial_r G(r,\Delta K;D)=0 .
+\]
+The first equation closes the orbit. There $P'(r)=1+r\partial_rG$, so the second gives unit transverse multiplier. We integrate the logarithmic change in radius over one turn of the full vector field, using $x-e=R\cos\theta$ and $y-y_e=\sqrt{y_e q_\delta'(e)/\phi(e)}\,R\sin\theta$. A complex step in $r$ supplies $r\partial_rG$. Keeping $\Delta K$ separate in the vector field preserves the small offset.
+
+The quintic normal form seeds each sweep just inside its Bautin point. We correct $(r,\Delta K)$ against the return map as equilibrium density varies. The left-to-right sweep uses 102 densities and 256 angular steps per turn, the reverse sweep 203 densities and 512 steps. They agree within $2\times10^{-11}$ in $r$ and $3\times10^{-17}$ in $\Delta K$ at every shared density. On the finer grid, $\partial_{\Delta K}G>0$ and $\partial_{rr}G<0$ throughout the samples. At the samples nearest the endpoints, radii and offsets agree with the Bautin predictions to within $0.03\%$. Independently integrating the Cartesian equations and their divergence in physical time with 40-digit arithmetic at these two samples and at $D=1/2$ gives absolute log returns and absolute log transverse multipliers below $3\times10^{-17}$. The connection between the certified endpoints is a numerical finding.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{cycle_folds.pdf}
+\caption{Computed fold of cycles for the perturbed Monod response. (a) The fold joins the generalized Hopf points $\mathrm{GH}_1$ and $\mathrm{GH}_2$ in coordinates relative to the Hopf curve. In the shaded region a stable equilibrium and a stable cycle coexist, separated by an unstable cycle. (b) At fixed $D=1/2$ the ordinate is the prey displacement on the return section. The branch at $r=0$ is the equilibrium. Solid branches are stable and dashed branches unstable in this panel.}
+\label{fig:cycle-folds}
+\end{figure}
+
+At $D=1/2$ (Figure~\ref{fig:cycle-folds}b), the fold has section displacement $r=1.91352\times10^{-4}$ and period $5.13020$ in the original time units. Halfway from the fold to Hopf, at $\Delta K\approx-2.21579\times10^{-9}$, the inner and outer cycles have section displacements $1.02383\times10^{-4}$ and $2.52921\times10^{-4}$. Integrating the divergence over each orbit gives log transverse multipliers $+1.55\times10^{-9}$ and $-8.66\times10^{-9}$, respectively. A small transverse displacement from the outer cycle therefore takes about $1.15\times10^8$ periods to decay by a factor of $e$ in the linear approximation.
+
+\subsection{Many extrema at one parameter value}
+
+The identity $F(x;K)=x(K-x)/(cx+aq(x))$ suggests an inverse construction. We first choose a response that makes $F$ locally constant at the prescribed $K$. We then introduce oscillations in its reciprocal.
+
+\begin{theorem}[Many nullcline extrema under small $C^1$ perturbations]
+\label{thm:c1-density}
+Fix $c \ge 0$ and $a > 0$ in the unified family \eqref{eq:unified-family}. Let $q_0 \in \cH$, $x_0 > 0$, $\varepsilon > 0$, and $k \in \N$. Then there exists $\tilde{q} \in \cH$ with $\|\tilde{q} - q_0\|_{C^1} < \varepsilon$ such that:
+\begin{enumerate}
+    \item at the single parameter value $K_* := \hat{K}_{q_0}(x_0) > x_0$, the prey nullcline $F(x; K_*)$ associated with $\tilde{q}$ admits at least $k+1$ nondegenerate positive local extrema in $(0, K_*)$ (where $F(x; K_*) > 0$);
+    \item the stratification function $H_{\tilde{q}}(x)$ admits at least $k$ simple positive roots.
+\end{enumerate}
+The selected extrema can all be placed in any prescribed neighborhood of $x_0$ and made nondegenerate Hopf points as $D$ varies at fixed $K_*$. In the original chemostat coordinates this sweep follows the diagonal $S_0=K_*+D$.
+\end{theorem}
+
+\begin{proof}
+Write $N(x)=x(K_*-x)$ and $y_0=F_{q_0}(x_0;K_*)$, using the subscript to indicate the response. The quadratic polynomial
+\[
+ p(x)=\frac{N(x)/y_0-cx}{a}
+\]
+has $p(x_0)=q_0(x_0)$ and $p'(x_0)=q_0'(x_0)$ because $F_{q_0}'(x_0;K_*)=0$. It also has $p''=-2/(ay_0)<0$. Hence both $p$ and $q_0$ have positive slope and strictly negative curvature on a small closed interval about $x_0$ contained in $(0,K_*)$.
+
+\emph{A flat interval.} Put $t=x-x_0$ and $d=p-q_0$, so $d=O(t^2)$ and $d'=O(t)$. Let $\rho$ be a smooth nondecreasing cutoff that vanishes on $(-\infty,0]$ and equals one on $[1,\infty)$. For $r>0$ with $[x_0-r,x_0+r]$ inside this interval and $L\ge1$, set
+\[
+ \chi(t)=\rho\bigl(L^{-1}\log(r/|t|)\bigr),\qquad \chi(0)=1,\qquad
+ q_b=q_0+\chi d .
+\]
+Thus $q_b=p$ for $|t|\le re^{-L}$ and $q_b=q_0$ for $|t|\ge r$. On the transition region, $|t\chi'|+|t^2\chi''|\le C/L$, with $C$ independent of $r$. Consequently
+\[
+ q_b''=(1-\chi)q_0''+\chi p''+2\chi'd'+\chi''d .
+\]
+The convex combination has a uniform negative upper bound, and the last two terms are $O(L^{-1})$. Choose $L$ large enough to keep $q_b''<0$. Since $\|q_b-q_0\|_{C^1}=O(r)$, shrinking $r$ preserves positive slope and leaves room in the error budget. Boundary values and saturation are preserved by the support restriction.
+
+\emph{Prescribed extrema.} Choose a closed interval $J$ of positive length strictly inside the flat interval and a smooth cutoff $\eta$ supported inside the flat interval and equal to one on a neighborhood of $J$. Set
+\[
+ \tilde q(x)=q_b(x)+\lambda\,\eta(x)N(x)\sin(\nu t).
+\]
+Choose $\nu>0$ so that $J$ contains at least $k+1$ consecutive interior zeros of $\cos(\nu t)$. At fixed $\nu$ the added term tends to zero in $C^2$ as $\lambda\to0$. Choose $\lambda>0$ small enough to preserve strict concavity, positive slope, and the prescribed $C^1$ bound. On $J$,
+\[
+ \frac{1}{F_{\tilde q}(x;K_*)}=\frac{1}{y_0}+a\lambda\sin(\nu t).
+\]
+The cosine zeros therefore give nondegenerate positive extrema. Also $H_p=H_N=0$, since both polynomials are linear combinations of $x$ and $x^2$. Differentiating the perturbation gives on $J$
+\[
+ H_{\tilde q}=-\lambda x^2 N\nu^2
+ \left(\sin(\nu t)+\frac{2\cos(\nu t)}{\nu(K_*-x)}\right).
+\]
+Between two consecutive cosine zeros the equation $\tan(\nu t)=-2/[\nu(K_*-x)]$ has exactly one simple solution: the left side increases from $-\infty$ to $+\infty$ and the right side has negative derivative. This gives the required simple zeros of $H_{\tilde q}$.
+
+At each selected extremum one may add a cubic bump from Lemma~\ref{lem:bump} that preserves the $2$-jet and makes $\widehat\Omega_c\ne0$ by \eqref{eq:vague-attractor}. Choose disjoint supports avoiding the selected zeros of $H_{\tilde q}$, and make the additional $C^2$ cost arbitrarily small. At fixed $K_*$, $dx^*/dD=1/(a\tilde q')>0$, so $\operatorname{tr}J$ crosses zero with derivative $\phi F''/(a\tilde q')\ne0$. The chosen extrema give distinct dilution rates.
+\end{proof}
+
+\begin{remark}[Local sharpness]
+If $H_{q_0}(x_0)\ne0$, continuity gives a compact neighborhood on which $H_{q_0}$ is bounded away from zero. Sufficiently small $C^2$ perturbations preserve that sign, so \eqref{eq:Khat-prime} permits at most one extremum there for any fixed $K$. At a nondegenerate Hopf point, \eqref{eq:vague-attractor} similarly preserves the criticality sign under sufficiently small $C^3$ perturbations evaluated on the continued Hopf branch. These are local persistence statements about nondegenerate points.
+\end{remark}
+
+\section{The jet-order obstruction and robustness of exclusion}
+\label{sec:obstruction}
+
+The criticality reversal is an instance of a local perturbation principle for strict shape constraints. The nullcline construction controls curvature within the constrained jet itself, which requires the separate argument in Theorem~\ref{thm:c1-density}.
+
+\subsection{A local perturbation principle}
+
+\begin{definition}[Local openness under shape restrictions]
+\label{def:shape-cone}
+Let $I \subset \R$ be an interval and $m \in \N_0$. A nonempty subset $\cC \subset C^\infty(I)$ is a \emph{shape class locally open to order $m$} if, for every $q_0 \in \cC$ and every compact subinterval $K \subset \operatorname{int}(I)$, there exists $\eta > 0$ such that $q_0 + \Delta \in \cC$ whenever $\Delta \in C_c^\infty(K)$ satisfies $\|\Delta\|_{C^m(K)} < \eta$.
+\end{definition}
+
+Here openness refers to stability under compactly supported perturbations in the interior. The definition permits normalized response classes. The Holling class has this property for $m=2$. On a compact interior interval both $q'$ and $-q''$ have positive lower bounds, and the perturbation preserves the boundary and saturation values.
+
+Consider a parameterized ODE family
+\[
+\dot{z} = V(z; q, \mu), \qquad z \in \R^n,\; \mu \in \R^p,\; q \in \cC,
+\]
+and let $\mathcal{B}(q)$ be a scalar bifurcation nondegeneracy or multiplicity invariant evaluated at an interior point $x_0 \in \operatorname{int}(I)$ (such as $H_q(x_0)$, the rescaled Hopf coefficient $\hat{\Omega}_c(q; x_0)$, or the $r$-th Lyapunov coefficient $\ell_r(q)$).
+
+\begin{theorem}[Perturbing the highest derivative]
+\label{thm:obstruction}
+Let $\cC \subset C^\infty(I)$ be a shape class locally open to order $m$, and let $x_0 \in \operatorname{int}(I)$. Suppose that a bifurcation invariant $\mathcal{B}(q)$ depends on $q$ through its $k$-jet at $x_0$ with $k > m$,
+\[
+\mathcal{B}(q) = \mathcal{F}\bigl(J^{k-1}_{x_0} q,\, q^{(k)}(x_0)\bigr),
+\]
+for a smooth function $\mathcal{F}$. Let $q_0 \in \cC$.
+\begin{enumerate}
+    \item \textbf{(Sign reversal at a fixed lower jet)} If $s \mapsto \mathcal{F}(J^{k-1}_{x_0} q_0,\, s)$ takes both positive and negative values (as happens for an affine function with nonzero slope), then for every $\varepsilon > 0$ there exist $q_+, q_- \in \cC$ with $\|q_\pm - q_0\|_{C^{k-1}} < \varepsilon$ and $J^{k-1}_{x_0} q_\pm = J^{k-1}_{x_0} q_0$ such that $\mathcal{B}(q_+) > 0$ and $\mathcal{B}(q_-) < 0$.
+    \item \textbf{(A transverse zero)} In particular, if $\mathcal{B}(q_0) = 0$ and $\frac{\partial \mathcal{F}}{\partial q^{(k)}}(J^{k-1}_{x_0} q_0,\, q_0^{(k)}(x_0)) \neq 0$, then every $C^{k-1}$-neighborhood of $q_0$ in $\cC$ contains functions attaining both signs of $\mathcal{B}$ while preserving $J^{k-1}_{x_0} q_0$.
+\end{enumerate}
+The same perturbations can be arbitrarily small in $L^2(I)$, since their supports lie in a fixed compact interval. Thus a positive error tolerance in either norm admits both signs under hypothesis (1).
+\end{theorem}
+
+\begin{proof}
+Fix a compact interval about $x_0$ inside $I$. For each target $s$, Lemma~\ref{lem:bump} adjusts the $k$th derivative to $s$ while preserving the lower jet and using arbitrarily small $C^{k-1}$ norm on this support. Since $m\le k-1$, local openness keeps the adjusted function in $\cC$. Its $L^2$ distance tends to zero as well, by the fixed support and uniform bound. Taking $s$ at which the invariant has either sign proves the first assertion. A nonzero derivative at a zero gives such $s$ on both sides of the baseline value.
+\end{proof}
+
+\begin{remark}[Higher focus quantities]
+The proof of Lemma~\ref{lem:quintic} also identifies the first nonzero odd coefficient $A_{2r+1}$ on the locus $A_3=\cdots=A_{2r-1}=0$. With the $2r$-jet fixed, its dependence on $q^{(2r+1)}$ has coefficient $-ay^*/((2r+1)!\phi(x^*))$, by the same composition and product rules. For $r\ge1$, Theorem~\ref{thm:obstruction} permits variation of this next coefficient on the stated locus. At a fixed equilibrium with $\ell_1\ne0$, $C^3$ continuity already preserves its sign on a neighborhood. Realizing a higher-codimension unfolding in specified physical parameters requires a separate rank calculation.
+\end{remark}
+
+\subsection{An exclusion outcome controlled by function values}
+
+\begin{table}[htbp]
+\centering
+\caption{Response information entering selected dynamical tests. Derivative orders refer to local formulas. Persistence requires the margins or rank conditions stated in the text.}
+\label{tab:jet-hierarchy}
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+\toprule
+Feature & Order & Test \\
+\midrule
+Competitive winner & 0 & Uptake values bracket the lowest break-even concentration. \\
+Stability of coexistence & 1 & The prey-nullcline slope gives the sign of the trace. \\
+Nullcline curvature at Hopf & 2 & $H_q$ gives the sign of $-F''$ on the critical-point curve. \\
+Hopf criticality & 3 & $\widehat\Omega_c$ gives the sign of $\ell_1$. \\
+Bautin nondegeneracy & 4, 5 & A simple zero of $\ell_1$ along the Hopf branch and $\ell_2\ne0$ complete the test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Consider the $n$-species competitive chemostat with common dilution rate $D>0$, input concentration $S_0>0$, and strictly increasing uptake functions $p_i$ satisfying $p_i(0)=0$:
+\begin{equation}
+\label{eq:comp-chemostat}
+\dot{s} = D(S_0 - s) - \sum_{i=1}^n x_i p_i(s), \qquad \dot{x}_i = x_i\bigl(p_i(s) - D\bigr), \qquad i = 1,\dots,n.
+\end{equation}
+Define the break-even concentrations $\lambda_i := p_i^{-1}(D)$ (or $+\infty$ if $\sup p_i \le D$).
+
+\begin{proposition}[Persistence of the competitive winner]
+\label{prop:zero-jet-robust}
+Suppose that for $p = (p_1, \dots, p_n)$ in the strictly increasing cone $\cC_{\mathrm{inc}} = \{f \in C^\infty([0,\infty)) : f(0) = 0,\, f' > 0\}$, the break-even concentrations satisfy $0 < \lambda_1 < \lambda_2 \le \dots \le \lambda_n$ and $\lambda_1 < S_0$. Then there exists $\varepsilon > 0$ such that for \emph{every} $\tilde{p} = (\tilde{p}_1, \dots, \tilde{p}_n) \in \cC_{\mathrm{inc}}^n$ satisfying $\max_i \|\tilde{p}_i - p_i\|_{C^0([0, S_0])} < \varepsilon$, all solutions of \eqref{eq:comp-chemostat} with $\tilde{p}$ and positive initial data converge globally to the single-competitor equilibrium $(s^*, x_1^*, 0, \dots, 0) = (\tilde{\lambda}_1, S_0 - \tilde{\lambda}_1, 0, \dots, 0)$.
+\end{proposition}
+
+\begin{proof}
+Choose $0<b_-<\lambda_1<b_+<\min(\lambda_2,S_0)$. Each number in the following minimum is positive:
+\[
+ m=\min\bigl\{D-p_1(b_-),\ p_1(b_+)-D,\ \min_{i\ge2}(D-p_i(b_+))\bigr\}.
+\]
+A uniform perturbation smaller than $m$ preserves every strict inequality. Monotonicity places $\tilde\lambda_1$ in $(b_-,b_+)$ and all other break-even concentrations above $b_+$. The common-dilution competitive exclusion theorem then gives convergence to the stated equilibrium \cite{rapaport,smithwaltman1995}.
+\end{proof}
+
+The conclusion also persists for sufficiently small $L^2([0,S_0])$ perturbations within the increasing class. For example, if $\tilde p_1(b_+)\le D$, monotonicity gives $\tilde p_1\le D$ immediately to the left of $b_+$. On a fixed interval there, $p_1\ge D+m/2$, forcing a strictly positive lower bound on the squared integral error. If $\tilde p_1(b_-)\ge D$ or $\tilde p_i(b_+)\ge D$ for $i\ge2$, use an interval immediately to the right of the corresponding point where the baseline is at most $D-m/2$. The finitely many interval lengths can be chosen in advance.
+
+This value margin fixes the identity of the survivor among positive initial data. Its equilibrium concentration varies with the perturbed uptake. In the predator--prey system, the corresponding margin for Hopf criticality is a margin in a third-derivative expression.
+
+\section{Discussion}
+\label{sec:conclusion}
+Within the smooth Holling type II class, a strict local maximum of the prey nullcline is compatible with either Hopf criticality. The distinction matters biologically: near the Bautin points in the chemostat example, a stable equilibrium and a stable oscillation coexist for an open set of parameters. A close fit to feeding measurements can therefore leave a qualitative ambiguity about the response to enrichment. In the explicit example the computed bistable interval at $D=1/2$ spans about $4.4\times10^{-9}$ in enrichment. Resolving that interval in a parameter sweep and detecting the two cycles over time impose different accuracy requirements.
+
+The supplementary note \emph{Inferring Hopf criticality from a fitted feeding law} relates this ambiguity to finite-time trajectory data.
+
+\paragraph{Computational materials.}
+The accompanying Python script \texttt{monod\_bautin.py} reproduces Figure~\ref{fig:monod-bautin}, the two root locations and the coefficient enclosures in Section~\ref{sec:monod-bautin-example}. Root counts use rational arithmetic. Enclosures use outward-rounded interval arithmetic; the plotted curves and printed locations use rounded values. The script \texttt{cycle\_folds.py} reproduces Figure~\ref{fig:cycle-folds}, the continuation table, and the independent time-domain checks.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt plus 1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{adamson2013}
+M.~W. Adamson and A.~Yu. Morozov, \emph{When can we trust our model predictions? Unearthing structural sensitivity in biological systems}, Proceedings of the Royal Society A \textbf{469} (2013), no.~2149, 20120500.
+
+\bibitem{adamson2014}
+M.~W. Adamson and A.~Yu. Morozov, \emph{Defining and detecting structural sensitivity in biological models: developing a new framework}, Journal of Mathematical Biology \textbf{69} (2014), no.~6--7, 1815--1848.
+
+\bibitem{adamsonHopf}
+M.~W. Adamson and A.~Yu. Morozov, \emph{Bifurcation analysis of models with uncertain function specification: how should we proceed?}, Bulletin of Mathematical Biology \textbf{76} (2014), 1218--1240. \href{https://doi.org/10.1007/s11538-014-9951-9}{doi:10.1007/s11538-014-9951-9}.
+
+\bibitem{aldebert}
+C.~Aldebert, B.~W. Kooi, D.~Nerini, M.~Gauduchon, and J.-C. Poggiale, \emph{Three-dimensional bifurcation analysis of a predator-prey model with uncertain formulation}, SIAM Journal on Applied Mathematics \textbf{79} (2019), 377--395. \href{https://doi.org/10.1137/18M1189257}{doi:10.1137/18M1189257}.
+
+\bibitem{bolger2020}
+T.~Bolger, B.~Eastman, M.~Hill, and G.~S.~K. Wolkowicz, \emph{A predator-prey model in the chemostat with Holling Type II response function}, Mathematics in Applied Sciences and Engineering \textbf{1} (2020), no.~4, 333--354. \href{https://doi.org/10.5206/mase/10842}{doi:10.5206/mase/10842}.
+
+\bibitem{eastman2017}
+B.~Eastman, \emph{Demonstrating the Sensitivity of Chemostat Predator-Prey Systems to the Functional Form of Holling Type II Predator Response Functions}, M.Sc. thesis, McMaster University, Hamilton, ON, 2017.
+
+\bibitem{fussmann2005}
+G.~F. Fussmann and B.~Blasius, \emph{Community response to enrichment is highly sensitive to model structure}, Biology Letters \textbf{1} (2005), no.~1, 9--12.
+
+\bibitem{kuznetsov2004}
+Yu.~A. Kuznetsov, \emph{Elements of Applied Bifurcation Theory}, 3rd ed., Applied Mathematical Sciences, vol.~112, Springer-Verlag, New York, 2004.
+
+\bibitem{marsden1976}
+J.~E. Marsden and M.~McCracken, \emph{The Hopf Bifurcation and Its Applications}, Applied Mathematical Sciences, vol.~19, Springer-Verlag, New York, 1976.
+
+\bibitem{rapaport}
+A.~Rapaport and M.~Veruete, \emph{A new proof of the competitive exclusion principle in the chemostat}, Discrete and Continuous Dynamical Systems -- B \textbf{24} (2019), 3755--3764. \href{https://doi.org/10.3934/dcdsb.2018314}{doi:10.3934/dcdsb.2018314}.
+
+\bibitem{seo2018}
+G.~Seo and G.~S.~K. Wolkowicz, \emph{Sensitivity of the dynamics of the general Rosenzweig--MacArthur model to the mathematical form of the functional response: a bifurcation theory approach}, Journal of Mathematical Biology \textbf{76} (2018), 1873--1906.
+
+\bibitem{smithwaltman1995}
+H.~L. Smith and P.~Waltman, \emph{The Theory of the Chemostat: Dynamics of Microbial Competition}, Cambridge Studies in Mathematical Biology, vol.~13, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{xiaoZhu}
+D.~Xiao and H.~Zhu, \emph{Multiple focus and Hopf bifurcations in a predator-prey system with nonmonotonic functional response}, SIAM Journal on Applied Mathematics \textbf{66} (2006), 802--819. \href{https://doi.org/10.1137/050623449}{doi:10.1137/050623449}.
+
+\end{thebibliography}
+
+\end{document}
