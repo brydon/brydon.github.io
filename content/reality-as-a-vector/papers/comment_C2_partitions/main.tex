@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\newtheorem{proposition}{Proposition}
+
+\title{Spectral partitions of random matrices:\\ the level-spacing scale and a planted-partition control}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Loizeau and Sels report that GOE spectra can be partitioned into two nearly non-interacting halves, with an error that decreases exponentially in system size relative to the bandwidth~\cite{LoizeauSels2024}. We make two points and report a negative control. First, exact partitions form a set of dimension $2\sqrt N-1$ inside the $N$-dimensional space of spectra, so the question is how close a fit can come. Second, the natural unit for that closeness is the mean level spacing, which shrinks faster than the reported bandwidth-relative error. Our own fits, by alternating least squares followed by gradient refinement, have errors that grow in spacing units with $n$. But the same optimiser also fails to recover \emph{planted} exact partitions, with comparable errors. So our fits cannot decide whether the best partitions of GOE spectra are accurate on the scale of the spacing. We propose the planted-partition test as a control that any partition optimiser should pass before its errors are interpreted.
+\end{abstract}
+
+\section{Setting}
+A bipartition $\mathcal H=\mathcal H_A\otimes\mathcal H_B$ with $\dim\mathcal H_A=\dim\mathcal H_B=\sqrt N$ ($n$ even, halves of $n/2$ qubits) and no interaction requires $E=\operatorname{sort}(A\oplus B)$, where $(A\oplus B)_{ij}=A_i+B_j$. Ref.~\cite{LoizeauSels2024} minimises $\sum(E-\operatorname{sort}(A\oplus B))^2$ and measures accuracy by $\max_i|E_i-\mathcal E_i|/\max_i|E_i|$, which decreases exponentially with $n$.
+
+\begin{proposition}
+The set of spectra of non-interacting bipartite Hamiltonians has dimension at most $2\sqrt N-1$. So for $N\ge4$ it has measure zero among spectra, and exact partitions of generic spectra do not exist.
+\end{proposition}
+\begin{proof}
+The map $(A,B)\mapsto\operatorname{sort}(A\oplus B)$ is piecewise linear on $\mathbb R^{2\sqrt N}$ and is invariant under $(A,B)\mapsto(A+c,B-c)$. Its image is a finite union of polyhedral sets of dimension at most $2\sqrt N-1<N$.
+\end{proof}
+
+\section{The relevant scale is the level spacing}
+An error small relative to the bandwidth can still be large relative to the mean level spacing $\Delta\sim(\text{bandwidth})/N$. A fit whose errors exceed $\Delta$ no longer matches individual levels, and the subsystems it defines control the dynamics only up to times of order $\hbar$ divided by the mismatch, a fraction of the Heisenberg time $\hbar/\Delta$. In the data of~\cite{LoizeauSels2024} the bandwidth-relative error falls by roughly a factor $2^{0.6}$ per qubit, while $\Delta$ falls by $2$ per qubit, so their accuracy claim is about the density of states unless the error in units of $\Delta$ is also small.
+
+\section{Fits and a negative control}
+We fitted GOE spectra by alternating least squares (fix the matching induced by sorting, solve the additive least-squares problem exactly, re-sort, repeat), then refined by L-BFGS on the piecewise-smooth objective, keeping the best of 20 restarts. As a control we generated exact sum spectra $E=\operatorname{sort}(A_0\oplus B_0)$ with Gaussian $A_0,B_0$ and asked the same optimiser to recover a partition.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+$n$ & GOE: bulk RMS error$/\Delta$ & GOE: $r$ of fit & planted control: RMS error$/\Delta$ \\
+\midrule
+6 & 0.56 & 0.505 & 0.73 \\
+8 & 0.81 & 0.485 & 1.34 \\
+10 & 1.21 & 0.450 & 2.09 \\
+12 & 1.43 & 0.432 & 3.23 \\
+\bottomrule
+\end{tabular}
+\caption{Best of 20 restarts, averaged over 5 spectra per $n$; bulk is the central 80\% of levels. $r$ is the mean ratio of consecutive level spacings ($0.536$ for GOE, $0.386$ for Poisson). The control spectra have exact partitions, yet the optimiser misses them by more than it misses GOE spectra.}
+\label{tab:fits}
+\end{table}
+
+The GOE errors grow in units of $\Delta$, and the level-spacing ratio of the fitted spectra drifts toward Poisson. The control shows that neither observation can be attributed to the GOE spectra: the optimiser fails on planted partitions too, and its fits of planted spectra have $r\approx0.43$, the same value it produces for GOE. A local optimiser of $\operatorname{sort}(A\oplus B)$ faces a combinatorial matching problem, and getting the matching right at the scale of $\Delta$ is the hard part.
+
+\section{What would decide the question}
+The test is the error in units of $\Delta$ for the best available optimiser, together with the planted control at the same sizes. If an optimiser recovers planted partitions to well below $\Delta$ but leaves GOE errors above $\Delta$, the partitions of~\cite{LoizeauSels2024} describe the density of states only. If it also brings GOE errors below $\Delta$, the result is stronger than its bandwidth-relative statement suggests. We would welcome the authors' fitted spectra, or a rerun of the control with their optimiser.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}

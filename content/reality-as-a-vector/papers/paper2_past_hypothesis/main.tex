@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Prod}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathbb{C}}
+
+\title{Identifying quantum subsystems from a product moment}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a past-hypothesis rule for tensor product structures (TPSs): the Hamiltonian is local and the state history contains a product moment. We assume such a moment exists in a reference TPS and examine the family obtained from it by symmetries of the Hamiltonian. With the product moment chosen as time origin, admissible presentations in that family reduce to product states with the same energy probabilities. Exact modular rank certificates give generic local isolation modulo symmetry for complex chains at 4--16 qubits, three further classes at 4--14, and Heisenberg rings at 6--14. A multistart search at 4--10 qubits found only symmetry images in all 154 cases where the level count permits isolation. The remaining ten cases exhibit continua. A companion paper gives a global product-state count for two three-qubit chain classes. Under two layers of weak entangling gates, the measured best fidelity in the initial basin follows $-\ln F\approx0.066\,n\theta^2$. Extrapolating that fit with an assumed competitor floor gives a crossover near $n\theta^2\approx5$--$8$. We also examine a shallow-circuit version of the rule and distinguish local isolation from the onset of full distributional rank.
+\end{abstract}
+
+\section{Introduction}
+
+Carroll's ``Mad-Dog Everettianism''~\cite{Carroll2021} takes the world to be a vector in Hilbert space evolving under a Hamiltonian. Space, fields and subsystems are supposed to emerge. The first step is to recover a preferred tensor product structure (TPS), since subsystems are equivalent to commuting algebras of observables~\cite{Zanardi2004}. Cotler, Penington and Ranard gave conditions for generic finiteness of inequivalent local presentations in a fixed class~\cite{Cotler2019}. Stoica's no-go theorems turn exactly on that residual freedom~\cite{Stoica2022,Stoica2024,Stoica2023}. The symmetry group $\Stab(H)$ has dimension at least $2^n$, while the stabiliser of a TPS has dimension linear in $n$. So infinitely many distinct TPSs make $H$ equally local, and they assign different entanglement to the same state.
+
+Soulas et al.~\cite{Soulas2025} argued that uniqueness should be relational, meaning up to a global unitary acting on all structures, and that the pair $(H,\psi)$ does determine a TPS. Their determining property prescribes the entanglement entropies of all vectors $R(H)\psi$. Stoica replied~\cite{Stoica2026} that such a property carries as much information as the TPS it selects. He also argued that any construction from $(H,\psi)$ either freezes entanglement in time, depends on an absolute moment, or uses time-dependent invariants.
+
+We test a rule that requires a particular event in the history and takes no prescribed entanglement data as input. The rule is a version of the past hypothesis: \emph{the universe's history passes through an unentangled moment.} The main results:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item An exact reduction (\cref{sec:reduction}). At a marked product moment the candidates within the reference symmetry orbit are classified by a fibre of the energy-distribution map. A Bhattacharyya coefficient gives the best overlap with the orbit.
+\item A local-isolation theorem (\cref{sec:isolation}) that reduces to one certified example per size, using the rank method of the companion paper~\cite{RankMethod}, together with a necessary level-count condition.
+\item Numerical evidence (\cref{sec:numerics}) from 164 cases, including 154 compatible with isolation, across five model classes, $n=4$--$10$.
+\item A finite-size robustness fit and an extrapolated crossover (\cref{sec:robust}), and the short-range-entangled extension for states prepared by a bounded-depth circuit (\cref{sec:sre}).
+\item A response to the no-go arguments (\cref{sec:reply}).
+\end{enumerate}
+
+\section{Setting}\label{sec:setting}
+
+Let $\mathcal H\cong(\C^2)^{\otimes n}$, $N=2^n$, with reference TPS $\T_0$. A TPS is an equivalence class of isomorphisms $\mathcal H\to\bigotimes_i\C^2$, modulo local unitaries and permutations; unitaries act by $U\cdot\T=[TU^\dagger]$. Write $H=\sum_{j=1}^{L}E_jP_j$ with distinct $E_j$, and $\Stab(H)=\{S:SHS^\dagger=H\}\cong\prod_jU(P_j\mathcal H)$. A state is \emph{$\T$-product} if it factorises in $\T$.
+
+\begin{definition}[Past-hypothesis rule]\label{def:rule}
+A TPS $\T$ is \emph{admissible} for $(H,\psi)$ if (a) $H$ is $K$-local with respect to $\T$, and (b) $e^{-iHt}\psi$ is $\T$-product for some $t\in\mathbb R$.
+\end{definition}
+
+If $H$ is $K$-local in $\T_0$, it is $K$-local in $S\cdot\T_0$ for every $S\in\Stab(H)$~\cite{Soulas2025}. Condition (a) alone therefore leaves Stoica's whole family $\Stab(H)\cdot\T_0$. Other local presentations, when present, require a separate product-state test. The finiteness result of Cotler et al.\ has hypotheses on the locality class~\cite{Cotler2019}. Throughout the reduction we work inside the stated orbit. Let $G_H$ be the group of local unitaries, permutations and antiunitary local maps that commute with $H$ and preserve $\T_0$; these are the physical symmetries.
+
+\section{Reduction to energy distributions}\label{sec:reduction}
+
+For a state $\phi$, its \emph{energy distribution} is $q(\phi)=(\|P_j\phi\|^2)_{j=1}^L$.
+
+\begin{lemma}[Orbit = level set]\label{lem:orbit}
+$\Stab(H)\psi=\{w:\ q(w)=q(\psi)\}$.
+\end{lemma}
+\begin{proof}
+Each factor $U(P_j\mathcal H)$ acts transitively on spheres in $P_j\mathcal H$.
+\end{proof}
+
+\begin{lemma}[Geometric entanglement of an orbit]\label{lem:bhatt}
+For any $\phi$,
+\[
+\max_{w\in\Stab(H)\psi}|\langle\phi|w\rangle|^2=\Bigl(\sum_j\sqrt{q_j(\phi)\,q_j(\psi)}\Bigr)^2=:B\bigl(q(\phi),q(\psi)\bigr)^2 .
+\]
+\end{lemma}
+\begin{proof}
+$|\langle\phi|w\rangle|\le\sum_j|\langle P_j\phi|P_jw\rangle|\le\sum_j\|P_j\phi\|\|P_jw\|$. If $P_j\phi\ne0$, take $P_jw=\|P_j\psi\|\,P_j\phi/\|P_j\phi\|$. In each remaining eigenspace take any component of norm $\|P_j\psi\|$. This gives equality and lies in the orbit by \cref{lem:orbit}.
+\end{proof}
+
+\begin{theorem}[Reduction]\label{thm:reduction}
+Let $\psi_0$ be $\T_0$-product. The admissible TPSs in $\Stab(H)\cdot\T_0$ are exactly
+\[
+  e^{-iHt}W^\dagger\cdot\T_0,\qquad t\in\mathbb R,\quad
+  W\in\Stab(H),\quad W\psi_0\in\Prod .
+\]
+Mark the product moment and take it as time origin. All marked solutions in this family then agree up to symmetries of the presentation and joint symmetries of the pair if and only if
+\begin{equation}\label{eq:fibre}
+\{\phi\in\Prod:\ q(\phi)=q(\psi_0)\}=G_H\cdot\psi_0 ,
+\end{equation}
+where product states are rays. For an unmarked history, this condition suffices for uniqueness modulo a shift of the origin and, when an antiunitary symmetry is used, reversal of time.
+\end{theorem}
+\begin{proof}
+The state $e^{-iHt}\psi_0$ is product in $S\cdot\T_0$ precisely when $W\psi_0$ is product in $\T_0$, with $W=S^\dagger e^{-iHt}$. Solving for $S$ gives $S=e^{-iHt}W^\dagger$. Conversely, any $S$ of this form has a product moment at $t$. Aligning marked moments gives representatives $W^\dagger\cdot\T_0$. By \cref{lem:orbit}, the possible marked state rays $W\psi_0$ are exactly the fibre on the left of \eqref{eq:fibre}.
+
+If $W\psi_0=g\psi_0$ for $g\in G_H$, then $R=g^{-1}W$ preserves $H$ and fixes the ray of $\psi_0$. Since $g$ preserves the reference factors, $W^\dagger\cdot\T_0=R^{-1}\cdot\T_0$, where an antiunitary acts on the factor algebras by conjugation. For unitary $R$, this identification preserves the history at each time. For antiunitary $R$, $Re^{-iHt}R^{-1}=e^{iHt}$ and the identification reverses time. Conversely, equivalence of aligned marked presentations gives $W=gR$ for such a factor-preserving symmetry $g$ and joint symmetry $R$, hence $W\psi_0=g\psi_0$ as rays. Forgetting the mark may also identify different product moments on a single history.
+\end{proof}
+
+\begin{remark}[Counting]
+Product states modulo phase form a $2n$-dimensional real manifold. The condition $q(\phi)=q(\psi_0)$ imposes $L-1$ equations. With a nondegenerate spectrum, $L-1=2^n-1\gg2n$, so a solution outside $G_H\psi_0$ would be non-generic. The companion paper's gauge-corrected count gives a necessary condition for local isolation: $L-1\ge2n-\dim(G_H\cdot\psi_0)$. When it fails, the fibre contains continua (\cref{sec:numerics}).
+\end{remark}
+
+\begin{remark}[Robust form]
+When $\psi$ is only approximately product, \cref{lem:bhatt} identifies the selected TPS as the one maximising the geometric fidelity $\max_{\phi\in\Prod}B(q(\phi),q(\psi))^2$ of the history.
+\end{remark}
+
+\section{Local isolation}\label{sec:isolation}
+
+\begin{theorem}[Generic local isolation]\label{thm:isolation}
+Fix $n$ and a linear class $\mathcal S$ of Hamiltonians whose generic member has $L^\ast$ distinct levels and continuous symmetry group $G$. Suppose some $(H^\ast,\phi^\ast)\in\mathcal S\times\Prod$ satisfies
+\begin{equation}\label{eq:rank}
+\rank D_\phi q_{H^\ast}(\phi^\ast)=2n-\dim(G\cdot\phi^\ast).
+\end{equation}
+Then for almost every $(H,\psi_0)\in\mathcal S\times\Prod$, $\psi_0$ is isolated in the fibre \eqref{eq:fibre} modulo $G_H$.
+\end{theorem}
+\begin{proof}
+On the open dense set where $H$ has $L^\ast$ levels, $q_H(\phi)$ is the image of the moments $m_k=\langle\phi|H^k|\phi\rangle$, $k<L^\ast$, under an invertible Vandermonde map. The moments are polynomials in the coefficients of $H$ and in $(\phi,\bar\phi)$. So the minors of the Jacobian are real-analytic on the connected manifold $\mathcal S\times\Prod$, and the one-point certification lemma of~\cite{RankMethod} extends \eqref{eq:rank} to almost every pair. The bound $2n-\dim(G\cdot\phi)$ is the gauge-corrected maximum, so the rank is locally constant there. By the constant rank theorem, the fibre is locally the symmetry orbit.
+\end{proof}
+
+In floating point, \eqref{eq:rank} holds in all 154 cases tested where the level count allows it (\cref{tab:scan}). We also certified it exactly. Take $H$ with small integer coefficients in each class and $\phi$ with Gaussian-integer site vectors, and compute the moment Jacobian modulo $p=65537$ with $i\mapsto256$. Its rank mod $p$ is a lower bound for the rank over $\mathbb Q$~\cite{RankMethod}, and it equals the proven upper bound $2n+1-\dim G$ for unnormalised states (one more than \eqref{eq:rank}, for the norm, with generic orbits of dimension $\dim G$) in every case: complex generic chains for $n=4$--$16$; real generic, translation-invariant and $U(1)$ classes for $n=4$--$14$; and Heisenberg rings for $n=6$--$14$ (55 certificates). \Cref{thm:isolation} therefore holds unconditionally at these sizes.
+
+\section{Global uniqueness: numerics}\label{sec:numerics}
+
+We searched for solutions of $q(\phi)=q(\psi_0)$ over $\Prod$. The parameters were $a_i\in\C^2$, normalised per site, and we minimised $\sum_j(q_j(\phi)-q_j(\psi_0))^2$ by L-BFGS with an exact gradient, from 60--100 random starts. Solutions are states with residual $<10^{-14}L$. Each solution was compared with the symmetry images of $\psi_0$ via orthogonal Procrustes on its single-site Bloch vectors, over the model's lattice, spin-rotation and conjugation symmetries. The model classes:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item complex generic chains (XX, YY, ZZ, XY$-$YX couplings and X, Y, Z fields, all random), with no symmetry;
+\item real generic chains, with time reversal only;
+\item translation-invariant XXZ rings with fields, with dihedral symmetry and time reversal;
+\item XXZ rings in a $z$-field, with $U(1)\times$ dihedral symmetry;
+\item Heisenberg rings, with $SU(2)\times$ dihedral symmetry.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llccccc}
+\toprule
+Class & $G_H$ & $n$ & cases & rank \eqref{eq:rank} & solutions & not in $G_H\psi_0$ \\
+\midrule
+complex generic & -- & 4--10 & 36 & 36/36 & 1398 & 0 \\
+real generic & time reversal & 4--10 & 32 & 32/32 & 1692 & 0$^\dagger$ \\
+TI XXZ + fields & dihedral, TR & 4--10 & 32 & 32/32 & 2118 & 0 \\
+XXZ + $z$-field & $U(1)\times$dihedral & 4--10 & 32 & 32/32 & 2859 & 0 \\
+Heisenberg & $SU(2)\times$dihedral & 6--10 & 22 & 22/22 & 1553 & 0 \\
+Heisenberg & $SU(2)\times$dihedral & 4--5 & 10 & level-capped & 1000 & continuum \\
+\bottomrule
+\end{tabular}
+\caption{Uniqueness scan. A case is a random Hamiltonian in the class together with a random product state $\psi_0$. $^\dagger$Five solutions at one ill-conditioned 8-qubit case were first flagged; on re-polishing they are exactly $\psi_0$ or $\psi_0^\ast$ (overlap $1.000000$). Level-capped: the Heisenberg rings at $n=4,5$ have $4$ and $6$ distinct levels, so $L-1=3$ and $5$ equations, fewer than the $2n-3=5$ and $7$ free parameters, and the search finds continua, as the count predicts.}
+\label{tab:scan}
+\end{table}
+
+An earlier search directly over the orbit, at $n=6$ (orbits of 63--114 real dimensions), gave the same classification. In the $U(1)$ case it found 128 distinct product states, all $U(1)\times$dihedral images of $\psi_0$. In the $SU(2)$ case it found 54, all $SU(2)\times$dihedral images. \emph{Complex solution count at $n=3$.} Over $\mathbb C$, the fibre equations become a multilinear system in $2n$ unknowns once the conjugate side is treated as independent. We solved a random square subsystem by homotopy continuation, tracking all $(2n)!=720$ paths of a linear-product start system, and kept only the endpoints satisfying every fibre equation. For complex generic chains, the complete complex fibre is $\{\psi_0\}$ in two Hamiltonians, and the count is unchanged in three runs with independent random subsystems on the same Hamiltonian. For a real chain it is $\{\psi_0,\psi_0^\ast\}$. So at $n=3$ there are not even complex alternatives. A companion paper proves this exactly, for almost every pair in both classes, using verified Gr\"obner bases~\cite{GlobalUniqueness}. Ill-conditioning is the main numerical hazard: the smallest relevant Jacobian singular value, relative to the largest, ranges from $10^{-3}$ to $0.34$.
+
+\section{Robustness}\label{sec:robust}
+
+A realistic initial state is at best approximately product. We perturbed $\psi_0$ in two ways and asked whether the product state of maximal geometric fidelity (\cref{lem:bhatt}) stays in $\psi_0$'s basin, meaning overlap $>0.5$.
+
+\emph{Global perturbation.} $\psi=(\psi_0+\delta z)/\|\cdot\|$, with $z$ random and orthogonal to $\psi_0$, so the fidelity to $\psi_0$ is fixed independently of $n$. The selected fidelity is flat in $n$ (for example $0.94$ at $\delta=0.4$ for $n=6$--$10$), while competitors fall. In this range the measured separation from the best competitor increases.
+
+\emph{Local perturbation.} Two brickwork layers of random two-site gates $e^{-i\theta K}$, with $\|K\|=1$, were applied to $\psi_0$. This gives a fixed entanglement density. The selected state stayed in $\psi_0$'s basin in 103 of 105 runs with $\theta\le0.45$ and $n=4$--$10$. Its fidelity decays as
+\begin{equation}
+-\ln F_{\rm sel}\approx c\,n\theta^2,\qquad c\in[0.059,0.074]\ \text{over }\theta\in[0.05,0.6],
+\end{equation}
+while the measured competitor fidelities decrease (\cref{fig:robust}). For Porter--Thomas fluctuations of two independent energy distributions with matched envelopes~\cite{PorterThomas1956}, the expected Bhattacharyya coefficient is $(\Gamma(3/2))^2=\pi/4$, giving a typical squared overlap near $(\pi/4)^2\approx0.62$ in the many-level limit. The optimized competitor is selected from many candidates. Taking this typical value as its asymptotic floor gives the extrapolation
+\begin{equation}
+n^\ast\theta^2\approx6.5\text{--}8.2\quad\text{(if the floor is }(\pi/4)^2\text{)}.
+\end{equation}
+Measured competitor fidelities are still $0.80$--$0.87$ at $n=10$ under perturbation. For an exact product $\psi_0$, the best competitor found falls from $0.91$ ($n=6$) to $0.86$, $0.86$, $0.81$, $0.76$, $0.71$ and $0.72$ ($n=7$--$12$). Assuming an asymptotic floor between $0.62$ and $0.72$ gives an estimated crossover at $n^\ast\theta^2\approx5$--$8$. (Searches at $n=11,12$ used only 14 and 10 starts.) Testing this extrapolation requires larger sizes and more extensive competitor searches.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{../figs/fig_robustness.pdf}
+\caption{Geometric fidelity of the best product match, for the selected state in $\psi_0$'s basin (blue, by $\theta$) and the best competitor (grey). Complex generic chains, 3 Hamiltonians per point, 50 starts.}
+\label{fig:robust}
+\end{figure}
+
+\section{The short-range-entangled past hypothesis}\label{sec:sre}
+
+Let $\mathcal M_D$ be the set of states prepared from a product state by $D$ brickwork layers of two-qubit gates. The \emph{SRE rule} replaces ``product'' by ``in $\mathcal M_D$'' in \cref{def:rule}. \Cref{thm:reduction} carries over verbatim, with $\Prod$ replaced by $\mathcal M_D$. An initial state with constant entanglement density can lie exactly in $\mathcal M_D$, so the breakdown of \cref{sec:robust} does not apply.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{cccccccc}
+\toprule
+$n$ & $D$ & params & $L-1$ & tangent rank & $q$-rank & isolated & other $\mathcal M_D$ solutions \\
+\midrule
+6 & 1 & 72 & 63 & 19 & 18 & 1/1 & 0 (12 solutions) \\
+8 & 2 & 144 & 255 & 52 & 51 & 3/3 & 0 (29 solutions) \\
+10 & 2 & 184 & 1023 & 67 & 66 & 2/2 & 0 (20 solutions) \\
+8 & 3 & 208 & 255 & 88 & 87 & 2/2 & search did not converge \\
+\bottomrule
+\end{tabular}
+\caption{SRE rule, complex generic chains. Isolated means $q$-rank $=$ tangent rank $-1$ (the global phase). At $n=8$, $D=3$ no run reached an exact solution, $\psi_0$ included (best residual $4\times10^{-9}$), so global uniqueness is untested there.}
+\label{tab:sre}
+\end{table}
+
+The first depths $D^\ast$ at which the distributional rank reaches $L-1$ are measured as $2,3,3,6,9$ for $n=4,\dots,8$~\cite{RankMethod}. Local isolation requires the rank to equal the physical state dimension modulo symmetry. At $n=6,D=3$ both dimensions are $63$, so isolation and local arbitrariness coexist. A dimension count suggests $D^\ast$ grows like $2^n/n$. Short-time evolution keeps a state close to $\mathcal M_D$ (Lieb--Robinson~\cite{LiebRobinson1972}), so under the SRE rule the selected moment is fuzzy over short times. That is a fuzzy time origin, not a different TPS.
+
+\section{Relation to the no-go arguments}\label{sec:reply}
+
+\emph{Information content.} The existence of an exactly product moment is a physical restriction on the history. The rule is simple to state and supplies no numerical entanglement invariants. This distinguishes the assumption being tested from specifying the entropies used in the construction discussed in~\cite{Stoica2026}.
+
+\emph{Trilemma.} The rule is covariant: applied to $(H,e^{-iHs}\psi)$ it returns the same TPS and moves a product moment at $t$ to $t-s$. Entanglement relative to the selected TPS evolves. The reference moment is defined intrinsically, as the product moment. Fixing it costs exactly the choice of a time origin, which is unobservable for a time-independent $H$. So none of the three horns applies.
+
+\emph{Relational uniqueness.} Within the reference orbit, \cref{thm:reduction} identifies marked solutions modulo symmetries. Moving the time origin relabels the history, and an antiunitary reverses its orientation. This is a relational conclusion in the sense of~\cite{Soulas2025}.
+
+\emph{Ergodic remark.} For a nondegenerate, rationally independent spectrum, time evolution is dense in $\Stab(H)$~\cite{Stoica2022}. Density concerns approximation. Admissibility asks whether the history actually contains a product moment.
+
+\section{Discussion}
+
+Open problems:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Global uniqueness beyond $n=3$ (proved at $n=3$ in~\cite{GlobalUniqueness}; local isolation is certified for $n\le14$--$16$): one verified count per class at $n=4$--$5$, and an inductive family for all $n$.
+\item Cotler duals: show that dual local TPSs have no product moments for generic $\psi_0$.
+\item The competitor floor, and the robustness law beyond $n=10$.
+\item SRE depths growing with $n$, and the corresponding theorem.
+\item Infinite dimensions, fermionic and gauge-constrained algebras.
+\end{enumerate}
+
+\appendix
+\section{A note on a lemma of Soulas et al.}
+Lemma~A.1 of~\cite{Soulas2025} states that an operator mapping pure tensors to pure tensors is a product of single-site operators. As stated this is false. SWAP preserves pure tensors and is not a product, and neither is a rank-one map $|00\rangle\langle\chi|$ with $\chi$ entangled. The proof checks only product basis vectors, and the factors it constructs depend on the whole multi-index. The correct statement for invertible maps is ``a product of single-site maps composed with a permutation of equal-dimension factors''~\cite{Westwick1967}. Since a TPS is defined modulo permutations, their Theorem~3.9 survives.
+
+\section{Numerical details}
+Hamiltonians were assembled from sparse Pauli products and diagonalised densely, with levels grouped at tolerance $10^{-8}$. Product-state searches used L-BFGS on the unconstrained per-site parametrisation, with exact gradients checked against finite differences (relative error $<10^{-9}$). Robustness searches maximise $B$ with an $\epsilon=10^{-12}$ regulariser. SRE searches use JAX gradients. Code and data are available from the author.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}

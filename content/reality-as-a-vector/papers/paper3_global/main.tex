@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+\title{Recovering three-qubit product states from energy probabilities}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a companion paper we proposed a past-hypothesis selection rule for tensor product structures. Among the structures in which a Hamiltonian $H$ is local, it selects those in which the history of the state passes through a product state. In the symmetry orbit of a reference decomposition, recovering a marked product state from its energy distribution suffices to identify the decomposition up to symmetry and time origin. Local isolation was established in companion work at model-dependent sizes from 4 to 16 qubits. Here we count the entire product-state fibre in two three-qubit chain classes. For almost every 3-qubit chain Hamiltonian with generic complex couplings, and almost every initial product state, $\psi_0$ is the only product state with its energy distribution, even among complex solutions of the complexified equations. For real chains the only solutions are $\psi_0$ and its complex conjugate. The proof has two parts. An algebraic-geometry lemma shows that one parameter point at which the solution set is exactly the trivial one, with every trivial solution simple, implies the same on a Zariski-open dense set. The parameter points are then certified by exact Gr\"obner basis computations over $\Q(i)$, covering all $64$ affine charts of $(\PP^1)^6$ and the degenerate locus. The computations agree with an earlier count by homotopy continuation. At four qubits, a computation modulo a large prime finds the same picture for the real chain. We describe the route to a proof for all $n$.
+\end{abstract}
+
+\section{Introduction}
+
+Hilbert-space fundamentalism asks whether a Hamiltonian $H$ and a state determine a preferred decomposition into subsystems. A Hamiltonian alone does not: its symmetry group moves any local tensor product structure (TPS) to infinitely many others in which $H$ is equally local~\cite{Stoica2022,Stoica2024}. In~\cite{PastHypothesis} we proposed a selection rule. A TPS $\mathcal T$ is admissible if $H$ is local in $\mathcal T$ and the history $e^{-iHt}\psi$ is a $\mathcal T$-product state at some time. Within $\Stab(H)\cdot\mathcal T_0$, where $\mathcal T_0$ is the reference TPS, uniqueness of the marked solution at a common time origin is equivalent to
+\begin{equation}\label{eq:fibre0}
+\{\phi\ \text{product}:\ q(\phi)=q(\psi_0)\}=G_H\cdot\psi_0 ,
+\end{equation}
+where $q(\phi)=(\|P_j\phi\|^2)_j$ is the energy distribution of $\phi$ over the eigenprojectors $P_j$ of $H$, and $G_H$ is the group of physical symmetries~\cite[Theorem~3.3]{PastHypothesis}.
+
+Using the rank method of~\cite{RankMethod}, the companion paper proved that $\psi_0$ is \emph{locally} isolated in the left-hand side of \eqref{eq:fibre0} for almost every pair modulo physical symmetries, at model-dependent sizes from 4 to 16 qubits. In 154 of 164 cases at $n=4$--$10$ the level count permits isolation, and the multistart searches found only symmetry images there. The ten remaining cases have continua. Local isolation does not rule out distant solutions. Here we prove global uniqueness at $n=3$ by counting all complex solutions exactly. We follow the strategy of Cotler, Penington and Ranard's approach to generic counts of local duals~\cite{Cotler2019}: complexify, show that the solution set is generically constant, and compute it once.
+
+\section{The complexified fibre}\label{sec:setup}
+
+Fix $n$ and a real vector space $\mathcal S$ of Hamiltonians on $n$ qubits (a \emph{class}). Write $N=2^n$. A product state with all sites in the affine chart is $|c\rangle=\bigotimes_i(1,c_i)^{\mathsf T}$ with $c\in\C^n$. Its conjugate is the row vector $\langle\bar c|=\bigotimes_i(1,\bar c_i)$. We complexify by letting the row vector be independent. The parameter space is
+\[
+\Lambda=\mathcal S_\C\times\C^n\times\C^n\ni\lambda=(H,c,d),
+\]
+with real slice $\Lambda_\R=\{H\in\mathcal S,\ d=\bar c\}$, which is Zariski dense in $\Lambda$. For $z,w\in(\PP^1)^n$ let $|z\rangle$ and $\langle w|$ be the corresponding product vectors, defined up to scale, and set
+\begin{equation}\label{eq:E}
+E_k(\lambda;z,w)=\langle d|c\rangle\,\langle w|H^k|z\rangle-\langle d|H^k|c\rangle\,\langle w|z\rangle,\qquad k=1,\dots,N-1 .
+\end{equation}
+Each $E_k$ is multilinear in the sites of $z$ and of $w$, so $Z=\{E_1=\dots=E_{N-1}=0\}$ is a closed subvariety of $\Lambda\times(\PP^1)^{2n}$. Let $Z_\lambda$ be its fibre over $\lambda$.
+
+\begin{lemma}[Real points]\label{lem:real}
+Let $\lambda\in\Lambda_\R$ with $H$ nondegenerate and $\psi_0=|c\rangle$. A product state $\phi=|z\rangle$ satisfies $q(\phi)=q(\psi_0)$ if and only if $(z,\bar z)\in Z_\lambda$.
+\end{lemma}
+\begin{proof}
+For a nondegenerate $H$ the moments $\langle\phi|H^k|\phi\rangle/\langle\phi|\phi\rangle$, $k<N$, determine $q(\phi)$ through an invertible Vandermonde system, and conversely. With $w=\bar z$ and $\langle\bar z|z\rangle>0$, \eqref{eq:E} says exactly that these normalised moments agree with those of $\psi_0$.
+\end{proof}
+
+The \emph{trivial section} $\lambda\mapsto(c,d)$ lies in $Z$ for every $\lambda$. If every $H\in\mathcal S$ is real, then $H$ is symmetric and the \emph{conjugate section} $\lambda\mapsto(d,c)$ also lies in $Z$; on $\Lambda_\R$ it is $\psi_0^\ast$. Let $T\subset Z$ be the union of the trivial sections of the class. It is closed.
+
+\begin{definition}
+The class $\mathcal S$ is \emph{globally unique} if $Z_\lambda=T_\lambda$ for all $\lambda$ in a nonempty Zariski-open subset of $\Lambda$.
+\end{definition}
+
+If $\mathcal S$ is globally unique, then for almost every real pair $(H,\psi_0)$ (in Lebesgue measure on $\Lambda_\R$) the only product states with the energy distribution of $\psi_0$ are $\psi_0$ and, for a real class, $\psi_0^\ast$. This holds because a proper Zariski-closed subset of $\Lambda$ meets the Zariski-dense real slice in a set of measure zero. Global uniqueness is stronger than \eqref{eq:fibre0}: it also excludes complex solutions with $w\neq\bar z$.
+
+\section{One point suffices}\label{sec:spread}
+
+\begin{lemma}[Spreading]\label{lem:spread}
+Suppose that at some $\lambda^\ast\in\Lambda$ the fibre $Z_{\lambda^\ast}$ is finite and equal to $T_{\lambda^\ast}$, and that every point of $T_{\lambda^\ast}$ is a solution of multiplicity one of the system \eqref{eq:E} at $\lambda^\ast$. Then $\mathcal S$ is globally unique.
+\end{lemma}
+\begin{proof}
+Let $Z'$ be the closure of $Z\setminus T$. The projection $\pi:\Lambda\times(\PP^1)^{2n}\to\Lambda$ is proper, so $\pi(Z')$ is closed. We show $\lambda^\ast\notin\pi(Z')$, so $U=\Lambda\setminus\pi(Z')$ is a nonempty open set on which $Z_\lambda=T_\lambda$.
+
+Since $Z'_{\lambda^\ast}\subseteq Z_{\lambda^\ast}=T_{\lambda^\ast}$, it suffices to show that no point $p\in T_{\lambda^\ast}$ is a limit of points of $Z\setminus T$. Because $p$ has multiplicity one, the Zariski tangent space of $Z_{\lambda^\ast}$ at $p$ is zero. So in local coordinates the Jacobian of the $E_k$ with respect to the $2n$ fibre coordinates has rank $2n$ at $(\lambda^\ast,p)$, and some $2n$ of the equations have an invertible Jacobian there. By the holomorphic implicit function theorem, near $(\lambda^\ast,p)$ the common zeros of those $2n$ equations form the graph of a holomorphic map $\lambda\mapsto s(\lambda)$. The trivial section through $p$ lies in $Z$, so it is that graph. Hence $Z$ coincides with $T$ near $(\lambda^\ast,p)$, and $p\notin Z'$.
+\end{proof}
+
+\Cref{lem:spread} plays the role of the generic-constancy step in Cotler et al.'s Theorem~2~\cite{Cotler2019}. It needs no dimension count: one certified point gives a statement for almost every parameter.
+
+\section{Certificates at $n=3$}\label{sec:cert}
+
+We use two classes, matching the model classes of~\cite{PastHypothesis} on open chains:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{complex chain} $\mathcal S_{\rm c}$: couplings $XX$, $YY$, $ZZ$ and $XY-YX$ on each bond, fields $X$, $Y$, $Z$ on each site (17 real parameters at $n=3$);
+\item \emph{real chain} $\mathcal S_{\rm r}$: couplings $XX$, $ZZ$ on each bond, fields $X$, $Z$ on each site (10 real parameters).
+\end{itemize}
+A parameter point $\lambda^\ast$ is chosen with integer couplings in $\{\pm1,\pm2,\pm3\}$, Gaussian-integer sites $c_i$, and $d=\bar c$. We check that $H$ is nondegenerate. Then $\langle d|H^k|c\rangle/\langle d|c\rangle\in\Q$, and \eqref{eq:E} has coefficients in $\Q(i)$.
+
+\emph{Charts.} $(\PP^1)^{2n}$ is covered by placing each of the $2n$ site coordinates either in the affine chart $(1,x)$ or at the point $(0,1)$. This gives $4^n=64$ pieces at $n=3$. Each piece is an affine system in the remaining variables.
+
+\emph{Degenerate locus.} Points of $Z_{\lambda^\ast}$ with $\langle w|z\rangle=0$ satisfy $\langle w|H^k|z\rangle=0$ for $k=0,\dots,N-1$, because $\langle d|c\rangle\neq0$. We solve this system separately in every chart. Off this locus we may divide by $\langle w|z\rangle$, and we add a variable $s$ with $s\langle w|z\rangle=1$. This saturation does not change multiplicities.
+
+\emph{Arithmetic.} To work over $\Q$ we adjoin a variable $I$ with $I^2+1=0$. The points with $I=-i$ solve the Galois-conjugate system, which has the same number of solutions. So every count is twice the count over $\Q(i)$.
+
+These are the tools that Vander Meulen and Van Tuyl brought to sign-pattern theory: there, ideal saturation and Gr\"obner bases over $\Q$ and over finite fields decide whether a zero--nonzero pattern allows a nilpotent matrix~\cite{VanderMeulenVanTuyl2009,Bergsma2012}. Our saturation by $\langle w|z\rangle$ plays the role of their saturation by the product of the variables that must be nonzero.
+
+\emph{Software.} Each system was solved twice, independently. msolve~\cite{msolve} gives a rational parametrisation, whose degree is the number of distinct points. Singular's \texttt{modStd} with the final exactness test enabled~\cite{Singular,modStd} gives a verified Gr\"obner basis over $\Q$, from which the dimension and the length (\texttt{vdim}, the number of solutions counted with multiplicity) follow. The trivial solutions are known exactly. When the length equals their number, they are all the solutions and each is simple. This conclusion uses only the verified Singular computation; msolve serves as an independent check and covers the additional seeds.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+case & main chart: points & main chart: length & 63 other charts & degenerate locus & certified \\
+\midrule
+complex chain, seed 1 & $2$ & $2$ & empty & empty & Singular + msolve \\
+complex chain, seed 2 & $2$ & $2$ & empty & empty & Singular + msolve \\
+complex chain, seeds 3, 4 & $2$ & -- & empty & empty & msolve \\
+real chain, seed 1 & $4$ & $4$ & empty & empty & Singular + msolve \\
+real chain, seeds 2, 3 & $4$ & -- & empty & empty & msolve \\
+\bottomrule
+\end{tabular}}
+\caption{Exact solution counts at $n=3$, with $I^2+1=0$ adjoined, so counts are twice those over $\Q(i)$. ``Length'' is the Singular \texttt{vdim} of the verified Gr\"obner basis, which counts solutions with multiplicity; it equals the number of trivial solutions in every certified case. Empty charts have Gr\"obner basis $\{1\}$; a few charts are empty for the trivial reason that one equation reduces to a nonzero constant.}
+\label{tab:cert}
+\end{table}
+
+\begin{theorem}\label{thm:main}
+At $n=3$, the complex chain class and the real chain class are globally unique. For almost every 3-qubit open chain $H$ in either class and almost every product state $\psi_0$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item complex chain: $\psi_0$ is the only product state, up to phase, with energy distribution $q(\psi_0)$, and the complexified system \eqref{eq:E} has no other solution;
+\item real chain: the only such product states are $\psi_0$ and $\psi_0^\ast$, and there are no other complex solutions.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At the seed-1 points of \cref{tab:cert}, $Z_{\lambda^\ast}$ is the set of points found. All 63 charts with a coordinate at infinity and the degenerate locus are empty. In the main chart there are $2/2=1$ point (complex) and $4/2=2$ points (real) over $\Q(i)$, each of multiplicity one. Since $T_{\lambda^\ast}$ lies in $Z_{\lambda^\ast}$ and has exactly that many points ($c\neq\bar c$ at the real seed), $Z_{\lambda^\ast}=T_{\lambda^\ast}$. \Cref{lem:spread} gives global uniqueness, and \cref{lem:real} with the measure-zero remark gives (i) and (ii).
+\end{proof}
+
+\begin{corollary}
+For almost every three-qubit pair in either stated class, the rule of~\cite{PastHypothesis} selects a unique marked solution within $\Stab(H)\cdot\mathcal T_0$ up to physical and joint symmetries. Restoring an arbitrary time origin gives the time translates. For the real class the identification by conjugation also reverses time. Other local presentations outside this orbit require a separate test.
+\end{corollary}
+
+\begin{remark}[Agreement with homotopy continuation]
+In~\cite{PastHypothesis} we tracked all $720$ paths of a linear-product homotopy for random square subsystems at $n=3$, and found complex fibres of size $1$ (complex chains, three independent runs) and $2$ (real chain). Those runs used floating-point Hamiltonians and no certification. The present counts confirm them exactly.
+\end{remark}
+
+\section{Four qubits and beyond}\label{sec:beyond}
+
+At $n=4$ the system has $15$ equations in $8$ site variables plus $s$, and each equation has degree $8$. For the real chain no $I$ is needed, because the Hamiltonian is rational and the moments are rational. We solved one real-chain instance (seed 1) modulo the prime $p=1073741827$ with msolve. The main chart has exactly $2$ points over $\overline{\mathbb F}_p$, the trivial solutions $\psi_0$ and $\psi_0^\ast$. All $255$ charts with a coordinate at infinity, and the degenerate locus in all $256$ charts, are empty. The main chart took $13.5$ minutes on two threads. For all but finitely many primes the count modulo $p$ equals the count over $\overline\Q$, so this is strong evidence that the real chain is globally unique at $n=4$. Turning it into a proof needs the same computation over $\Q$ with verification, as at $n=3$. The complex chain at $n=4$, which needs the extra variable $I$, did not finish modulo $p$ within $40$ CPU-minutes.
+
+Four steps would extend \cref{thm:main}:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{More qubits by computation.} \Cref{lem:spread} needs one certified point per class and size. The cost is dominated by the main chart. Working modulo several primes and verifying a final candidate over $\Q$ is the standard way to scale this. Counts modulo a single prime, as at $n=4$ above, are also informative in their own right, as in the finite-field study of nilpotent patterns~\cite{VanderMeulenVanTuyl2009}.
+\item \emph{Symmetric classes.} For classes with continuous symmetry the fibre is a union of orbits, and $T$ is replaced by the $G_H$-orbit of the trivial section. \Cref{lem:spread} carries over once the orbit is accounted for, for example by fixing a slice.
+\item \emph{All $n$.} An inductive construction from a certified point at $n$ to one at $n+1$, for instance by adding a weakly coupled qubit, in the spirit of the extension lemmas for spectrally arbitrary patterns~\cite{Kim2017}.
+\item \emph{Cotler duals.} TPSs outside the family $\Stab(H)\cdot\mathcal T_0$ in which $H$ is also local require a separate analysis~\cite{Cotler2019}. It remains to determine whether such presentations carry product moments for the same pair.
+\end{enumerate}
+
+\appendix
+\section{Reproducibility}
+The following computation files are separate from this manuscript archive. The script \texttt{fibre\_count.py} builds the Hamiltonian, the initial state and all chart systems from a seed, calls msolve, and writes the counts. The script \texttt{make\_cert.py} produces the Singular input for the verified computations. Exact Hamiltonians and states for every row of \cref{tab:cert} are stored with the code.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}

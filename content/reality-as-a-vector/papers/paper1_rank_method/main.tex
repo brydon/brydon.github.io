@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Pset}{\mathcal{S}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{A rank method for structured inverse problems\\ in quantum many-body systems}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Many questions about emergent structure in quantum mechanics are structured inverse problems. Which spectra can a $k$-local Hamiltonian have? When does the spectrum determine the local structure of a Hamiltonian? When does the energy distribution of a state determine the state within a structured class? We adapt the Jacobian techniques of combinatorial matrix theory, developed for spectrally arbitrary patterns and for the inverse eigenvalue problem of a graph, to this setting. Entry patterns are replaced by Pauli patterns and diagonal similarity by local-unitary gauge. The method rests on three facts: a one-point certification lemma for generic Jacobian rank, a gauge-corrected dimension count, and a dichotomy between a \emph{locally arbitrary} regime (the analogue of the strong spectral property) and a \emph{rigid} regime (the hypothesis of Cotler, Penington and Ranard's finite-duals theorem). For Hermitian families there is no nonzero nilpotent point, so the nilpotent-Jacobian route to global arbitrariness is unavailable. We replace it with a closed-image argument: the reachable spectral shapes are cut out by walls of critical values. Applications: (i)~the predicted rank holds in all 34 Pauli patterns tested, and exact modular certificates prove it for three families up to $n=9$, so 2-local qubit Hamiltonians realise an open set of spectra exactly up to $n=7$ qubits and have a measure-zero spectral image for every $n\ge8$, with rigidity certified at $n=8,9$ and observed numerically at $n=10$; (ii)~since no rank-one projector is $k$-local for $k<n$, 2-local patterns on $3\le n\le 7$ qubits are locally but not globally spectrally arbitrary; (iii)~a rank certificate for local isolation of product states in the energy-distribution problem underlying a ``past hypothesis''; (iv)~numerical thresholds for local distributional arbitrariness of circuit states; (v)~the Krylov--Jacobi form of a Hamiltonian--state pair as a companion-type normal form; and (vi)~a dimension count for exact spectral partitions.
+\end{abstract}
+
+\section{Introduction}
+
+A Hamiltonian on $n$ qubits is usually written in a preferred tensor product structure (TPS), as a sum of few-body terms. A recurring question in quantum foundations and quantum gravity is how much of that structure the basis-independent data determine~\cite{Carroll2021,CarrollSingh2021,Cotler2019,Zanardi2004}. Cotler, Penington and Ranard gave a one-example criterion for generic finiteness of inequivalent local presentations in a fixed locality class~\cite{Cotler2019}. Determining their number requires further information. Their proof rests on a Jacobian condition at a single example, together with semicontinuity and algebraic-geometry arguments. Stoica's no-go results~\cite{Stoica2022,Stoica2024} and Soulas, Franzmann and Di Biagio's reply~\cite{Soulas2025} revolve around the same pair of objects: a structured subspace and an isospectral orbit.
+
+Combinatorial matrix theory has studied the analogous problem for real matrices for 25 years. A zero--nonzero or sign pattern is \emph{spectrally arbitrary} if it allows every monic real characteristic polynomial~\cite{Drew2000}. The \emph{nilpotent-Jacobian method} certifies this by finding one nilpotent realisation at which the Jacobian of the characteristic-polynomial coefficients has full rank~\cite{Drew2000,Cavers2005}. Superpatterns of a pattern certified this way inherit the property~\cite{Eastman2015}, although spectral arbitrariness alone does not pass to superpatterns~\cite{Shitov2018}, and inductive extension lemmas build families for all orders~\cite{Kim2017}. Companion patterns sit at the extreme: they realise every spectrum uniquely up to diagonal similarity~\cite{Fiedler2003,Eastman2014,Eastman2016}. For symmetric matrices with a prescribed graph, the strong spectral property (SSP) is the transversality of the pattern manifold and the isospectral manifold~\cite{Barrett2017,ColinDeVerdiere1990}.
+
+This paper turns those ideas into a working method for quantum many-body inverse problems. The contributions are as follows.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item A framework (\cref{sec:framework}): a structured family composed with an invariant map, with a gauge group. It comes with a one-point certification lemma, a gauge-corrected rank bound, and the locally-arbitrary vs rigid dichotomy. We show that the SSP and Cotler et al.'s uniqueness hypothesis are the two regimes of the same rank condition.
+\item A replacement for the nilpotent-Jacobian method, for Hermitian families (\cref{sec:global}). The boundary of the reachable set of spectral shapes consists of critical values. We give an explicit obstruction: by a theorem of Tran et al., no rank-one projector is $k$-local for any $k<n$.
+\item Applications (\cref{sec:apps}): Pauli spectral arbitrariness and its thresholds; a sharpened count for locality from the spectrum; uniqueness of emergent subsystems; a critical circuit depth for short-range-entangled states; the Krylov--Jacobi normal form; and spectral partitions.
+\end{enumerate}
+
+\section{Framework}\label{sec:framework}
+
+\subsection{Structured families and invariant maps}
+
+\begin{definition}\label{def:family}
+A \emph{structured inverse problem} is a triple $(\Theta,F,\Phi)$, where:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\Theta$ is a connected real-analytic manifold of parameters (typically an open subset of $\R^p$);
+\item $F:\Theta\to\mathcal M$ is real-analytic, with $\mathcal M$ either $\Herm(N)$ or the unit sphere of $\C^N$;
+\item $\Phi:\mathcal M\to\R^m$ is a polynomial invariant map.
+\end{itemize}
+We write $\Psi=\Phi\circ F$. The two invariant maps used here are:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item \emph{spectral}: $\Phi(H)=(\tr H,\tr H^2,\dots,\tr H^N)$, with target dimension $m=N$;
+\item \emph{distributional}, relative to a fixed $H_0=\sum_{j=1}^{L}E_jP_j$ with distinct $E_j$: $\Phi(\psi)=(\langle\psi|H_0^k|\psi\rangle)_{k=1}^{L-1}$, with $m=L-1$.
+\end{enumerate}
+A \emph{gauge} is a Lie group $\G$ acting smoothly on $\Theta$ with $\Psi(g\cdot\theta)=\Psi(\theta)$.
+\end{definition}
+
+On the locus of simple spectrum, the power sums and the sorted eigenvalues are related by a local diffeomorphism: $\partial(\tr H^k)/\partial\lambda_j=k\lambda_j^{k-1}$, a scaled Vandermonde matrix. So their Jacobians have the same rank, and numerical work may use eigenvalue derivatives (Hellmann--Feynman). Likewise, the moments and the energy distribution $q_j(\psi)=\|P_j\psi\|^2$ are related by the invertible linear map $m_k=\sum_jE_j^kq_j$.
+
+\subsection{One-point certification and the gauge bound}
+
+\begin{lemma}[One-point certification]\label{lem:generic}
+Let $r^\ast=\max_\theta\rank D\Psi(\theta)$. Let $U$ be the set of $\theta$ with $\rank D\Psi(\theta)=r^\ast$. Then $U$ is open and dense, and its complement has measure zero. In particular, a single $\theta_0$ with $\rank D\Psi(\theta_0)=r$ certifies that $\rank D\Psi\ge r$ for almost every $\theta$.
+\end{lemma}
+\begin{proof}
+The $r^\ast\times r^\ast$ minors of $D\Psi$ are real-analytic on the connected manifold $\Theta$, and at least one, $\mu$, is not identically zero. The complement of $U$ lies in the zero set of $\mu$. That set is closed, has empty interior and has measure zero~\cite{KrantzParks2002}.
+\end{proof}
+
+\begin{lemma}[Gauge-corrected bound]\label{lem:gauge}
+For every $\theta$, $\rank D\Psi(\theta)\le\min\bigl(m,\ \dim\Theta-\dim(\G\cdot\theta)\bigr)$.
+\end{lemma}
+\begin{proof}
+$\Psi$ is constant on $\G\cdot\theta$, so $T_\theta(\G\cdot\theta)\subseteq\ker D\Psi(\theta)$.
+\end{proof}
+
+\begin{lemma}[Modular certification]\label{lem:modular}
+Let $J$ be a matrix with entries in $\mathbb Z[i]$, and let $\pi:\mathbb Z[i]\to\mathbb F_p$ be the ring homomorphism with $i\mapsto r$, where $p\equiv1\pmod 4$ and $r^2\equiv-1$. Then $\rank_{\mathbb F_p}\pi(J)\le\rank_{\mathbb Q(i)}J$. If $H$ has Gaussian-integer entries, the Jacobians of the power sums (rows $\tr(H^kP_a)$, up to the factor $k+1$) and of the moments have Gaussian-integer entries and can be computed exactly through $\pi$. So a modular rank equal to the upper bound of \cref{lem:gauge} certifies the exact rank at that point, and by \cref{lem:generic} the generic rank.
+\end{lemma}
+\begin{proof}
+A nonzero $\rho\times\rho$ minor mod $p$ is the image of a nonzero integer minor.
+\end{proof}
+
+\begin{definition}\label{def:regimes}
+$\Psi$ is \emph{locally arbitrary} at $\theta$ if $\rank D\Psi(\theta)=m$. It is \emph{rigid} at $\theta$ if $\rank D\Psi(\theta)=\dim\Theta-\dim(\G\cdot\theta)$, that is, if $\ker D\Psi(\theta)=T_\theta(\G\cdot\theta)$. The \emph{expected rank} is $\rho=\min(m,\dim\Theta-g)$, where $g$ is the generic orbit dimension. The problem has \emph{no hidden degeneracy} if its generic rank equals $\rho$.
+\end{definition}
+
+If there is no hidden degeneracy, a generic point is locally arbitrary when $\dim\Theta-g\ge m$ and rigid when $\dim\Theta-g\le m$. At equality it is both. We call this the \emph{companion-type} boundary, by analogy with companion matrices, which realise every characteristic polynomial uniquely up to diagonal similarity~\cite{Eastman2014}.
+
+\begin{proposition}[Local consequences]\label{prop:local}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $\Psi$ is locally arbitrary at $\theta$, then $\Psi(\Theta)$ contains a neighbourhood of $\Psi(\theta)$.
+\item Suppose $\Psi$ is rigid at $\theta$ and orbit dimensions are constant near $\theta$, which holds on an open dense set. Then near $\theta$ the fibre $\Psi^{-1}(\Psi(\theta))$ coincides with the local gauge orbit.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the submersion theorem. For (ii), the rank at $\theta$ attains the bound of \cref{lem:gauge}. That bound is locally constant, and rank is lower semicontinuous, so the rank is constant near $\theta$. By the constant rank theorem~\cite{Lee2013}, the fibre is locally a submanifold of dimension $\dim\Theta-\rank=\dim(\G\cdot\theta)$. It contains the orbit, which has the same dimension and is locally closed, so the two coincide near $\theta$.
+\end{proof}
+
+\subsection{Pauli patterns}
+
+\begin{definition}
+A \emph{Pauli pattern} on $n$ qubits is a set $\Pset$ of nontrivial Pauli strings. Its family is $F(c)=c_0\mathbf{1}+\sum_{a\in\Pset}c_aP_a$, so $\Theta=\R^{|\Pset|+1}$, with the spectral invariant. Its gauge group $\G_\Pset$ is the group of local unitaries $u_1\otimes\cdots\otimes u_n$ whose conjugation preserves $V_\Pset=\spn(\{\mathbf{1}\}\cup\Pset)$, modulo phases. The pattern is \emph{locally spectrally arbitrary} if $\Psi$ is locally arbitrary somewhere, and hence (\cref{lem:generic}) almost everywhere. It is \emph{spectrally arbitrary} if every real spectrum is realised.
+\end{definition}
+
+For the pattern of all $k$-local strings, and for nearest-neighbour patterns, every single-qubit rotation preserves $V_\Pset$, so $\dim\G_\Pset=3n$. For a translation-invariant pattern with uniform couplings, each parameter multiplies a sum over sites, and only uniform rotations survive, so $\dim\G_\Pset=3$.
+
+\begin{proposition}[Super- and subpatterns]\label{prop:super}
+Let $\Pset\subseteq\Pset'$ and $H\in V_\Pset$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $\Pset$ is locally arbitrary at $H$, so is $\Pset'$.
+\item If $\Pset'$ is rigid at $H$ and $\G_\Pset=\G_{\Pset'}$, then $\Pset$ is rigid at $H$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $D\Psi_{\Pset'}(H)$ contains the columns of $D\Psi_\Pset(H)$. (ii) $\ker D\Psi_\Pset(H)=\ker D\Psi_{\Pset'}(H)\cap V_\Pset=T(\G H)\cap V_\Pset=T(\G H)$, because the orbit of $H$ stays in $V_\Pset$.
+\end{proof}
+
+For sign patterns, whose entries must be nonzero, global arbitrariness need not pass to superpatterns: Shitov constructed a spectrally arbitrary sign pattern with a superpattern that is not spectrally arbitrary~\cite{Shitov2018}. A Pauli pattern is a span, so coefficients may vanish and global arbitrariness does pass to superpatterns. The gap that matters here is between local and global arbitrariness (\cref{cor:localnotglobal}).
+
+\subsection{Dictionary with existing results}\label{sec:dictionary}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \emph{Nilpotent-Jacobian method}~\cite{Drew2000}. Here $\Theta$ is the set of real matrices with a given pattern, $\Phi$ is the vector of characteristic-polynomial coefficients, and $\G$ is diagonal similarity (dimension $n-1$). A full-rank Jacobian at a \emph{nilpotent} point gives local arbitrariness at a point whose spectrum is fixed by scaling, and scaling then propagates it to every spectrum. The gauge count $n+(n-1)=2n-1$ is the origin of the minimal-size conjectures~\cite{Britz2004}.
+\item \emph{Nilpotent-centralizer method}~\cite{GarnettShader2013,GarnettShader2012}. Garnett and Shader replaced the Jacobian condition at a nilpotent $N$ by a condition on its centralizer, roughly: the only matrix $X$ that commutes with $N^\top$, has zero entries wherever the pattern is nonzero, and satisfies a few trace conditions is $X=0$. This is the dual, or annihilator, form of the same transversality, and it is the form we use for Hermitian families in \cref{sec:smp}. Finding the nilpotent point is itself a hard algebraic problem; constructive methods~\cite{Kim2009,Bergsma2012} and Gr\"obner-basis and saturation techniques, including over finite fields~\cite{VanderMeulenVanTuyl2009}, have been developed for it. Bergsma, Vander Meulen and Van Tuyl also showed that a nilpotent matrix certifying spectral arbitrariness this way must have full index~\cite{Bergsma2012}.
+\item \emph{Strong spectral property}~\cite{Barrett2017}. Let $A$ be a symmetric matrix with graph $G$ and simple spectrum. The isospectral manifold through $A$ has tangent space $\{[K,A]:K^\top=-K\}$, which is the kernel of the derivative of the spectrum map. So transversality of the pattern manifold and the isospectral manifold, the SSP, is equivalent to the restricted derivative being surjective. That is, the SSP is local arbitrariness at $A$. In dual form it says that the only symmetric $X$ that vanishes on the pattern and commutes with $A$ is $X=0$. Barrett et al.\ also introduced the \emph{strong multiplicity property} (SMP), the analogous transversality to the manifold of matrices with a fixed ordered multiplicity list, which handles degenerate spectra~\cite{Barrett2017,Barrett2020,HLS2022}; we adapt it in \cref{sec:smp}.
+\item \emph{Cotler, Penington, Ranard}~\cite{Cotler2019}. Their Theorem~1 assumes an $H_0$ in a local subspace $S$ such that $i[V,H_0]\in S$ implies $[V,H_0]=0$ or that $V$ is 1-local. Since $\ker D\Psi_S(H_0)=S\cap\{i[V,H_0]\}$ for simple spectrum, this says precisely that $\ker D\Psi_S(H_0)=T(\G H_0)$. It is rigidity.
+\end{itemize}
+The SSP and Cotler et al.'s hypothesis are therefore the two sides of a single rank condition on the same pair of spaces. Which side applies is decided by the gauge-corrected count.
+
+\section{From local to global arbitrariness}\label{sec:global}
+
+In the real nonsymmetric setting, a nonzero nilpotent realisation is a point whose spectrum is fixed by scaling. Local arbitrariness there spreads to all spectra. The only nilpotent Hermitian matrix is $0$, and only the trace has a nonzero first derivative there, so this route is closed. We replace it with a topological argument.
+
+Let $V$ be the span of a Pauli pattern, and $V_0\subset V$ its traceless part. Spectra realised by $V$ are invariant under $\lambda\mapsto a\lambda+b$ for $a\neq0$. Let $\Sigma$ be the \emph{shape space}: sorted vectors with mean $0$ and variance $1$. It is a compact spherical simplex. The shape map $\sigma:V_0\setminus\{0\}\to\Sigma$ is continuous, so its restriction to the unit sphere of $V_0$ has a compact image $R$, the set of realisable shapes. Call a shape \emph{critical} if it is $\sigma(H)$ for some $H$ at which $D\Psi$ has rank less than $N$, and let $C$ be the set of critical shapes.
+
+\begin{theorem}[Chambers]\label{thm:chambers}
+$R\cap(\Sigma\setminus C)$ is open and closed in $\Sigma\setminus C$. Hence $R$ contains every connected component of $\Sigma\setminus C$ that it meets, and the boundary of $R$ lies in $C$. Every degenerate shape is critical. Consequently, if the interior critical set $C\cap\operatorname{int}\Sigma$ is nowhere dense and does not separate $\operatorname{int}\Sigma$, and the pattern is locally spectrally arbitrary, then the pattern is spectrally arbitrary.
+\end{theorem}
+\begin{proof}
+$R$ is closed, so $R\cap(\Sigma\setminus C)$ is closed in $\Sigma\setminus C$. If $y\in R\setminus C$, every preimage of $y$ is a regular point. By \cref{prop:local}(i), $R$ then contains a neighbourhood of $y$, which gives openness. If $H$ has only $L<N$ distinct eigenvalues, every $d\,\tr H^k=k\tr(H^{k-1}dH)$ lies in the span of $L$ functionals, so the rank is at most $L$ and every degenerate shape is critical. For the last claim: the shapes of regular points form a nonempty open subset of $R$ (by local arbitrariness and \cref{prop:local}(i)), and since $C$ is nowhere dense this open set is not contained in $C$. So $R$ meets the connected set $\operatorname{int}\Sigma\setminus C$, and therefore contains it. That set is dense, and $R$ is closed, so $R=\Sigma$.
+\end{proof}
+
+The theorem says that global failures come from walls of critical values inside the simplex. The next proposition exhibits one.
+
+\begin{proposition}[Projector obstruction]\label{prop:projector}
+Let $k<n$. No $H$ in the span of the $k$-local Pauli strings and $\mathbf{1}$ has spectrum $\{b^{(N-1)},\,b+a\}$ with $a\neq0$.
+\end{proposition}
+\begin{proof}
+Such an $H$ equals $b\mathbf{1}+a|v\rangle\langle v|$ for a unit vector $v$, so $|v\rangle\langle v|=2^{-n}\sum_P\langle v|P|v\rangle P$ would have no component on strings of weight $n$. But every pure state has $\sum_{|P|=n}\langle v|P|v\rangle^2\ge1$, by a theorem of Tran et al.~\cite{Tran2015}.
+\end{proof}
+
+Summing the purities of $k$-qubit marginals gives only the weaker condition $2^n>1+(2^k-1)\binom nk$. The companion paper~\cite{PauliWalls} computes the exact distance from $k$-local spectra to the projector shape.
+
+\begin{corollary}\label{cor:localnotglobal}
+For $3\le n\le7$, the 2-local Pauli pattern is locally spectrally arbitrary (certified exactly in \cref{app:cert}) but not spectrally arbitrary.
+\end{corollary}
+
+The same obstruction decides which patterns of the minimal size $2^n-1$ are globally arbitrary: a minimal pattern realises a rank-one projector only if all its strings have expectation $\pm1$ in one state, so they commute and form a maximal stabiliser group~\cite{PauliWalls}. These \emph{Pauli companions} are rigid and arbitrary at once, the Hermitian counterpart of companion matrices.
+
+\subsection{Degenerate shapes and the strong multiplicity property}\label{sec:smp}
+
+\Cref{thm:chambers} treats every degenerate shape as critical. The strong properties of the inverse eigenvalue problem of a graph~\cite{Barrett2017,Barrett2020,HLS2022} give a finer tool for degenerate spectra, and they translate directly to Pauli patterns. Let $H=\sum_{j=1}^qE_jP_j\in V_\Pset$ have ordered multiplicity list $\mathbf m=(m_1,\dots,m_q)$, and let $\Herm_{\mathbf m}$ be the manifold of Hermitian matrices with that list. Its tangent space at $H$ is $\{i[K,H]\}+\spn\{P_j\}$, and its codimension in $\Herm(N)$ is $\sum_jm_j^2-q$. The isospectral manifold through $H$ has tangent space $\{i[K,H]\}$ and codimension $\sum_jm_j^2$.
+
+\begin{definition}
+$H\in V_\Pset$ has the \emph{Pauli strong spectral property} if the only Hermitian $X$ with $\tr(X\sigma)=0$ for all $\sigma\in\Pset\cup\{\mathbf 1\}$ and $[X,H]=0$ is $X=0$. It has the \emph{Pauli strong multiplicity property} if the same holds with the extra conditions $\tr(XP_j)=0$, $j=1,\dots,q$.
+\end{definition}
+
+\begin{proposition}\label{prop:smp}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For simple spectrum, the Pauli strong spectral property at $H$ is equivalent to $\rank D\Psi(H)=N$, local arbitrariness.
+\item If $H$ has the Pauli strong spectral property, every spectrum near $\operatorname{spec}(H)$ with the same multiplicity list is realised in $V_\Pset$.
+\item If $H$ has the Pauli strong multiplicity property, then near $H$ the set $V_\Pset\cap\Herm_{\mathbf m}$ is a manifold of dimension $\dim V_\Pset-\bigl(\sum_jm_j^2-q\bigr)$.
+\item Either property at some $H$ requires $\dim V_\Pset\ge\sum_jm_j^2$ (strong spectral) or $\dim V_\Pset\ge\sum_jm_j^2-q$ (strong multiplicity).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Both properties say that the orthogonal complement of $V_\Pset$ meets the normal space of the relevant manifold only in $0$, that is, $V_\Pset$ is transversal to it at $H$. The normal space of $\Herm_{\mathbf m}$ is the set of $X$ commuting with $H$ with $\tr(XP_j)=0$, and that of the isospectral manifold drops the trace conditions. (i) For simple spectrum, $X$ commuting with $H$ is $\sum_jx_jP_j$, and $\tr(X\sigma)=0$ for all $\sigma\in\Pset\cup\{\mathbf1\}$ says $x$ lies in the left kernel of the Hellmann--Feynman Jacobian $(\tr(\sigma P_j))$. (ii) and (iii) follow from the transversality theorem, exactly as for graphs~\cite{Barrett2017,HLS2022}; the isospectral manifolds through nearby spectra with the same list vary smoothly. (iv) is the dimension count for transversality.
+\end{proof}
+
+Part (iv) explains the target-shape fits of \cref{tab:targets}. For the 2-local pattern at $n=6$, $\dim V_\Pset=154$. The two-level list $(32,32)$ has codimension $2\cdot32^2-2=2046$, the three-band list $(21,21,22)$ has $1363$, and the one-split list $(63,1)$ has $3968$. All far exceed $154$. So any 2-local realisation of these shapes is non-transversal: it exists, when it does, because of algebraic structure rather than dimension. The two-level shape is realised by a single field $Z_1$, but a random start lands on such a structured point only rarely, which is what the fits show. The one-split shape is not realised at all (\cref{prop:projector}). For nonsymmetric sign patterns the corresponding strong multiplicity property was developed by Curtis, Garnett, Shader and Vander Meulen~\cite{Curtis2025}; bifurcation and superpattern lemmas for strong properties~\cite{Fallat2021} are the natural tools for moving such realisations between patterns.
+
+\section{Applications}\label{sec:apps}
+
+\subsection{Pauli spectral arbitrariness}\label{sec:pauli}
+
+We computed $\rank D\Psi$ at a random point of four pattern families, using Hellmann--Feynman derivatives $\partial\lambda_j/\partial c_a=\langle j|P_a|j\rangle$. Each Pauli string was applied as a bit-flip with a phase, at cost $O(N)$ per string. In all 34 cases the measured rank equals the expected rank $\min(N,|\Pset|+1-\dim\G_\Pset)$ (\cref{fig:pauli}, \cref{tab:pauli}). No hidden degeneracies appear. For the 2-local, nearest-neighbour and translation-invariant families with $n=2$--$9$, the law is \emph{proved}: exact modular certificates (\cref{lem:modular}, \cref{app:cert}) give the predicted rank and a trivial continuous stabiliser in all 24 cases.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{../figs/fig_pauli_rank.pdf}
+\caption{Jacobian rank of the spectral map divided by $N=2^n$, for four Pauli pattern families. Dots: measured at a random point. Lines: the gauge-corrected prediction $\min(N,|\Pset|+1-\dim\G_\Pset)/N$. They agree in all 34 cases.}
+\label{fig:pauli}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Pattern & $|\Pset|+1$ & gauge & $n$ tested & rank = prediction & locally arbitrary for \\
+\midrule
+all 2-local & $1+3n+9\binom n2$ & $3n$ & 2--10 & 9/9 & $n\le7$ \\
+all 3-local & $1+3n+9\binom n2+27\binom n3$ & $3n$ & 2--8 & 7/7 & $\le8$ tested, $\le13$ predicted \\
+nearest-neighbour 2-local & $1+3n+9(n-1)$ & $3n$ & 2--10 & 9/9 & $n\le5$ \\
+translation-invariant NN & 13 & 3 & 2--10 & 9/9 & $n\le3$ \\
+\bottomrule
+\end{tabular}}
+\caption{Gauge-corrected rank law for Pauli patterns. For example, at $n=8$ the 2-local pattern has 277 parameters but rank $253=277-24<256$.}
+\label{tab:pauli}
+\end{table}
+
+\begin{conjecture}
+Every Pauli pattern without accidental symmetry has generic rank $\min(N,|\Pset|+1-\dim\G_\Pset)$.
+\end{conjecture}
+
+The table shows that the plain parameter count overstates expressivity. Two-local qubit Hamiltonians have more parameters than eigenvalues at $n=8$ ($277>256$) but already reach only a measure-zero set of spectra. Proving the conjecture for the $k$-local families would follow from \cref{lem:generic} together with one certified example per $(n,k)$, and an inductive construction in the spirit of pattern-extension lemmas~\cite{Kim2017}.
+
+\subsection{Locality from the spectrum}
+
+Cotler et al.'s finite-duals theorem needs one rigid example per subspace~\cite{Cotler2019}. By \cref{sec:dictionary}, and assuming the rank law (observed in all cases of \cref{tab:pauli} and proved by exact certificates for $n\le9$ in three families), rigidity is the generic behaviour exactly when $|\Pset|+1-3n\le2^n$. For $k$-local qubit Hamiltonians this begins at $n=8$ ($k=2$); the predicted thresholds $n=14$ ($k=3$) and $n=19$ ($k=4$) remain conditional on the rank law. The plain count $|\Pset|<2^n$ gives $n=9$ for $k=2$. At $n=8,9,10$ our measured 2-local ranks are $253,325,406$, each equal to $|\Pset|+1-3n$. At $n=8,9$ the modular certificates of \cref{app:cert} make this exact. So the hypothesis of their Theorem~1 is rigorously verified for 2-local qubit Hamiltonians at $n=8,9$, for nearest-neighbour chains at $n=6$--$9$, and for translation-invariant chains at $n=4$--$9$.
+
+\subsection{Global realisability}
+
+For the 2-local pattern at $n=3,\dots,6$, all inside the locally arbitrary range, we tried to realise target spectral shapes by trust-region least squares from 12 random starts (\cref{tab:targets}). Generic shapes are always reached. Degenerate two- and three-band shapes are reached from a minority of starts. The one-split shape of a rank-one projector is never reached. \Cref{prop:projector} proves that it is unreachable at every $n$, and~\cite{PauliWalls} gives its exact distance from the reachable shapes. At $n=6$ the three-band shape is not reached either, so it may also lie behind a wall. By \cref{thm:chambers}, the region near the one-split shapes is cut off from the reachable region by a wall of critical values.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Target shape (2-local pattern) & $n=3$ & $n=4$ & $n=5$ & $n=6$ \\
+\midrule
+GUE spectrum & 12/12 & 12/12 & 12/12 & 12/12 \\
+uniform (Poisson) levels & 12/12 & 12/12 & 12/12 & 11/12 \\
+equally spaced & 12/12 & 12/12 & 12/12 & 12/12 \\
+two-level ($N/2+N/2$) & 12/12 & 3/12 & 2/12 & 4/12 \\
+three bands & 12/12 & 1/12 & 2/12 & 0/12 \\
+one split level (projector) & 0/12 & 0/12 & 0/12 & 0/12 \\
+\bottomrule
+\end{tabular}
+\caption{Successful fits (max eigenvalue error $<10^{-8}$) out of 12 random starts. The best one-split errors are $0.38$, $1.29$, $2.87$ and $5.29$, in units of the standard deviation of the spectrum. At $n=6$ the best three-band error is $0.48$.}
+\label{tab:targets}
+\end{table}
+
+\subsection{Emergent subsystems and the past hypothesis}\label{sec:past}
+
+Let $H$ be fixed, with eigenprojectors $P_j$ ($j=1,\dots,L$), and let $\Theta$ be the manifold of product states on $n$ qubits. The distributional invariant $q(\phi)=(\|P_j\phi\|^2)_j$ governs the following question~\cite{Soulas2025,Stoica2024}. Among TPSs obtained by a symmetry of $H$ from a fixed reference TPS, which ones admit a marked product moment? The companion paper identifies the candidates at a common time origin with the product states $\phi$ satisfying $q(\phi)=q(\psi_0)$, modulo physical symmetries~\cite{PastHypothesis}. The gauge consists of the per-site norms and phases ($2n$ real dimensions) together with the continuous symmetries $G_H$ of $H$ that act locally. The expected rank is $\min(L-1,\,2n-\dim G_H)$.
+
+Across five model classes and $n=4$--$10$, the measured rank equals $2n-\dim G_H$ in all 154 cases where $L-1$ exceeds it. Exact modular certificates for the moment Jacobian confirm this rank for every class at every $n$ from 4 (6 for Heisenberg) to 14, and to 16 for the generic class (\cref{app:cert}). So the product moment is locally isolated up to symmetry, and by \cref{lem:generic} this holds almost everywhere in each tested class. In the 10 Heisenberg-ring cases at $n=4,5$, $L-1<2n-3$ (there are 4 and 6 distinct levels respectively). The problem is then in the locally arbitrary regime, and continua of alternative product moments do occur, as the count predicts.
+
+\subsection{The critical circuit depth}\label{sec:depth}
+
+Replace product states by depth-$D$ brickwork circuits of two-qubit gates acting on product states. Write $D^\ast(n)$ for the first depth at which the energy-distribution map reaches its full target rank (\cref{fig:depth}). The measured depths are $2,3,3,6,9$ for $n=4,\dots,8$ in the complex generic chain. Local isolation at a regular point depends on the dimension of the physical state tangent space. At $n=6,D=3$ the measured state tangent has dimension $64$ including global phase, so its projective dimension is $63$. The distributional rank is also $63$. Local reachability and local isolation therefore coexist at this boundary. Once the projective dimension exceeds the distributional rank, the regular fibre has positive dimension. Since each layer adds $O(n)$ parameters while the target has dimension $2^n-1$, a dimension count suggests that $D^\ast$ grows like $2^n/n$; we have not proved this.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.78\linewidth]{../figs/fig_depth_window.pdf}
+\caption{Rank of the energy-distribution map on depth-$D$ circuit states, divided by its maximum $L-1$. Each curve ends at the first depth at which the family becomes distributionally arbitrary.}
+\label{fig:depth}
+\end{figure}
+
+\subsection{The Krylov--Jacobi normal form}
+
+Let $H$ have simple spectrum and let $\psi$ have full support on its eigenbasis. Lanczos iteration on $\psi$ produces a real symmetric tridiagonal (Jacobi) matrix with diagonal $a\in\R^N$ and off-diagonal $b\in\R_{>0}^{N-1}$. The map from $(a,b)$ to (spectrum, energy distribution) is a bijection onto (simple sorted spectra) $\times$ (open simplex)~\cite{Hochstadt1974,deBoorGolub1978}. Its domain and target both have dimension $2N-1$, and it is rigid and arbitrary at once.
+
+The basis-independent data of Hilbert-space fundamentalism~\cite{Carroll2021}, $(H,\psi)$ up to unitaries, is therefore exactly a companion-type normal form. It is the Hermitian analogue of the unit Hessenberg and Fiedler companion forms~\cite{Fiedler2003,Eastman2014}. This form is behind Krylov-complexity methods~\cite{Parker2019,Balasubramanian2022}. It also shows why sparsity in \emph{some} basis carries no information: every pair is a nearest-neighbour chain of $2^n$ sites. The physically meaningful sparsity is sparsity in the Pauli basis, which is what the rank law measures.
+
+\subsection{Spectral partitions}
+
+For even $n$, a partition of a spectrum into two non-interacting halves of $n/2$ qubits each asks for $\operatorname{sort}(A\oplus B)=E$, where $A\oplus B$ is the Kronecker sum, with $A,B\in\R^{\sqrt N}$ and a one-dimensional shift gauge. The expected rank is $2\sqrt N-1\ll N$: the family is rigid, and exact partitions are non-generic. Approximate partitions of random spectra have been reported with errors that are exponentially small relative to the bandwidth~\cite{LoizeauSels2024}. The natural unit for the error is the mean level spacing, which shrinks faster than the reported bandwidth-relative error. Whether the best partitions are accurate on that scale is open: a simple optimiser of ours gives errors that grow in spacing units, but it fails comparably on planted exact partitions, so its errors do not decide the question.
+
+\section{Discussion}
+
+The method separates existence from uniqueness by one count, and it certifies either side with a single example. Several problems are left open.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Prove the rank-law conjecture for $k$-local and geometrically local families, ideally with inductive constructions analogous to the extension lemmas for spectrally arbitrary patterns~\cite{Kim2017}.
+\item Map the chambers of \cref{thm:chambers}. Which degenerate shapes are realisable, and is the projector wall the only obstruction for 2-local patterns? By \cref{prop:smp}(iv) degenerate realisations in local patterns are never transversal, so the strong properties alone will not find them; the structured realisations, such as stabiliser-type operators, need to be classified directly.
+\item Find the sparsest \emph{locally} spectrally arbitrary Pauli patterns at each locality. Globally, the question is settled in~\cite{PauliWalls}: the minimal globally arbitrary patterns have $2^n-1$ strings and are exactly the maximal stabiliser groups, and no pattern without a weight-$n$ string is globally arbitrary. This is the Pauli analogue of the minimal spectrally arbitrary patterns of~\cite{Britz2004,Cavers2005}.
+\item Extend the framework to fermionic and gauge-constrained algebras, where a TPS is replaced by a graded or constrained structure~\cite{Cotler2019}.
+\end{enumerate}
+
+\appendix
+\section{Numerical methods}
+Ranks were computed from singular values with relative threshold $10^{-9}$ (spectral maps) or $10^{-8}$ (distributional maps). Spectral Jacobians use Hellmann--Feynman derivatives at a random point with Gaussian coefficients. Distributional Jacobians on circuits use forward-mode automatic differentiation (JAX, double precision). Target-shape fits use trust-region reflective least squares on sorted eigenvalues, with analytic Jacobians. Code and data are available from the author.
+
+\section{Exact certificates}\label{app:cert}
+We used $p=65537$ and $r=256$, with small nonzero integer coefficients drawn at random. Spectral certificates compute $J_{ka}=\tr(H^kP_a)$ for $k=0,\dots,N-1$ exactly mod $p$. Matrix powers are formed with floating-point products of residues, which is exact because $Np^2<2^{53}$. Each Pauli trace is applied as a bit-flip with phase. The continuous stabiliser is certified trivial by showing that $V\mapsto[V,H]$ on single-site (respectively uniform single-site) generators has full rank mod $p$. Distributional certificates use moments $m_k=\phi^\dagger H^k\phi$ with Gaussian-integer product states, and take the conjugate side through $i\mapsto-r$. The upper bound is $2n+1-\dim G$ (phases, relative norms and symmetry orbit, unnormalised states).
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Certificate & family & $n$ & certified \\
+\midrule
+spectral & all 2-local & 2--9 & 8/8 \\
+spectral & nearest-neighbour 2-local & 2--9 & 8/8 \\
+spectral & translation-invariant NN & 2--9 & 8/8 \\
+distributional & complex generic & 4--16 & 13/13 \\
+distributional & real generic; TI XXZ + fields; XXZ + $z$-field & 4--14 & 33/33 \\
+distributional & Heisenberg & 6--14 & 9/9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}

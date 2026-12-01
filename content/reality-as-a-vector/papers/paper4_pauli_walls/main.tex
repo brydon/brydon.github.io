@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Pset}{\mathcal{S}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title{Which spectra can a local Hamiltonian have?\\ Projector walls and Pauli companion patterns}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Pauli pattern is a set of Pauli strings, and it realises the spectra of the real linear combinations of its strings and the identity. We ask which spectra a pattern realises, the Hermitian analogue of the spectrally arbitrary patterns of combinatorial matrix theory. Our main tool is an exact formula. The distance from the spectra of a pattern to the spectrum of a rank-one projector has square equal to the minimum pure-state correlation weight outside the pattern divided by $2^n-1$. Three consequences follow. First, a pattern without a string acting on all $n$ qubits never realises every spectrum; this follows from a theorem of Tran et al.\ and strengthens the qualitative obstruction to a distance bound. Second, a pattern of the minimal size $2^n-1$ realises every spectrum if and only if, together with the identity, it is a maximal stabiliser group. These are the Pauli analogues of companion matrices. Third, for $k$-local Hamiltonians the distance equals $\sqrt{\sum_{w>k}\binom nw/(2^n-1)}$ whenever an inequality on sector lengths holds. We prove this inequality for $k=1,2,3$ at all $n$, for $k=n-1$, and for every odd $k$ at all sufficiently large $n$. The remaining even cases, starting at $k=4$, $n=6$, are supported by numerics. For $k=4$ we give unconditional bounds within $1\%$ of the conjectured distance at the tabulated sizes $7\le n\le12$, and we reduce all $n\ge8$ to one finite statement about 8-qubit states. We also show that the minimum rank of a nonzero $k$-local operator is $2^{n-k}$. For fixed $k$ the projector distance tends to $1$, which means that for large $n$ the best $k$-local approximation to a projector spectrum does no better than the zero matrix.
+\end{abstract}
+
+\section{Introduction}
+
+The inverse eigenvalue problem for patterns asks which spectra a structured family of matrices can have. In combinatorial matrix theory a sign or zero--nonzero pattern is \emph{spectrally arbitrary} if it realises every monic real characteristic polynomial~\cite{Drew2000}. Such patterns are sparse but not too sparse: an $n\times n$ spectrally arbitrary sign pattern has at least $2n-1$ nonzero entries~\cite{Britz2004}. At the extreme sit companion matrices, which realise every monic polynomial with $n$ free entries, each polynomial exactly once; the sparse patterns with this property have been classified~\cite{Fiedler2003,Eastman2014,Eastman2016}. For Hamiltonians the natural structure is locality. A Hamiltonian on $n$ qubits is $k$-local if it is a combination of Pauli strings acting on at most $k$ qubits. Which spectra can such a Hamiltonian have?
+
+In the companion paper~\cite{RankMethod} we showed that 2-local qubit Hamiltonians realise an open set of spectra near every generic point for $n\le7$: they are \emph{locally} spectrally arbitrary. We also showed that this local property does not imply the global one, using an obstruction based on rank-one projectors. Here we turn that obstruction into a quantitative theory.
+
+The closest relative of these questions is the inverse eigenvalue problem of a graph, which asks for the spectra of symmetric matrices with a prescribed off-diagonal zero pattern. Its subproblems include the maximum multiplicity of an eigenvalue (equivalently, minimum rank), the minimum number of distinct eigenvalues, and the possible ordered multiplicity lists~\cite{Barrett2017,Barrett2020,HLS2022}. Zero forcing bounds the first, and the strong spectral and strong multiplicity properties of Barrett, Fallat, Hall, Hogben, Lin and Shader turn single examples into open sets of examples. The same questions have been asked for sign patterns~\cite{Breen2022,Curtis2025}. Pauli patterns replace the graph by a set of Pauli strings, and \cref{sec:mult} takes up their maximum-multiplicity problem.
+
+The main result is an exact formula (\cref{thm:wall}) for the distance between the spectra of a pattern and the spectrum of a rank-one projector, the ``one-split'' spectrum with one isolated level. It reduces a spectral question to a question about pure states, namely how much squared correlation a state must place on strings outside the pattern. For local patterns this quantity is a tail of sector lengths, which are studied in entanglement theory~\cite{Tran2015,WyderkaGuhne2020,SerranoEnsastiga2025}. The results:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \Cref{thm:wall}: the projector distance of any pattern, exactly.
+\item \Cref{thm:fullweight}: a pattern with no weight-$n$ string is never globally spectrally arbitrary. This holds for all $n$ and $k<n$, and quantifies the obstruction of~\cite{RankMethod}.
+\item \Cref{thm:companion}: Pauli companion patterns. A pattern of $2^n-1$ strings is globally spectrally arbitrary if and only if it is a maximal stabiliser group without the identity, and then it realises each simple spectrum in exactly $(2^n)!$ ways.
+\item \Cref{thm:tail,cor:local}: for $k$-local Hamiltonians the distance is $\sqrt{\sum_{w>k}\binom nw/(2^n-1)}$, proved for $k\in\{1,2,3\}$, $k=n-1$, and all odd $k$ at large $n$. In particular the 2-local case is exact for every $n$.
+\end{enumerate}
+
+\section{Setting}\label{sec:setting}
+
+Let $N=2^n$. A \emph{Pauli pattern} is a set $\Pset$ of non-identity Pauli strings on $n$ qubits, and $V_\Pset=\spn_\R(\Pset\cup\{I\})$. Unlike entries of a sign pattern, coefficients may vanish. So a superpattern realises every spectrum its subpattern realises, and global spectral arbitrariness passes to superpatterns. For sign patterns it does not~\cite{Shitov2018}.
+
+For a Hermitian $H$ let $\lambda(H)\in\R^N$ be its eigenvalues in increasing order. A \emph{shape} is a sorted vector $t$ with mean $0$ and $\frac1N\sum t_j^2=1$. Since $V_\Pset$ contains $I$ and is closed under scaling, we measure how well $\Pset$ realises $t$ by
+\[
+\dist(\Pset,t)=\min_{H\in V_\Pset}\Bigl(\tfrac1N\|\lambda(H)-t\|^2\Bigr)^{1/2},
+\]
+the root-mean-square eigenvalue error in units of the standard deviation of $t$. Taking $H=0$ shows $\dist(\Pset,t)\le1$. The pattern is \emph{globally spectrally arbitrary} if $\dist(\Pset,t)=0$ for every $t$. The \emph{one-split shapes} $t_\pm$ have $N-1$ equal levels and one level above ($+$) or below ($-$) them; they are the shapes of $\pm$ a rank-one projector.
+
+For a pure state $\psi$ and a set $\mathcal Q$ of strings write $W_{\mathcal Q}(\psi)=\sum_{\sigma\in\mathcal Q}\langle\psi|\sigma|\psi\rangle^2$. The \emph{sector length} $A_w(\psi)$ is $W$ over the strings of weight $w$, with $A_0=1$. Since $|\psi\rangle\langle\psi|=\frac1N\sum_\sigma\langle\sigma\rangle\sigma$ and $\tr(|\psi\rangle\langle\psi|)^2=1$,
+\begin{equation}\label{eq:purity}
+\sum_{w=0}^nA_w(\psi)=N .
+\end{equation}
+For a product state, $A_w=\binom nw$.
+
+\section{The projector distance}\label{sec:wall}
+
+\begin{theorem}[Projector distance]\label{thm:wall}
+For every Pauli pattern $\Pset$,
+\[
+\dist(\Pset,t_+)=\dist(\Pset,t_-)=\sqrt{\frac{m(\Pset)}{N-1}},\qquad m(\Pset)=\min_{\|\psi\|=1}W_{\Pset^c}(\psi),
+\]
+where $\Pset^c$ is the set of non-identity strings not in $\Pset$.
+\end{theorem}
+\begin{proof}
+The matrices with spectrum $t_+$ are $a\,|\phi\rangle\langle\phi|+bI$ with $a=N/\sqrt{N-1}$, $b=-a/N$ and $\phi$ any unit vector. By the Hoffman--Wielandt theorem~\cite{HoffmanWielandt1953}, $\|\lambda(H)-t_+\|=\min_\phi\|H-a|\phi\rangle\langle\phi|-bI\|_{\rm HS}$. Pauli strings are orthogonal in the Hilbert--Schmidt inner product, with $\|\sigma\|_{\rm HS}^2=N$. Expand $a|\phi\rangle\langle\phi|=\frac aN\sum_\sigma\langle\phi|\sigma|\phi\rangle\sigma$. The strings of $\Pset^c$ do not occur in $H-bI$, so
+\[
+\|H-a|\phi\rangle\langle\phi|-bI\|_{\rm HS}^2\ \ge\ \frac{a^2}{N^2}\,N\,W_{\Pset^c}(\phi)=\frac{N}{N-1}\,W_{\Pset^c}(\phi),
+\]
+with equality for $H=a\,\Pi_\Pset(|\phi\rangle\langle\phi|)+bI$, where $\Pi_\Pset$ is the orthogonal projection onto $V_\Pset$. Minimising over $\phi$ and dividing by $N$ gives the formula. For $t_-$ replace $a$ by $-a$.
+\end{proof}
+
+\begin{corollary}\label{cor:realise}
+$\Pset$ realises the spectrum of a rank-one projector if and only if some pure state has $\langle\psi|\sigma|\psi\rangle=0$ for every $\sigma\notin\Pset\cup\{I\}$.
+\end{corollary}
+
+The same proof applies to every two-level shape. Let $t^{(r)}$ be the shape with $r$ levels equal to one value and $N-r$ equal to a lower value.
+
+\begin{theorem}[Two-level shapes]\label{thm:twolevel}
+For every Pauli pattern $\Pset$ and $1\le r<N$,
+\[
+\dist(\Pset,t^{(r)})^2=\frac{1}{r(N-r)}\,\min_{P}\sum_{\sigma\in\Pset^c}\tr(P\sigma)^2 ,
+\]
+the minimum taken over rank-$r$ orthogonal projectors $P$.
+\end{theorem}
+\begin{proof}
+The matrices with shape $t^{(r)}$ are $aP+bI$ with $a^2=N^2/(r(N-r))$. The argument of \cref{thm:wall} gives $N\dist^2=\min_P\frac{a^2}{N^2}N\sum_{\sigma\in\Pset^c}\tr(P\sigma)^2$.
+\end{proof}
+
+For $r=1$ this is \cref{thm:wall}. For example, the projector onto $|0\rangle^{\otimes(n-j)}\otimes(\C^2)^{\otimes j}$ has $r=2^j$, and inserting it gives $\dist(\Pset_k,t^{(2^j)})^2\le\tau(n-j,k)/(2^{n-j}-1)$ for the $k$-local pattern $\Pset_k$, with $\tau$ as in \cref{sec:tail}. This is the one-split value on $n-j$ qubits. At $r=N/2$ it is $0$: a single-qubit field realises the two-level shape with equal halves.
+
+\Cref{thm:wall} is exact and needs no genericity. Numerically it is an identity: trust-region fits of $t_+$ over $V_\Pset$ converge to $\sqrt{m(\Pset)/(N-1)}$ to within $10^{-11}$ in every case we ran, including a random 20-string pattern at $n=3$ and all the local patterns of \cref{tab:wall}.
+
+\section{Patterns without a full-weight string}
+
+\begin{theorem}\label{thm:fullweight}
+If $\Pset$ contains no string of weight $n$, then $\dist(\Pset,t_\pm)\ge1/\sqrt{N-1}$. In particular no $k$-local pattern with $k<n$ is globally spectrally arbitrary.
+\end{theorem}
+\begin{proof}
+Tran et al.\ proved that every pure state has $A_n\ge1$, with equality only for product states~\cite{Tran2015}. Since $\Pset^c$ contains all weight-$n$ strings, $m(\Pset)\ge1$. Apply \cref{thm:wall}.
+\end{proof}
+
+The qualitative obstruction also appears in~\cite{RankMethod}. Here the missing full-weight sector gives a quantitative distance. Together with local arbitrariness through seven qubits, it separates the local and global questions for all 2-local patterns containing every string of weight at most two on $3\le n\le7$ qubits.
+
+\section{Pauli companion patterns}\label{sec:companion}
+
+The shapes form an $(N-2)$-dimensional set, and each spectrum adds a scale and a shift, so a globally spectrally arbitrary pattern needs $\dim V_\Pset\ge N$, that is $|\Pset|\ge N-1$. The diagonal pattern of all $Z$-strings attains this: its span is the set of all diagonal matrices. The minimal patterns are exactly its Clifford images.
+
+\begin{theorem}[Pauli companions]\label{thm:companion}
+Let $|\Pset|=N-1$. The following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\Pset$ is globally spectrally arbitrary.
+\item $\Pset$ realises the spectrum of a rank-one projector.
+\item The strings of $\Pset$ commute pairwise. Equivalently, $\Pset\cup\{I\}$ is, up to signs, a maximal abelian subgroup of the Pauli group, so $\Pset$ is the image of the diagonal pattern under a Clifford unitary.
+\end{enumerate}
+In that case every spectrum is realised by exactly $N!$ elements of $V_\Pset$ when its levels are distinct.
+\end{theorem}
+\begin{proof}
+(i)$\Rightarrow$(ii) is immediate. (ii)$\Rightarrow$(iii): by \cref{cor:realise} there is $\psi$ with $\langle\sigma\rangle=0$ outside $\Pset\cup\{I\}$. By \eqref{eq:purity}, $\sum_{\sigma\in\Pset}\langle\sigma\rangle^2=N-1=|\Pset|$. Each term is at most $1$, so $\langle\sigma\rangle=\pm1$ for every $\sigma\in\Pset$, and $\psi$ is an eigenvector of every string in $\Pset$. If $\sigma\tau=-\tau\sigma$ with $\sigma\psi=s\psi$ and $\tau\psi=u\psi$, then $\sigma\tau\psi=su\psi=-\tau\sigma\psi=-su\psi$, which is impossible. So the strings commute. A commuting set of distinct non-identity strings, together with $I$, generates an abelian group of size at most $N$ up to signs, so $\Pset\cup\{I\}$ is that group. Abelian subgroups of size $N$ are maximal, and the Clifford group acts transitively on them. (iii)$\Rightarrow$(i): after the Clifford unitary, $V_\Pset$ is the space of diagonal matrices, which realises every spectrum. A diagonal matrix with distinct entries has exactly $N!$ arrangements with the same spectrum.
+\end{proof}
+
+The parallel with companion matrices is close. A companion matrix realises every monic polynomial with the minimal number of free entries, and it does so rigidly: each polynomial has one realisation up to the pattern's symmetries. The Pauli companion realises every spectrum with the minimal number of strings, and each spectrum has finitely many realisations. In the language of~\cite{RankMethod} the family is rigid and arbitrary at once.
+
+\emph{Numerics.} At $n=2$ we checked all $\binom{15}{3}=455$ three-string patterns. Exactly 15 have the full generic Jacobian rank $3$; they are the 15 maximal stabiliser groups, and each reached all 12 target shapes tried. At $n=3$, 15{,}185 of 200{,}000 random seven-string patterns have full rank $7$, so they are locally spectrally arbitrary. None of them commutes. None of 60 sampled ones reached a one-split shape, as \cref{thm:companion} requires, and each of them also missed at least one of four generic shapes. So among minimal patterns, local arbitrariness is common and global arbitrariness is confined to the companions. Removing one $Z$-string from the diagonal pattern and adding any non-commuting string gives full rank in 224 of 392 cases, all of which are locally but not globally arbitrary.
+
+\section{Local patterns: a tail inequality for sector lengths}\label{sec:tail}
+
+For the $k$-local pattern, $\Pset^c$ is the set of strings of weight $>k$, so $m$ is the smallest possible tail $T_k(\psi)=\sum_{w>k}A_w(\psi)$. A product state gives $T_k=\tau(n,k):=\sum_{w>k}\binom nw$.
+
+\begin{conjecture}[Tail inequality]\label{conj:tail}
+Every pure $n$-qubit state has $T_k(\psi)\ge\tau(n,k)$, with equality only for product states. Equivalently, by \eqref{eq:purity}, $\sum_{w=1}^kA_w(\psi)\le\sum_{w=1}^k\binom nw$: product states carry the most low-order correlation.
+\end{conjecture}
+
+The case $k=n-1$ is the theorem of Tran et al.~\cite{Tran2015}. We extend their two-copy method. For one qubit, $\tau=\sum_{a=x,y,z}\sigma_a\otimes\sigma_a=2\,\mathrm{SWAP}-I$ has eigenvalue $1$ on the symmetric (triplet) space and $-3$ on the singlet. For $n$ qubits,
+\begin{equation}\label{eq:Q}
+\sum_{|\sigma|\le k}\langle\psi|\sigma|\psi\rangle^2=\langle\psi\psi|Q_k|\psi\psi\rangle,\qquad Q_k=\sum_{|S|\le k}\bigotimes_{i\in S}\tau_i ,
+\end{equation}
+where $\tau_i$ acts on the two copies of qubit $i$. The $\tau_i$ commute. On the joint eigenspace with singlets on $m$ qubits, $Q_k$ equals
+\[
+f(n,m,k)=\sum_{j=0}^k[z^j]\,(1+z)^{n-m}(1-3z)^m .
+\]
+The state $\psi\otimes\psi$ is invariant under the global swap $\bigotimes_i\mathrm{SWAP}_i$, which acts as $(-1)^m$. So only even $m$ occur, and
+\begin{equation}\label{eq:eigbound}
+1+\sum_{w=1}^kA_w(\psi)\le\max_{m\ \mathrm{even}}f(n,m,k).
+\end{equation}
+At $m=0$, $f=\sum_{w\le k}\binom nw$, the product value. The inequality therefore holds whenever $m=0$ maximises $f$ over even $m$.
+
+\begin{theorem}\label{thm:tail}
+\Cref{conj:tail} holds, including the equality statement, in each of the following cases:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $k=1$ and $k=3$, for all $n>k$;
+\item $k=n-1$, for all $n$~\cite{Tran2015};
+\item every odd $k$, for all $n\ge n_0(k)$; exact evaluation for $n\le60$ gives: $k=5$ at $n=6$ and $10\le n\le60$; $k=7$ at $n=8,20$ and $23\le n\le60$; $k=9$ at $n=10$ and $33\le n\le60$; $k=11$ at $n=12$ and $46\le n\le60$;
+\item $k=2$, for all $n\ge3$.
+\end{enumerate}
+Together, (a), (b) and (d) cover every $k$ for $n\le5$; the first open case is $k=4$, $n=6$.
+\end{theorem}
+\begin{proof}
+Write $g(m)=f(n,m,k)-f(n,0,k)$. It is a polynomial in $m$ and $n$ with $g(0)=0$, so $g=-m\,P_k(m,n)$. It suffices to show $P_k>0$ for even $2\le m\le n$, since then $m=0$ is the strict maximiser.
+
+(a) Expanding the binomial sums gives $P_1=4$ and
+\[
+P_3=\tfrac23\bigl(16m^2-12mn-36m+3n^2+9n+26\bigr).
+\]
+As a quadratic in $m$, the bracket has discriminant $-16(3n^2-18n+23)<0$ for $n\ge5$, so it is positive. At $n=4$ it equals $6$ and $30$ at $m=2,4$.
+
+(b) Here $f=(-1)^m2^n-(-3)^m$, which is $2^n-3^m<2^n-1$ for even $m\ge2$.
+
+(c) Put $m=tn$. The coefficient $[z^j]$ is $n^j(1-4t)^j/j!+O(n^{j-1})$ uniformly in $t\in[0,1]$. So the top-degree part of $P_k$ is $n^{k-1}\,\bigl(1-(1-4t)^k\bigr)/(k!\,t)$. For odd $k$ and $t\in(0,1]$ we have $1-4t\in[-3,1)$, so $(1-4t)^k<1$. The top part is therefore at least $c_kn^{k-1}$ with $c_k>0$, its limit at $t=0$ being $4k/k!$. The remaining terms are $O(n^{k-2})$ uniformly, so $P_k>0$ for large $n$. The finite list is exact integer arithmetic.
+
+(d) Wyderka and G\"uhne proved that every qubit state with $n\ge3$ has $A_2\le\binom n2$~\cite{WyderkaGuhne2020}. Since $A_1\le n$, we get $A_1+A_2\le n+\binom n2$. Equality needs $A_1=n$, so every single-qubit marginal is pure and $\psi$ is a product state.
+
+Equality in (a)--(c); case (d) is treated above: if $P_k>0$ for all even $m\ge2$, equality in \eqref{eq:eigbound} forces $\psi\otimes\psi$ into the $m=0$ eigenspace. Then $\mathrm{SWAP}_i\,\psi\otimes\psi=\psi\otimes\psi$ for each $i$, so $\tr\rho_i^2=1$ for every single-qubit marginal, and $\psi$ is a product state.
+\end{proof}
+
+\begin{remark}[Why even $k$ is harder]
+For even $k$ the top-degree part of $P_k$ is negative for $t>1/2$, so \eqref{eq:eigbound} is too weak. The two-copy bound treats $\psi\otimes\psi$ as an arbitrary symmetric vector. A product of two copies cannot put much weight on the sectors with many singlets, and that is the information the bound loses. A linear programme over the Shor--Laflamme and shadow constraints~\cite{ShorLaflamme1997,Rains2000} is tight in exactly the same cases as \eqref{eq:eigbound} for $n\le12$, and it also fails for even $k$ (for example $3.86$ instead of $5$ at $n=4$, $k=2$). For $k=2$ the bound of~\cite{WyderkaGuhne2020} supplies what the two-copy argument lacks. Writing $u_S=1-\tr\rho_S^2$ for the linear entropy of the marginal on $S$, the identity $A_2=4\sum_{i<j}\tr\rho_{ij}^2-\binom n2-(n-1)A_1$ shows that $A_2\le\binom n2$ is equivalent to
+\begin{equation}\label{eq:lin}
+\frac1{\binom n2}\sum_{i<j}u_{ij}\ \ge\ \frac1n\sum_iu_i ,
+\end{equation}
+so for a pure state of at least three qubits the average two-qubit linear entropy is at least the average one-qubit linear entropy. For von Neumann entropy the analogous statement follows from strong subadditivity: the averaged subset entropies are concave in the subset size and symmetric about $n/2$.
+\end{remark}
+
+\subsection{Single-sector bounds and the case $k=4$}
+
+The proof of case (d) bounds the sectors one at a time. Bounds of this kind lift from small systems to large ones.
+
+\begin{lemma}[Lifting]\label{lem:lift}
+If every $m$-qubit state, pure or mixed, has $A_w\le\binom mw$, then every $n$-qubit state with $n\ge m$ has $A_w\le\binom nw$.
+\end{lemma}
+\begin{proof}
+A string of weight $w$ is supported in exactly $\binom{n-w}{m-w}$ sets of $m$ qubits, so
+\[
+A_w(\rho)=\binom{n-w}{m-w}^{-1}\sum_{|M|=m}A_w(\rho_M)\le\binom nm\binom mw\Big/\binom{n-w}{m-w}=\binom nw .
+\]
+\end{proof}
+
+The bound $A_2\le\binom n2$ of~\cite{WyderkaGuhne2020} follows in this way from its three-qubit case. Wyderka and G\"uhne also proved the following bound by lifting a five-qubit inequality~\cite[Proposition~5]{WyderkaGuhne2020}. We record an explicit shadow-enumerator certificate for its use here.
+
+\begin{proposition}\label{prop:A3}
+Every state of $n\ge5$ qubits has $A_3\le\binom n3$.
+\end{proposition}
+\begin{proof}
+By convexity of $A_3$ and \cref{lem:lift}, it suffices to treat pure 5-qubit states. Let $S_j$ be the coefficients of the shadow enumerator, which are nonnegative~\cite{Rains2000}. On the set cut out by $A_0=1$ and the pure-state identities $B=A$~\cite{ShorLaflamme1997}, the sector lengths satisfy the exact linear identity
+\[
+A_3+2S_1+\tfrac{74}{81}S_4=10,
+\]
+obtained as the dual certificate of the linear programme $\max A_3$ and verified in exact arithmetic. Hence $A_3\le10=\binom53$.
+\end{proof}
+At $n=4$ the sharp bound is $A_3\le8$~\cite[Proposition~5]{WyderkaGuhne2020}.
+
+The next sector fails at small sizes. The five-qubit absolutely maximally entangled state has $(A_1,\dots,A_5)=(0,0,10,15,6)$~\cite{SerranoEnsastiga2025}, so $A_4=15>\binom54$, and numerical maximisation gives $\max A_4=45$ at $n=6$ and at $n=7$, above $\binom64=15$ and $\binom74=35$. But at $n=8$ and $n=9$ the maximum we find is $70=\binom84$ and $126=\binom94$ (8 and 4 random starts, every start converging to the product value). Wyderka and G\"uhne already observed numerical evidence for the $A_4$ threshold at eight qubits and conjectured an eventual binomial bound for each weight~\cite[Conjecture~6 and preceding paragraph]{WyderkaGuhne2020}. The pattern $A_2$ from $n\ge3$, $A_3$ from $n\ge5$ and $A_4$ from $n\ge8$ suggests the following explicit threshold:
+
+\begin{conjecture}[Sector bound]\label{conj:sector}
+Every state of $n\ge2w$ qubits has $A_w\le\binom nw$.
+\end{conjecture}
+
+By \cref{lem:lift} and convexity, \cref{conj:sector} for a given $w$ is equivalent to the single finite statement that every pure state of $2w$ qubits has $A_w\le\binom{2w}{w}$.
+
+\begin{proposition}\label{prop:reduce}
+If \cref{conj:sector} holds for every $w\le k$, then \cref{conj:tail} holds for $k$ and every $n\ge2k$, with equality only for product states. In particular, if every pure 8-qubit state has $A_4\le70$, then \cref{conj:tail} holds for $k=4$ and all $n\ge8$.
+\end{proposition}
+\begin{proof}
+Sum the sector bounds for $w=1,\dots,k$; the cases $w\le3$ are already proved. Equality forces $A_1=n$, hence a product state.
+\end{proof}
+
+So for $k=4$ the conjecture reduces to three finite problems: $n=6$ and $n=7$ directly, and the sector bound at $n=8$. At $n=6,7$ the low sectors must be traded against each other, since $A_4$ alone can exceed $\binom n4$; there the proof must use the purity of the global state in an essential way. The linear programme does not settle the 8-qubit sector bound either: it gives $\max A_4\le79.5$ with the bounds on $A_1,A_2,A_3$ added.
+
+Adding $A_1\le n$, $A_2\le\binom n2$ and $A_3\le\binom n3$ to the linear programme gives unconditional bounds for $k=4$ (\cref{tab:k4}). For $7\le n\le12$ the tabulated lower bounds lie within $1\%$ of the conjectured wall. A hierarchy that replaces $\psi^{\otimes2}$ by symmetric states of $K$ copies converges to the conjecture, but slowly: at $n=4$, $k=2$, the bound on $1+A_1+A_2$ is $43,19,19,14.2$ for $K=2,3,4,5$, against the true value $11$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ccccc}
+\toprule
+$n$ & proved lower bound on $T_4$ & conjectured $\tau(n,4)$ & proved $\delta_4(n)\ge$ & conjectured $\delta_4(n)$ \\
+\midrule
+6 & 4.43 & 7 & 0.265 & 0.333 \\
+7 & 28.65 & 29 & 0.475 & 0.478 \\
+8 & 91.46 & 93 & 0.599 & 0.604 \\
+9 & 254.55 & 256 & 0.706 & 0.708 \\
+10 & 636.11 & 638 & 0.789 & 0.790 \\
+11 & 1485.31 & 1486 & 0.852 & 0.852 \\
+12 & 3301.10 & 3302 & 0.898 & 0.898 \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional bounds for 4-local Hamiltonians. The tail bound comes from the linear programme over the Shor--Laflamme identities, the shadow inequalities and the sector bounds $A_1\le n$, $A_2\le\binom n2$, $A_3\le\binom n3$; the distance bound then follows from \cref{thm:wall}.}
+\label{tab:k4}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{cl}
+\toprule
+$n$ & $k$ with $\max_\psi\sum_{w\le k}A_w(\psi)$ equal to the product value \\
+\midrule
+2--7 & all $1\le k<n$ (20 starts at $n\le5$, 8 starts at $n=6,7$) \\
+8 & $k=2$ (10 starts), $k=4$ (4 starts) \\
+9, 10 & $k=2$ (8 and 6 starts) \\
+\bottomrule
+\end{tabular}
+\caption{Multistart maximisation of low-order correlation weight over pure states (L-BFGS with exact gradients). Every start converged to the product value (to at least six digits); none exceeded it.}
+\label{tab:tailnum}
+\end{table}
+
+\section{The wall for $k$-local Hamiltonians}\label{sec:local}
+
+\begin{corollary}\label{cor:local}
+Let $\delta_k(n)$ be the distance from $k$-local spectra to the one-split shapes. Whenever \cref{conj:tail} holds for $(n,k)$, in particular in the cases of \cref{thm:tail},
+\[
+\delta_k(n)=\sqrt{\frac{\tau(n,k)}{N-1}}=\sqrt{\frac{\sum_{w>k}\binom nw}{2^n-1}} ,
+\]
+and the optimum is the projection of a product-state projector onto the $k$-local operators. In particular this holds for 2-local Hamiltonians at every $n$. For other $k$, $\sqrt{\tau(n,k+1)/(N-1)}\le\delta_k(n)\le\sqrt{\tau(n,k)/(N-1)}$ whenever the conjecture holds at $k+1$.
+\end{corollary}
+\begin{proof}
+\Cref{thm:wall} with $m=\tau(n,k)$. The upper bound is the product state. The lower bound uses $T_k\ge T_{k+1}$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $k$ & best fit (RMS, s.d.\ units) & $\sqrt{\tau(n,k)/(N-1)}$ & status \\
+\midrule
+3 & 1 & 0.755929 & 0.755929 & proved \\
+3 & 2 & 0.377964 & 0.377964 & proved \\
+4 & 1 & 0.856349 & 0.856349 & proved \\
+4 & 2 & 0.577350 & 0.577350 & proved \\
+4 & 3 & 0.258199 & 0.258199 & proved \\
+5 & 1 & 0.915811 & 0.915811 & proved \\
+5 & 2 & 0.718421 & 0.718421 & proved \\
+5 & 3 & 0.439941 & 0.439941 & proved \\
+6 & 1 & 0.951190 & 0.951190 & proved \\
+6 & 2 & 0.816497 & 0.816497 & proved \\
+\bottomrule
+\end{tabular}
+\caption{Distance from $k$-local spectra to the one-split shape: best of 30 (12 at $n\ge5$) trust-region fits over all $k$-local Hamiltonians, against the formula of \cref{cor:local}. The two columns agree to at least 12 digits.}
+\label{tab:wall}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.8\linewidth]{../figs/fig_projector_wall.pdf}
+\caption{$\delta_k(n)$ from \cref{cor:local} (lines; dashed where \cref{conj:tail} is needed) and the best numerical fits (dots). The grey curve is $k=n-1$. For fixed $k$ the distance tends to $1$, the distance of the zero matrix.}
+\label{fig:wall}
+\end{figure}
+
+\Cref{tab:wall} and \cref{fig:wall} compare the formula with direct fits. The failed one-split fits reported in~\cite{RankMethod} are explained: the fits were at the wall. Two features stand out. First, the wall is far from the generic regime: at $n=6$ a 2-local Hamiltonian cannot bring the RMS error below $0.82$ standard deviations. Second, for fixed $k$, $\tau(n,k)/(N-1)\to1$. The best $k$-local approximation to an isolated level above a degenerate continuum then does no better than the zero matrix. In the locally arbitrary regime the spectral image contains an open set~\cite{RankMethod}, but the spectrum of a projector, which is the spectrum of a frustration-free model with a unique ground state and a flat excited band, has a quantitatively large exclusion distance.
+
+\section{Maximum multiplicity and minimum rank}\label{sec:mult}
+
+For a pattern $\Pset$ let $M(\Pset)$ be the largest multiplicity of an eigenvalue of a non-scalar $H\in V_\Pset$, and let $\operatorname{mr}(\Pset)$ be the smallest rank of a nonzero element of $V_\Pset$. Since $V_\Pset$ contains $\mathbf 1$, $H-\lambda\mathbf 1$ ranges over $V_\Pset$, and
+\[
+M(\Pset)+\operatorname{mr}(\Pset)=N,
+\]
+the analogue of the identity between maximum nullity and minimum rank for graphs~\cite{HLS2022}. By \cref{thm:twolevel}, a two-level shape with $r$ top levels is realised exactly when $V_\Pset$ contains a rank-$r$ projector, so $\operatorname{mr}$ also bounds which two-level shapes are reachable.
+
+\begin{theorem}[Local minimum rank]\label{thm:mr}
+For $1\le k<n$, the minimum rank of a nonzero $k$-local operator on $n$ qubits is $2^{n-k}$. The maximum eigenvalue multiplicity of a non-scalar Hermitian $k$-local operator is $2^n-2^{n-k}$.
+\end{theorem}
+\begin{proof}
+We prove the lower bound for arbitrary complex Pauli coefficients, so that it also applies to off-diagonal blocks. Induct on the degree bound $k$. A nonzero operator of degree zero is a scalar multiple of the identity and has rank $2^n$. Scalar operators also satisfy the bound for every larger $k$.
+
+If $A$ is non-scalar, choose a qubit on which $A$ acts nontrivially. In some orthonormal basis on that qubit, an off-diagonal block $B=(\langle u|\otimes I)A(|v\rangle\otimes I)$ is nonzero. Indeed, if both off-diagonal blocks vanished in every basis, $A$ would commute with every one-qubit rank-one projector on that site. Their span is the full matrix algebra, whose commutant on the tensor product consists of operators $I\otimes C$.
+
+Since $\langle u|v\rangle=0$, the block kills every Pauli term with identity on the chosen qubit. Removing that qubit from each surviving term leaves degree at most $k-1$ on $n-1$ qubits. The induction hypothesis gives
+\[
+ \operatorname{rank}A\ \ge\ \operatorname{rank}B\ \ge\ 2^{(n-1)-(k-1)}=2^{n-k}.
+\]
+The Hermitian projector $(|0\rangle\langle0|)^{\otimes k}\otimes I$ attains the bound. Applying it to $H-\lambda I$ gives the multiplicity bound, attained by the zero eigenvalue of this projector.
+\end{proof}
+
+This addresses the degree--rank question studied under the name quantum Schwartz--Zippel lemma~\cite{MontanaroOsborne}. For a reachable two-level shape with $r$ upper levels, both spectral projectors are affine functions of $H$ and are $k$-local. Consequently $2^{n-k}\le r\le 2^n-2^{n-k}$. Reachability of individual multiplicities inside this interval remains a separate question.
+
+\section{Discussion}
+
+\Cref{thm:wall} reduces the projector part of the inverse spectral problem to an optimisation over states. Open problems:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \Cref{conj:tail} for even $k\ge4$. For $k=4$ three finite problems remain (\cref{prop:reduce}): $A_5+A_6\ge7$ for pure 6-qubit states, the analogous statement at $n=7$, and $A_4\le70$ for pure 8-qubit states. The first two need a joint inequality on $A_4$ and the lower sectors, for example from monogamy relations beyond the shadow inequalities~\cite{SerranoEnsastiga2025}.
+\item \Cref{conj:sector} in general. It would give the tail inequality for all $n\ge2k$.
+\item Other walls. \Cref{thm:twolevel} covers two-level shapes, and its minimum over rank-$r$ projectors is an optimisation over mixed states of rank $r$; we have not solved it beyond the bound above. Shapes with three or more levels, such as the three-band shape that 2-local fits missed at $n=6$~\cite{RankMethod}, need a different argument, because their matrices are no longer affine in a single projector.
+\item Near-minimal patterns. Classify globally arbitrary patterns of size $N-1+s$ for small $s$, the analogue of sparse spectrally arbitrary patterns~\cite{Eastman2015,Kim2017}.
+\item Determine which ranks between $2^{n-k}$ and $2^n-2^{n-k}$ occur for nontrivial $k$-local projectors.
+\item Structured local patterns. For nearest-neighbour 2-local chains and rings, $\Pset$ contains the single-site strings and the strings on adjacent pairs. Multistart maximisation of $W_\Pset$ for $n=3$--$9$ always gives the product value $2n-1$ (chain) or $2n$ (ring), so numerically $\delta=\sqrt{(N-2n)/(N-1)}$ for chains and $\sqrt{(N-2n-1)/(N-1)}$ for rings. A proof would need a monogamy bound for correlations along a chain.
+\end{enumerate}
+
+\appendix
+\section{Numerical details}
+Minimisation of $W_{\mathcal Q}$ used L-BFGS over unnormalised complex vectors with exact gradients, applying strings by bit operations. Spectral fits used trust-region reflective least squares with Hellmann--Feynman Jacobians. The linear programme used the Shor--Laflamme enumerators $A$ and $B$, with $B=A$ for pure states, and the shadow enumerator constraint, solved with HiGHS. Exact evaluation of $f(n,m,k)$ used integer arithmetic. Code and data are available from the author.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,graphicx}
+\newcommand{\C}{\mathbb{C}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+
+\title{Comment on ``Wave packets from the spectrum'':\\ a hopping bound from sorting}
+\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\date{Draft, 30 November 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Cao, Friedrich, Girard, Loizeau and Singh construct a one-dimensional lattice representation of a Hamiltonian, including a GUE random matrix~\cite{Cao2026}. We isolate the contribution of sorting the mode energies and assigning them alternately to $\pm k$. For any list with bandwidth $W$, the one-particle hopping obeys $|M(r)|\le2W/(n|\sin(\pi r/n)|)$ at nonzero separation. A list with a single outlier has constant hopping magnitude, so near-neighbour concentration depends on the energies. With 101 independent uniform draws, sorting places 98\% of the off-site hopping weight within two sites, compared with 4\% under random assignment. We propose testing the real-space range of the many-body interaction separately.
+\end{abstract}
+
+\section{The construction}
+Ref.~\cite{Cao2026} factorises $\mathcal H\cong(\C^2)^{\otimes n}$ iteratively, at each step splitting off the qubit that minimises the Hilbert--Schmidt norm of its interaction with the rest. Their Theorem~1 and Corollaries~1--3 show that at such minima the interaction contains only $Z$-type Pauli strings. Hence, at exact minima, $H$ is a function of the commuting $Z_i$, and so it is diagonal in the emergent product basis. Their numerical minima are approximate, so this holds only approximately there. Our argument below uses only the one-particle hopping and does not depend on it. The emergent qubits are therefore a binary labelling of the energy eigenstates. Self-energies $E_1<\dots<E_n$ ($n=2\ell+1$) are then assigned to a momentum grid by their Eq.~(19), $E(0)=E_1$, $E(-1)=E_2$, $E(1)=E_3$, $E(-2)=E_4,\dots$. After a Jordan--Wigner map and a discrete Fourier transform, the one-particle Hamiltonian is translation invariant, with hopping
+\begin{equation}
+M(r)=\frac1n\sum_{k=-\ell}^{\ell}E(k)\,e^{2\pi i kr/n}.
+\end{equation}
+
+\section{A uniform hopping bound from sorting}
+\begin{proposition}\label{prop:sort}
+For any real numbers $E_1\le\dots\le E_n$ assigned by Eq.~(19) of~\cite{Cao2026}, and any $r\not\equiv0\pmod n$,
+\[
+|M(r)|\le\frac{2\,(E_n-E_1)}{n\,|\sin(\pi r/n)|}\ \le\ \frac{E_n-E_1}{|r|}\quad(|r|\le n/2).
+\]
+\end{proposition}
+\begin{proof}
+The assignment makes $E(k)$ nondecreasing in $|k|$ on each side of $k=0$. So $E$ has total variation $\mathrm{TV}(E)\le2(E_n-E_1)$ along $k=-\ell,\dots,\ell$. Write $\omega=2\pi r/n$ and $S_m=\sum_{k=-\ell}^{m}e^{i\omega k}$. Then $|S_m|\le1/|\sin(\omega/2)|$, and $S_\ell=0$ because $e^{i\omega}$ is a nontrivial $n$-th root of unity. Summation by parts gives $\sum_kE(k)e^{i\omega k}=-\sum_{k=-\ell}^{\ell-1}(E(k+1)-E(k))S_k$. Hence $|nM(r)|\le\mathrm{TV}(E)/|\sin(\omega/2)|$. The second inequality uses $|\sin x|\ge2|x|/\pi$ for $|x|\le\pi/2$.
+\end{proof}
+
+\begin{remark}
+Take $E_1=\cdots=E_{n-1}=0$ and $E_n=1$. The Fourier sum contains a single nonzero term, so $|M(r)|=1/n$ at every separation. Only $4/(n-1)$ of the off-site squared hopping weight lies within two sites when $n\ge5$. The proposition bounds the absolute amplitude for every list. Near-neighbour concentration and wave-packet dynamics depend on the dispersion.
+\end{remark}
+
+\section{Null test}
+We drew $n$ independent energies from distributions with no connection to any Hamiltonian, and compared the Eq.~(19) assignment with a random one (50 draws each; \cref{tab:null}). Gaussian wave packets ($\sigma=1.5$, $k_0=0.6$) were evolved under $M$, and we report their width at times $t=0,2,5,10$ in units of $2\pi$ divided by the bandwidth.
+
+\begin{table}[h]
+\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+modes & energies & weight $\le2$ sites, sorted & random & width, sorted & width, random \\
+\midrule
+101 & uniform & 0.98 & 0.04 & 1.5 / 3.8 / 8.6 / 15.5 & 1.5 / 26.2 / 26.0 / 26.6 \\
+101 & exponential & 0.81 & 0.04 & 1.5 / 1.8 / 2.7 / 4.6 & 1.5 / 26.3 / 26.7 / 26.2 \\
+101 & Cauchy (clipped) & 0.34 & 0.04 & 1.5 / 6.4 / 8.7 / 10.6 & 1.5 / 16.7 / 22.5 / 25.9 \\
+11 & uniform & 0.96 & 0.42 & 1.5 / 2.2 / 2.3 / 2.2 & 1.5 / 2.2 / 2.3 / 2.4 \\
+\bottomrule
+\end{tabular}}
+\caption{Hopping locality and packet widths for energies with no spectral origin. A width near 26 means the packet has filled the 101-site ring. At 11 modes, the size of the GUE demonstration in~\cite{Cao2026}, the lattice is too small for packet widths to discriminate anything.}
+\label{tab:null}
+\end{table}
+
+\section{Where the spectrum could matter}
+The many-body interaction $H_{\rm int}$ is a sum of $Z$-strings, that is, density--density couplings $V(k,k',\dots)$ in momentum space. Its real-space range is governed by the smoothness of $V$ along the same sorted grid. Unlike the hopping, this smoothness is not guaranteed by sorting. We propose the test that separates the construction's contribution from the spectrum's. Compare the real-space range of $H_{\rm int}$ extracted from GUE spectra with that extracted from (i) additive spectra plus independent noise, and (ii) spectra of known geometrically local models. If GUE spectra give short-range interactions while (i) does not, the spectrum carries locality information beyond the sorting.
+
+\section{Conclusion}
+The sort-and-alternate assignment alone gives a bandwidth-dependent envelope for the one-particle hopping. In the 101-mode control, the measured near-neighbour fraction under sorting ranges from $34\%$ for clipped Cauchy draws to $98\%$ for uniform draws. A comparison of the many-body interactions would probe what further locality information the spectrum carries.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../refs}
+\end{document}
