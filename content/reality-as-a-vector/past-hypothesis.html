@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do subsystems come from? Try the past</title>
+<meta name="description" content="A past-hypothesis rule for choosing a tensor product structure, and evidence that it picks a unique one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=Literata:ital,opsz,wght@0,7..72,400..650;1,7..72,400..650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<style>
+:root{
+  --paper:#F5F7FA; --ink:#1B2532; --soft:#4A5768; --rule:#D5DCE5;
+  --x:#2F6FDB; --y:#B8378F; --z:#17917A; --i:#DCE2EA; --panel:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Literata",Georgia,serif;font-optical-sizing:auto;line-height:1.62;
+  font-feature-settings:"onum" 1,"kern" 1}
+a{color:var(--x);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--x);outline-offset:3px;border-radius:2px}
+.wrap{max-width:41rem;margin:0 auto;padding:0 1.25rem}
+header.post{padding:3.2rem 0 1.6rem}
+.series{font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.86rem;color:var(--soft);margin:0 0 1.6rem}
+.series a{color:var(--soft)}
+h1{font-family:"Archivo",sans-serif;font-stretch:80%;font-weight:700;font-size:2.55rem;line-height:1.06;
+  letter-spacing:-.01em;margin:0 0 .9rem}
+.dek{font-size:1.16rem;line-height:1.5;color:var(--soft);margin:0 0 1.6rem;max-width:36rem}
+.strip{display:block;height:auto;max-width:100%;margin:0 0 .5rem}
+.stripnote{font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.8rem;color:var(--soft);margin:0}
+.byline{font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.9rem;color:var(--soft);
+  border-top:1px solid var(--rule);margin-top:1.6rem;padding-top:.8rem;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}
+main{padding-bottom:3rem}
+h2{font-family:"Archivo",sans-serif;font-stretch:85%;font-weight:650;font-size:1.5rem;line-height:1.2;margin:2.6rem 0 .7rem}
+h3{font-family:"Archivo",sans-serif;font-stretch:90%;font-weight:600;font-size:1.12rem;margin:1.8rem 0 .4rem}
+p{margin:0 0 1rem;hyphens:auto}
+ul,ol{padding-left:1.3rem;margin:0 0 1rem} li{margin:.25rem 0}
+.result{background:var(--panel);border-left:4px solid var(--z);padding:.9rem 1.1rem .3rem;margin:1.4rem 0;
+  border-radius:0 6px 6px 0}
+.result.conj{border-left-color:var(--y)}
+.result.def{border-left-color:var(--x)}
+.result .kind{font-family:"Archivo",sans-serif;font-stretch:87%;font-weight:650;font-size:.95rem;margin:0 0 .35rem;color:var(--ink)}
+details{background:var(--panel);border:1px solid var(--rule);border-radius:6px;margin:-.6rem 0 1.4rem;padding:0 1.1rem}
+details[open]{padding-bottom:.4rem}
+summary{cursor:pointer;font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.92rem;color:var(--soft);padding:.6rem 0}
+.note{font-size:.93rem;color:var(--soft);border-top:1px solid var(--rule);padding-top:.8rem;margin-top:1.6rem}
+figure{margin:1.8rem 0;padding:.9rem;background:var(--panel);border-radius:6px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:.88rem;line-height:1.45;color:var(--soft);margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-family:"Archivo",sans-serif;font-stretch:90%;font-size:.88rem;margin:1.4rem 0;
+  font-variant-numeric:tabular-nums}
+th,td{padding:.38rem .5rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:650}
+.tablewrap{overflow-x:auto}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.status{display:inline-block;font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.8rem;
+  padding:.05rem .45rem;border-radius:3px;background:var(--i);color:var(--ink);white-space:nowrap}
+.status.proved{background:#D3EEE6;color:#0C5A4B} .status.open{background:#F3DDEA;color:#7A1F5B}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0 3rem;font-family:"Archivo",sans-serif;font-stretch:87%;font-size:.9rem;color:var(--soft)}
+footer nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.widget{background:var(--panel);border-radius:6px;padding:1rem 1.1rem;margin:1.6rem 0;font-family:"Archivo",sans-serif;font-stretch:90%}
+.widget label{display:flex;align-items:center;gap:.8rem;margin:.35rem 0;font-size:.95rem}
+.widget input[type=range]{flex:1;accent-color:var(--x)}
+.widget output{min-width:2.2rem;font-variant-numeric:tabular-nums;font-weight:650}
+.bar{height:14px;background:var(--i);border-radius:3px;overflow:hidden;margin:.6rem 0 .3rem}
+.bar span{display:block;height:100%;background:var(--x);transition:width .25s ease}
+.readout{font-size:1rem;margin:.5rem 0 .2rem}
+@media (max-width:560px){html{font-size:17px}h1{font-size:2.05rem}}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">Reality as a vector</a>, part 2 of 5</p>
+<h1>Where do subsystems come from? Try the past</h1>
+<p class="dek">If reality is just a vector and a Hamiltonian, something has to pick out the subsystems. A rule borrowed from cosmology, that the history passes through an unentangled moment, does it with almost no extra information.</p>
+<svg class="strip" viewBox="0 0 85 217" width="85" height="217" role="img" aria-label="Pauli pattern of 10 strings on 4 qubits"><rect x="0" y="0" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="9.5" y="10.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="22" y="0" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="31.5" y="10.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="44" y="0" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="66" y="0" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="22" width="19" height="19" rx="2" fill="#B8378F"/><text x="9.5" y="32.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Y</text><rect x="22" y="22" width="19" height="19" rx="2" fill="#B8378F"/><text x="31.5" y="32.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Y</text><rect x="44" y="22" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="66" y="22" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="44" width="19" height="19" rx="2" fill="#17917A"/><text x="9.5" y="54.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="22" y="44" width="19" height="19" rx="2" fill="#17917A"/><text x="31.5" y="54.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="44" y="44" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="66" y="44" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="66" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="66" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="31.5" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="44" y="66" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="53.5" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="66" y="66" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="88" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="88" width="19" height="19" rx="2" fill="#B8378F"/><text x="31.5" y="98.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Y</text><rect x="44" y="88" width="19" height="19" rx="2" fill="#B8378F"/><text x="53.5" y="98.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Y</text><rect x="66" y="88" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="110" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="110" width="19" height="19" rx="2" fill="#17917A"/><text x="31.5" y="120.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="44" y="110" width="19" height="19" rx="2" fill="#17917A"/><text x="53.5" y="120.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="66" y="110" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="132" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="132" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="44" y="132" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="53.5" y="142.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="66" y="132" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="75.5" y="142.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="0" y="154" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="154" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="44" y="154" width="19" height="19" rx="2" fill="#17917A"/><text x="53.5" y="164.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="66" y="154" width="19" height="19" rx="2" fill="#17917A"/><text x="75.5" y="164.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="0" y="176" width="19" height="19" rx="2" fill="#2F6FDB"/><text x="9.5" y="186.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">X</text><rect x="22" y="176" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="44" y="176" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="66" y="176" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="0" y="198" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="22" y="198" width="19" height="19" rx="2" fill="#DCE2EA"/><rect x="44" y="198" width="19" height="19" rx="2" fill="#17917A"/><text x="53.5" y="208.0" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="#fff" font-family="Archivo, sans-serif" font-weight="600">Z</text><rect x="66" y="198" width="19" height="19" rx="2" fill="#DCE2EA"/></svg>
+<p class="stripnote">The header shows terms of a generic four-qubit chain, the kind of Hamiltonian tested here: one row per Pauli string, one column per qubit.</p>
+<div class="byline"><span>Brydon Eastman</span><span>30 November 2026</span></div>
+</header>
+<main>
+
+<p>Sean Carroll has a position he calls “mad-dog Everettianism”, and I love the name. The idea is that the whole of reality is just a vector <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span> in a Hilbert space, ticking forward under a Hamiltonian <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span>. That’s it. Space, fields, particles, you and me: all of it is supposed to <em>emerge</em> from that one pair.</p>
+
+<p>It’s a bold position, and the first thing it has to explain is surprisingly basic. Before you can talk about “this qubit” and “that qubit”, or about locality, or about entanglement, you need a way to carve the Hilbert space into pieces. Physicists call this a <em>tensor product structure</em>. A bare vector doesn’t come with one. So where does it come from?</p>
+
+<h2>The objection: the Hamiltonian can’t make up its mind</h2>
+
+<p>The obvious first idea is to pick the carving in which <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> looks local: a sum of terms that each touch only a few pieces. Cotler, Penington and Ranard showed this <em>almost</em> works. A generic Hamiltonian has no local carving at all, and when one exists it’s unique up to the boring relabellings.</p>
+
+<p>Stoica pointed out the catch, and it’s a good one. Take any unitary <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> that commutes with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span>. It sends a carving in which <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> is local to another carving in which <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> is <em>just as</em> local. And there are a lot of those unitaries: one whole unitary group per energy level, so at least <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> dimensions' worth. Infinitely many equally good carvings, and they disagree about which states are entangled. Not great!</p>
+
+<p>Soulas, Franzmann and Di Biagio replied that we should only ask for uniqueness <em>relationally</em> (up to one unitary applied to everything at once), and that <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>H</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(H, \psi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose">)</span></span></span></span> together do pin a carving down. Stoica’s response was that their selection rule prescribes the entanglement of every single vector, so it smuggles in as much information as the carving it’s supposed to pick. He also argued that any recipe built from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>H</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(H, \psi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose">)</span></span></span></span> has to either freeze entanglement in time, pick out a special absolute moment, or lean on invariants that drift with time. A trilemma.</p>
+
+<h2>A rule that says almost nothing</h2>
+
+<p>So I wanted a rule with as little content as possible. The one I landed on is borrowed from cosmology:</p>
+
+<div class="result def"><p class="kind">The past-hypothesis rule</p>
+<p>A tensor product structure is admissible for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>H</mi><mo separator="true">,</mo><mi>ψ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(H, \psi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose">)</span></span></span></span> if <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> is local with respect to it, and the history <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>H</mi><mi>t</mi></mrow></msup><mi>ψ</mi></mrow><annotation encoding="application/x-tex">e^{-iHt}\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0358em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight" style="margin-right:0.08125em;">H</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span> is a product state with respect to it at some time <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>.</p></div>
+
+<p>That’s one qualitative sentence: “at some point in the past, nothing was entangled.” No list of numbers, no prescribed entropies. The real question is whether something this flimsy is actually strong enough to pick out a single carving.</p>
+
+<h2>Turning philosophy into a matrix problem</h2>
+
+<p>Here’s the part I really enjoy, where a foundations question collapses into something concrete. Write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>E</mi><mi>j</mi></msub><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">H = \sum_j E_j P_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.1858em;vertical-align:-0.4358em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> with distinct energies, and define the <em>energy distribution</em> of a state as how much weight it puts on each energy level:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mo>=</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi mathvariant="normal">∥</mi><msub><mi>P</mi><mn>1</mn></msub><mi>ϕ</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi mathvariant="normal">∥</mi><msub><mi>P</mi><mi>L</mi></msub><mi>ϕ</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">q(\phi) = \bigl(\|P_1\phi\|^2, \dots, \|P_L\phi\|^2\bigr).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mopen">(</span><span class="mord mathnormal">ϕ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2141em;vertical-align:-0.35em;"></span><span class="mopen"><span class="delimsizing size1">(</span></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ϕ</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∥</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">ϕ</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose"><span class="delimsizing size1">)</span></span><span class="mord">.</span></span></span></span></span>
+
+<p>Two short lemmas do nearly all the work.</p>
+
+<div class="result"><p class="kind">Orbits are level sets</p>
+<p>The states you can reach from <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span> using unitaries that commute with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> are exactly the states with the same energy distribution as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span>.</p></div>
+<details><summary>Why</summary><p>A unitary that commutes with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> is just a separate unitary on each energy eigenspace. Inside a single eigenspace a unitary can rotate a vector anywhere on its sphere. So you can move each piece of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span> anywhere you like, as long as you keep its length.</p></details>
+
+<div class="result"><p class="kind">Overlap is a Bhattacharyya coefficient</p>
+<p>The best overlap between a state <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi></mrow><annotation encoding="application/x-tex">\phi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span></span></span></span> and that whole orbit of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ψ</mi></mrow><annotation encoding="application/x-tex">\psi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span> is</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>w</mi></munder><mi mathvariant="normal">∣</mi><mo stretchy="false">⟨</mo><mi>ϕ</mi><mi mathvariant="normal">∣</mi><mi>w</mi><mo stretchy="false">⟩</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∑</mo><mi>j</mi></munder><msqrt><mrow><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>ψ</mi><mo stretchy="false">)</mo></mrow></msqrt><msup><mo fence="true" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\max_{w}|\langle\phi|w\rangle|^2 = \Bigl(\sum_j\sqrt{q_j(\phi)\,q_j(\psi)}\Bigr)^2 .</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.5641em;vertical-align:-0.7em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.4306em;"><span style="top:-2.4em;margin-left:0em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span></span></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span><span class="mop">max</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">∣</span><span class="mopen">⟨</span><span class="mord mathnormal">ϕ</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">⟩</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.7678em;vertical-align:-1.4138em;"></span><span class="mopen"><span class="delimsizing size2">(</span></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2658em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">ϕ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose">)</span></span></span><span style="top:-3.2258em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5742em;"><span></span></span></span></span></span><span class="mclose"><span class="mclose"><span class="delimsizing size2">)</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.354em;"><span style="top:-3.6029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span></div>
+
+<p>Put them together. Say <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is a product state in our reference carving. Some <em>other</em> carving from Stoica’s family makes the history pass through a product state exactly when a unitary commuting with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> sends <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> to a product state of the reference carving. By the first lemma, that happens exactly when some product state shares <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>'s energy distribution.</p>
+
+<div class="result"><p class="kind">Reduction</p>
+<p>The rule picks a unique carving (up to the physical symmetries of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span>, a shift of the time origin, and unitaries that fix both <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, which act trivially on the history anyway) if and only if</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">{</mo><mi>ϕ</mi><mtext> product</mtext><mo>:</mo><mi>q</mi><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><msub><mi>ψ</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mo>=</mo><mo stretchy="false">{</mo><mtext>symmetry images of </mtext><msub><mi>ψ</mi><mn>0</mn></msub><mo stretchy="false">}</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\{\phi \text{ product} : q(\phi) = q(\psi_0)\} = \{\text{symmetry images of } \psi_0\}.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">ϕ</span><span class="mord text"><span class="mord"> product</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mopen">(</span><span class="mord mathnormal">ϕ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)}</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord">symmetry images of </span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span><span class="mord">.</span></span></span></span></span></div>
+
+<p>So the whole debate boils down to: does a product state’s energy distribution determine it?</p>
+
+<h2>Counting says yes, and the rank method proves it nearby</h2>
+
+<p>Product states of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> qubits (up to phase) form a <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span>-dimensional space. The energy distribution has <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> independent entries, which is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^n - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> for a nondegenerate spectrum. So we’ve got <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^n - 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> equations in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span></span></span></span> unknowns, and a second solution would be a pretty wild coincidence.</p>
+
+<p>That’s a heuristic, though, and I wanted a proof. This is where the <a href="rank-method.html">rank method</a> from the previous post earns its keep. If the Jacobian of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>↦</mo><mi>q</mi><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi \mapsto q(\phi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">ϕ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↦</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mopen">(</span><span class="mord mathnormal">ϕ</span><span class="mclose">)</span></span></span></span> has the biggest rank the symmetries allow at one example, it has that rank almost everywhere, and then <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> is <em>isolated</em>: nothing else nearby has the same distribution, apart from its symmetry images. I certified the examples exactly with arithmetic mod 65537. That’s 55 certificates, covering five model classes at every size from 4 to 14 qubits (16 for the generic class).</p>
+
+<p>The count also tells you when uniqueness has to fail, which I think is just as nice. A Heisenberg ring has a big symmetry group and very few distinct energy levels (4 at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n = 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>, 6 at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n = 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>). There the equations stop outnumbering the unknowns, and sure enough the search finds whole continua of other product states, exactly as the count predicts.</p>
+
+<h2>Hunting for far-away solutions</h2>
+
+<p>Isolated isn’t the same as unique: there could be a second solution way off somewhere. So I went looking. Minimise <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>q</mi><mi>j</mi></msub><mo stretchy="false">(</mo><msub><mi>ψ</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_j (q_j(\phi) - q_j(\psi_0))^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1858em;vertical-align:-0.4358em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.162em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">ϕ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.1002em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.05724em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> over product states from 60 to 100 random starts, then check every exact solution against the symmetry images of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</p>
+
+<div class="tablewrap"><table>
+<tr><th>Model class</th><th>Symmetries</th><th><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></th><th>Cases</th><th>Solutions found</th><th>Not a symmetry image</th></tr>
+<tr><td>Complex generic chain</td><td>none</td><td>4–10</td><td>36</td><td>1398</td><td>0</td></tr>
+<tr><td>Real generic chain</td><td>time reversal</td><td>4–10</td><td>32</td><td>1692</td><td>0</td></tr>
+<tr><td>Translation-invariant XXZ with fields</td><td>dihedral, time reversal</td><td>4–10</td><td>32</td><td>2118</td><td>0</td></tr>
+<tr><td>XXZ in a field</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(1)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> × dihedral</td><td>4–10</td><td>32</td><td>2859</td><td>0</td></tr>
+<tr><td>Heisenberg ring</td><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>U</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">SU(2)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mopen">(</span><span class="mord">2</span><span class="mclose">)</span></span></span></span> × dihedral</td><td>6–10</td><td>22</td><td>1553</td><td>0</td></tr>
+</table></div>
+
+<p>In all 154 cases where the level count allows uniqueness, every single solution was <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> or one of its symmetry images. For three qubits this is now an honest theorem, proved by finding every complex solution and counting them exactly. The <a href="three-qubits.html">next post</a> explains how.</p>
+
+<h2>What if the past was only <em>mostly</em> unentangled?</h2>
+
+<p>No real initial state is going to be perfectly product, so the rule had better be robust. With the Bhattacharyya formula in hand, the robust version just picks the carving whose history comes <em>closest</em> to a product state. I tested two kinds of imperfection.</p>
+
+<p><strong>A fixed small error.</strong> Mix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> with a random state, keeping the fidelity to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ψ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\psi_0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> fixed as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> grows. The selected carving doesn’t move, and the competitors get worse with size. The rule actually gets <em>more</em> reliable with more qubits.</p>
+
+<p><strong>A fixed density of entanglement.</strong> This is the harder test. Apply two layers of weak two-qubit gates of strength <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span>, so every bond carries a little entanglement. Now the best product fidelity decays exponentially in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>:</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><msub><mi>F</mi><mtext>sel</mtext></msub><mo>≈</mo><mn>0.066</mn><mtext> </mtext><mi>n</mi><mtext> </mtext><msup><mi>θ</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">-\ln F_{\text{sel}} \approx 0.066\, n\,\theta^2 .</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">sel</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord">0.066</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
+
+<p>The competing carvings don’t decay like that. Their fidelity sinks toward a floor, because two unrelated energy distributions still overlap a bit. Model each distribution as a random draw with exponential (Porter–Thomas) weights and the expected Bhattacharyya coefficient comes out to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\Gamma(3/2)^2 = \pi/4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">Γ</span><span class="mopen">(</span><span class="mord">3/2</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mord">/4</span></span></span></span>, so the floor sits near <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>≈</mo><mn>0.62</mn></mrow><annotation encoding="application/x-tex">(\pi/4)^2 \approx 0.62</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mord">/4</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.62</span></span></span></span>. The measured best competitor falls from 0.91 at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">n = 6</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span> to about 0.72 at <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">n = 12</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12</span></span></span></span>. The two curves cross somewhere around <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>θ</mi><mn>2</mn></msup><mo>≈</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n\theta^2 \approx 5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord mathnormal">n</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn></mrow><annotation encoding="application/x-tex">8</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span></span></span></span>. Past that point, a constant density of entanglement beats the product rule.</p>
+
+<figure>
+
+<svg role="img" aria-label="Plot of product-state fidelity against qubit number; the selected fidelity decays with n while competitor fidelity falls toward a floor." xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 369.355781 225.36" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T15:49:47.954856</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 225.36 
+L 369.355781 225.36 
+L 369.355781 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 47.239766 189.159297 
+L 362.155781 189.159297 
+L 362.155781 20.108906 
+L 47.239766 20.108906 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 61.55413 189.159297 
+L 61.55413 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m13fd33aed6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #555555; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m13fd33aed6" x="61.55413" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="61.55413" y="202.997187" transform="rotate(-0 61.55413 202.997187)">4</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 109.268678 189.159297 
+L 109.268678 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="109.268678" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="109.268678" y="202.997187" transform="rotate(-0 109.268678 202.997187)">5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 156.983226 189.159297 
+L 156.983226 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="156.983226" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="156.983226" y="202.997187" transform="rotate(-0 156.983226 202.997187)">6</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 204.697773 189.159297 
+L 204.697773 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="204.697773" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="204.697773" y="202.997187" transform="rotate(-0 204.697773 202.997187)">7</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 252.412321 189.159297 
+L 252.412321 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="252.412321" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="252.412321" y="202.997187" transform="rotate(-0 252.412321 202.997187)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 300.126869 189.159297 
+L 300.126869 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="300.126869" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="300.126869" y="202.997187" transform="rotate(-0 300.126869 202.997187)">9</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 347.841417 189.159297 
+L 347.841417 20.108906 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m13fd33aed6" x="347.841417" y="189.159297" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #555555" x="347.841417" y="202.997187" transform="rotate(-0 347.841417 202.997187)">10</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #333333" x="204.697773" y="215.997891" transform="rotate(-0 204.697773 215.997891)">qubits n</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15">
+      <path d="M 47.239766 181.296488 
+L 362.155781 181.296488 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <defs>
+       <path id="mb2c1a5e217" d="M 0 0 
+L -3.5 0 
+" style="stroke: #555555; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="181.296488" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="184.715433" transform="rotate(-0 40.239766 184.715433)">0.60</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_17">
+      <path d="M 47.239766 161.639466 
+L 362.155781 161.639466 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="161.639466" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="165.058411" transform="rotate(-0 40.239766 165.058411)">0.65</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19">
+      <path d="M 47.239766 141.982444 
+L 362.155781 141.982444 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="141.982444" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="145.401389" transform="rotate(-0 40.239766 145.401389)">0.70</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_21">
+      <path d="M 47.239766 122.325422 
+L 362.155781 122.325422 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="122.325422" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="125.744367" transform="rotate(-0 40.239766 125.744367)">0.75</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_23">
+      <path d="M 47.239766 102.668399 
+L 362.155781 102.668399 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="102.668399" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="106.087345" transform="rotate(-0 40.239766 106.087345)">0.80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_25">
+      <path d="M 47.239766 83.011377 
+L 362.155781 83.011377 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="83.011377" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="86.430322" transform="rotate(-0 40.239766 86.430322)">0.85</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_27">
+      <path d="M 47.239766 63.354355 
+L 362.155781 63.354355 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="63.354355" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="66.7733" transform="rotate(-0 40.239766 66.7733)">0.90</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_29">
+      <path d="M 47.239766 43.697333 
+L 362.155781 43.697333 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="43.697333" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="47.116278" transform="rotate(-0 40.239766 47.116278)">0.95</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_31">
+      <path d="M 47.239766 24.040311 
+L 362.155781 24.040311 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#mb2c1a5e217" x="47.239766" y="24.040311" style="fill: #555555; stroke: #555555; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #555555" x="40.239766" y="27.459256" transform="rotate(-0 40.239766 27.459256)">1.00</text>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #333333" x="14.038594" y="104.634102" transform="rotate(-90 14.038594 104.634102)">geometric fidelity of best product match</text>
+    </g>
+   </g>
+   <g id="line2d_33">
+    <path d="M 61.55413 24.411173 
+L 109.268678 24.771552 
+L 156.983226 25.338985 
+L 204.697773 25.244631 
+L 252.412321 25.687569 
+L 300.126869 25.682327 
+L 347.841417 26.55903 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #6aabf1; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m9cce2d8ff6" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #6aabf1"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#m9cce2d8ff6" x="61.55413" y="24.411173" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="109.268678" y="24.771552" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="156.983226" y="25.338985" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="204.697773" y="25.244631" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="252.412321" y="25.687569" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="300.126869" y="25.682327" style="fill: #6aabf1; stroke: #6aabf1"/>
+     <use xlink:href="#m9cce2d8ff6" x="347.841417" y="26.55903" style="fill: #6aabf1; stroke: #6aabf1"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <path d="M 61.55413 34.382525 
+L 109.268678 32.619946 
+L 156.983226 56.995964 
+L 204.697773 65.945151 
+L 252.412321 74.45402 
+L 300.126869 86.161743 
+L 347.841417 103.860925 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #9c9c9c; stroke-opacity: 0.5; stroke-linecap: square"/>
+    <defs>
+     <path id="maf765b8b06" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #9c9c9c; stroke-opacity: 0.5"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#maf765b8b06" x="61.55413" y="34.382525" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="109.268678" y="32.619946" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="156.983226" y="56.995964" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="204.697773" y="65.945151" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="252.412321" y="74.45402" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="300.126869" y="86.161743" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+     <use xlink:href="#maf765b8b06" x="347.841417" y="103.860925" style="fill: #9c9c9c; fill-opacity: 0.5; stroke: #9c9c9c; stroke-opacity: 0.5"/>
+    </g>
+   </g>
+   <g id="line2d_35">
+    <path d="M 61.55413 25.771439 
+L 109.268678 29.211418 
+L 156.983226 34.533229 
+L 204.697773 33.77971 
+L 252.412321 37.572205 
+L 300.126869 38.106876 
+L 347.841417 43.678986 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #2370cd; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m54fa755e24" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #2370cd"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#m54fa755e24" x="61.55413" y="25.771439" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="109.268678" y="29.211418" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="156.983226" y="34.533229" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="204.697773" y="33.77971" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="252.412321" y="37.572205" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="300.126869" y="38.106876" style="fill: #2370cd; stroke: #2370cd"/>
+     <use xlink:href="#m54fa755e24" x="347.841417" y="43.678986" style="fill: #2370cd; stroke: #2370cd"/>
+    </g>
+   </g>
+   <g id="line2d_36">
+    <path d="M 61.55413 32.829621 
+L 109.268678 35.341788 
+L 156.983226 60.519812 
+L 204.697773 68.858321 
+L 252.412321 75.242922 
+L 300.126869 89.208581 
+L 347.841417 100.443224 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #9c9c9c; stroke-opacity: 0.7; stroke-linecap: square"/>
+    <defs>
+     <path id="m086c87dafb" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #9c9c9c; stroke-opacity: 0.7"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#m086c87dafb" x="61.55413" y="32.829621" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="109.268678" y="35.341788" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="156.983226" y="60.519812" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="204.697773" y="68.858321" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="252.412321" y="75.242922" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="300.126869" y="89.208581" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+     <use xlink:href="#m086c87dafb" x="347.841417" y="100.443224" style="fill: #9c9c9c; fill-opacity: 0.7; stroke: #9c9c9c; stroke-opacity: 0.7"/>
+    </g>
+   </g>
+   <g id="line2d_37">
+    <path d="M 61.55413 28.197116 
+L 109.268678 36.121517 
+L 156.983226 51.75147 
+L 204.697773 49.940403 
+L 252.412321 63.59155 
+L 300.126869 69.534523 
+L 347.841417 79.174326 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #0e3d7e; stroke-width: 2; stroke-linecap: square"/>
+    <defs>
+     <path id="m032a745e97" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0e3d7e"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#m032a745e97" x="61.55413" y="28.197116" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="109.268678" y="36.121517" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="156.983226" y="51.75147" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="204.697773" y="49.940403" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="252.412321" y="63.59155" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="300.126869" y="69.534523" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     <use xlink:href="#m032a745e97" x="347.841417" y="79.174326" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+    </g>
+   </g>
+   <g id="line2d_38">
+    <path d="M 61.55413 46.665543 
+L 109.268678 37.737324 
+L 156.983226 59.791192 
+L 204.697773 65.064516 
+L 252.412321 73.718848 
+L 300.126869 93.132123 
+L 347.841417 103.200449 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke: #9c9c9c; stroke-linecap: square"/>
+    <defs>
+     <path id="mc28d458ef8" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+" style="stroke: #9c9c9c"/>
+    </defs>
+    <g clip-path="url(#p067d667b94)">
+     <use xlink:href="#mc28d458ef8" x="61.55413" y="46.665543" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="109.268678" y="37.737324" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="156.983226" y="59.791192" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="204.697773" y="65.064516" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="252.412321" y="73.718848" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="300.126869" y="93.132123" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     <use xlink:href="#mc28d458ef8" x="347.841417" y="103.200449" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+    </g>
+   </g>
+   <g id="line2d_39"/>
+   <g id="line2d_40">
+    <path d="M 47.239766 174.671963 
+L 362.155781 174.671963 
+" clip-path="url(#p067d667b94)" style="fill: none; stroke-dasharray: 2.96,1.28; stroke-dashoffset: 0; stroke: #555555; stroke-width: 0.8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.239766 189.159297 
+L 47.239766 20.108906 
+" style="fill: none; stroke: #7a7a7a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 47.239766 189.159297 
+L 362.155781 189.159297 
+" style="fill: none; stroke: #7a7a7a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #555555" x="214.240683" y="171.52684" transform="rotate(-0 214.240683 171.52684)">random-matrix floor (π/4)² ≈ 0.62</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="47.239766" y="14.108906" transform="rotate(-0 47.239766 14.108906)">Product-rule margin under local entanglement density θ</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_41">
+     <path d="M 53.989766 127.149961 
+L 61.489766 127.149961 
+L 68.989766 127.149961 
+" style="fill: none; stroke: #6aabf1; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m9cce2d8ff6" x="61.489766" y="127.149961" style="fill: #6aabf1; stroke: #6aabf1"/>
+     </g>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="74.989766" y="129.774961" transform="rotate(-0 74.989766 129.774961)">selected, θ = 0.1</text>
+    </g>
+    <g id="line2d_42">
+     <path d="M 53.989766 138.459141 
+L 61.489766 138.459141 
+L 68.989766 138.459141 
+" style="fill: none; stroke: #2370cd; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m54fa755e24" x="61.489766" y="138.459141" style="fill: #2370cd; stroke: #2370cd"/>
+     </g>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="74.989766" y="141.084141" transform="rotate(-0 74.989766 141.084141)">selected, θ = 0.3</text>
+    </g>
+    <g id="line2d_43">
+     <path d="M 53.989766 149.76832 
+L 61.489766 149.76832 
+L 68.989766 149.76832 
+" style="fill: none; stroke: #0e3d7e; stroke-width: 2; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#m032a745e97" x="61.489766" y="149.76832" style="fill: #0e3d7e; stroke: #0e3d7e"/>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="74.989766" y="152.39332" transform="rotate(-0 74.989766 152.39332)">selected, θ = 0.6</text>
+    </g>
+    <g id="line2d_44">
+     <path d="M 53.989766 161.0775 
+L 61.489766 161.0775 
+L 68.989766 161.0775 
+" style="fill: none; stroke: #9c9c9c; stroke-linecap: square"/>
+     <g>
+      <use xlink:href="#mc28d458ef8" x="61.489766" y="161.0775" style="fill: #9c9c9c; stroke: #9c9c9c"/>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="74.989766" y="163.7025" transform="rotate(-0 74.989766 163.7025)">best competitor (all θ)</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p067d667b94">
+   <rect x="47.239766" y="20.108906" width="314.916016" height="169.050391"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption>Fidelity of the best product-state match. Blue: the selected structure, for several entanglement strengths <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span></span></span></span>. Grey: the best competing structure. Complex generic chains, three Hamiltonians per point.</figcaption></figure>
+
+<p>The fix is to loosen “product” to “made by a shallow circuit”. Swap product states for states built from them by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span> layers of two-qubit gates. A state with a constant entanglement density can be <em>exactly</em> of that form, so the breakdown just goes away. The same rank method shows the selected state stays isolated as long as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span></span></span></span> stays below a critical depth (2, 3, 3, 6 and 9 for 4 through 8 qubits in a generic chain).</p>
+
+<h2>So what about the objections?</h2>
+
+<p><strong>Information content.</strong> The rule is one qualitative condition. It doesn’t sneak the answer in the way a list of prescribed entanglement entropies does.</p>
+
+<p><strong>Stoica’s trilemma.</strong> Run the rule on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>H</mi><mo separator="true">,</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>H</mi><mi>s</mi></mrow></msup><mi>ψ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(H, e^{-iHs}\psi)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0913em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8413em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">Hs</span></span></span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span><span class="mclose">)</span></span></span></span> instead and you get the same carving, with the product moment shifted by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>. Entanglement relative to the selected carving changes with time, so it isn’t frozen. The special moment is defined from the inside (it’s the product moment), and pinning it down costs only a choice of time origin, which you can’t observe for a time-independent <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> anyway. None of the three horns bites.</p>
+
+<p><strong>Absolute or relational?</strong> The uniqueness is relational, which is what Soulas et al. argued for. Stoica’s counting is still completely right for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> on its own. It’s the state that does the choosing.</p>
+
+<p>There’s also a nice intuition for why this works. If the energies have no rational relations between them, the time evolution is dense in the symmetry group of <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span></span></span></span> (Stoica notes this himself). So most of the “alternative worlds” his argument produces are really just the same history, viewed at a different time. The rule turns that observation into a selection: out of all those times, only one is special.</p>
+
+<h2>A small aside about a lemma</h2>
+<p>While reading Soulas et al. closely I noticed their Lemma A.1 is false as stated. It says an operator that maps product vectors to product vectors must be a product of single-site operators, but SWAP maps product vectors to product vectors and is not a product. The right version (for invertible maps) allows a permutation of the factors. Since a tensor product structure is only defined up to permutations anyway, their main theorem is fine.</p>
+
+<p class="note">This post follows the paper “A past hypothesis singles out quantum subsystems”. The proofs, numerical details and full robustness data are in there.</p>
+
+</main>
+<footer><nav><a href="rank-method.html">Previous: Counting your way to an inverse eigenvalue theorem</a><a href="three-qubits.html">Next: Proving the past hypothesis picks one answer, for three qubits</a></nav></footer>
+</div>
+</body>
+</html>
