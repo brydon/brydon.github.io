@@ -97,12 +97,33 @@ summary{font-size:.94rem;font-weight:560}
 #ratio-test .outcome{font-weight:560}
 @media(max-width:450px){#ratio-test table{font-size:.8rem}#ratio-test th:first-child{width:3rem}}
 </style>
+<style>
+#lag-lab{font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.45}
+#lag-lab p{margin:.65rem 0}
+#lag-lab .lag-sizes,#lag-lab .lag-actions{display:flex;flex-wrap:wrap;gap:.38rem}
+#lag-lab button{padding:.48rem .78rem;background:white;color:#194e99;cursor:pointer;min-height:44px;font:550 .93rem var(--sans);border:1px solid #91a8c7;border-radius:5px}
+#lag-lab button[aria-pressed=true]{background:#2359af;color:white;border-color:#2359af}
+#lag-lab button:disabled{background:#f9fbfd;color:#5a6676;border-color:#c1ccd8;cursor:default}
+#lag-lab label{justify-content:space-between;font-weight:560}
+#lag-lab output{text-align:right}
+#lag-lab input{box-sizing:border-box;display:block;width:100%;margin:0 0 .7rem;accent-color:#2359af}
+#lag-lab .lag-marks{display:grid;grid-template-columns:repeat(8,1fr);gap:.34rem;margin:.8rem 0}
+#lag-lab .lag-marks span{border:1px solid #c9d5e3;display:grid;justify-items:center;padding:.27rem .12rem;border-radius:4px;font-size:.94rem;line-height:1.3}
+#lag-lab .lag-marks i{font-style:normal;color:#485771}
+#lag-lab .lag-marks .lag-here{background:#e3ecfc;border-color:#2154a1;color:#103f86}
+#lag-lab .lag-marks .lag-here i{color:inherit}
+#lag-lab .lag-pair{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #dde4ed;gap:.5rem;padding:.37rem 0;font-size:.94rem}
+#lag-lab .lag-plus{color:#086355}
+#lag-lab .lag-minus{color:#8b3524}
+#lag-lab .lag-answer{font-weight:620}
+@media(max-width:520px){#lag-lab .lag-marks{grid-template-columns:repeat(4,1fr)}#lag-lab button{padding-inline:.54rem}}
+</style>
 </head>
 <body><div class="wrap">
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
 <h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 15 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 26 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
@@ -182,7 +203,7 @@ summary{font-size:.94rem;font-weight:560}
 <p class="equation"><span class="math">(<i>A</i><sub>r</sub> − <i>r m</i><sub>r</sub>) / <i>q</i><sup><i>r</i></sup>.</span></p>
 <p>That ratio tells you how many groups of size <i>r</i> there were. If two different splits give the same positive count, there’s always a size where their multiplicities differ. Ask about that size. When the starting count is zero, every extension still has zero ways and this trick can’t help.</p>
 <h2>Which ties last forever?</h2>
-<p>The <a href="papers/collisions/main.pdf">paper</a> starts with a complete test for groups of size one or a prime power. Section 3 extends it to all splits in which every size has at most two distinct prime factors. That covers all eleven ways of splitting six dots. A further step handles sizes like 30 and takes us through every split of 36.</p>
+<p>The <a href="papers/collisions/main.pdf">paper</a> starts with a complete test for groups of size one or a prime power. Sections 3 and 4 extend the test to every split in which each size has at most three distinct prime factors. Section 5 covers every size whose odd part is at most 10,000, however many times you double it.</p>
 <p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes. This holds for arbitrary group sizes. A single three can vanish into a four, as we saw above.</p>
 <h2 id="two-primes">Can a group of fifteen disappear?</h2>
 <p>Start with a stranger coincidence. A split into 4, 5 and 9 ties a split into 3, 7 and 8 in every finite field. Both splits use eighteen dots. They have no group size in common.</p>
@@ -281,15 +302,95 @@ summary{font-size:.94rem;font-weight:560}
 </script>
 </section>
 <p>For 15 and 84, the coefficients agree from power zero through power eleven. At power twelve, the seven in 84 finally shows up. The product of the distinct primes in 84 is 42. Dividing 84 by 42 gives a scale of 2, so the seven leaves a mark at 2 × (7 − 1) = 12.</p>
-<p>There’s a difference between recognizing one size and untangling a product of several. The paper solves the latter problem for several families. The smallest size still capable of causing trouble is a single 60. Could its contribution be imitated by a combination of smaller or larger groups? Comparing it with one rival at a time can’t settle that.</p>
-<p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
+<h2 id="distances">Can several groups hide a 60?</h2>
+<p>Suppose a split contains one group of 60 and all its other groups have prime-power size or size one. Can some combination of other sizes replace that 60 and preserve the count over every field?</p>
+<p><strong>No.</strong> The previous version of this paper left that example open. The new argument works for every size built from three different primes, including arbitrarily high powers of them.</p>
+<p>Think of a polynomial as a set of marks on a ruler. A mark tells you the power of <i>X</i> and its sign tells you the coefficient. We’ve moved the first mark to zero and made its sign positive. Now look at pairs of marks a fixed distance apart. Each pair with matching signs scores +1. Opposite signs score −1.</p>
+<section class="widget" id="lag-lab" aria-labelledby="lag-title">
+
+<h3 id="lag-title">Make a distance disappear</h3>
+<div class="lag-sizes" role="group" aria-label="Group size">
+<button type="button" value="10" aria-pressed="false">10</button>
+<button type="button" value="60" aria-pressed="true">60</button>
+<button type="button" value="105" aria-pressed="false">105</button>
+<button type="button" value="420" aria-pressed="false">420</button>
+</div>
+<p>Each card shows a sign and its position. The cards are in order. The blue ones take part in the selected distance.</p>
+<div class="lag-marks"></div>
+<label for="lag-slider">Distance between marks <output for="lag-slider">4</output></label>
+<input type="range" min="0" max="18" value="1" id="lag-slider">
+<div class="lag-actions">
+<button type="button" id="lag-cancel">Find a cancellation</button>
+<button type="button" id="lag-long">Longest gap</button>
+</div>
+<div role="status" aria-atomic="true">
+<div class="lag-pairs"></div>
+<p class="lag-answer"></p>
+<p class="lag-total"></p>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('lag-lab'),get=s=>root.querySelector(s),slider=get('input'),buttons=[...root.querySelectorAll('.lag-sizes button')];
+let marks,gaps,byGap,total,lost,current;
+function setup(n){
+ current=n;buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.value===n)));
+ let left=n,divs=[[1,1]];
+ for(let p=2;p<=left;p++)if(left%p===0){
+   while(left%p===0)left/=p;
+   divs=divs.concat(divs.map(([j,v])=>[j*p,-v]));
+ }
+ divs.sort((a,b)=>a[0]-b[0]);
+ const scale=n/divs[divs.length-1][0];
+ marks=divs.map(([j,v])=>[(j-1)*scale,v]);
+ byGap=new Map();
+ for(let i=0;i<marks.length;i++)for(let j=i+1;j<marks.length;j++){
+   const [a,x]=marks[i],[b,y]=marks[j],d=b-a;
+   if(!byGap.has(d))byGap.set(d,[]);
+   byGap.get(d).push([a,b,x*y]);
+ }
+ gaps=[...byGap.keys()].sort((a,b)=>a-b);
+ total=marks.length*(marks.length-1)/2;
+ lost=total-gaps.reduce((s,d)=>s+Math.abs(score(d)),0);
+ slider.max=gaps.length-1;
+ const k=gaps.findIndex(d=>score(d)===0);
+ slider.value=k<0?0:k;
+ get('#lag-cancel').disabled=k<0;paint();
+}
+function score(d){return byGap.get(d).reduce((s,a)=>s+a[2],0)}
+function paint(){
+ const d=gaps[+slider.value],pairs=byGap.get(d),used=new Set(pairs.flatMap(p=>p.slice(0,2))),v=score(d);
+ get('output').textContent=d;slider.setAttribute('aria-valuetext','Distance '+d);
+ get('.lag-marks').innerHTML=marks.map(([i,s])=>'<span class="'+(used.has(i)?'lag-here':'')+'"><b>'+(s>0?'+':'−')+'</b><i>'+i+'</i></span>').join('');
+ get('.lag-pairs').innerHTML=pairs.map(([a,b,z])=>'<div class="lag-pair"><span>Positions '+a+' and '+b+'</span><b class="'+(z>0?'lag-plus':'lag-minus')+'">'+(z>0?'+1':'−1')+'</b></div>').join('');
+ get('.lag-answer').textContent=v===0?'Score 0. Distance '+d+' disappears.':'Score '+(v>0?'+':'')+v+'. Distance '+d+' survives.';
+ get('.lag-total').textContent='For size '+current+', '+lost+' of the '+total+' pairs cancel across all distances. '+(lost===0?'Every pair leaves a record.':current===420?'The odd-part test below covers comparisons involving this size when every remaining size meets its bound.':'The three-prime argument accounts for those cancellations.');
+}
+get('#lag-long').onclick=()=>{slider.value=slider.max;paint()};
+get('#lag-cancel').onclick=()=>{for(let i=1;i<=gaps.length;i++){const k=(+slider.value+i)%gaps.length;if(score(gaps[k])===0){slider.value=k;break}}paint()};
+slider.oninput=paint;setup(60);buttons.forEach(b=>b.onclick=()=>setup(+b.value));
+})();
+</script>
+</section>
+<p>At size 60 the marks at 0 and 4 give −1. Those at 4 and 8 give +1. The score at distance four is zero even though two pairs are there. Try the longest gap instead. Only the two endpoints can produce it.</p>
+<h3>What the surviving distances tell us</h3>
+<p>The distance scores are the coefficients you get by multiplying the polynomial by its reversal. Now imagine that one factor could be traded for another. Reversing only that factor preserves every distance score. This gives us a way to test whether the trade was possible. We look for any other arrangement of signed marks with exactly the same scores.</p>
+<p>For three primes there are eight marks and 28 pairs. Even in the worst case, at least 18 pair contributions survive. That leaves enough distances to constrain where the marks go. The paper splits the argument into several cases. In one, the large distances tell us how far each mark sits from the nearer end of the ruler. In another, we write each distance in separate coordinates and compare those instead. Only <a href="papers/collisions/foldcheck.py" download>41 small triples</a> need an exhaustive search.</p>
+<p>In every case, the only arrangements are the original and its mirror, with the sign adjusted at the start. That pins down the factor that could have been traded. The earlier reversal test tells us which group size it came from.</p>
+<h2 id="density">How much is still open?</h2>
+<p>There’s now a test that works for a set of individual sizes whose fraction tends to one. Pick an integer uniformly from 1 through a large limit. As the limit grows, the chance that this test misses your number tends to zero.</p>
+<p>Here’s why that can happen. A typical large integer has two fairly large prime factors. Treat those primes and their product as separate coordinates. The only way the argument can go wrong is if those numbers satisfy one of a finite list of short equations. Once the other factors are fixed, each equation usually lets you choose just one of the two primes freely. There are too few such choices to account for a positive fraction of all integers in the limit.</p>
+<p>That statement concerns individual sizes. A partition can contain a long list of them. We still need to rule out a trade involving several exceptional sizes.</p>
+<p>There’s also an exact result with a simple boundary. Take each remaining size and divide by two until you reach an odd number. If all those odd numbers are at most 10,000, the classification holds for the whole comparison. This allows arbitrarily large groups. For example, double 105 as many times as you want and the odd part is still 105.</p>
+<details><summary>Why a finite calculation can cover infinitely many doubles</summary>
+<p>Doubling an even size doubles every power in its polynomial. We can use that to group the possible factors by the number of times their exponents can be halved. At the first level where two products disagree, recording whether each coefficient of a logarithmic derivative is odd or even makes every higher level vanish.</p>
+<p>The <a href="papers/collisions/rank.py" download>binary rank calculation</a> checks which entries could cancel at that first level. It leaves just one ambiguous pair, the patterns for 6 and 10. Going back to integer coefficients separates them at the first or fifth power, depending on which side each is on.</p></details><p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
 
 <p>There’s also a connection with braids. Treat each group as a cycle of a permutation of the dots. A formula of Hyde and Lagarias reads off the coefficients of our counting polynomial from the traces of that permutation on the cohomology of the pure braid group, one degree at a time. Two splits agree over every field exactly when these characters agree in every degree.</p>
 
 <p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
-<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 91 pages)</a></p></aside>
+<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a><a href="papers/collisions/foldcheck.py" rel="nofollow" download>41 finite cases</a><a href="papers/collisions/rank.py" rel="nofollow" download>Binary rank check</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 102 pages)</a></p></aside>
 </main>
 <footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All eight notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
 <script>

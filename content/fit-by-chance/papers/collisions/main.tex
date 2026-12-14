@@ -39,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. Without restrictions we recover every repeated degree at least three and every degree twice an odd number greater than one. For the remaining degrees occurring once we give a complete criterion when each has at most two distinct prime factors. We also show how a normalized reversal quotient identifies a single mixed degree with arbitrarily many prime factors.
+We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. For arbitrary partitions the polynomial of graded traces determines every repeated degree at least three, and every degree twice an odd number greater than one. We give a complete criterion for equality when all remaining degrees have at most three distinct prime divisors. The proof compares signed distances in the support of a necklace polynomial and transfers sparse identities to Laurent polynomials in several variables. We prove that a set of individual degrees of natural density one has a unique nonreciprocal irreducible factor after removing the power of $X$. This gives the classification for lists drawn from that set. An independent binary rank calculation proves it when the remaining degrees have odd part at most $10\,000$.
 The same classification describes equal leading mixed moments for a hyperelliptic trace formula. We give a subfamily where one odd field suffices, the first positive field-dependent coincidence among singles and pairs, and a way to distinguish any positive tie with one additional factor.
 \end{abstract}
 
@@ -59,6 +59,19 @@ With $(X)_a=X(X-1)\cdots(X-a+1)$, the initial equality follows from the polynomi
  =X^2(X-1)^2(X-2)(X+1).
 \]
 Our problem is to determine when $C_\lambda=C_\nu$. We call this a universal equality. For fixed $n$ it is equivalent to equality of the probabilities over infinitely many odd fields.
+
+\paragraph{Main results.}
+The classification asks for exact multiplicities at degrees with two
+or more distinct prime factors. After canceling these degrees it asks
+for just the data of Theorem~\ref{thm:main}. Theorem~\ref{thm:all}
+first reduces unrestricted comparisons to lists of distinct degrees.
+Theorems~\ref{thm:upgrade} and~\ref{thm:binary} give two sufficient
+conditions on those lists for this classification to be exact.
+For example $60,105,180$ are covered by the first, $210,420,840$
+by the second. The two results impose no bound on multiplicities.
+Theorem~\ref{thm:density} bounds the exceptions to our
+factorization test among all individual degrees up to $x$ by
+$O(x/\log\log x)$. The last section describes the outstanding case.
 
 \subsection{Two interpretations}
 Let $z_\lambda=\prod_r r^{m_r}m_r!$. The number of squarefree monic polynomials of factorization type $\lambda$ over $\mathbb F_q$ is $C_\lambda(q)/z_\lambda$, by choosing sets of irreducibles. The permutation probability of cycle type $\lambda$ is $1/z_\lambda$. For $n\ge2$ the ratio of the squarefree probability to the permutation probability is
@@ -732,6 +745,774 @@ Returning to the original products and canceling just the mixed parts
 now gives the remaining conditions by Theorem~\ref{thm:main}.
 \end{proof}
 
+\section{An autocorrelation test}\label{sec:folding}
+
+We extend the argument for two distinct prime divisors to a family
+with arbitrarily many prime divisors. We then treat the additional
+cancellations that occur with three primes.
+
+For a mixed degree $n$ put $M=\operatorname{rad}(n)$, $d=n/M$ and
+\[
+ f=\mu(M)A_n(X)/X^d=\sum_{j\mid M}\mu(j)X^{d(j-1)}.
+\]
+Its degree is $N=d(M-1)$, its constant term is one and its leading
+coefficient is $\epsilon=\mu(M)$. All support points other than $N$
+are strictly below $N/2$. For a polynomial $B=\sum b_iX^i$ of
+degree $N$ define the positive-lag autocorrelations
+\[
+ \mathcal A_j(B)=[X^{N+j}]BB^*=\sum_i b_i b_{i+j},
+ \qquad 1\le j\le N .
+\]
+Call a support with signs \emph{uncancelled} if at every positive
+distance all pairs at that distance have the same sign product.
+For $m$ terms of magnitude one this is equivalent to
+$\sum_{j>0}|\mathcal A_j(B)|=\binom m2$.
+
+\begin{theorem}\label{thm:folding}
+If the signed support of $f$ is uncancelled, $f$ has exactly one
+nonreciprocal monic irreducible factor over $\mathbb Q$, counted with
+multiplicity.
+\end{theorem}
+\begin{proof}
+We will use the following sufficient condition throughout this section.
+Suppose every integral $P$ with $P(0)=1$, $\deg P=N$ and $PP^*=ff^*$
+equals $f$ or $\epsilon f^*$. The polynomial $f$ is nonreciprocal by
+Lemma~\ref{lem:allratios}. If $g$ is a monic nonreciprocal irreducible
+factor and $f=gh$, write $\delta=g(0)=\pm1$. Then
+$P=\delta g^*h$ satisfies the hypotheses and differs from $f$.
+Consequently $P=\epsilon f^*$ and $h$ is reciprocal. Also
+$\delta g^*/g=\epsilon f^*/f$. The reduced denominator of this
+rational function determines $g$ because $g,g^*$ are coprime.
+There is thus only one possible $g$, and it cannot divide $h$ since
+then $g^*$ would divide $h$ as well, giving a second distinct
+nonreciprocal monic irreducible after normalization.
+
+Now assume the signed support is uncancelled. Write $P=\sum b_iX^i$.
+The coefficients of $X^N$ and $X^{2N}$ in $PP^*=ff^*$ give
+$\sum b_i^2=m$ and $b_N=\epsilon$. As the $b_i$ are integers,
+\[
+ \binom m2=\sum_{j>0}|\mathcal A_j(P)|
+ \le \frac{(\sum_i|b_i|)^2-m}{2}\le\binom m2.
+\]
+Thus $P$ has $m$ terms of magnitude one, without cancellations.
+The unsigned multisets of distances of $f$ and $P$ coincide.
+
+Fold each interior point $i$ of $P$ to $t=\min(i,N-i)$.
+No distance equals $N/2$. There are exactly $m-1$ distances greater
+than $N/2$ in $f$, from $N$ to the other points. In $P$ the endpoint
+pair and the pairs joining each interior point to its farther endpoint
+already supply this many. The folded interior multiset therefore
+equals the original interior support of $f$. Folding preserves the
+sum of distances to the endpoints and can only decrease distances
+between interior points. In fact for opposite halves the distance
+$N-s-t$ becomes $|s-t|$, strictly smaller for $s,t<N/2$.
+The total distance must be preserved, so all interior points were
+in the same half. After normalized reversal if needed, the support
+equals that of $f$. The large distances determine all signs by
+comparison with the coefficient at $N$.
+\end{proof}
+
+The test has no bound on the number of primes. For instance start
+with the divisors of $10$ and adjoin at each step a prime $\ell>2M$.
+On the unscaled divisor set $D$ the new support before translation
+is $D\cup\ell D$. Internal distances in $D$ are less than $M$,
+and those in $\ell D$ are multiples of $\ell$. Distances $\ell u-v$
+between the sets exceed $M$, are nonmultiples of $\ell$, and determine
+$u,v\in D$ uniquely. No new cancellation is possible.
+
+\subsection{How many distances can disappear?}
+
+Suppose now $M=pqr$ for primes $p<q<r$. Here $\epsilon=-1$.
+Define the cancellation count
+\[
+ c=\frac{28-\sum_{j>0}|\mathcal A_j(f)|}{2}.
+\]
+This counts how many pairs of opposite contributions one can remove
+at equal distances. Translation and a common dilation do not change it.
+
+\begin{lemma}\label{lem:cost}
+For three primes $c\le5$. More precisely,
+\begin{enumerate}[label=(\roman*)]
+\item If $p\ge5$ then $c\le4$.
+\item If $p=3$ then $c\le2$ except at $(q,r)=(5,7),(5,13),(5,17),(5,29)$,
+where the counts are $4,3,3,3$ respectively.
+\item If $p=2$ and $q\ge5$ then $c\le2$ except at $r=2q-1$ where
+$c=3$, and $(q,r)=(5,7)$ where $c=4$.
+\item If $p=2,q=3$ the count is $2$ except at $r=5,7,11$, where
+it is $5,3,3$ respectively.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Work directly with the divisors. The point $pqr$ can be ignored
+since its distances are unique. The remaining positive and negative
+points are $\{1,pq,pr,qr\}$ and $\{p,q,r\}$, respectively.
+The following list bounds the number of cancellations by adding
+the costs of all applicable rows, separately for each condition.
+\[
+\begin{array}{llc}
+\text{Configuration}&\text{Condition}&\text{Cost}\\\hline
+\text{Three points}&q=2p-1,\quad r=2p-1,\quad r=2q-1&2\text{ each}\\
+ &r=2pq-1&1\\
+\text{Four, three negative}& r=p+q-1,\quad r=pq\pm(q-p)&2\text{ each}\\
+\text{Four, three positive}& r=q+(q-1)/p,\quad r=q+(q-1)/(p-1)&2\text{ each}
+\end{array}
+\]
+Indeed a shared point requires a three-term arithmetic progression
+with opposite signs at its ends. If one end is $1$, twice the middle
+minus one is the prime at the other end. A product at the middle can
+then only be $pq$. If one end is a product and the middle a prime,
+we would need $2r=pq+p$ or $pq+q$, impossible by primality
+(in the first equality $p=2$ would give $r=q+1$).
+If both a middle and an end are products, their shared prime must
+equal the opposite end. This gives precisely the progressions on
+$1$ and two primes multiplied by the third prime.
+
+Four different points require equality of two pair sums, with an
+odd number of negative points. Each such equality can give two
+comparisons of distances. With three primes and one positive point
+the latter can only be $1$ or $pq$, by size, giving the third row.
+With three products and a prime $t$ the only possible equality is
+$pq+pr=qr+t$, impossible since $r$ would divide $pq-t$.
+With $1$, two products and a prime $t$, the products must differ
+by $t-1$. Only $pr-pq$ can be that small, giving the last row.
+
+For $p\ge3$ the possible values of $r$ include the strict chain
+\[
+ 2pq-1>pq+(q-p)>pq-(q-p)>2q-1>p+q-1>2p-1.
+\]
+The last two values in the table are distinct and both below $2q-1$.
+Equality of either with $2p-1$ would require $q=2p-3+4/(p+1)$ or
+$q=2p-3+2/p$, neither an eligible prime. Equality of the first
+with $p+q-1$ gives $r=p^2$. Equality of the second with $p+q-1$
+requires $q=(p-1)^2+1$, which can meet $q=2p-1$ only at $p=3$.
+These facts give (i). At $p=3$ the last coincidence also requires
+$q=5$. Substituting $p=3,q=5$ leaves $7,13,17,29$ as the only
+possible exceptions, and direct counting gives (ii).
+
+For $p=2$ the prime candidates above $q$ reduce to
+\[
+ 4q-1,\quad 3q-2,\quad 2q-1,\quad q+2,\quad q+(q-1)/2 .
+\]
+For $q\ge5$ the only coincidence within this display is the last
+two at $q=5$. The candidate $2q-1$ occurs twice in the original
+table. Here the distances $r-1$ and $pq-p$ both equal $pr-pq$,
+so these two comparisons use the same positive pair.
+The other two cancellations occur at $q-1$ and $pq-1$.
+For $q=3$ the condition $q=2p-1$ always applies.
+Counting directly at $(p,q,r)=(2,5,7),(2,3,5),(2,3,7),(2,3,11)$
+gives (iii) and (iv).
+\end{proof}
+
+\begin{lemma}\label{lem:lattice}
+Every $P$ as in the proof of Theorem~\ref{thm:folding} for a
+three-prime degree has eight terms of magnitude one, supported on
+multiples of $d$. We may erase $2c$ pairs of support points, in
+oppositely signed pairs of equal length, leaving exactly
+$|\mathcal A_j(f)|$ pairs of length $j$ for each $j>0$.
+\end{lemma}
+\begin{proof}
+We have $\sum b_i^2=8$. If any magnitude exceeds one, then
+$\sum|b_i|\le6$, giving $\sum_{j>0}|\mathcal A_j(P)|\le14$
+whereas $28-2c\ge18$. Thus all eight terms have magnitude one
+and the asserted erasure follows by counting. All distances
+indivisible by $d$ must be erased. If there are two or more residue
+classes of support points modulo $d$, the number of pairs across
+classes is at least twelve unless the classes have sizes seven and
+one. But in that case there are exactly seven such pairs, and
+erasing by equal lengths must remove an even number of them.
+Since $0$ is present, the support is on multiples of $d$.
+\end{proof}
+
+Call erased pairs \emph{hidden} and the others \emph{surviving}.
+By Lemma~\ref{lem:lattice} it suffices to put $d=1$ and consider
+the eight points
+\[
+ S=\{0,a,b,c_0,w,z,h,N\}
+   =\{0,p-1,q-1,r-1,pq-1,pr-1,qr-1,pqr-1\}.
+\]
+Every distance strictly between $h$ and $N-h$ is forbidden, in the
+sense that all pairs at this distance are hidden. Each of the seven
+distances $N-s$ for $s\in S\setminus\{N\}$ occurs exactly once
+among the surviving pairs. In particular the seven surviving
+distances above $N/2$ are distinct.
+
+\subsection{Folding with cancellations}
+
+Write $P=U(X)-X^NV(1/X)$ with $U(0)=V(0)=1$, placing the points
+in each half in the polynomial for its nearer endpoint. A point
+exactly at the center may be assigned either way. Let
+$u=\deg U$ and $v=\deg V$, and apply normalized reversal if needed
+so that $u\ge v$.
+
+\begin{lemma}\label{lem:clusters}
+If $u+v<N-\max(h,u,v)$ then $P=f$ or $P=-f^*$.
+\end{lemma}
+\begin{proof}
+Write $f=F-X^N$. All distances between the two halves of $P$ are
+at least $N-u-v$, hence exceed all internal distances and $h$.
+Thus comparison of autocorrelations above $\max(h,u,v)$ gives
+$UV=F$, including the constant terms. After subtracting those
+terms of $PP^*=ff^*$ and their reflections, we have on $|X|=1$
+\[
+ |U|^2+|V|^2=1+|F|^2=1+|UV|^2.
+\]
+Hence $(|U|^2-1)(|V|^2-1)=0$ as an identity of Laurent polynomials.
+One factor vanishes identically. A polynomial with constant term one
+and constant modulus one is $1$, by its sum of squared coefficients.
+This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:western}
+Suppose $M$ has at least three prime factors, all at least five.
+Put $m=2^{\omega(M)}$. If
+\[
+ \binom m2-\sum_{j>0}|\mathcal A_j(f)|\le m,
+\]
+then $f$ has exactly one nonreciprocal monic irreducible factor,
+counted with multiplicity.
+\end{proposition}
+\begin{proof}
+Use the endpoint decomposition with the appropriate sign
+$P=U+\epsilon X^NV(1/X)$ and $h=d(M/p-1)$ where $p$ is the least
+prime factor. The argument of Lemma~\ref{lem:clusters} is unchanged:
+the same sign occurs on both sides of the comparison of long
+distances. Here $N>5h$. If any coefficient of $P$ has magnitude
+at least two its sum of absolute coefficients is at most $m-2$.
+The upper bound on the sum of absolute autocorrelations then drops
+by at least $2m-2>m$, impossible. Thus $P$ has $m$ terms of
+magnitude one and at most $m$ hidden pairs in the sense above.
+
+If neither obvious solution holds then $u>h$ and $2u+v\ge N$.
+Let $e$ interior points have folded coordinate above $h$, calling
+them exceptional. Both their endpoint pairs are forbidden. The
+other $m-2-e$ interior points are regular. If $u\le2h$ then $v>h$.
+The two exceptional points at $u,N-v$ have forbidden distance
+$N-u-v>h$. Each regular point has forbidden distance across to one
+of them as well. Together these give at least
+$2e+1+(m-2-e)=m-1+e>m$ hidden pairs.
+
+Thus $u>2h$. Every regular point has forbidden distance to the
+point at $u$. This accounts for at least $2e+m-2-e=m-2+e$
+hidden pairs, forcing $e\le2$. For $e=1$, all $m-1$ pairs
+incident to $u$ are forbidden and have length at most $N-u$.
+All other forbidden pairs must be between regular points in
+opposite halves. They have length at least $N-2h>N-u$.
+The $m-1$ pairs must therefore cancel among themselves, impossible
+by parity. For $e=2$ the other exceptional fold $t$ is at most
+$2h$, since otherwise it too gives $m-4$ additional forbidden
+pairs. The $m$ hidden pairs already counted have a unique longest
+distance $N-t$, since $t<u$ and all pairs incident to $u$ have length
+at most $N-u$. This too is impossible.
+\end{proof}
+
+For example the divisors of $7\cdot13$ have a cancellation at
+distance six. Adjoining a prime larger than twice the current
+product doubles the number of hidden pairs and the number of
+terms, by the same separation of distances used after
+Theorem~\ref{thm:folding}. Thus this proposition covers examples
+with cancellations and arbitrarily many prime factors.
+
+\begin{proposition}\label{prop:three}
+If the least prime of $M$ is three, $\omega(M)\ge3$ and
+$\binom m2-\sum_{j>0}|\mathcal A_j(f)|\le m-4$, the conclusion
+of Proposition~\ref{prop:western} holds.
+\end{proposition}
+\begin{proof}
+As before there are $m$ unit coefficients. Write $h=d(M/3-1)$,
+so $3h<N$. Unless $P$ is an obvious solution, Lemma~\ref{lem:clusters}
+gives $u>h$. Retain the $e\ge1$ exceptional points above.
+Among the original interior support points at most two reach
+$N/2-h$, since only $M/3$ and possibly $M/5$ among proper divisors
+can exceed $M/6$.
+
+If an exceptional point is central or both halves have exceptional
+points, consider each regular point. If its farther endpoint pair
+survives, its folded position must be an original interior support
+point and these positions are distinct. Except for at most two
+points, either the farther endpoint pair is hidden or the fold is
+below $N/2-h$, giving a forbidden distance across to an exceptional
+point. Along with the $2e$ exceptional endpoint pairs this gives at
+least $2e+(m-2-e)-2=m+e-4$ hidden pairs, impossible.
+
+Thus the exceptional points lie strictly in one half. Let $t$ be
+their smallest fold. The forbidden endpoint distance $N-t$ needs a
+partner of the same length. No other pair involving an exceptional
+point can be that long, and no regular endpoint pair can be forbidden.
+The regular interior points therefore occupy both halves with counts
+$a,b\ge1$, $a+b=m-2-e$. Each of the $ab$ cross pairs of length
+at most $N/2$ is forbidden since its length is at least $N-2h>h$.
+Each longer one increases the required number of hidden long
+pairs by one, since the endpoint pair and the farther endpoint
+pairs already supply $m-1$ lengths above $N/2$, exactly the number
+of long survivors. Including the $e$ shorter exceptional endpoint
+pairs gives at least $ab+e\ge m-3$ hidden pairs, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:oddtriple}
+For $p\ge3$ the polynomial $f$ of a three-prime degree has exactly one
+nonreciprocal monic irreducible factor, counted with multiplicity.
+\end{proposition}
+\begin{proof}
+When $p\ge5$, Lemma~\ref{lem:cost} gives $2c\le8$ and
+Proposition~\ref{prop:western} applies. For $p=3$ and $c\le2$
+use Proposition~\ref{prop:three}.
+
+\paragraph{Four finite checks.}
+For the remaining four triples $(3,5,r)$ with $r=7,13,17,29$,
+the exhaustive recurrence in Section~\ref{sec:even} below gives just
+two solutions at each of the degrees $104,194,254,434$. They are
+$f$ and $-f^*$. The sufficient condition in the proof of
+Theorem~\ref{thm:folding} gives the conclusion.
+\end{proof}
+
+\subsection{Three primes including two}\label{sec:even}
+
+\begin{proposition}\label{prop:eventriple}
+Let $p=2<q<r$ be primes. For any scale $d$ in Lemma~\ref{lem:lattice}
+the only alternatives are $P=f$ and its signed reversal.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:lattice} work at scale one. It is convenient to
+translate the support of $f$ by one, so its exponents are
+$1,2,q,r,2q,2r,qr,2qr$ with the signs of $-A_{2qr}$.
+
+\paragraph{Lifting a distance identity.}
+Join two exponents of $P$ if their pair survived cancellation. When
+$c\le3$, at most six edges of the complete graph on eight vertices
+are missing. Its diameter is at most two. Indeed two vertices with
+no edge and no common neighbor would require at least seven deletions.
+Every exponent measured from the first vertex is therefore a sum
+of at most two signed differences from the support of $f$.
+
+We will encode the exponents of $f$ as integer vectors, with an
+additive map sending them back to the original integers. Suppose
+every vanishing sum of at most eight signed differences from this
+support also vanishes as a vector. Lift each exponent of $P$ along
+one chosen path from the first vertex. The vector differences of
+two lifted vertices use at most four original differences. Thus
+equal differences in $P$ still agree after lifting, including the
+ones erased in the original cancellation. Surviving differences
+also agree with their prescribed counterparts from $f$. Unequal
+differences cannot become equal, by the additive map. Consequently
+the resulting Laurent polynomials satisfy
+\[
+ \widetilde P\,\overline{\widetilde P}
+   =\widetilde f\,\overline{\widetilde f},
+\]
+where the bar inverts every variable.
+
+In each lift below $\widetilde f$ is irreducible up to a factor
+associated to its own reversal, or is itself irreducible. Unique
+factorization over the rationals then gives $\widetilde P$ equal to
+$\widetilde f$ or its reversal up to a Laurent monomial and sign.
+Indeed the multiplicities of the self-reversing irreducible factors
+are fixed by the identity, and only a single other irreducible
+factor has to be assigned a direction. Mapping back, the endpoints
+and signs fix the translation and normalization.
+
+\paragraph{The family $q=3$.}
+For $r>48$ we have $c\le3$ by Lemma~\ref{lem:cost}. Lift $vr+w$ to
+$(v,w)$, using $(0,j)$ and $(j,0)$ with $j\in\{1,2,3,6\}$.
+In a sum of eight differences $|w|\le48<r$, so a zero integer
+forces the zero vector. Up to sign, the lift is $G(Y)-G(X)$ with
+$G(X)=X^6-X^3-X^2+X$. Remove $Y-X$, associated to its reversal.
+The remaining monic quintic in $Y$ is irreducible. Indeed at $X=2$
+modulo five it becomes
+\[
+ Y^5+2Y^4+4Y^3+2Y^2+3Y+2 .
+\]
+Dividing by the five monic linear and twenty-five monic quadratic
+polynomials gives no zero remainder, as checked in \texttt{foldcheck.py}.
+Since the quintic is monic, a nontrivial factorization would survive
+specialization and reduction.
+
+\paragraph{The families $q\ge5$.}
+Uncancelled cases are covered by Theorem~\ref{thm:folding}. When
+$q>48$, the remaining cases have $c\le3$ and $r=(Aq+B)/D$ with
+\[
+ (A,B,D)\in\{(4,-1,1),(3,-1,2),(2,-1,1),(1,2,1),(3,-2,1)\}
+\]
+by Lemma~\ref{lem:cost}. Lift to $(u,v,w)$ representing
+$uqr+(vq+w)/D$. The coordinates for $1,2,q,r,2q,2r,qr,2qr$
+are the exponents of the following monomials, in that order,
+using variables $Z,Y,X$.
+\[
+ X^D,\quad X^{2D},\quad Y^D,\quad Y^A X^B,\quad
+ Y^{2D},\quad Y^{2A}X^{2B},\quad Z,\quad Z^2 .
+\]
+Here the width of the $w$ coordinates is at most six and the
+width in $v$ is at most eight. A vanishing sum of at most eight
+differences has $|w|\le48$, so reduction modulo $q$ forces $w=0$.
+Now $uDr+v=0$, where $|v|\le16\max(A,D)$ and $Dr=Aq+B>16\max(A,D)$.
+Thus all coordinates vanish.
+
+The lifted polynomial, up to sign, is $Z^2-Z+H$ with
+\[
+ H=X^{2D}-X^D+Y^D-Y^{2D}+Y^A X^B-Y^{2A}X^{2B}.
+\]
+Its discriminant $1-4H$ is negative on a nonempty real open set,
+by taking $X$ large and positive and then $Y$ sufficiently small
+and positive. It cannot be a square in $\mathbb Q(X,Y)$. This gives
+the required irreducibility.
+
+\paragraph{Finite verification.}
+Including the outstanding computations in Proposition~\ref{prop:oddtriple}, we have the following
+short calculation. Take $(3,5,r)$ for $r=7,13,17,29$, $(2,3,r)$ for
+primes $5\le r\le48$, and $(2,q,r)$ from the five formulas above
+for primes $5\le q\le48$ with $r$ prime. There are $41$ distinct triples.
+In every case \texttt{foldcheck.py} returns exactly the two stated
+possibilities, with maximum degree $13\,365$.
+
+Here is the exhaustive search so the finite claim can be checked
+independently. Start with $P_0=1$, $P_N=-1$ and work inward. At layer
+$t<N/2$ the remaining discrepancy at lag $N-t$ must equal
+$P_{N-t}-P_t$. Try every pair in $\{-1,0,1\}^2$ with this difference.
+Discard states unable to end with eight terms of sum zero. If the
+difference is zero we can skip the layer or place two equal nonzero
+coefficients. Each such placement cancels four distinct endpoint
+edges, two at lag $t$ and two at lag $N-t$, so there are at most
+$\lfloor 2c/4\rfloor$ of them. This permits jumping to the next
+nonzero discrepancy while separately trying all possible intervening
+placements. Try either sign for a needed middle term. At eight terms
+compare every signed lag with the original. The test uses integer
+arithmetic only.
+\end{proof}
+
+
+\subsection{Adjoining two large primes to any fixed radical}
+
+The lifting argument also works without a bound on the number of
+prime divisors or on the number of cancellations. The next result
+uses very large bounds to make the assertion uniform in the initial
+radical.
+
+\begin{proposition}\label{prop:lift}
+Let $B\ge1$ be squarefree and $p<q$ be primes not dividing $B$.
+Put $M=Bpq$, $m=4\cdot2^{\omega(B)}$ and $H=B(m+1)4^m$.
+Suppose either
+\[
+ p>H,\quad q>H(p+1),\qquad\text{or}\qquad p>2H^2 .
+\]
+For every degree with radical $M$, the polynomial $f$ has exactly
+one nonreciprocal monic irreducible factor, counted with multiplicity.
+\end{proposition}
+\begin{proof}
+We first encode $1,p,q,pq$ by vectors with rational entries so that
+every integer relation among them with coefficients of magnitude
+at most $H$ is still a relation of vectors. In the first range there
+is no nonzero such relation. Indeed in
+\[
+ A+Cp+Eq+Fpq=0
+\]
+we have $|A+Cp|\le H(p+1)<q$, forcing $A+Cp=E+Fp=0$, and $p>H$
+finishes the argument. Use the four coordinate vectors in this case.
+
+In the second range $pq>H(1+p+q)$, so $F=0$. Any nontrivial
+relation then has $E\ne0$ and gives $q=ap+b$ with $a>0$ rational
+since $q>p>H$. All such relations give the same pair $(a,b)$. Indeed,
+eliminating $q$ between two relations gives a relation on $1,p$
+with coefficients of magnitude at most $2H^2<p$. If no relation
+exists, use four coordinate vectors as above. Otherwise use
+\[
+ (1,0,0),\quad(0,1,0),\quad(b,a,0),\quad(0,0,1).
+\]
+In each case the linear map $\pi$ evaluating the coordinate vectors
+at $1,p,q,pq$ or $1,p,pq$ respectively returns the original numbers.
+
+\paragraph{Lifting a possibly disconnected configuration.}
+The support of $f$ consists of $d(jt-1)$ for $j\mid B$ and
+$t\in\{1,p,q,pq\}$. Divide positions by $d$ and encode $jt-1$ by
+$j$ times the vector for $t$ minus the vector for $1$.
+Each difference before encoding is thus a combination of $1,p,q,pq$
+with coefficients bounded in absolute value by $B$.
+
+Take $P$ as in the proof of Theorem~\ref{thm:folding}. Its squared
+coefficient norm is $m$, so it has at most $m$ support points.
+Use their positions divided by $d$ as unknowns. Impose the linear
+equations recording every equality between two ordered differences
+of these positions and every equality between such a difference
+and one of the scaled $f$ differences. The matrix is integral,
+each row has sum of absolute values at most four, and a right side
+is either zero or a specified difference from $f$.
+
+We claim that replacing the right sides by their vector encodings
+leaves a consistent system. Indeed take a maximal independent set
+of $k$ rows and choose $k$ columns on which they have nonzero
+determinant. Express each remaining row in terms of those rows
+and clear this determinant. By Cramer's rule and Hadamard's inequality
+the resulting dependence has at most $k+1$ integer coefficients,
+each of magnitude at most $4^k$. The corresponding combination
+of the original right sides vanishes and has coefficients on
+$1,p,q,pq$ bounded by $B(k+1)4^k\le H$. It therefore vanishes
+also after encoding, proving the claim. For each free variable
+use its original scaled position times the vector for $1$, then solve
+for the pivot variables over $\mathbb Q$. Applying $\pi$ recovers
+the actual scaled positions by uniqueness with these free variables.
+Hence no unequal differences have become equal.
+
+Multiply all vectors by a common positive integer $L$ clearing
+denominators, including those of $a,b$ when used. The resulting
+Laurent polynomials $\widetilde P,\widetilde f$, with the original
+coefficients, satisfy
+\[
+ \widetilde P\,\overline{\widetilde P}
+ =\widetilde f\,\overline{\widetilde f}.
+\]
+Here the bar inverts every variable. Indeed all equalities between
+ordered differences have been preserved in both directions, including
+equalities within $f$ by the bounded relation property.
+
+\paragraph{Irreducibility of the lift.}
+Write $G=A_B$ and $D=BL$. Up to a Laurent monomial and sign the
+four-variable lift is
+\[
+ G(Z^L)-G(W^L)-G(Y^L)+G(X^L).
+\]
+Its leading homogeneous part $Z^D-W^D-Y^D+X^D$ is irreducible by
+Eisenstein in $Z$. The constant coefficient has a simple zero
+at $X=Y=1,W=0$ and therefore an irreducible factor of multiplicity one.
+Irreducibility of the homogeneous part implies that of the
+polynomial, and inverting the variables preserves it.
+
+In the three-variable case the lift up to a unit is
+\[
+ G(Z^L)-G(X^{bL}Y^{aL})-G(Y^L)+G(X^L).
+\]
+Use weights one on $Z,X$ and $\min(1,(1-b)/a)$ on $Y$.
+The terms of largest weight give $Z^D-H_0$, where
+\[
+ H_0=
+ \begin{cases}
+ Y^D-X^D,&a+b<1,\\
+ X^{bD}Y^{aD}-X^D,&a+b>1,\\
+ Y^D+X^{bD}Y^{aD}-X^D,&a+b=1.
+ \end{cases}
+\]
+At $X=1$ each expression has a simple positive zero in $Y$,
+since $a>0$. Thus some irreducible in
+$\mathbb Q[X^{\pm1},Y^{\pm1}]$ divides $H_0$ exactly once,
+and Eisenstein applies again. To justify the use of weights that
+may be negative, first work over this Laurent ring with $Z$ not
+inverted. The polynomial is monic in $Z$, so any nontrivial
+factorization has both factors of positive $Z$-degree.
+Their highest-weight parts multiply to $Z^D-H_0$, which retains
+the full $Z$-degree. Each highest-weight part must therefore retain
+its own full $Z$-degree, contradicting irreducibility. The constant
+coefficient in $Z$ is nonzero, so inverting $Z$ causes no problem.
+
+Finally, unique factorization in the Laurent ring forces
+$\widetilde P$ to equal $\widetilde f$ or its reversal up to a unit.
+The scalar in that unit has square one by the product identity.
+Applying $\pi$ to exponents and undoing the scaling gives the same
+alternatives in one variable, where the endpoints fix translation
+and sign. The sufficient condition in Theorem~\ref{thm:folding}
+applies.
+\end{proof}
+
+
+\subsection{A test that succeeds for a density-one set of degrees}
+
+The bound in Proposition~\ref{prop:lift} allows \emph{every} small
+integer relation among four numbers. In fact the proof uses only
+relations coming from systems of equal distances. There are few
+enough of these systems to count the exceptions over all integers.
+
+\begin{theorem}\label{thm:density}
+For a mixed degree $n$, choose any two distinct prime divisors $p<q$
+and write $\operatorname{rad}(n)=Bpq$, $m=2^{\omega(n)}$.
+Use the following finite test.
+\begin{enumerate}[label=(\roman*)]
+\item Form rows $(u,v)\in\mathbb Z^m\times\mathbb Z^4$. Allow $u$
+to be any sum of at most four signed coordinate vectors, and $v$
+any sum of at most four vectors of the form $\pm j e_a$ with
+$j\mid B$ and $e_a$ a coordinate vector in $\mathbb Z^4$.
+Empty sums are allowed.
+\item For $0\le k\le m$ take any $k+1$ rows, indexed by $0,\dots,k$,
+and $k$ columns $J$ of their $u$-matrix $U$. Form
+\[
+ w=\sum_{i=0}^k(-1)^i\det(U_{\widehat i,J})v_i,
+\]
+where $\widehat i$ deletes row $i$ and the empty determinant is one.
+\item The test passes if some choice of $p,q$ has
+$w\cdot(1,p,q,pq)\ne0$ for every nonzero $w$ so obtained.
+\end{enumerate}
+For each degree passing this test, $f$ has exactly one nonreciprocal
+monic irreducible factor, counted with multiplicity. Among all
+positive integers $n\le x$, at most $O(x/\log\log x)$ fail to pass,
+including those with fewer than two prime divisors.
+\end{theorem}
+
+\begin{proof}
+Use the four independent coordinate vectors of
+Proposition~\ref{prop:lift}. Pad its system by zero columns to width
+$m$. A row comparing two unknown differences uses at most four
+signed coordinates. A row comparing an unknown difference to one
+from $f$ has right side encoded by $j e_a-j'e_{a'}$.
+Every dependence needed in the Cramer argument is the cofactor
+combination in (ii), using a basis of rows, one additional row and
+a nonsingular minor of the basis. Thus consistency of the scalar
+system forces consistency of the lifted one. The case $k=0$
+also preserves any equal differences within $f$. The argument
+for the four-variable lift now applies without change.
+
+For the count set $T=\log x$, $Y=\exp(T^{9/10})$.
+Choose $n$ uniformly from the positive integers up to $x$.
+For any set of primes $\mathcal P$ up to $x^{1/4}$ the number of
+its members dividing $n$ has mean $S+o(1)$ and variance at most
+$S+o(1)$, where $S=\sum_{\ell\in\mathcal P}1/\ell$.
+Indeed each one-prime or two-distinct-prime divisibility probability
+is its reciprocal-product value up to $O(1/x)$, and the total
+rounding error over pairs is $O(x^{-1/2})$. By Mertens' estimate
+\cite{Mertens}, taking all primes in this range gives
+$S=\log T+O(1)$, and taking only those greater than $Y$ gives
+$S=(\log T)/10+O(1)$. At most three prime divisors exceed $x^{1/4}$.
+Chebyshev's inequality therefore shows that, except for
+$O(x/\log T)$ integers,
+\[
+ \omega(n)\le\tfrac65\log T,\qquad
+ n\text{ has at least two distinct prime divisors above }Y.
+\]
+Discard also integers divisible by a prime square $\ell^2$ with
+$\ell>Y$, at a cost $O(x/Y)$ by summing the reciprocal squares.
+
+For the remaining integers write $n=b p q$ with $Y<p<q$.
+Now $B=\operatorname{rad}(b)$, so fixing $b$ fixes the entire
+set of possible $w$ independently of $p,q$. There are $O(m^8)$
+possible rows and at most $m+1$ rows per determinant construction,
+with at most $2^m$ column sets. Hence there are at most
+$\exp(O(m\log(2m)))$ vectors. Since $m\le T^{(6/5)\log 2}$ and
+$(6/5)\log 2<9/10$, this is $\exp(o(T^{9/10}))$ uniformly.
+
+For each fixed nonzero $w$, the equation
+$w\cdot(1,p,q,pq)=0$ determines $q$ from $p$ except possibly at
+one $p$ where both the constant and linear coefficients in $q$
+vanish. Each variable is at most $x/(bY)$. Thus there are at
+most $2x/(bY)$ possible pairs, even before requiring primality.
+Summing over $b$ and all vectors gives at most
+\[
+ \frac{2x(1+\log x)}{Y}\exp(o(T^{9/10}))=o(x/\log T).
+\]
+This proves the assertion.
+\end{proof}
+
+For any fixed number of degrees sampled independently and uniformly
+up to $x$, a union bound shows that the probability they all pass
+tends to one. This sampling statement concerns the degrees themselves.
+It gives no such estimate for the full list of parts of a uniformly
+random partition.
+
+
+\subsection{Consequences for products}
+
+\begin{theorem}\label{thm:upgrade}
+Form the two lists in Theorem~\ref{thm:several}. Say a listed degree
+passes the test if it has at most three distinct prime factors or its
+signed support is uncancelled or it satisfies the hypotheses of
+one of Propositions~\ref{prop:western}, \ref{prop:three}
+and~\ref{prop:lift}, or it passes the finite test of
+Theorem~\ref{thm:density}. The classification criterion in that
+theorem is necessary and sufficient under either hypothesis below.
+\begin{enumerate}[label=(\roman*)]
+\item All entries on both lists pass the test.
+\item One list is empty or consists of just one entry passing the test.
+The other list is unrestricted.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:reverse}, Theorem~\ref{thm:folding} and
+Propositions~\ref{prop:western}, \ref{prop:three},
+\ref{prop:oddtriple}, \ref{prop:eventriple} and~\ref{prop:lift}, together with Theorem~\ref{thm:density}, every
+degree passing the test contributes exactly one nonreciprocal
+irreducible factor. In the even case use the sufficient condition at
+the start of the proof of Theorem~\ref{thm:folding}. That factor
+determines the normalized quotient and hence the degree by
+Lemma~\ref{lem:allratios}. The proof of Theorem~\ref{thm:several}
+now applies without change.
+\end{proof}
+
+In particular the quotient for a single three-prime degree cannot be
+a product of quotients for distinct two-prime degrees. Each quotient
+has a single irreducible numerator after reduction, and none can
+cancel a denominator of another: inverse quotients would have
+opposite signs at their first nonconstant coefficient. For instance
+the degree $60$ can occur once with no restriction on its competitors
+when the first list contains just that entry.
+
+\section{A finite rank calculation with an infinite consequence}\label{sec:rank}
+
+There is another way to test products, independent of irreducibility.
+It gives a different family with no bound on the weights or on the
+powers of two. This section uses a reproducible computer calculation.
+
+\begin{theorem}\label{thm:binary}
+If the odd part of every entry on the two lists of
+Theorem~\ref{thm:several} is at most $10\,000$, its classification
+criterion is necessary and sufficient.
+\end{theorem}
+\begin{proof}
+Equality would give a relation $\prod_r Q_r^{\sigma_r}=1$ over the
+two lists, with each exponent $+1$ or $-1$ since the lists are
+disjoint and have no repeats. For each $r$ let $L_r$ be the largest
+power of two dividing all the nonzero exponents of the normalized
+numerator from Lemma~\ref{lem:allratios}. The reversed denominator
+has the same property. Write $Q_r(X)=B_r(X^{L_r})$.
+For $r=2^j s$ with $s>1$ odd and $j\ge1$ this gives
+$L_r=2^{j-1}$ and $B_r=Q_{2s}$, by the divisor formula.
+For odd $r$ we have $L_r\ge2$.
+
+Suppose the lists are nonempty in total and take the smallest scale
+$L=L_r$ occurring. Write the relation in $Y=X^L$ and apply the
+logarithmic derivative $Y\,d/dY$ divided by the original function,
+reducing coefficients modulo two. All higher scales vanish because
+they involve only even powers. The signs disappear. Thus the sum of
+the following columns at scale $L$ is zero.
+\[
+ v(B)=\left([Y^i]\frac{YB'(Y)}{B(Y)}\bmod 2\right)_{0\le i<20\,000}.
+\]
+All series involved have unit constant term before differentiation.
+
+For each scale there is one possible column for each $B=Q_{2s}$,
+$s=3,5,\ldots,9999$. Omit $s=5$ for now. The other $4\,998$
+columns are independent. Append all columns from mixed odd $r$
+of that scale, $r\le10\,000$. Here are the exact ranks. Scales
+without any odd $r$ require only the common first block.
+\[
+\begin{array}{r|rr}
+ L &\text{columns appended}&\text{rank}\\ \hline
+ 2 &3284 &8282\\
+ 4 &414 &5412\\
+ 8 &23 &5021\\
+ 16&11 &5009
+\end{array}
+\]
+The omitted column $v(Q_{10})$ equals $v(Q_6)$. For reproducibility,
+\texttt{rank.py} sieves the prime lists and constructs the numerator
+and its reversal from the squarefree divisors. For either polynomial
+$F$ start with $YF'$ and multiply successively by $F(Y^{2^j})$
+for $j=0,1,\dots$ while $2^j<20\,000$, truncating after each step.
+This divides by $F$ since over $\mathbb F_2$ the product multiplied
+by $F$ is $F(Y^{2^{j+1}})$ after step $j$. Add the two resulting
+vectors. Store each column as a bit string, eliminating the highest
+set bit against a previous pivot until a new pivot is found.
+These steps give the table and check the omitted equality.
+
+Full rank leaves exactly two possible terms at the minimum scale,
+$Q_6$ and $Q_{10}$, both required. Return to integer coefficients.
+With equal signs their product or inverse has a nonzero linear term.
+With opposite signs use
+\[
+ Q_6(Y)/Q_{10}(Y)=1-Y^2+Y^4-2Y^5+O(Y^6).
+\]
+Neither expression is a series in $Y^2$, whereas every larger scale
+is. This contradiction rules out a nonempty relation. The remaining
+criterion again follows by canceling all mixed parts.
+\end{proof}
+
+The rank argument need only work at the smallest scale left in a
+hypothetical relation. The truncation and size bound here are choices
+for the calculation. We do not infer an infinite rank statement
+from the table.
+
 \section{How much can one field tell us?}\label{sec:single}
 \begin{theorem}[One-field rigidity]\label{thm:one}
 Suppose $m_1\le2$ and $m_r\le1$ for every $r\ge2$, with parts as in Theorem~\ref{thm:main}. For two such partitions of the same weight and any one odd prime power $q$, equality of $C_\lambda(q)$ implies universal equality.
@@ -786,15 +1567,18 @@ The accompanying \texttt{check.py} independently groups partitions by full integ
 
 The script \texttt{two\_primes.py} checks the extension in Section~\ref{sec:several}, including the reflection calculation. Through weight $36$, it tests all $99\,132$ partitions, giving $91\,509$ classes by either full coefficients or the extended criterion, with the same members in each class. It also tests the reversal comparison in Lemma~\ref{lem:reverse} on all $9\,920$ triples with $N\le64$. It compares normalized reversal quotients through degree $500$ and recovers all degrees twice an odd number greater than one in $105$ sample unshifted products. Floating-point examples of the root separation in Lemma~\ref{lem:witness} are illustrative only.
 
-The unrestricted classification in~\eqref{eq:braid} remains open here.
-After Theorem~\ref{thm:all}, $60=2^2\cdot3\cdot5$ is the smallest
-possible remaining mixed degree with three distinct prime divisors.
-Lemma~\ref{lem:allratios} separates any two single degrees. What happens
-for products? For instance, can the quotient of a single degree
-with three distinct prime divisors be a product of the quotients
-of two or more distinct two-prime degrees? A positive answer would
-still require checking the remaining reciprocal and low factors
-before inferring a universal equality.
+\paragraph{The remaining obstruction.}
+The question about a single three-prime degree posed in the earlier
+draft is resolved by Theorem~\ref{thm:upgrade}. For an unrestricted
+counterexample there would have to be a residual degree with at least
+four distinct prime factors and cancellation of opposite sign products
+at equal distances. Furthermore some entry would have odd part above
+$10\,000$. These two conditions need not be witnessed by the same
+entry. A sufficient route to the full result would be to show that
+the normalized quotients have no nonempty product relation with
+exponents in $\{-1,1\}$ at distinct mixed degrees outside the class
+$2\bmod4$. A relation alone would still leave the reciprocal factors
+and powers of $X$ to check.
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
