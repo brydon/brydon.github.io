@@ -46,13 +46,27 @@
 #rare-peaks output{color:var(--blue)}
 @media(max-width:400px){#rare-peaks .rp-presets button{flex-basis:32%}}
 </style>
+<style>
+#detour-lab{font-family:var(--sans);line-height:1.45;font-variant-numeric:tabular-nums}
+#detour-lab p{margin:.6rem 0}
+#detour-lab label{justify-content:space-between;font-weight:560}
+#detour-lab output{text-align:right;color:#174f9c}
+#detour-lab input{box-sizing:border-box;display:block;margin:0 0 .8rem;width:100%;accent-color:#2359af}
+#detour-lab button{padding:.45rem .7rem;background:white;color:#194e99;cursor:pointer;min-height:44px;font:550 .9rem var(--sans);border:1px solid #91a8c7;border-radius:5px}
+#detour-lab .dt-choices{display:flex;flex-wrap:wrap;gap:.4rem}
+#detour-lab svg{max-width:510px;margin:.7rem auto}
+#detour-lab .dt-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem;font-weight:550;font-size:.94rem}
+#detour-lab .dt-legend span:first-child{color:#164da2}
+#detour-lab .dt-legend span+span{color:#066052}
+#detour-lab .dt-msg{border-top:1px solid #cbd7e7;margin-top:.8rem;padding-top:.55rem}
+</style>
 </head>
 <body><div class="wrap">
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VIII</p>
 <h1>How does the half turn lose?</h1>
 <div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/quarter-turn/main.pdf" rel="nofollow">Paper (PDF, 12 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/quarter-turn/main.pdf" rel="nofollow">Paper (PDF, 21 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>In the <a href="hardest-angle.html">previous experiment</a>, I gave you a circle of dots. You got to pair them up and move each dot a little. I got to choose the angle that every pair had to make.</p>
@@ -178,10 +192,63 @@
 <details><summary>How the paper rules out an easy half turn</summary>
 <p>The proof separates broad changes around the circle from finer ripples. It looks for a large surplus on several arcs separated by a fixed distance. One arc can disappoint. After removing the broadest changes and tapering the frequency bands at their edges, the remaining ripples on the separated arcs have very little in common.</p>
 <p>For a fixed number of observations the paper compares smooth tests of these ripples with Gaussian calculations using exactly matching trace moments. This lets us bound the chance that <em>every</em> arc disappoints, as strongly as needed for the contest between the two peaks.</p></details>
-<p>The next question is hidden in that six-dot clock. If we know a quarter turn is close to the winner, how much more can we gain by searching a little to its left or right? The exponent is the same whether we search or ask for 90° exactly. The difference between the two probabilities is still open.</p>
+<h2 id="detour">If 90° is off limits, where should I look?</h2>
+<p>Try a different contest. I have to beat the half turn by a positive margin. You get to forbid a small neighborhood around both 90° and 270°. At first I should ask for an angle just outside your fence. Move the fence farther out and I’m better off trying 45°.</p>
+<p>We’ll measure the distance from 90° in the same units as before. One unit is the usual cost of the half turn. It shrinks as the matrix grows, so even two units is a very small angle in a large matrix.</p>
+<section class="widget" id="detour-lab" aria-labelledby="detour-title">
+
+<h3 id="detour-title">Two ways to beat 180°</h3>
+<label for="dt-margin">Required margin <output for="dt-margin">20%</output></label>
+<input type="range" id="dt-margin" min="1" max="80" value="20">
+<label for="dt-range">Excluded distance <output for="dt-range">0.70 units</output></label>
+<input type="range" id="dt-range" min="0" max="220" value="70">
+<div class="dt-choices"><button type="button" value="0">Allow 90°</button><button type="button" value="cross">Just before the switch</button><button type="button" value="200">Exclude two units</button></div>
+<p>The higher line gives the more likely win. The dot marks your choice. Both lines show exponents of the matrix size.</p>
+<svg viewBox="0 0 334 201" role="img" aria-label="As the excluded distance increases, the exponent for a request near 90 degrees drops below the one for 45 degrees.">
+<g fill="none" stroke="#cbd7e7"><path d="M37 12V164H317"/><path d="M37 50H317M37 88H317M37 126H317" stroke-dasharray="2 3"/></g>
+<g font-size="12" fill="#304560" text-anchor="end"><text x="31" y="16">0</text><text class="dt-mid" x="31" y="92"></text><text class="dt-min" x="31" y="168"></text></g>
+<g font-size="12" fill="#304560" text-anchor="middle"><text x="37" y="181">0</text><text x="164.27" y="181">1</text><text x="291.55" y="181">2</text><text x="177" y="198">Excluded distance in units</text></g>
+<path class="dt-flat" stroke="#08735d" stroke-width="2.6" stroke-dasharray="6 3" fill="none"/>
+<path class="dt-curve" stroke="#2359af" stroke-width="2.7" fill="none"/>
+<path class="dt-tick" stroke="#384458" stroke-width="1.25" stroke-dasharray="2 2"/>
+<circle class="dt-dot" r="5.2" stroke="white" stroke-width="1.8"/>
+</svg>
+<div class="dt-legend"><span>Near 90° <strong id="dt-one"></strong></span><span>At 45° <strong id="dt-two"></strong></span></div>
+<div class="dt-msg" role="status" aria-atomic="true"><strong id="dt-win"></strong><p id="dt-when"></p></div>
+<script>
+(()=>{
+const root=document.getElementById('detour-lab'),get=s=>root.querySelector(s),margin=get('#dt-margin'),range=get('#dt-range');
+const cut=()=>2*(1+margin.value/100)*(Math.SQRT2-1),fmt=n=>n.toFixed(3).replace('-','−');
+function show(){
+ const a=1+margin.value/100,d=range.value/100,c=cut(),f=x=>1-2*(a+x/2)**2,flat=1-4*a*a,near=f(d)>=flat;
+ const scale=2*Math.ceil(-f(2.2)/2),X=x=>37+280*x/2.2,Y=t=>12-152*t/scale;
+ get('output[for=dt-margin]').textContent=margin.value+'%';
+ get('output[for=dt-range]').textContent=d.toFixed(2)+(d===1?' unit':' units');
+ get('.dt-min').textContent='−'+scale;get('.dt-mid').textContent='−'+scale/2;
+ get('.dt-flat').setAttribute('d','M37 '+Y(flat)+'H317');
+ get('.dt-curve').setAttribute('d',Array.from({length:111},(_,j)=>(j?'L':'M')+X(j/50)+' '+Y(f(j/50))).join(' '));
+ get('.dt-tick').setAttribute('d','M'+X(d)+' 12V164');
+ const dot=get('.dt-dot');dot.setAttribute('cx',X(d));dot.setAttribute('cy',Y(Math.max(f(d),flat)));dot.setAttribute('fill',near?'#2359af':'#08735d');
+ get('#dt-one').textContent=fmt(f(d));get('#dt-two').textContent=fmt(flat);
+ get('#dt-win').textContent=near?(d===0?'Choose 90°.':'Stay just outside the excluded region.'):'Try 45° or another odd eighth of a turn.';
+ get('#dt-when').textContent='The switch comes at about '+c.toFixed(3)+' units. The winning exponent is '+fmt(Math.max(f(d),flat))+'.';
+}
+margin.oninput=range.oninput=show;
+root.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{range.value=btn.value==='cross'?Math.floor(100*cut()):btn.value;show()});
+show();
+})();
+</script>
+</section>
+<p>Near the quarter turn, each extra unit of distance costs half a unit of height. To compensate, the quarter-turn peak has to be still more unusual. A request for an eighth of a turn can stay put. Its chance of winning is unaffected by our shrinking exclusion zone.</p>
+<p>Why skip 60°? Its six-sector surplus averages three readings of the half-turn surplus, with signs. It cannot exceed the largest of those readings. That rules it out for a fixed positive winning margin at the scale of this calculation. With no required margin, much smaller differences could matter. That’s why this slider starts at 1%.</p>
+<h2>Why the best request misses 90°</h2>
+<p>Double every position on the circle. Two dots originally a quarter turn apart now sit opposite each other. In fact the cost at 90° is exactly half the cost at 180° on this doubled sample.</p>
+<p>On the doubled circle, find the shortest arc holding more than half the dots. Every pairing has to put a whole pair inside it. For that pair to stretch as far as possible it must use the two endpoints. Move the request a little away from the original separation of those two dots. Their cost goes up. The alternatives were already more expensive and can’t catch up immediately.</p>
+<p>So for a random draw there’s almost surely a way to do strictly better than asking for exactly 90°. On draws where 180° loses, the gain from searching is on the scale of one typical spacing between dots, up to powers of the logarithm. The paper bounds the gain above and below for a fixed matrix power.</p>
+<p>What does that buy us in probability? Searching and asking for exactly 90° give probabilities that differ by at most a power of log(<i>N</i>) for an ordinary Haar matrix. Whether their ratio stays bounded as the matrix grows remains open.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/quarter-turn/main.pdf" rel="nofollow"><cite>When a quarter turn beats a half turn</cite></a></p>
 <div class="versions"><a href="papers/quarter-turn/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/quarter-turn/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/quarter-turn/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/quarter-turn/check.py" rel="nofollow" download>Python checks</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 82 pages)</a></p></aside>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 91 pages)</a></p></aside>
 </main>
 <footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="cycles.html">← Hidden cycles</a><a href="index.html">All eight notes</a><a href="hardest-angle.html">The half turn →</a></nav></footer>
 </div></body></html>

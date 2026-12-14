@@ -191,6 +191,21 @@ def match_scan(x, period):
 
     costs = [fit((1<<n)-1,t) for t in range(period+1)]
     assert all(costs[t] == v for t,v in candidates)
+    folded = [2*u % period for u in x]
+    def deficit(i,j):
+        diff = abs(folded[i]-folded[j])
+        return period-2*min(diff,period-diff)
+    via_fold = min(max(deficit(i,j) for i,j in pairs) for pairs in pairings(tuple(range(n))))
+    assert via_fold == 2*costs[period//2]
+    ordered = sorted(folded)
+    line = ordered+[v+period for v in ordered]
+    b=n//2
+    span=min(line[i+b]-line[i] for i in range(n))
+    assert 2*costs[period//2] == period - 2*span
+    for i in range(n):
+        if line[i+b]-line[i]!=span: continue
+        g=min(line[i+1]-line[i],line[i+b]-line[i+b-1])
+        assert 2*(max(costs)-costs[period//2]) >= g
     half = costs[-1]
     other = max(v for t,v in candidates if t < period)
     assert max(costs) == max(half,other)
@@ -204,6 +219,21 @@ def match_scan(x, period):
         if 0 < delta < half:
             assert c < half
     return (other > half)-(other < half)
+
+
+def check_offsets():
+    # Squared height costs in units of the typical half-turn height.
+    from fractions import Fraction as F
+    for pct in range(1, 81):
+        x = 1 + F(pct, 100)
+        for j in range(241):
+            offset = F(j, 100)
+            quarter = 2*(x+offset/2)**2
+            eighth = 4*x*x
+            # Direct minimization over the eligible denominator classes.
+            assert min(quarter, eighth) == min(quarter, *(q*x*x/2 for q in range(8,65,4)))
+            assert (quarter < eighth) == ((1+offset/(2*x))**2 < 2)
+    print("19280 comparisons of the two predicted offset rates.")
 
 
 def check_upsets():
@@ -222,4 +252,5 @@ if __name__ == "__main__":
     check_covariances()
     check_folding()
     check_conditional_peaks()
+    check_offsets()
     check_upsets()

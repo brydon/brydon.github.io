@@ -53,7 +53,7 @@
 \maketitle
 
 \begin{abstract}
-We match the eigenphases of a powered Haar unitary of even size $N$ to two copies of a free spectrum with prescribed separation. Put $n=N/m\to\infty$, where $m$ is the power. We show that the probability of a larger bottleneck cost somewhere than at half a turn is $n^{-1+o(1)}$. The same exponent holds if the competitor is fixed at a quarter turn. Given an upset, every winning angle lies within $o_{\PP}(\sqrt m\log n/N)$ of a quarter turn or its reflection. We give the exponent for every fixed scaled margin of victory. Conditioning on such a margin changes the entire limiting profile by an explicit rule involving common Fourier modes. In particular an ordinary upset raises only the two quarter-turn peaks at leading order, while a sufficiently large margin also raises peaks of denominator twelve.
+We match the eigenphases of a powered Haar unitary of even size $N$ to two copies of a free spectrum with prescribed separation. Put $n=N/m\to\infty$, where $m$ is the power. We show that the probability of a larger bottleneck cost somewhere than at half a turn is $n^{-1+o(1)}$. The same exponent holds if the competitor is fixed at a quarter turn. Given an upset, every winning angle lies within $o_{\PP}(\sqrt m\log n/N)$ of a quarter turn or its reflection. For fixed $m$ we also show that, conditional on a win, the gain in cost from optimizing near the quarter turn has order $1/N$ up to logarithmic factors. An arbitrarily short scan around the quarter turn strictly improves the winning probability at every finite size for margins below one eighth of a turn. We bound both probabilities up to powers of $\log n$ and localize the winning angles on the finer scale $\sqrt m\log\log n/N$. When a fixed positive scaled margin is required and neighborhoods of the quarter turns are excluded, we find a transition from denominator four to denominator eight. Conditioning on such a margin changes the entire limiting profile by an explicit rule involving common Fourier modes. In particular an ordinary upset raises only the two quarter-turn peaks at leading order, while a sufficiently large margin also raises peaks of denominator twelve.
 \end{abstract}
 
 \section{A contest between two angles}
@@ -115,6 +115,13 @@ When $u=0$ only $q=4$ changes, since $c_2/r<c_4/\sqrt r$ for $r\ge3$. The first 
  u>c_4\sqrt3-c_2=\frac{\sqrt3-\sqrt2}{2\pi}.
 \]
 At $u=0$ the limiting heights of the half turn and the quarter turns coincide. An exact finite-sample identity near the half turn will resolve this tie for the location assertion.
+
+Theorem~\ref{thm:refined} sharpens the probability and location
+bounds. It also measures the effect of forbidding a neighborhood
+of each quarter turn. The exponent for a displaced request keeps
+decreasing with the displacement, while for a scan with a positive
+required margin it eventually becomes constant. The eighth turns
+then achieve the optimal rate.
 
 \paragraph{Method and context.}
 For the moving-arc counting problem see Lambert, Ostrovsky and Simm~\cite[discussion of (1.16)--(1.17)]{LOS}. The frequency decomposition and restricted second moment are related to methods for the characteristic polynomial~\cite{ABB}. Paquette and Zeitouni~\cite{PZ} study the extreme values of the real and imaginary log characteristic polynomial. We use elementary trace moment identities~\cite{DE}, together with a smooth comparison for a fixed number of band sums. For comparison in total variation of growing vectors of individual traces see Johansson and Lambert~\cite{JL}.
@@ -425,6 +432,685 @@ Finally, for any fixed $\delta>0$, outside distance $\delta s$ of the quarter tu
 For Haar input the event $E_0$ agrees almost surely with failure of unique maximization at the half turn. To see this, work on $[0,1/2]$. The curve is a finite minimum over pairings of maxima of affine functions of slopes $\pm1/2$. At an interior maximum its value times four is the difference of two shorter pair distances, say $v_i-v_j$. At the half turn it is $1-2v_k$ for some pair $k$. On each open cell of fixed shorter orientations, the distances are affine functions of the observations, with gradients of the form $e_a-e_b$ for coordinate vectors $e_a,e_b$. The gradient of $v_i-v_j$ cannot equal $-2\nabla v_k$, since this would require the same unordered edge in both orientations on one cell. At zero a tie would require $v_i+v_k=1/2$, again a nonconstant affine condition. The cell boundaries and all these exceptional hyperplanes have probability zero by absolute continuity, which survives the integer power map.
 \end{remark}
 
+\section{Probability bounds and the cost of missing the quarter turn}\label{sec:refined}
+
+How much do we lose by asking for an angle a little way from the
+quarter turn? There are two competing ways to win under this constraint.
+One raises the quarter-turn peak enough to win on its flank. The other
+raises a different peak. The estimates below distinguish these
+mechanisms up to powers of $\log n$ in probability.
+
+Write $T=\log n$ as before, and put
+\[
+ b_T=\log T,\qquad
+ \delta_T=b_T/T,\qquad d_T=s\delta_T=\sqrt m\,b_T/N.
+\]
+For $u,t\ge0$ let $E_u(t)$ be the event that there exists $\theta$
+with $D(\theta)>a_0+us$ and $d(\theta,\{1/4,3/4\})\ge ts$.
+Thus $E_u(0)=E_u$. Write $\mathcal Q_u=\{D(1/4)>a_0+us\}$.
+
+\begin{theorem}\label{thm:refined}
+Fix $u\ge0$ and put $x=c_2+u$. For the excluded neighborhoods
+take $t\ge0$ bounded, with the additional restriction
+$t\le 2x(\sqrt{3/2}-1)$ if $u=0$. Then
+\begin{align}
+ \log\PP(\mathcal Q_u)&=\big(1-(x/c_4)^2\big)T+O(b_T),\label{eq:fixedrate}\\
+ \log\PP(E_u(t))&=\left(1-\min\left\{
+     \left(\frac{x+t/2}{c_4}\right)^2,
+     \left(\frac{x}{c_8}\right)^2
+   \right\}\right)T+O(b_T).\label{eq:offsetrate}
+\end{align}
+For $u>0$ the second estimate is uniform on every bounded interval
+of $t\ge0$. For $u=0$ it holds uniformly for
+$0\le t\le2x(\sqrt{3/2}-1)$. For every $u\ge0$, uniformly
+for bounded real $z$,
+\begin{equation}\label{eq:flank}
+ \log\PP\big(D(1/4+zs)>a_0+us\big)
+ =\left(1-\left(\frac{x+|z|/2}{c_4}\right)^2\right)T+O(b_T).
+\end{equation}
+For each fixed $a>0$ there exists $C_a$ such that, conditionally
+on $E_u$, except with probability $O_a(T^{-a})$,
+\begin{align*}
+ \sup_{\theta:\,D(\theta)>a_0+us}d(\theta,\{1/4,3/4\})&\le C_a d_T,\\
+ |a_0-c_2s|+|M-xs|+|D(1/4)-xs|&\le C_a d_T .
+\end{align*}
+\end{theorem}
+
+In particular
+\[
+ 1\le\frac{\PP(E_u)}{\PP(\mathcal Q_u)}\le (\log n)^C.
+\]
+This bounds the possible gain from optimizing. It leaves open even
+whether the ratio is bounded as $n\to\infty$. On the other hand,
+if $t=t_n\to0$ with $t/\delta_T\to\infty$, the theorem gives the
+conditional rate
+\[
+ \frac{\log\PP(E_u(t)\mid E_u)}{tT}\longrightarrow -\frac{x}{c_4^2}.
+\]
+For a fixed positive margin the two costs in~\eqref{eq:offsetrate}
+cross at $t=2x(\sqrt2-1)$. A sixth of a turn is absent from that
+formula for a reason explained below.
+
+\subsection{Upper tests at two smoothing scales}
+
+We will need estimates for $D$ itself at a precision finer than
+a uniform discrepancy bound on short arcs. Two changes are useful.
+A broad smoothing makes the column law nearly uniform, while the
+error of that smoothing is kept \emph{inside} a linear test. In
+the opposite direction a positive kernel applied to contracted
+arcs yields a sufficient condition for a large cost.
+
+For a fixed reduced $p/q$ with even denominator put
+$D_q(z)=D(p/q+zs)/s$, suppressing $p$. In what follows $y$ stays
+in a fixed compact subinterval of $(0,\infty)$ and $|z|$ is bounded.
+Constants may depend on these ranges and on a fixed finite set of
+fractions. We also use the tests $A_q$ in place of $D_q(0)$.
+
+\begin{lemma}\label{lem:localrate}
+For either test, with $z=0$ for $A_q$, we have
+\begin{equation}\label{eq:testupper}
+ \PP(D_q(z)\ge y)\le
+ \exp\left(\big(1-((y+|z|/2)/c_q)^2\big)T+O(b_T)\right).
+\end{equation}
+For a pair of such tests, indexed by $i=1,2$, with disjoint
+frequency sets $\K_{q_1},\K_{q_2}$, their joint upper-tail
+probability is at most
+\begin{equation}\label{eq:testjoint}
+ \exp\left(\left(2-\sum_{i=1}^2
+       ((y_i+|z_i|/2)/c_{q_i})^2\right)T+O(b_T)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $B$ larger than the absolute values of the rate exponents
+throughout the parameter ranges, plus two. Exceptional sets of
+probability $O_B(n^{-B})$ can thus be discarded.
+
+First $\norm H=O_B(S)$ outside such a set. Indeed use the original
+smoothing $h$ of Lemma~\ref{lem:arc}. The comparison variance of
+$(h(v)-h(0))/\sqrt m$ is $O(T)$ by the same sum as in~\eqref{eq:var}
+over all frequencies. Use~\eqref{eq:mgf} on $G_n$ and interpolate
+as in~\eqref{eq:grid}, recalling $H(0)=0$.
+
+Now use a broader one-sided average $g(v)=w_*^{-1}\int_0^{w_*}
+H(v-a)\,da$ with $w_*=T^2/n$. Write
+\[
+ Z_q=P_qg/\sqrt m,\qquad L_q=\norm{Z_q},\qquad U=(H-g)/\sqrt m .
+\]
+Then $L_q=O_B(T)$ and
+$\operatorname{Lip}(g)=O_B(\sqrt m\,n/T)=O_B(N/T)$.
+In the construction of Lemma~\ref{lem:random} take $\ell=q$,
+$d_0=zs$ and use $g$ instead of $h$. Both $Rg$ and $F$ agree with
+$P_qg$ at zero displacement. Hence
+\[
+ \norm{Rg-P_qg}+\norm{F-P_qg}
+ \le C_q |d_0|\operatorname{Lip}(g)=O_B(\sqrt m).
+\]
+The polynomial producing the first correction $g_0$ is fixed, so
+$\operatorname{Lip}(g_0)=O_B(N/T)$. Take $\eta=C_B/T$ sufficiently
+large to keep the column density positive. Set
+\[
+ \gamma=\min(1,(1-\eta)|z|T/(2L_q))
+\]
+when $L_q>0$, and set it to zero otherwise. The averaged density
+differs from one by $O_B(1/T)$. Its primitive correction is
+$g-Rg+\gamma F$. The same quantile bound now yields
+\[
+ T D_q(z)\le \norm{U+(1-\gamma) Z_q}+O_B(1),
+\]
+where the effect of the density denominator is $O_B(1)$ since the
+norm on the right is $O_B(T)$.
+
+Put $Y=y+|z|/2$. If $L_q<YT$, then
+$1-\gamma\le y/Y+O_B(1/T)$ when $L_q>0$.
+It follows also when $L_q=0$ that a cost $D_q(z)\ge y$ forces
+\[
+ L_q\ge YT\quad\text{or}\quad
+ \sup_v\left(|Z_q(v)|+(Y/y)|U(v)|\right)\ge YT-O_B(1).
+\]
+Thus it suffices to test a bounded number of sign combinations
+of linear forms. The coefficient $Y/y$ is bounded uniformly.
+
+\paragraph{Discretization.}
+Set $P=\lceil nT^4\rceil$, $\sigma=1/P$ and let $g_\sigma$ be the
+one-sided average of $H$ over width $\sigma$. For $m\le T^3$, take
+the grid point $v_0\le v<v_0+\sigma$ on the lifted line. Monotonicity
+of $H(t)+Nt$ gives
+\[
+ g_\sigma(v_0)-2N\sigma\le H(v)\le
+ g_\sigma(v_0+2\sigma)+2N\sigma .
+\]
+The cost after dividing by $\sqrt m$ is bounded. For $m>T^3$ the
+same inequalities hold with error $O_B(\sqrt m)$ outside a discarded
+set, since the centered count on every interval of length at most
+$2\sigma$ is then $O_B(\sqrt m)$. To see this, bisect the $P$ grid
+cells down to depth $J_0=\lceil\log_2 m\rceil$. The variance of a
+level-$j$ cell count is at most its mean $mT^{-4}2^{-j}$, using
+the Bernoulli representation in Lemma~\ref{lem:arc}. Bernstein's
+inequality and a union bound over the $P2^j$ cells at each level
+bound the centered counts by
+\[
+ C_B\big(\sqrt{mT^{-4}2^{-j}(T+j)}+T+j\big)
+\]
+simultaneously. Summing a bounded number per level and using the
+bottom cell counts and means for the remainder costs
+$O_B(\sqrt m\,T^{-3/2}+(1+\log m)(T+\log m))=O_B(\sqrt m)$.
+This works uniformly in $m>T^3$.
+
+Use the appropriate endpoint for the sign of each $H$ term,
+including the translated points $v-j/q$ in the test $P_qH$ for
+$A_q$. For a translated point the same inequalities use $v_0-j/q$
+in place of $v_0$, by the identical bracketing or short-arc bound.
+Moving $g$ and its translates to the grid costs $O_B(1)$ in the
+scaled forms by their Lipschitz bound. We have therefore reduced
+each event to $O(P)$ linear tests at threshold $YT-O_B(1)$.
+
+\paragraph{Covariance bookkeeping.}
+In each test the coefficients of the constant Fourier mode cancel.
+Relative to $H/\sqrt m$ the multiplier at positive $k\le1/w_*$
+is, up to a phase and a sign,
+$\ind_{\{k\in\K_q\}}+O(k w_*)$. This follows because both averaging
+multipliers and the extra translations by at most $2\sigma$ differ
+from one by $O(k w_*)$ there. At larger $k$ it is bounded by
+$C\min(1,(k\sigma)^{-1})$. Thus the comparison variance is
+$v_q T+O(\log T)$ by harmonic summation, and for disjoint selected
+sets the comparison covariance is $O(\log T)$ uniformly in the two
+grid points. Indeed the intermediate range from $1/w_*$ to
+$1/\sigma$ has harmonic mass only $O(\log T)$.
+Apply~\eqref{eq:mgf} with coefficient $Y/v_q$ for each selected
+test, then use the union bound and $\log P=T+O(\log T)$. This
+proves both assertions.
+\end{proof}
+
+\subsection{Lower tests using contracted arcs}
+
+Let
+\[
+ j_0=\lceil150\log T\rceil,\qquad J=\lfloor T-150\log T\rfloor,
+ \qquad K=\lfloor\e^J\rfloor.
+\]
+Write $\Phi_K$ for the Fej\'er kernel of integral one with weights
+$(1-|k|/(K+1))_+$. For fixed even $q$ put
+$X_*=\Phi_K*P_qH/\sqrt m$.
+
+\begin{lemma}\label{lem:contract}
+For fixed $B>0$ and bounded positive $y$, outside probability
+$O_B(n^{-B})$,
+\[
+ D_q(0)\le y\quad\Longrightarrow\quad \norm{X_*}\le yT+O_B(1).
+\]
+Also $\norm{X_*}\le A_q T$ deterministically.
+\end{lemma}
+\begin{proof}
+For each $v$ take the alternating union of the $q/2$ arcs
+$[v-(2j+1)/q,v-2j/q)$, $0\le j<q/2$. Its observed excess above
+$N/2$ is $qP_qH(v)$. A target with paired separation $p/q$ has
+exactly $N/2$ points there since $p$ is odd. Contract each arc
+by $ys$ at both ends. Under the cost assumption the contracted
+union contains at most $N/2$ observations, since their matched
+targets must be in the original union. Boundary choices do not
+matter for almost every $v$.
+
+Convolve this inequality in $v$ with $\Phi_K$. The $q$ removed
+end pieces each have mean count $Nys$. For any one of them the
+centered smoothed count has comparison variance
+$O(m K^2 (ys)^2)$ by the arc multiplier bound $O(ys)$.
+Since $Kys\le C T^{-149}$, its supremum is $O_B(\sqrt m)$
+outside probability $O_B(n^{-B})$ by~\eqref{eq:mgf} on the grid
+of $\lceil n^3\rceil$ points and the interpolation argument of
+\eqref{eq:fejer}. Thus $X_*(v)\le yT+O_B(1)$ everywhere.
+Translation by $1/q$ changes the sign, proving the first assertion.
+The second follows from positivity of the kernel.
+\end{proof}
+
+\begin{lemma}\label{lem:maxrate}
+Let $Z$ stand for either $D_q(0)$ or $A_q$. For each fixed $B>0$
+there is $C_B$ with
+\[
+ \PP(Z<c_q-C_B\delta_T)=O_B(n^{-B}).
+\]
+Uniformly for $y$ in a compact subinterval of $(c_q,\infty)$,
+\begin{equation}\label{eq:heightlog}
+ \log\PP(Z\ge y)=\big(1-(y/c_q)^2\big)T+O(b_T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound in~\eqref{eq:heightlog} follows from
+Lemma~\ref{lem:localrate}. For the opposite estimates we adapt
+the barrier argument of Section 3. We must retain the low modes
+since discarding them uniformly would cost more than $\log T$.
+We will choose the sign of a high excursion according to their
+value at the center of a short interval.
+
+\paragraph{Frequency partition.}
+Put $D_*=\lceil T^{10}\rceil$. For $j_0\le j<J$ let $X_j$ retain
+the band $[\e^j,\e^{j+1}]$ of $X_*$ with a taper at each end of
+width $\ell_j=\e^j/T^2$, reflecting at negative frequencies.
+Take a taper equal to one on the interior outside these end strips,
+zero off the band and monotone on each strip. Derivatives of order
+$h\le D_*$ can be bounded by $(C D_*/\ell_j)^h$.
+Indeed, contract the interval by $\ell_j/2$ at each end and convolve
+its indicator with $D_*+2$ centered uniform densities each of width
+$\ell_j/(D_*+2)$. Each differentiation may be placed on a fresh
+density, whose distributional derivative has total variation
+$2(D_*+2)/\ell_j$.
+
+Let $L$ denote the part of $X_*$ at $|k|<\e^{j_0}$ and
+$X=\sum_j X_j$. The comparison variance of $X_*-L-X$ is
+$O(\sum_j(T^{-2}+\e^{-j}))=O(1/T)$ from the end strips.
+That of $L'$ is $O(\e^{2j_0})$ and that of $L$ is $O(\log T)$.
+The grid argument in~\eqref{eq:fejer} gives, outside probability
+$O_B(n^{-B})$,
+\begin{equation}\label{eq:smallloss}
+ \norm{X_*-L-X}=O_B(1),\qquad
+ \norm{L'}=O_B(\e^{j_0}\sqrt T),\qquad \norm L\le T .
+\end{equation}
+In the comparison $L$ and all the distinct bands are independent.
+The band variances satisfy
+\[
+ V_j=v_q+O_q(T^{-2}+\e^{-j}+\e^j/K),\qquad
+ U_j=\sum_{i=j_0}^j V_i=v_q(j+1-j_0)+O_q(1).
+\]
+This follows by summing $1/k$ along the selected progression.
+The last error in $V_j$ accounts for the Fej\'er weights at the top.
+For points in $[0,1/(2q)]$ at distance $l>0$,
+\begin{equation}\label{eq:covfine}
+ |\COV(X_j(v),X_j(v'))|
+ \le\min\left\{\frac{C}{\e^j l},
+            \left(\frac{C D_* T^2}{\e^j l}\right)^{D_*}\right\}.
+\end{equation}
+For the first estimate use summation by parts and the total
+variation $O_q(\e^{-j})$ of the covariance weights. For the second,
+the $D_*$th derivative of the squared taper times
+$(1-k/(K+1))^2/k$ on this band is bounded by
+$\e^{-j}(C D_* T^2/\e^j)^{D_*}$, by the product rule.
+Taking differences with step $q$ and summing absolute values costs
+at most a further factor $C\e^j q^{D_*}$. Divide by
+$|1-e(q(v-v'))|^{D_*}$ as in~\eqref{eq:band}. Constants in
+\eqref{eq:covfine} are independent of $j,T$.
+
+\paragraph{A barrier with a fixed terminal window.}
+Write $Y_j=\sum_{i=j_0}^jX_i$, $V=U_{J-1}$.
+For $c_q\le r\le r_*$ with $r_*$ fixed, put
+$\lambda=r/v_q$, $\beta=(r/c_q)^2$. Take cutoffs $\chi_j$
+equal to one on $[-T,1]$ except that $\chi_{J-1}$ equals one
+on $[-1,1]$. Each is zero outside its indicated interval enlarged
+by one at each end and takes values in $[0,1]$, with derivatives
+bounded by $(C D_*)^h$ for $1\le h\le D_*$ by the same box
+construction.
+For a sign $\epsilon\in\{-1,1\}$ define
+\[
+ W^\epsilon(v)=\exp(\epsilon\lambda X(v)-\lambda^2 V/2)
+       \prod_{j=j_0}^{J-1}\chi_j\big(\epsilon Y_j(v)-\lambda U_j\big).
+\]
+Use $R=\lceil T^7\rceil$ tiny intervals $I_i$ of length
+$\e^{-j_0}/T$, with centers $v_i$ equally spaced at separation
+comparable to $1/R$ within $[0,1/(2q)]$. Let $M_i^\epsilon$ be the
+average of $W^\epsilon$ over $I_i$. For the Gaussian comparison,
+uniformly in $i,r,\epsilon$,
+\begin{equation}\label{eq:onetwo}
+ \E_{\rm G} M_i^\epsilon\ge c T^{-3/2},\qquad
+ \E_{\rm G}(M_i^\epsilon)^2\le C T^2\exp((\beta-1)T).
+\end{equation}
+
+Indeed under the one-point tilt the variables
+$\epsilon Y_j-\lambda U_j$ are partial sums of independent centered
+Gaussian increments. With probability at least $c'T^{-3/2}$ they
+stay below one and finish in $[-1,0]$. Here is a direct reflection
+argument. Subdivide each increment into $k$ independent centered
+Gaussians of equal variance summing in law to that increment.
+The probability of crossing one on the original grid and finishing
+in $[-1,0]$ is bounded by the analogous probability on the refined
+grid. Reflect increments after the first crossing on the refined
+grid. This preserves the law by independence and symmetry. If the
+overshoot is at most $\eta>0$, the reflected endpoint lies in
+$[2,3+2\eta]$. At fixed $T$, the probability of a step larger than
+$\eta$ in absolute value tends to zero as $k\to\infty$ by the
+Gaussian tail bound. Letting $k\to\infty$ and then $\eta\downarrow0$,
+the claimed survival probability is at least
+\[
+ \int_{-1}^0 \big(\phi_V(v)-\phi_V(2-v)\big)\,dv
+ \ge c'T^{-3/2},
+\]
+where $\phi_V$ is the centered Gaussian density of variance
+$V=v_q T+O_q(\log T)$. The inequality follows directly from the
+density formula. Falling below $-T$ at some original step costs
+$O(T\e^{-c''T})$ by a union bound. This proves the first estimate.
+
+For pairs at distance $\e^{-j-1}\le l<\e^{-j}$, include also all
+smaller distances at $j=J-1$. On the support of the weight at the
+first point its normalized exponential through band $j$ is at most
+\[
+ \exp(\lambda^2 U_j/2+2\lambda)
+ \le C\exp(\beta(j+1-j_0)).
+\]
+After dropping all cutoffs, the exponential for the later bands
+at this point against the full exponential at the second point
+has bounded expectation by~\eqref{eq:covfine}, since
+$\sum_{i>j}1/(\e^i l)=O(1)$ when later bands are present.
+The fraction of pairs in each region is at most
+$2T\e^{j_0-j}$. Summing the resulting bounds over $j_0\le j<J$
+costs at most $C T^2\exp((\beta-1)T)$ since $\beta\ge1$.
+This proves~\eqref{eq:onetwo}.
+
+\paragraph{Choice of sign and transfer.}
+Choose nonnegative $C^{D_*}$ weights $\psi_+,\psi_-$ with sum at most
+one, equal in sum to one on $[-T,T]$ and vanishing outside
+$[-T-1,T+1]$. Require $\psi_\epsilon(v)>0$ only when $\epsilon v\ge-1$.
+Use the preceding box construction for a common cutoff multiplied
+by a differentiable step with the same derivative bounds from zero to one on $[-1,1]$ or its complement.
+The derivative bounds remain $(C D_*)^h$ up to order $D_*$.
+Put
+\[
+ B_i=\sum_{\epsilon=\pm1}\psi_\epsilon(L(v_i))M_i^\epsilon,\qquad
+ G_i(h)=\sum_{\epsilon=\pm1}
+        \psi_\epsilon(L(v_i))(1-hM_i^\epsilon)^2 .
+\]
+By~\eqref{eq:smallloss}, $L$ varies by $O_B(T^{-1/2})$ over
+$I_i$. Thus if $B_i>0$, some $v\in I_i$ has $\epsilon L(v)\ge-2$
+and $\epsilon X(v)\ge\lambda V-2$ for the same sign. In particular,
+outside the exceptional set of~\eqref{eq:smallloss},
+\begin{equation}\label{eq:goodinterval}
+ B_i>0\quad\Longrightarrow\quad
+ \norm{X_*}\ge rT-C_1\log T .
+\end{equation}
+Here $C_1$ can be chosen uniformly for $c_q\le r\le r_*$.
+
+For $0\le h\le1$ the expectations of $B_i,B_i^2$ and
+$\prod_{i=1}^R G_i(h)$ differ by at most $\exp(-cT^{10}\log T)$
+from the Gaussian calculation in which the high bands on different
+intervals have independent copies. The low vector $(L(v_i))_i$
+keeps its full Gaussian covariance and is independent of the high
+bands. We verify the dimension dependence of this comparison.
+
+Expand before integration, using at most two high-field points
+per interval. Each product of weights is a function $f$ of
+$d=O(T^8)$ band coordinates and low values in total. Treat the
+coordinates for different points as separate even when two points
+coincide. The support lies in $[-CT,CT]^d$ by the partial sum
+and low cutoffs. The supremum of $f$ is at most $\exp(CT^8)$.
+A pure derivative of order $k\le D_*$ in any one coordinate has
+supremum at most $\exp(CT^8)(C T D_*)^k$. Indeed a band coordinate
+differentiates one exponential and at most $T$ cutoffs. A low
+coordinate affects at most two weights. Derivatives obey the same
+support restrictions. Thus integration by parts in a coordinate
+of largest frequency gives
+\[
+ |\widehat f(\tau)|\le\exp(C T^8\log T)
+ \min\{1,(C T D_*/\|\tau\|_\infty)^{D_*}\}.
+\]
+The integral outside $\|\tau\|_\infty\le T^{20}$ is at most
+$\exp(-cT^{10}\log T)$ by integrating over cubes of radius $v$
+with volume $(2v)^d$.
+
+On that cube the comparison variance of the linear combination
+with coefficients $\tau$ is at most $C T d^2 T^{40}=O(T^{57})$.
+Choose an even $p\asymp T^{72}$ so $pK\le n$. The characteristic
+function error from the moment argument in Lemma~\ref{lem:smooth}
+is bounded by $2(C\sqrt{T^{57}/p})^p$. We can then set the
+inter-interval Gaussian covariances of the high bands to zero.
+By~\eqref{eq:covfine} and the Lipschitz bound for the exponential
+on the negative real axis this changes the characteristic function
+by at most
+\[
+ C d^2 T^{40}\left(C D_* T^2 R\,\e^{-j_0}\right)^{D_*}.
+\]
+Both errors remain at most $\exp(-cT^{10}\log T)$ after Fourier
+inversion since the cube volume is $\exp(O(T^8\log T))$. Integration
+over the selected points is normalized and the sum of absolute
+expansion coefficients is at most $8^R$. This proves the transfer,
+allowing the positive constant $c$ to decrease.
+
+\paragraph{Conclusion of the lower bounds.}
+At $r=c_q$ take $h=(c/C)T^{-7/2}$ with the constants in
+\eqref{eq:onetwo}. In the comparison with independent high blocks,
+each conditional expectation of $G_i(h)$ given the low vector is at
+most $1-(c^2/C)T^{-5}$. This follows from~\eqref{eq:onetwo} for
+both signs and the upper bound one on the sum of the weights.
+On~\eqref{eq:smallloss}, if all $B_i$ vanish then all $G_i(h)$
+equal one, because each positively weighted $M_i^\epsilon$ vanishes.
+The probability of this joint event is bounded by
+\[
+ \E\prod_i G_i(h)\le
+ (1-(c^2/C)T^{-5})^R+\exp(-c'T^{10}\log T)
+ =O(\exp(-c''T^2)).
+\]
+Combining~\eqref{eq:goodinterval} with Lemma~\ref{lem:contract}
+proves the lower tail after increasing $C_B$.
+
+For the upward tail choose $r_*$ larger than the upper endpoint
+of the prescribed $y$ range by one and take $B>(r_*/c_q)^2+2$.
+Set $r=y+(C_1+1)\delta_T$. In the Gaussian comparison,
+$\PP_{\rm G}(|L(v_i)|>T)=o(1)$, and the two high signs have identical
+laws independent of $L(v_i)$. Thus $\E B_i\ge c'T^{-3/2}$ after
+transfer. Also $B_i^2\le\sum_\epsilon
+\psi_\epsilon(L(v_i))(M_i^\epsilon)^2$ by convexity, so
+$\E B_i^2\le C' T^2\exp((\beta-1)T)$ by the same comparison.
+For a single interval,
+\[
+ \PP(B_i>0)\ge \frac{(\E B_i)^2}{\E B_i^2}
+             \ge c''T^{-5}\exp((1-\beta)T).
+\]
+Use~\eqref{eq:goodinterval} and Lemma~\ref{lem:contract}, subtracting
+the exceptional probabilities $O_B(n^{-B})$. Since
+$\beta=(y/c_q)^2+O(\delta_T)$, this is the required lower bound
+in~\eqref{eq:heightlog}.
+\end{proof}
+
+\subsection{From heights to the displaced contest}
+\begin{proof}[Proof of Theorem~\ref{thm:refined}]
+Fix bounds on $t$ and $|z|$ and take $B$ larger than the candidate
+decay exponents below by a fixed margin. For $q=4$ or $8$ put
+\[
+ y=x+|z|/2+L\delta_T,\qquad y_2=c_2+(L/2)\delta_T
+\]
+with $L$ a large fixed number. By disjointness of the two sets
+of comparison modes,~\eqref{eq:testjoint} gives
+\[
+ \PP(D_q(0)\ge y,\ D_2(0)\ge y_2)
+ \le\exp\left(\big(2-(y/c_q)^2-(y_2/c_2)^2\big)T+C b_T\right).
+\]
+Here $D_2(0)=a_0/s$. The constant is independent of $L$ for large
+$n$ by working in fixed compact height ranges enlarged by one.
+Comparing with~\eqref{eq:heightlog} at the \emph{same} $y$, this
+is negligible relative to $\PP(D_q(0)\ge y)$ if $L$ is sufficiently
+large. On $D_q(0)\ge y$, $D_2(0)<y_2$, the Lipschitz bound gives
+$D_q(z)\ge y-|z|/2>D_2(0)+u$. This proves a logarithmic lower bound
+\[
+ \big(1-((x+|z|/2)/c_q)^2\big)T-O(b_T).
+\]
+For the reverse bound Lemma~\ref{lem:maxrate} gives
+$a_0/s\ge c_2-O_B(\delta_T)$ except with probability $O_B(n^{-B})$.
+Apply~\eqref{eq:testupper} at threshold $x-O_B(\delta_T)$.
+This proves~\eqref{eq:flank} and also~\eqref{eq:fixedrate} at $z=0$.
+
+For the scan over angles first use Lemma~\ref{lem:random} with a
+small \emph{fixed} tolerance compared to $c_2$ and, if $u>0$, to $u$.
+As in the proof of Theorem~\ref{thm:loss},~\eqref{eq:exact} rules
+out wins accounted for by the half-turn triangle. For $u>0$,
+denominators $q\equiv2\bmod4$ cannot contribute either. Indeed
+$P_q P_2=P_q$ by the selected frequencies, so $A_q\le A_2$
+by contraction, and $A_2$ agrees with $a_0/s$ to the fixed tolerance
+outside the exceptional set. Since the finitely many retained heights
+are bounded by a constant except with probability $O_B(n^{-B})$,
+every strict winner must lie within $C_Bs$ of a retained center
+that has not been excluded.
+
+Cover each of these neighborhoods by a grid in the offset coordinate
+$z$ of mesh $1/T$. Rounding costs at most $1/(2T)$ in $D_q$.
+Within either quarter-turn neighborhood a win at distance at least
+$ts$ requires a grid point at $|z|\ge t-1/T$ with
+$D_4(z)\ge x-O_B(\delta_T)$. For $u>0$ all remaining denominators
+beyond four are at least eight and require
+$D_q(z)\ge x-O_B(\delta_T)$. By~\eqref{eq:testupper} a union bound
+over $O_B(T)$ grid points proves the upper estimate
+in~\eqref{eq:offsetrate}. The two lower bounds just proved at
+$1/4+ts$ and $1/8$ give the opposite estimate. For $u=0$ we keep
+all denominators from six onwards in the upper bound. Since
+$(x+t/2)/c_4\le x/c_6$ on the stated range, the displaced quarter
+turn alone gives the matching lower bound there.
+
+Finally take $t=L'\delta_T$ in~\eqref{eq:offsetrate} and divide by
+the probability at $t=0$. For $L'$ sufficiently large depending on
+$a$ this proves the conditional distance estimate. Also,
+conditionally on $E_u$, the upper bound $D_4(0)\le x+L''\delta_T$
+fails with probability $O_a(T^{-a})$ for sufficiently large $L''$,
+by~\eqref{eq:testupper} and~\eqref{eq:offsetrate}. Thus
+$M/s\le x+O_a(\delta_T)$ by the Lipschitz inequality since a
+maximizer is a strict winner. Use $M>a_0+us$, the preceding lower
+bound for $a_0/s$ and the same Lipschitz inequality in reverse.
+All discarded $O_B(n^{-B})$ probabilities are negligible at this
+conditional scale. This proves the theorem.
+\end{proof}
+
+\paragraph{A folded sample and a finite gain.}
+Write $D_X$ for the cost on a given sample $X$ and double every point
+modulo one to obtain $2X$. Then
+\[
+ D_X(1/4)=\tfrac12 D_{2X}(1/2).
+\]
+Indeed an edge of shorter length $v$ has antipodal deficit
+$2|v-1/4|$ after doubling. The identity holds for each pairing and
+therefore for their minima. For eigenphases this compares powers
+$m$ and $2m$ of the \emph{same} matrix.
+
+\begin{proposition}[An interval of strict improvement]\label{prop:gain}
+Order the doubled phases as $Y_1\le\dots\le Y_N$ and extend
+by $Y_{i+N}=Y_i+1$. Choose $i$ minimizing
+$L=Y_{i+b}-Y_i$, where $N=2b$, and set
+\[
+ g=\min\{Y_{i+1}-Y_i,\ Y_{i+b}-Y_{i+b-1}\}.
+\]
+Then $D(1/4)=(1/2-L)/4$. For one sign $\epsilon\in\{-1,1\}$,
+\[
+ D(1/4+\epsilon h)=D(1/4)+h/2\qquad(0\le h\le g/4).
+\]
+In particular $M-D(1/4)\ge g/8$, strictly positive almost surely.
+\end{proposition}
+\begin{proof}
+Opposite ranks have shorter doubled separation at least $L$, since
+the complementary span also joins opposite ranks. Conversely every
+pairing must pair two of the $b+1$ points from $Y_i$ through $Y_{i+b}$.
+Their shorter separation on the doubled circle is at most $L\le1/2$.
+This proves the formula by the doubling identity. Except for the two
+endpoints paired together, any such internal pair has doubled separation
+at most $L-g$, hence costs at least $D(1/4)+g/4$ at a quarter turn.
+Choose the sign to move away from the original shorter separation of
+the endpoint pair. Its cost increases by $h/2$, while the others
+can decrease by at most $h/2$. For $h\le g/4$ this forces the asserted
+lower bound for every pairing, and Lipschitz continuity gives equality.
+Absolute continuity makes the doubled phases distinct almost surely.
+\end{proof}
+
+\begin{corollary}\label{cor:gain}
+For fixed $u\ge0$ and every $a>0$ there exists $C_a$ such that,
+conditionally on $E_u$, except with probability $O_a(T^{-a})$,
+\[
+ \frac{1}{Nm\,T^{C_a}}\le M-D(1/4)
+ \le C_a\frac{\sqrt m\,\log T}{N}.
+\]
+For fixed $m$ the gain and the distance of every maximizing angle
+from the nearest quarter turn are thus of order $1/N$ up to powers
+of $\log N$ in this conditional sense.
+\end{corollary}
+\begin{proof}
+The upper estimate follows from Theorem~\ref{thm:refined}.
+By that theorem we may also assume $D(1/4)\ge ys$ with
+$y=x-C\delta_T$, $x=c_2+u$, for $C$ sufficiently large depending
+on $a$. Suppose $g\le\eta$ with $0<\eta<1/2$. In the doubled sample
+some endpoint has another point within $\eta$, and an arc of
+length $\ell=1/2-4ys$ extending from that endpoint in one of the
+two directions contains at least $b+1$ points. We bound this joint
+event without treating the location of the endpoint as independent
+of the sample.
+
+At a prescribed location $v$ and in a prescribed direction, smooth
+the arc indicator by averaging translates over $[-\sigma,\sigma]$
+with $\sigma=1/\lceil nT^4\rceil$. For $m\le T^3$ enlarge the arc by
+$\sigma$ at each end before smoothing. This majorizes the original
+indicator, at a cost $2N\sigma=O(\sqrt m)$ in mean count. For
+$m>T^3$ use no enlargement. The short-arc bound in the discretization
+argument of Lemma~\ref{lem:localrate} controls the error in count by
+$O_B(\sqrt m)$ uniformly in $v$, outside probability $O_B(n^{-B})$.
+Indeed the preimage of each end piece under doubling consists of two
+arcs of half its length. Write $Z_v$ for the smoothed count minus
+its mean, divided by $4\sqrt m$. The required count implies
+$Z_v\ge yT-O_B(1)$. For the length $\ell'$ used before averaging,
+\[
+ \V(Z_v)=\frac1{4\pi^2}\sum_{j\ge1}
+ \frac{\sin^2(\pi j\ell')}{j}\operatorname{sinc}^2(2\pi j\sigma)
+ =v_4 T+O(\log T).
+\]
+This follows from the even frequencies on the original circle,
+cutting the sum at $1/\sigma$ as in~\eqref{eq:var}. The cosine
+sum is bounded by summation by parts since $\ell'$ stays away
+from zero and one.
+
+We record the cost of specifying two points under the tilt
+$\exp(\lambda Z_v)$ with $\lambda=y/v_4$. In the original Haar
+eigenangles $t_j$ the normalized tilted density is the squared
+Vandermonde density multiplied by one weight $w_v(t_j)$ per
+angle and renormalized. The weights lie between two fixed positive
+constants, since a single point contributes at most $1/(4\sqrt m)$
+to the uncentered statistic. Its ordered two-point intensity is
+bounded by $C'N^2$ uniformly in $v$. Indeed, let
+$f(t)=(e(kt))_{0\le k<N}$ be a column vector and
+$G=\int_0^1 w_v(t) f(t)f(t)^*\,dt$. Then $G\ge(\inf w_v)I$.
+The coordinates of $p(t)=\sqrt{w_v(t)}\,G^{-1/2}f(t)$ are
+orthonormal in Lebesgue measure. The normalized density is
+$|\det[p(t_1),\ldots,p(t_N)]|^2/N!$ by the Haar density formula
+\cite{Meckes2019} and orthonormality. Expanding and integrating
+all but two columns gives ordered intensity
+\[
+ \|p(t)\|_2^2\|p(t')\|_2^2-|p(t)^*p(t')|^2\le C'N^2.
+\]
+
+Sum over ordered pairs of distinct tags. For the first raw angle
+$t$ set $v=2mt\bmod1$ and require $d(2mt',v)\le\eta$ for the second.
+Use the exponential bound on the count event, integrating the other
+$N-2$ angles first at fixed $t,t'$. At this stage $v$ is fixed,
+so the preceding intensity bound applies multiplied by the normalizing
+factor $\E\exp(\lambda Z_v)\le\exp(\lambda^2\V(Z_v)/2)$ from
+\eqref{eq:mgf}. For each $t$ the permitted $t'$ have Lebesgue
+measure $2\eta$. Allowing both directions gives
+\[
+ \PP(g\le\eta,\ D(1/4)\ge ys)
+ \le O_B(n^{-B})+
+ C'N^2\eta\,\exp\!\left(-(x/c_4)^2 T+O_a(\log T)\right).
+\]
+Divide by the lower bound for $\PP(E_u)$ from~\eqref{eq:offsetrate}
+with $t=0$ and choose $B>(x/c_4)^2+2$. Since $N^2/n=Nm$, taking
+$\eta=8/(Nm\,T^{C_a})$ with sufficiently large $C_a$ proves the
+claim by Proposition~\ref{prop:gain}. The assertion on locations
+follows from the Lipschitz inequality and Theorem~\ref{thm:refined}.
+\end{proof}
+
+\begin{corollary}\label{cor:strict}
+For every even $N$, every power $m$, every $0\le h<1/8$ and every
+open neighborhood $I$ of $1/4$,
+\[
+ \PP\!\left(\sup_{\theta\in I}D(\theta)>a_0+h\right)
+ >\PP\!\left(D(1/4)>a_0+h\right).
+\]
+\end{corollary}
+\begin{proof}
+In the convex region $0<x_1<\cdots<x_N<1/2$ the doubled phases
+remain distinct. When all points approach zero, $D(1/4)-a_0$
+approaches $-1/8$. When half approach zero and the others approach
+$1/2$, the difference approaches $1/8$. Join interior points
+giving values on opposite sides of $h$ by a line segment and take
+the first point where the difference reaches $h$, using continuity.
+Proposition~\ref{prop:gain} gives a strict win at some angle in
+$I$ there. It persists just before that point, where $1/4$ itself
+falls strictly short. Both strict inequalities persist on an open
+set. The powered Haar eigenphase law gives it positive probability,
+since the power map has open nonempty preimages and the original
+density is positive off the diagonals.
+\end{proof}
+
+This strict improvement is measurable even if the scan is restricted
+to a very short interval. It need not give a ratio separated from
+one uniformly in $N$.
+
 \section{What can be checked at finite size?}
 Consider six points on a circle divided into 24 ticks. Fix five at $0,1,11,14,17$ and move the other point. For each of the 15 pairings, let $a,b$ be its smallest and largest shorter distances in ticks. At requested separation $t\in[0,12]$ the pairing costs $\max(t-a,b-t)/2$. The minimum over pairings is piecewise linear. All possible changes of slope are at half ticks, because the intercepts are half integers. Thus the following table is exact.
 \begin{center}
@@ -443,8 +1129,15 @@ Costs are in ticks and requests in the last column are in degrees. The middle ro
 The accompanying script tests the projection identities by exact arithmetic on finite periods, checks the division into frequency ranges and compares two matching algorithms on small grids. Repeated points and exact ties occur on these grids. Such checks address the finite identities only. In particular, neither the table nor the 6,624 draws in~\cite{Half} estimates the rare-event exponent. Most of the larger simulations there compared zero and a half turn without optimizing the intervening angles.
 
 \paragraph{Open questions.}
-The leading logarithmic rate leaves open the ratio between the two probabilities in~\eqref{eq:main}--\eqref{eq:fixed}. One would need to resolve the gain from optimizing in a window of width $o(s)$ around a quarter turn. A second question concerns the fluctuations of that gain and its dependence on the two competing extremes. At ordinary upset size the conditional profile has a tie at leading order. A finer law must distinguish those two heights.
-
+Theorem~\ref{thm:refined} bounds the ratio between the probabilities
+in~\eqref{eq:main} and~\eqref{eq:fixed} by a power of $\log n$.
+Does it remain bounded? For fixed $m$ we now know the gain up to logarithmic factors. The search is localized to
+a window of width $O_{\PP}(\sqrt m\log\log n/N)$ in the conditional
+law. A limiting distribution would have to distinguish two heights
+that agree at leading order. There is also an unresolved regime of
+the excluded-neighborhood problem at zero margin. Denominators
+congruent to two modulo four cannot exceed the half turn at leading
+order, but a strict win by a smaller margin is not excluded.
 \renewcommand{\bibfont}{\small}
 \setlength{\bibsep}{3pt plus 1pt minus 1pt}
 \bibliographystyle{unsrtnat}
