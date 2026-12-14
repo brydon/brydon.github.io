@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={Eight phases from four point counts},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SPECTRAL MEASUREMENTS / III}\quad Brydon Eastman\hfill 14 December 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\begin{document}\color{ink}
+
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Eight phases from four point counts\par}
+{\large How close can a finite spectrum come to two independent systems?\par}
+\vspace{6pt}\hrule height .5pt\vspace{6pt}
+
+A curve over $\F_3$ gives eight phases in four conjugate pairs. Could they be the eigenphases of a two-level system evolving independently of a four-level one? We compute the smallest possible error. Then we allow interactions and count the Pauli terms needed to reach zero error.
+
+\sub{An exact distance to a product spectrum}
+On $\T=\R/(2\pi\mathbb Z)$ use shorter arc distance $\rho$ in radians. Given $2n$ phases $x_i$ with multiplicity, match them bijectively to a list
+\[
+             a_s+b_j\pmod{2\pi},\qquad s=1,2,\quad 1\le j\le n.
+\]
+These are precisely the eigenphases of tensor products of unitaries of sizes $2$ and $n$. Define $\Delta_p$ by minimizing the normalized error $(\sum_i e_i^p/(2n))^{1/p}$ over both the matching and both lists, where $e_i$ is the distance moved. Use $\max_i e_i$ at $p=\infty$.
+
+\boxnote{\textbf{Pairing formula.} For each partition $M$ of the indices into pairs let $d_j$ be their $n$ distances. For $1\le p\le\infty$,
+\[
+  \Delta_p=\frac12\min_{M,\ 0\le d\le\pi}
+       \left(\frac1n\sum_{j=1}^n |d_j-d|^p\right)^{1/p},
+  \qquad
+  \Delta_\infty=\frac14\min_M(\max_j d_j-\min_j d_j).
+\]
+Use the maximum convention in the first expression. At $p=1$ choose a median for $d$, at $p=2$ the mean and at $p=\infty$ the midrange.}
+
+\textbf{Proof.} Match the two entries in each column back to the original phases. Every target pair has separation $d=\rho(a_1,a_2)$. The triangle inequality gives $e_i+e_k\ge |d_j-d|$ in pair $j=\{i,k\}$. Convexity bounds the average of their $p$th powers below by $(|d_j-d|/2)^p$. The analogous bound for their maximum follows immediately.
+
+For equality, choose a midpoint $b_j$ on a shortest arc of each pair, breaking antipodal ties arbitrarily. Replace its endpoints $b_j\pm d_j/2$ by $b_j\pm d/2$. Both errors equal $|d_j-d|/2$, and the same two offsets work in every column. \hfill$\square$
+
+\sub{Real energies and choices of logarithm}
+The proof also works on $\R$, using absolute differences and $d\ge0$. This gives the distance to the spectrum of $A\otimes I+I\otimes B$ for Hermitian factors. Reduction modulo $2\pi$ only shortens distances, so the circle bound applies to every real lift, even with different branches at different levels.
+
+{\small The spectral decomposition question follows N.~Loizeau and D.~Sels, \href{https://arxiv.org/abs/2409.01391}{\emph{Quantum mereology and subsystems from the spectrum}}. Here one factor has size two and the loss compares individual levels.}
+
+\newpage
+\titleline{02}{A genus-four certificate}
+Take the smooth projective model of $\mathcal C:y^2=x^9+x^5-x^4+x$ over $\F_3$. The polynomial is squarefree by trial division by squares of all monic polynomials of degrees one through four. Its degree gives genus four and one point at infinity. Direct enumeration gives
+\[
+  \big(\#\mathcal C(\F_{3^k})\big)_{k=1}^4=(2,14,32,106),\qquad
+  s_k=3^k+1-\#\mathcal C(\F_{3^k}).
+\]
+By Weil's theorem the $s_k$ are power sums of eight roots of modulus $\sqrt3$, paired by $\alpha\mapsto3/\alpha$. See Z.~Rudnick, \href{https://arxiv.org/abs/0811.3649}{\emph{Traces of high powers of the Frobenius class in the hyperelliptic ensemble}}, \S1. Newton's identities $ka_k=-\sum_{i=1}^ks_i a_{k-i}$ give $(a_0,\ldots,a_4)=(1,-2,4,-4,10)$. Reciprocity completes the monic characteristic polynomial as
+\[
+  W(X)=X^4 P(X+3/X), \qquad P(t)=t^4-2t^3-8t^2+14t+4 .
+\]
+Thus the phases of $\alpha/\sqrt3$ are $\pm A,\pm B,\pm C,\pm D$ with $0<A<B<C<D<\pi$. Each positive angle solves $P(2\sqrt3\cos x)=0$.
+
+\boxnote{\textbf{Certified optimum.} For every $1\le p\le\infty$, both on the circle and for the principal real angles,
+\[
+       0.104209561813 < \Delta_p=\frac{D-C-B+A}{4}<0.104209561818 .
+\]}
+
+\sub{Why all the losses agree}
+In the ordered list $(-D,-C,-B,-A,A,B,C,D)$, pair entries within successive blocks of size $2$, $4$ or $8$, matching the first half of each block in order to the second half. These three matchings have the following distances, each occurring twice.
+\[
+    (B-A,D-C),\qquad(C-A,D-B),\qquad(C+B,D+A).
+\]
+All are below $\pi$. The spreads are identically $D-C-B+A>0$. Choosing the midrange makes every error one quarter of this spread, with no wrapping. To prove optimality for every $p$ it suffices to bound the mean absolute error for the other $105-3$ matchings.
+
+\sub{Reproduction with python check.py}
+One tick is $10^{-12}$ radians. The following integer centers are accurate to one tick each.
+\[
+ (A,B,C,D)\ \text{in ticks}\ \approx
+ (553983647191,955316618125,1643606887567,2461778105762).
+\]
+{\small The script verifies opposite signs at each pair of endpoints by rational Taylor bounds through degree 36 for cosine and integer square root bounds for $\sqrt3$. The four disjoint brackets exhaust the quartic. Machin's formula bounds $\pi$ within one tick of $3141592653590$. Each shorter distance is then accurate to four ticks. Recursively pairing the first unused entry with each possible partner exhausts all matchings. For sorted distances $u\le v\le w\le z$, eight times the best mean error is $w+z-u-v$. Outside the three displayed matchings its minimum in integer ticks is $1085338295796$. Even subtracting 16 ticks gives a mean error above $0.13566$.}
+
+\newpage
+\titleline{03}{What four Pauli terms can do}
+
+Count distinct nonidentity strings (tensor products of $I,X,Y,Z$) in a Hermitian sum $H$ with real coefficients. We require only that $e^{iH}$ have the given eight eigenphases.
+
+\boxnote{\textbf{Exactly four terms are necessary and sufficient.} Two single-qubit terms and two couplings suffice. The lower bound allows arbitrary strings, noncommuting terms, an additive scalar and every choice of logarithm.}
+
+\sub{Construction}
+Let $Z_j$ denote Pauli $Z$ on qubit $j$. On the path $1$--$3$--$2$ take
+\[
+  H=Z_1(a+b Z_3)+Z_2(c+d Z_3),\qquad
+  \begin{aligned}
+  (a+b,c+d)&=\tfrac12(A+B,A-B),\\
+  (a-b,c-d)&=\tfrac12(C+D,C-D).
+  \end{aligned}
+\]
+In the $Z_3=1$ sector the two remaining signs produce $\pm A,\pm B$. The other sector gives $\pm C,\pm D$. For this curve $d=(D-C-B+A)/4$ equals the optimal error on page 2.
+
+\sub{Lower bound for a simple spectrum}
+Take $N=2^b$ distinct phases on $b\ge2$ qubits. If $H$ uses $r\le b$ strings, their unital complex algebra has dimension at most $2^r$. Strings commute or anticommute and square to the identity, so ordered products with exponents zero or one span it. Distinct phases imply distinct eigenvalues of $H$. Thus $I,H,\ldots,H^{N-1}$ are linearly independent. Consequently $r=b$, and the algebra consists of polynomials in $H$. All strings commute.
+
+The ordered subset products form a basis, so every nonempty product is a nonidentity Pauli string up to sign and has trace zero. For each sign vector $\epsilon$ the simultaneous eigenspace projector $2^{-b}\prod_j(I+\epsilon_j P_j)$ of the strings $P_j$ therefore has trace one. The energies are a scalar plus all signed sums of the coefficients. Exponentiating gives a $2\times 2^{b-1}$ product spectrum, excluded here by page 2. \hfill$\square$
+
+\sub{The smallest interaction}
+Write $H=H_0+V$ with $H_0=K_2\otimes I+I\otimes L_n$ and all matrices Hermitian. For any prescribed $2n$ eigenphases of $e^{iH}$, the minimum normalized Schatten norm of the residual $V$ is
+\[
+          \min\left(\frac{\operatorname{tr}|V|^p}{2n}\right)^{1/p}=\Delta_p
+          \qquad\text{(operator norm at infinity).}
+\]
+Indeed, $\lambda(H)-\lambda(H_0)$ for decreasingly ordered eigenvalues is majorized by $\lambda(V)$ by \href{https://arxiv.org/pdf/1806.11436\#page=3}{Lidskii's inequality, Massey, Rios and Stojanoff, Thm.~2.3}. Thus its normalized $p$-norm is bounded by that of $V$. Reducing the matched energies modulo $2\pi$ can only lower the error. Conversely, lift an optimal product to diagonal $H_0$ and use signed shortest corrections as diagonal $V$. Here $V=dZ_2Z_3$ separates qubit 2 upon removal and attains equality for all $p$ at once.
+
+{\small This finite spectral test allows arbitrary changes of basis. It identifies neither physical subsystems nor arithmetic factors of a Jacobian. The curve came from a sparse search. No claim of typicality or priority is made.}
+\end{document}

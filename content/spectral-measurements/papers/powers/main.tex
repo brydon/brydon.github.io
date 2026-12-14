@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={When power spectra hide a tensor product},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SPECTRAL MEASUREMENTS / I}\quad Brydon Eastman\hfill 14 December 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\D}{\mathcal D}
+\begin{document}\color{ink}\raggedbottom
+{\sffamily\bfseries\fontsize{24}{27}\selectfont When power spectra hide a tensor product\par}
+{\large Two exact sampling thresholds for unitary matrices\par}
+\vspace{6pt}\hrule height .5pt\vspace{5pt}
+
+Let $A$ be a multiset of $d$ phases in $\T$, in turns. A probe at a positive integer $n$ reports $nA$ with multiplicity, without matching labels between probes. This is the spectrum of $U^n$ when $U$ has eigenvalues $e^{2\pi i a}$ for $a\in A$. By Newton's identities the data are equivalent to the block $\operatorname{tr}(U^{jn})$, $1\le j\le d$. In general a single trace at each $n$ gives less information.
+
+\sub{Two systems that agree every third and fifth step}
+Use units of one sixtieth of a turn and reduce each row modulo 60.
+\[
+\begin{array}{c|rrrr|rrrr}
+\toprule
+&\multicolumn{4}{c|}{A}&\multicolumn{4}{c}{B}\\
+\midrule
+\text{Input}&0&32&15&47&20&12&15&47\\
+3\text{ steps}&0&36&45&21&0&36&45&21\\
+5\text{ steps}&0&40&15&55&40&0&15&55\\
+\bottomrule
+\end{array}
+\]
+The first input is the sum of $\{0,32\}$ and $\{0,15\}$, taking all four sums. Such spectra are precisely those of tensor products of two two-level unitaries, up to conjugacy. Call them \emph{split}. The second input has distance $1/12$ turn, or $30^\circ$, from the nearest split spectrum in maximum matched circular distance. This is the largest possible hidden error for these two probes.
+
+\boxnote{\textbf{Two questions.} Let $S$ be a finite nonempty schedule of probes. A set of primes covers a list if every entry has a divisor in the set. In particular no set covers a list containing 1.
+
+\smallskip
+\textbf{I.} All $d$-point inputs are recoverable exactly when no set of at most $1+\lfloor\log_2 d\rfloor$ primes covers $S$.
+
+\smallskip
+\textbf{II.} For four points, the exact distance to a split spectrum is determined exactly when $S$ contains an odd probe and no two primes cover the reduced list $m_n=n/\gcd(n,2)$, $n\in S$. The very same condition decides even the yes-or-no question of splitting.}
+
+\sub{An experiment that separates the questions}
+The probes 2 and 3 determine the distance for four levels, since the reduced list contains 1. They do not determine the levels. In units of sixths, $\{0,5\}$ and $\{2,3\}$ coincide after doubling and after tripling. Append two identical extra entries to both. Even the probes 3, 5 and 7 can miss a four-level spectrum, yet they always determine its distance to a product.
+
+\newpage
+\titleline{01}{How many phases can disappear?}
+Write $\tau(S)$ for the minimum number of covering primes, or infinity if there is no cover. We show that the minimum size on either side of a nontrivial equality $nA=nB$ for all $n\in S$ is $2^{\tau(S)-1}$ when $\tau(S)$ is finite. A probe at 1 is immediate.
+
+\sub{A lower bound from matching marginals}
+Let $L=\operatorname{lcm}(S)$. Cancel common points. Equality after any probe pairs points only within a coset of the subgroup $\frac1L\mathbb Z/\mathbb Z$. Restrict to a nonempty coset, choose an origin there, and identify the subgroup with the product of its prime-power coordinates by the Chinese remainder theorem.
+
+For any set of fewer than $\tau(S)$ coordinates there is a probe coprime to every prime in that set. Multiplication by this probe is invertible on the selected coordinates, so the two lists have identical joint counts on them. This includes the empty set, which just says the sizes agree.
+
+\boxnote{\textbf{Counting lemma.} Two disjoint nonempty lists of tuples with the same counts on every set of at most $r$ coordinates have at least $2^r$ entries each, counting repeats.}
+
+For $r=0$ each list has an entry. Otherwise choose any varying coordinate and separate the lists according to its value. At least two slices are nonempty. Within each, all marginals on at most $r-1$ other coordinates agree. Apply induction and add. Taking $r=\tau(S)-1$ proves the bound.
+
+\sub{A matching example on a circle}
+Given a minimum cover $\{p_1,\ldots,p_k\}$, take the two sets
+\[
+ A_b=\left\{\sum_{i=1}^k\frac{\epsilon_i}{p_i}\pmod 1:
+ \epsilon_i\in\{0,1\},\quad \sum_i\epsilon_i\equiv b\pmod 2\right\},\qquad b=0,1 .
+\]
+All $2^k$ points are distinct. Multiply a proposed equality by $\prod p_i$ and reduce modulo each $p_i$ to recover every bit. For any probe $n$, toggle a bit with $p_i\mid n$. The toggle exchanges the two lists without changing the observed phase. Common padding handles larger $d$, proving I.
+
+\sub{Where the quantum picture enters}
+On $k$ qubits evolve the computational basis vector with bits $\epsilon_i$ by phase $\sum_i\epsilon_i/p_i$ turns. This evolution is a product of single-qubit rotations. Its even and odd parity sectors give the two lists above. A bit flip intertwines the two restricted evolutions after a sampled number of steps. Different probes may need different flips.
+
+Encode a tuple by its set of coordinate--value pairs. The counting lemma and the minimum-volume parity structure used on page 4 are classical trade results. See \href{https://arxiv.org/pdf/1810.02296\#page=6}{Ghorbani, Kamali, Khosrovshahi and Krotov, Lemma 4}. For related reconstruction questions see \href{https://arxiv.org/abs/1708.04089}{Xiao et al.} on robust Chinese remaindering. Here the data retain all multiplicities and the unknown phases range over a full circle.
+
+\newpage
+\titleline{02}{A test for two independent factors}
+For four phases $a_i$ write $T=\sum_i a_i$ in $\T$. Let $\|x\|$ be the distance of $x$ to the nearest integer. Define $\D(A)$ as the infimum of the maximum individual motion, in turns, required to reach a split multiset, with any matching allowed. Then
+\[
+  \D(A)=\tfrac14\min_{i<j}\|2a_i+2a_j-T\|.
+\]
+Indeed the expression in the norm is the difference of complementary pair sums. Equality of the sums is equivalent to the four-term form $\{a,a+x,b,b+x\}$ by solving for $x$. Motions of size $e$ change a difference by at most $4e$. Conversely, move the two pairs in opposite directions by a quarter of the shortest signed discrepancy.
+
+\sub{How failure looks}
+If all probes are even, take four zeros and move one to $1/2$. The distance changes from zero to $1/8$. Now suppose that at most two primes cover the reduced list. Repeat a prime if necessary. For each prime $p$ choose a nonzero phase of order $p$ when $p$ is odd, and of order four when $p=2$. Call the resulting phases $h,s$. For any $t$ with $2t\ne0$ put
+\[
+ A=\{0,h+s,t,t+h+s\},\qquad B=\{h,s,t,t+h+s\}.
+\]
+Every probe kills $h$ or $s$, since a factor 2 in the reduced list requires a factor 4 in the original probe. The reported multisets therefore coincide. Yet $A$ splits, while
+\[
+ \D(B)=\tfrac14\min(\|2h\|,\|2s\|,\|2t\|)>0 .
+\]
+For the opening example take $h=1/3$, $s=1/5$, $t=1/4$. For any $3A=3B$, transfer a minimizing pair of $A$ through the matching at three. Its discrepancy changes by a multiple of $1/3$ modulo one. Thus $\D(B)\le\D(A)+1/12$. Swap the inputs to bound the absolute difference. The example attains this bound.
+
+\sub{What the successful probes determine}
+Assume the condition in II and let the observations of $A,B$ coincide. The original probes have gcd one, since an odd common prime would cover the reduced list. The sums of the reported phases therefore recover the common total $T$ by B\'ezout. The doubled lists $X=2A$ and $Y=2B$ satisfy $m_nX=m_nY$ for every probe. For even probes this is the given equality, and for odd probes simply double the outputs.
+
+If $X=Y$ the formula for $\D$ finishes the proof. Otherwise the argument on page 2, applied to the reduced list, gives equal counts on every pair of prime-power coordinates within each grid coset. Four entries per side are necessary, so all eight entries lie in one coset and there are no cancellations. The next page shows that $Y=c-X$ with $2c=2T$. This also preserves every absolute discrepancy, concluding II.
+
+\newpage
+\titleline{03}{Why the last ambiguity is harmless}
+\sub{Rigidity at four entries}
+View the four entries on each side as rows with prime-power coordinates as columns. In any varying column, fix one value. The two lists in this slice have identical one-coordinate counts, so each contains at least two entries by the counting lemma. Thus every varying column takes exactly two values, twice each on each side. Encode these by bits, using the same encoding on both sides.
+
+On four rows a balanced bit determines one of three partitions into two pairs, up to swapping its values. Two columns giving the same partition are identical or complementary. Pair counts transfer that exact relation from $X$ to $Y$. Distinct partitions give all four possible pairs once each, also on both sides.
+
+Choose one column per partition, omitting constant columns. At most two representatives would determine the whole list from their joint counts, contrary to $X\ne Y$. Hence all three occur. Use the first two to label the rows $00,01,10,11$. The third must be their sum modulo two or its complement. Since the lists differ, opposite choices occur.
+
+\boxnote{Group together all columns controlled by each representative. In the original circle, the eight positions therefore have the form
+$\beta+\epsilon_1 g_1+\epsilon_2 g_2+\epsilon_3 g_3$.
+Here $\beta$ includes the coset origin and the all-zero representative choices, and $g_i$ is the change in its coordinate block. The two lists are the two parity classes.}
+
+Complement all three bits. This exchanges the lists and acts by reflection about the common midpoint, $x\mapsto c-x$ where $c=2\beta+g_1+g_2+g_3$. Each bit occurs twice on each side, giving $2c=\sum X=2T$. For a matched pair the reflected discrepancy is $(c-x_i)+(c-x_j)-T=-(x_i+x_j-T)$ in $\T$. This proves the assertion, including inputs with repeated phases.
+
+\sub{When the two answers differ}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Probes& Recover four phases & Decide splitting & Determine distance\\
+\midrule
+$3,5$ & No & No & No\\
+$2,3$ & No & Yes & Yes\\
+$3,5,7$ & No & Yes & Yes\\
+$4,6,9$ & No & No & No\\
+$3,5,7,11$ & Yes & Yes & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the three distinct odd primes the parity construction gives two different spectra even though the distance is determined. Throughout, a split concerns existence of a tensor product with the specified eigenvalues. It does not recover a preferred decomposition into physical subsystems.
+
+\newpage
+\titleline{04}{Corrupted and imprecise readings}
+\sub{Whole probes lost or changed}
+Allow repeated probes. For a list $S$ of length $M$ write
+\[
+ C_j(S)=\max_{|P|\le j}\#\{n\in S:\ p\mid n\text{ for some prime }p\in P\}.
+\]
+Count occurrences. For recovery of all $d$ phases the minimum number of differing reports between different inputs is $M-C_{1+\lfloor\log_2 d\rfloor}(S)$. For splitting or the distance in dimension four the corresponding minimum between different answers is
+\[
+ \min\{\#\{n\in S:n\text{ odd}\},\ M-C_2((m_n)_{n\in S})\}.
+\]
+Indeed, the agreeing reports form a schedule on which the task fails. Conversely a largest failing subschedule supplies two witnesses. For an empty subschedule take any pair with different answers. This proves the formulas even when the minimum is zero.
+
+With minimum $D$, recovery under $e$ arbitrary report substitutions and $s$ known erasures is possible exactly for $2e+s<D$. The triangle inequality proves sufficiency. For necessity erase up to $s$ of the differences of a closest pair, then divide the remaining differing positions into two groups of size at most $e$ and copy opposite reports.
+
+\sub{Small phase errors without a level-spacing assumption}
+Suppose each pair of reports $nA,nB$ admits a matching moving every point at most $\epsilon$ turns. Put $\eta=\epsilon/\min S$ and $L=\operatorname{lcm}(S)$. Assume $2d\eta<1/L$.
+
+Form a bipartite multigraph on the $2d$ occurrences using every matched edge. For an edge of colour $n$, the difference of the endpoints lies within $\eta$ of some $j/n$ on the circle. Choose these exact differences. Around every simple cycle, including two parallel edges, their signed sum belongs to $\frac1L\mathbb Z/\mathbb Z$ and has distance at most $2d\eta$ from zero. Hence it vanishes.
+
+Correct the positions along a spanning tree of each component to realize the chosen differences. The corrections can be taken real with adjacent differences along the tree at most $\eta$. The cycle identities make every other edge exact. Subtracting the midpoint of the largest and smallest correction in each component bounds each motion by $(2d-1)\eta/2$.
+
+\boxnote{If I gives uniqueness, the original inputs admit a matching within $(2d-1)\eta$. If II applies, $|\D(A)-\D(B)|\le 7\eta$ because distance to the split set is 1-Lipschitz.}
+
+This is a sufficient local radius for noise in the reported phases. Recovering roots from noisy scalar traces is a separate conditioning problem. The bound can be small for large $L$. The companion script checks finite grids and the sharp example. No claim of priority is made.
+\end{document}
