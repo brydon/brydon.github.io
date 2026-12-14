@@ -1,4 +1,4 @@
-"""Finite tests for partitions with at most two distinct primes per part.
+"""Finite tests for universal equalities of products of trace factors.
 
 Run python -B two_primes.py with Python 3.10 or later. No dependencies.
 The polynomial comparisons use integer vectors in increasing power order.
@@ -85,7 +85,7 @@ def signature(m):
         if r < 3:
             continue
         factors = primes(r)
-        if len(factors) == 2:
+        if len(factors) >= 2:
             extra.append((r, count))
         else:
             p, = factors
@@ -100,7 +100,8 @@ def signature(m):
 
 def classify(limit):
     """Generate each partition once, expanding the added factor at each step."""
-    allowed = [r for r in range(1, limit + 1) if len(primes(r)) <= 2]
+    allowed = [r for r in range(1, limit + 1) if r % 4 == 2 or len(primes(r)) <= 2]
+    require(allowed == list(range(1, limit+1)), 'expected all parts at this limit')
     by_vector, by_data = {}, {}
     least = Counter()
     beyond = Counter()
@@ -186,6 +187,33 @@ def reflections():
         require(read_shifts(expand(m, True)) == expected, ('reflection', m))
     print(f'{len(cases)} shifted products recovered, 7 first-coefficient '
           'ambiguities one above the cap')
+
+
+def presence_tests():
+    """Recover unshifted degrees twice an odd number by reflection."""
+    cases = [(3, 7, 8, 30, 105), (4, 5, 9, 30, 105),
+             (15, 30, 42, 60, 90, 105, 210, 420, 462),
+             (4, 9, 11, 15, 60, 105), (6, 30, 150, 210, 330, 2310)]
+    rng = Random(20261215)
+    cases.extend(tuple(rng.sample(range(3, 128), 9)) for _ in range(100))
+    for parts in cases:
+        f = expand(Counter(parts))
+        found = []
+        while (entry := first_odd(f)) is not None:
+            s, value = entry
+            require(value == 1 and s >= 3, ('visibility', parts, entry))
+            found.append(2*s)
+            f = remove(f, 2*s, 0)
+        require(sorted(r for r in parts if r % 4 == 2) == found, parts)
+    print(f'{len(cases)} unshifted products, visible degrees recovered')
+
+    for extra in [(30,), (30, 105, 105), (15, 21, 45, 30, 105, 105),
+                  (60, 60, 66, 78, 210), (30, 210, 420, 420)]:
+        a = Counter(extra + (4, 5, 9))
+        b = Counter(extra + (3, 7, 8))
+        require(expand(a) == expand(b) and signature(a) == signature(b),
+                ('mixed equality', extra))
+    print('Five further mixed equalities, including the weight-258 example')
 
 
 def lags(a, b, n):
@@ -276,6 +304,34 @@ def factor_tests():
           '40 factorizations and root periods, 6 extended equalities')
 
 
+def ratio_prefix(r, end):
+    """Normalize A_r at both ends, then divide at zero over the integers."""
+    poly = terms(r)
+    start, sign = poly[0]
+    num = {j-start: c*sign for j, c in poly}
+    den = [(r-j, c) for j, c in poly if j < r]
+    result = []
+    for i in range(end+1):
+        result.append(num.get(i, 0) - sum(v*result[i-k] for k, v in den if k <= i))
+    return tuple(result)
+
+
+def mixed_ratios(limit):
+    # Comparing to degree 2*limit suffices by cross-multiplying two quotients.
+    seen = {}
+    for r in range(2, limit+1):
+        if len(primes(r)) < 2:
+            continue
+        q = ratio_prefix(r, 2*limit)
+        require(q[0] == 1 and any(q[1:]), ('reciprocity', r))
+        require(q not in seen, ('equal quotients', r, seen.get(q)))
+        seen[q] = r
+    for r, first in [(60, 8), (84, 12), (420, 8)]:
+        a, b = ratio_prefix(15, first), ratio_prefix(r, first)
+        require(a[:-1] == b[:-1] and a[-1] != b[-1], ('walkthrough', r))
+    print(f'{len(seen)} distinct mixed reversal quotients through degree {limit}')
+
+
 def witness(r, k):
     """Newton iteration in w = r log(z), starting one turn above the real log."""
     target = r*k
@@ -302,7 +358,7 @@ def root_experiment(limit):
     integer to Re(A_d(z))/d, clipped to 1..floor(k*d/r). At the same
     degree only the immediately smaller shift k-1 can be closest.
     """
-    degrees = [d for d in range(3, limit+1) if len(primes(d)) <= 2]
+    degrees = range(3, limit+1)
     roots = comparisons = 0
     worst = 0.0
     smallest = 1.0
@@ -332,5 +388,7 @@ if __name__ == '__main__':
     factor_tests()
     reversals(64)
     reflections()
+    mixed_ratios(500)
+    presence_tests()
     classify(36)
     root_experiment(120)

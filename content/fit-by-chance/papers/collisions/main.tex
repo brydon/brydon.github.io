@@ -39,7 +39,8 @@
 \maketitle
 
 \begin{abstract}
-We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. For partitions into ones and prime powers we give a complete criterion with arbitrary multiplicities. It recovers every repeated degree at least three, and replaces the remaining higher degrees by a multiset of totients and a single exponent. We extend the criterion to arbitrary mixtures of parts with at most two distinct prime factors with unrestricted multiplicities. The same classification describes equal leading mixed moments for a hyperelliptic trace formula. We give a subfamily where one odd field suffices, the first positive field-dependent coincidence among singles and pairs, and a way to distinguish any positive tie with one additional factor.
+We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. Without restrictions we recover every repeated degree at least three and every degree twice an odd number greater than one. For the remaining degrees occurring once we give a complete criterion when each has at most two distinct prime factors. We also show how a normalized reversal quotient identifies a single mixed degree with arbitrarily many prime factors.
+The same classification describes equal leading mixed moments for a hyperelliptic trace formula. We give a subfamily where one odd field suffices, the first positive field-dependent coincidence among singles and pairs, and a way to distinguish any positive tie with one additional factor.
 \end{abstract}
 
 \section{The question behind six dots}
@@ -197,29 +198,48 @@ Cancel the recovered shifts and all common extra unshifted factors. If any extra
 \end{proof}
 
 
-\section{Degrees with two distinct prime factors}\label{sec:several}
+\section{What can be recovered without restrictions?}\label{sec:several}
 
-For the cyclotomic structure of necklace polynomials see Hyde~\cite{HydeCyclo}.
-Here we separate shifted factors by their roots, then use the nonreciprocal
-part of each unshifted quadrinomial to identify its degree.
+Call $r$ mixed if it has at least two distinct prime divisors.
+Put $h_r=(m_r-1)_+$ for $r\ge3$. The first theorem puts no
+restriction on either partition.
 
-\begin{theorem}\label{thm:several}
-Allow all parts with at most two distinct prime factors, including ones.
-Call a degree with exactly two distinct prime factors an added degree.
-Multiplicities are arbitrary. Then $C_\lambda=C_\nu$ if and only if every added degree has the same
-multiplicity in the two partitions and, after deleting all added parts,
-the partitions agree in the data of Theorem~\ref{thm:main}.
+\begin{theorem}\label{thm:all}
+If $C_\lambda=C_\nu$, the partitions have the same $h_r$ for every
+$r\ge3$ and the same $m_{2s}$ for every odd $s\ge3$. Thus every repeated
+degree at least three is recovered with its multiplicity, and twice
+an odd number greater than one is recovered even if it occurs only once.
 \end{theorem}
 
-For example, append $15,21,45,45$ to each of $4+5+9$ and $3+7+8$.
-The resulting classes in $S_{144}$ agree on all the characters
-in~\eqref{eq:braid}. Within this family, every partition tied
-with them must contain exactly one $15$, one $21$ and two $45$'s, and
-no other degree with two distinct prime factors. Here $15$ and $21$
-have different radicals, while $15$ and $45$ share one.
+\begin{theorem}\label{thm:several}
+Consider the criterion that all mixed multiplicities agree and that
+after deleting all mixed parts the remaining partitions agree in the
+data of Theorem~\ref{thm:main}. To state its scope, list on each
+side the mixed degrees occurring exactly once, omitting all degrees
+congruent to two modulo four. Strike out entries common to the two
+lists. The criterion is equivalent to $C_\lambda=C_\nu$ whenever
+any of the following holds for the resulting lists.
+\begin{enumerate}[label=(\roman*)]
+\item One list is empty or consists of a single degree with exactly
+two distinct prime divisors. The other list is arbitrary.
+\item Every entry of both lists has exactly two distinct prime divisors.
+\item Both lists have size at most one, with no restriction on prime divisors.
+\end{enumerate}
+\end{theorem}
+
+For example, append $30,105,105$ to both $4+5+9$ and $3+7+8$.
+The resulting classes in $S_{258}$ agree on every character in
+\eqref{eq:braid}. Every class tied with them must contain exactly
+one $30$, two $105$'s and no other mixed degree, by (i). If we append a further $15$ to each partition,
+(i) again forces the entire mixed list against arbitrary competitors.
+With $15,21,45$ added instead, (ii) gives this conclusion among
+partitions satisfying its hypothesis.
+The proofs separate shifts using nonunit roots, then identify the
+remaining two-prime degrees by nonreciprocal factors. For the
+cyclotomic structure of necklace polynomials see Hyde~\cite{HydeCyclo}.
 
 \subsection{Isolating the shifted factors}
-For $r\ge3$ put $h_r=(m_r-1)_+$ and write
+Write
 \[
  S_\lambda(X)=\prod_{r\ge3}\prod_{k=1}^{h_r}(A_r(X)-rk).
 \]
@@ -292,7 +312,7 @@ We first prove a recovery statement subject to a temporary bound,
 \begin{equation}\label{eq:twicebound}
  m_{2s}\le s\qquad\text{for every odd }s\ge3.
 \end{equation}
-A separate root argument below will remove it for the degrees in Theorem~\ref{thm:several}.
+A root argument below will remove this bound for all degrees.
 
 \begin{proposition}\label{prop:reflections}
 For arbitrary parts subject only to~\eqref{eq:twicebound}, $S_\lambda$
@@ -338,14 +358,13 @@ are removed. Iterating in $j$ exhausts the finite product.
 \end{proof}
 
 \subsection{Large shifts have a root that cannot be shared}
-We now remove the bound~\eqref{eq:twicebound} when each part has at
-most two distinct prime factors. Call such degrees admissible. The key
-is to order shifts by $k/r$, even though their constant terms are $-rk$.
+To remove~\eqref{eq:twicebound} we order shifts by $k/r$, even though
+their constant terms are $-rk$.
 
 \begin{lemma}\label{lem:witness}
-Let $r\ge3$ be admissible, $k$ a positive integer with $k/r\ge1/2$
+Let $r\ge3$ and $k$ be integers, with $k/r\ge1/2$
 and $M=rk$. There is a root $z$ of $A_r(X)-M$ which is not a root
-of any other $A_R(X)-Rj$ with admissible $R\ge3$, $j$ a positive
+of any other $A_R(X)-Rj$ with $R\ge3$, $j$ a positive
 integer and $j/R\le k/r$.
 \end{lemma}
 \begin{proof}
@@ -354,41 +373,105 @@ smaller degree cannot have turned far enough. For a larger degree,
 writing $y=R/r$, the height of a competing shift is at most $My^2$.
 We show that by its next possible winding its modulus is too large.
 
+\paragraph{Bounding the lower terms.}
+For $U>1$ define
+\[
+ \Delta_R(U)=\sum_{\substack{d\mid\operatorname{rad}(R)\\ d>1}}U^{1/d-1},
+ \qquad E(U)=U^{-1/2}+U^{-2/3}+U^{-5/6}.
+\]
+Thus $|A_R(z)-z^R|\le U\Delta_R(U)$ when $U=|z|^R$.
+For at most two distinct prime divisors $\Delta_R\le E$. For
+$w=\omega(R)\ge3$, only $d=2,3$ can be smaller than five. Hence
+\begin{align}
+ \Delta_R(U)&\le U^{-1/2}+U^{-2/3}+(2^w-3)U^{-4/5},\nonumber\\
+ \Delta_R(R/2)&<1,\qquad R\Delta_R(R^2/4)<5.\label{eq:many}
+\end{align}
+For fixed $w$ both bounds after substitution are largest at the product
+of the first $w$ primes. Increasing $w$ by one there multiplies $R$ by
+at least seven. The coefficient $2^w-3$ grows by a factor at most
+$13/5<7^{3/5}$, so even the last term decreases in both bounds.
+At $R=30$ the bounds are less than $0.996$ and $4.79$.
+
 \paragraph{An excluded sector.}
-For any admissible $R\ge3$, $A_R(z)$ cannot be real and at least $R$
-when $0<\alpha=R\arg z<2\pi$. Indeed such a root has $|z|>1$ by
-Lemma~\ref{lem:separate}. Put $U=|z|^R$. For one prime divisor $p$
-the terms are $z^R-z^{R/p}$. For two prime divisors $p<l$ there are
-also $-z^{R/l}+z^{R/(pl)}$.
-\begin{itemize}[leftmargin=1.3em]
-\item For $0<\alpha<\pi/2$, the imaginary part divided by $U$ is at
-least $\sin\alpha-\alpha(1/p+1/l)/\sqrt U$ with the $1/l$ omitted
-in the one-prime case. This is positive since $\sin\alpha\ge2\alpha/\pi$.
-For two primes use $R\ge6$ and $R\le(\sqrt U+1)^2$, giving
-$(5/6)/\sqrt U\le(5/6)/(\sqrt6-1)<2/\pi$.
-\item For $\pi/2\le\alpha\le\pi$ the real part is nonpositive in the
-one-prime case. In the other case it is at most
-$-U^{1/l}/2+U^{1/(pl)}\le1/2$, by completing the square.
-\item For $\pi<\alpha<2\pi$ the imaginary part is strictly negative.
-The two extra terms, when present, have nonpositive total imaginary
-part since $\sin(\alpha/l)\ge\sin(\alpha/(pl))$. Here the smaller angle
-is at most half the larger and their sum is at most $\pi$.
-\end{itemize}
+We show that for every $R\ge3$, $A_R(z)$ cannot be real and at least $R$
+when $0<\alpha=R\arg z<2\pi$. Suppose otherwise. Then $|z|>1$
+by Lemma~\ref{lem:separate}. Put $U=|z|^R$.
+
+First take $0<\alpha\le\pi$. If $w\ge3$, we have $U>R/2$ since
+$U(1+\Delta_R(U))$ increases and is less than $R$ at $R/2$.
+Thus $\Delta_R(U)<1$. Up through $\pi/2$ the imaginary part divided
+by $U$ is at least $\sin\alpha-\alpha\Delta_R(U)/2>0$. From $\pi/2$
+to $\pi$ the leading term is at distance at least $U$ from any
+positive real number, more than the lower terms can cover.
+
+For $w=1$ the terms are $z^R-z^{R/p}$. For $w=2$ with primes $p<l$
+there are also $-z^{R/l}+z^{R/(pl)}$. Up through $\pi/2$ the imaginary
+part divided by $U$ is at least $\sin\alpha-\alpha(1/p+1/l)/\sqrt U$
+with $1/l$ omitted for $w=1$. This is positive since
+$\sin\alpha\ge2\alpha/\pi$ and, for two primes, $6\le R\le(\sqrt U+1)^2$
+gives $(5/6)/\sqrt U<2/\pi$. Here
+$U^{1/3}+U^{1/6}\le\sqrt U+1$ by factoring the difference. From $\pi/2$ to $\pi$ the real part
+is nonpositive for $w=1$ and for $w=2$ it is at most
+$-U^{1/l}/2+U^{1/(pl)}\le1/2$ by completing the square.
+
+It remains to show that the imaginary part is negative for
+$\pi<\alpha<2\pi$. The leading term has negative imaginary part,
+as does $-z^{R/2}$ if present. Put $\epsilon=[2\mid R]$. Group each
+odd squarefree divisor $d>1$ with $2d$ when available, giving the
+contribution $\mu(d)F_d$, where
+\[
+ F_d=U^{1/d}\sin(\alpha/d)
+     -\epsilon U^{1/(2d)}\sin(\alpha/(2d))>0.
+\]
+Indeed $\alpha/d<2\pi/3$, so halving the angle decreases its sine.
+Group the odd divisors further by their least prime $p$. We prove
+$\sum_{m>1}F_{pm}<F_p$, with $m$ ranging over squarefree products of
+primes $q>p$ dividing $R$. If no such $q$ exists this is immediate.
+
+Put $v=(\log U)/p$, $C=(2\pi/p)/\sin(2\pi/p)\le4\pi/(3\sqrt3)<5/2$.
+In the nonempty case $U\ge R/p$. For $w\ge3$ this follows from
+$U>R/2$. Otherwise $R$ is odd with two primes, $R\ge15$, and
+$\Delta_R(R/2)\le E(15/2)<1$ gives the same bound.
+For $q\ge5$ we have $\log q\ge(5/2)(1-2/q)\ge5p/(2q)$, by checking
+at five and differentiating the first difference. Thus
+\[
+ \sum_q\frac1q\le\frac{2\log(R/p)}{5p}\le\frac{2v}{5},
+ \qquad \sum_{m>1}\frac1m=\prod_q(1+1/q)-1\le\e^{2v/5}-1 .
+\]
+Divide by $B=U^{1/p}\sin(\alpha/p)$. Using $m\ge5$,
+$\sin(\alpha/(pm))\le C\sin(\alpha/p)/m$ and
+$\sin(t/2)\ge\sin(t)/2$ for $0\le t\le\pi$, we get
+\[
+ \frac{F_p}{B}\ge1-\epsilon\e^{-v/2},\qquad
+ \sum_{m>1}\frac{F_{pm}}B\le
+ C\e^{-4v/5}(\e^{2v/5}-1)(1-\tfrac12\epsilon\e^{-v/10}).
+\]
+For odd $R$ the right side is at most $C/4$, using $u(1-u)\le1/4$
+with $u=\e^{-2v/5}$. For even $R$ use
+$1-\e^{-v/10}/2\le\e^{v/10}/2$,
+$1-\e^{-2v/5}\le2v/5$ and
+$1-\e^{-v/2}\ge(v/2)\e^{-v/4}$. The sum divided by $F_p$ is at most
+$(2C/5)\e^{-v/20}<1$. Consequently the term $-F_p$ dominates its
+entire group. This proves the sector exclusion.
 
 \paragraph{Location of the first winding for $r\ge5$.}
-Write $T=|z|^r$ and $E(T)=T^{-1/2}+T^{-2/3}+T^{-5/6}$. At any
-root of $A_r-M$,
+At any root of $A_r-M$ put $T=|z|^r$. We have
+$|z^r-M|\le T\Delta_r(T)$. For $r\ge6$,
 \[
- |z^r-M|\le TE(T).
+ \Delta_r(r^2/4)\le
+ \begin{cases}
+ E(r^2/4)<4.36/r,&\omega(r)\le2,\\
+ 5/r,&\omega(r)\ge3,
+ \end{cases}
 \]
-If $r\ge6$, then $T>r^2/4$ since $T(1+E(T))$ is increasing and
-$E(r^2/4)<4.36/r<1$. The numerical bound follows from
-$2(1+(2/r)^{1/3}+(2/r)^{2/3})<4.36$. For $r=5,7$, the sharper
-bound $M\le T+T^{1/r}$ gives respectively $T>13,24$ since $M\ge15,28$.
+using $rE(r^2/4)=2(1+(2/r)^{1/3}+(2/r)^{2/3})$ and~\eqref{eq:many}.
+In particular $T>r^2/4$ since $T(1+\Delta_r(T))$ is increasing and
+$M\ge r^2/2$. For $r=5,7$ the sharper bound $M\le T+T^{1/r}$
+gives respectively $T>13,24$ since $M\ge15,28$.
 All these $T$ have $\log T>2$.
 
-Since $M$ is positive real and $E(T)<1$, the distance of $r\arg z$
-from $2\pi\mathbb Z$ is at most $\arcsin E(T)$. This follows by
+Since $M$ is positive real and $\Delta_r(T)<1$, the distance of $r\arg z$
+from $2\pi\mathbb Z$ is at most $\arcsin\Delta_r(T)$. This follows by
 projecting the unit vector $z^r/T$ onto the positive axis. For $r\ge6$
 this angular error is less than $2\pi/r$, using
 $\arcsin t\le1.2t$ on $[0,0.75]$ by convexity and $\sin(0.9)>0.75$.
@@ -414,33 +497,40 @@ $R\theta>4\pi-2\pi/R$ and
 \]
 
 \paragraph{Radial comparison.}
+For $R>r$ set $H(V)=\max(E(V),1/6)$. We have
+$\Delta_R(T^y)\le H(T^y)$ by $T^y>R^2/4$ and~\eqref{eq:many},
+since $R\ge30$ whenever $\omega(R)\ge3$.
 If $M\le T(1+D)$ then
 \begin{equation}\label{eq:radial}
  \frac{|A_R(z)|}{M y^2}\ \ge\
- \frac{T^{y-1}(1-E(T^y))}{(1+D)y^2}.
+ \frac{T^{y-1}(1-H(T^y))}{(1+D)y^2}.
 \end{equation}
 Where positive, the right side increases with $y$ if $\log T>2/y$.
-For $r\ge8$ take $D=E(T)$ and $y_0=2-2/r$. At $y_0$ we have
-$T\ge16$, $T^{y_0-1}\ge8$, $T^{y_0}\ge128$, $E(16)<0.51$
-and $E(128)<0.15$. Thus the right side exceeds
-$8(0.85)/(1.51\cdot4)>1$. For $r=5,7$ use $D=T^{1/r-1}$.
+Put $y_0=2-2/r$. For $r\ge8$ take $D=H(T)$. At $y_0$ we have
+$T\ge16$, $T^{y_0-1}\ge8$, $T^{y_0}\ge128$, $H(16)<0.51$
+and $H(128)<0.17$. Thus the right side exceeds
+$8(0.83)/(1.51\cdot4)>1$. For $r=5,7$ use $D=T^{1/r-1}$.
 At $y_0$ the following strict bounds suffice.
 \[
 \begin{array}{c|ccc}
- r&T^{y_0-1}\text{ lower bound}&E(T^{y_0})\text{ upper bound}&D\text{ upper bound}\\ \hline
+ r&T^{y_0-1}\text{ lower bound}&H(T^{y_0})\text{ upper bound}&D\text{ upper bound}\\ \hline
  5&4.65&0.23&0.13\\
- 7&9.67&0.11&0.07
+ 7&9.67&0.17&0.07
 \end{array}
 \]
 For $r=6$ use $T>10.9$ since $10.9(1+E(10.9))<18$. Then
 $E(T)<0.65$ and $6\theta<2\pi+0.72$. This rules out $R=10$ because
 $4\pi-10\theta>(2\pi-3.6)/3>2\pi/10$, contrary to the winding bound.
-At $y=11/6$, $T^{5/6}>7.3$ and $E(T^{11/6})<0.20$, giving
+At $y=11/6$, $T^{5/6}>7.3$ and $H(T^{11/6})<0.20$, giving
 $7.3(0.80)/(1.65(11/6)^2)>1$. All the decimal bounds here can be
 checked by raising positive quantities to integer powers, and
 $\sin t\ge t-t^3/6$ for the two sine estimates.
 
 \paragraph{Degrees three and four.}
+For the two small degrees we will use~\eqref{eq:radial} only for
+$y\ge8/3$ when $r=3$, and $y\ge3$ when $r=4$. In either range
+$T^y>R^2/4$ follows from the lower bounds on $T$ below by checking
+the left endpoint and using $\log T>2/y$.
 For $r=3$ take the root with positive imaginary part of $z^3-z=M\ge6$.
 The positive root $b$ is at least two, $\operatorname{Re} z=-b/2$
 and $|z|^2=b^2-1\ge3$. Using $z^3=z+M$, the values of
@@ -450,22 +540,22 @@ $A_4,A_5,A_6,A_7$ at $z$, divided by $M$, are respectively
 \]
 All are nonreal since $M-2b=b(b^2-3)>0$. For $R\ge8$ use
 \eqref{eq:radial} from $y=8/3$ with $T\ge3\sqrt3$, $D=T^{-2/3}\le1/3$.
-Here $T^{5/3}\ge9\sqrt3$ and $E(81)<0.20$, giving a bound greater
+Here $T^{5/3}\ge9\sqrt3$ and $H(81)<0.20$, giving a bound greater
 than one.
 
 For $r=4$ take $z=\ii\sqrt v$ where $v(v+1)=M\ge8$, so $T=v^2>5$.
-Odd degrees give purely imaginary values. For $R=2s$ with $s>1$ odd,
+Among $R<12$, odd degrees give purely imaginary values. For $R=6,10$ put $s=R/2$. Then
 $A_s(z)$ is purely imaginary and nonzero because $s$ is a prime
 power and $|z|>1$. Thus $A_R(z)=A_s(z^2)-A_s(z)$ is nonreal.
-Only multiples of four remain. Now $A_8(z)=M(M-2v)$ is irrational
+The only remaining competitor below twelve is eight. Now $A_8(z)=M(M-2v)$ is irrational
 unless $v$ is an integer. In that case $v\ge3$ and
 $M-2v=v(v-1)\ge6>4$. For $R\ge12$ use~\eqref{eq:radial} from
-$y=3$ with $D=T^{-1/2}$ and $E(125)<0.16$, again giving a bound
+$y=3$ with $D=T^{-1/2}$ and $H(125)<0.17$, again giving a bound
 greater than one. This finishes the proof.
 \end{proof}
 
 \begin{corollary}\label{cor:uncapped}
-For partitions into admissible degrees, $S_\lambda$ determines all
+For arbitrary partitions, $S_\lambda$ determines all
 the excesses $h_r$ without a multiplicity bound.
 \end{corollary}
 \begin{proof}
@@ -481,6 +571,27 @@ $s\binom{m_s}{2}+h_{2s}$ now forces equality of both excesses.
 Indeed the two $h_{2s}$ either agree or are both less than $s$.
 This excludes a first difference. The remaining degrees divisible
 by four are recovered by successive reflections as before.
+\end{proof}
+
+\subsection{Reading the degrees twice an odd number}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+The excesses follow from Lemma~\ref{lem:separate} and
+Corollary~\ref{cor:uncapped}. After canceling $S_\lambda$ and the
+known low factors in that lemma we are left with powers of $X$,
+possibly $X^2-1$, and a single unshifted $A_r$ for each present
+$r\ge3$. Take the normalized reflection $\mathcal R$ again. Every
+factor contributes one except possibly degrees $2s$ with $s\ge3$ odd, since
+the other polynomials are either even or odd. For odd $s\ge3$,
+\[
+ \mathcal R(A_{2s})(X)=
+ \frac{A_s(X^2)-A_s(X)}{A_s(X^2)+A_s(X)}
+ =1-2X^{-s}+O(X^{-s-1}).
+\]
+Thus the first differing degree of this form would leave a nonzero
+coefficient at its corresponding odd index after smaller common
+factors were removed. This detects presence, which together with
+the excess gives the full multiplicity.
 \end{proof}
 
 \subsection{Reading a degree from a nonreciprocal factor}
@@ -536,31 +647,89 @@ The displayed exponents are strictly increasing, so the first three
 nonconstant terms read off $a,b,N$ from $g$ alone.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:several}]
-For a degree $r=p^u\ell^v$ with $p<\ell$ distinct primes and $u,v\ge1$,
-put $d=r/(p\ell)$. Then
+\subsection{One mixed degree with any number of primes}
+For mixed $r$ put $M=\operatorname{rad}(r)$, $d=r/M$, $f_r=A_r/X^d$ and
 \[
- A_r(X)/X^d=1-X^a-X^b+X^N,\qquad
- a=d(p-1),\quad b=d(\ell-1),\quad N=d(p\ell-1).
+ Q_r=\mu(M)\frac{f_r}{f_r^*}.
 \]
-Here $N-2b=d((p-2)\ell+1)>0$. The nonreciprocal factor determines
-the triple by Lemma~\ref{lem:reverse}, and hence
-\[
- d=\frac{ab}{N-a-b},\qquad r=N+d.
-\]
-Apply Lemma~\ref{lem:separate} and remove the common low factors
-and the entire shifted product. The remaining nonreciprocal factors
-with nonzero constant term come precisely from these two-prime degrees.
-Indeed all the other factors remaining are powers of $X$ and products
-of cyclotomic polynomials. This identifies the presence of every
-two-prime degree, even without the multiplicity bound.
+The quotient has constant term one. It is unchanged by cancellation
+of reciprocal factors with the corresponding normalization of sign.
 
-Corollary~\ref{cor:uncapped} also
-recovers all excesses. Together these determine the full multiplicity
-of each two-prime degree. Cancel the corresponding complete blocks.
-The remaining criterion is Theorem~\ref{thm:main}. Conversely equal
-multiplicities allow the same blocks to be multiplied back into that
-identity.
+\begin{lemma}\label{lem:allratios}
+For mixed degrees, $Q_r\ne1$ and $Q_r$ determines $r$.
+\end{lemma}
+\begin{proof}
+Write the primes of $M$ as $p_1<p_2<\dots$. The normalized numerator
+and the denominator are
+\[
+ \sum_{j\mid M}\mu(j)X^{d(j-1)},\qquad
+ \sum_{j\mid M}\mu(j)X^{d(M-M/j)}.
+\]
+The denominator first changes at $dM(1-1/p_1)$, with coefficient
+$-1$. This is later than $b=d(p_2-1)$. Thus the first two
+nonconstant terms of $Q_r$ are $-X^a-X^b$ with $a=d(p_1-1)$.
+
+With exactly two primes, the first positive term is at
+$c=p_2a$, before the positive numerator term at $N=d(p_1p_2-1)$.
+Here $N=b+c$, so $d=ab/(N-a-b)$ recovers $r=N+d$.
+With at least three primes the denominator first changes strictly
+after the first positive numerator term, now at $c=d(p_1p_2-1)$.
+So within this second family $d=ab/(c-a-b)$ recovers $d,p_1,p_2$.
+If two prime lists still differed, take the least prime $P$ in their
+symmetric difference. On the side containing $P$ the numerator has
+an extra negative term at $d(P-1)$ and the denominator first changes
+later. On the other side the numerator agrees up to that term
+and has zero coefficient there. Its first denominator correction,
+if at or before that index, is positive. In every case the quotients
+differ.
+
+It remains to separate the two families. Suppose the quotient for
+at least three primes has the same $a,b,c$ as that for two primes
+$p<q$ at scale $e$. Then
+\[
+ q=c/a=p_2+b/a,\qquad
+ q-1=(p-1)b/a,\qquad p_2-1=(p_1-1)b/a.
+\]
+Hence $p=p_1+1$, forcing $p_1=2$, $p=3$. Put $s=p_2$.
+We have $q=2s-1$, $e=d/2$. In $Y=X^d$ the two-prime quotient is
+\[
+ \frac{1-Y-Y^{s-1}+Y^{3s-2}}
+ {1-Y^{2s-1}-Y^{3s-3}+Y^{3s-2}} .
+\]
+Agreement through $Y^{2s-1}$ requires $p_3>2s$, since an earlier
+negative term at $p_3-1$ could not be matched. The next term of the
+many-prime quotient is then $-Y^{p_3-1}$. For $s>3$ the displayed
+quotient has next term $-Y^{2s}$, forcing $p_3=2s+1$. One of $2s-1$
+and $2s+1$ is divisible by three, impossible. For $s=3$ the coefficient
+at six vanishes and the next term is $-2Y^7$, also impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:several}]
+Agreement of the stated data suffices by multiplication. Conversely,
+cancel every repeated mixed degree and every degree $2s$ with $s\ge3$ odd in full
+using Theorem~\ref{thm:all}. Cancel common mixed parts as well.
+As in Lemma~\ref{lem:separate}, remove the common low factors and
+shifted product from the two remaining equal polynomials. Apart
+from powers of $X$ and cyclotomic factors, only the unshifted factors
+at the remaining mixed degrees can occur. Thus the products of their
+$Q_r$ agree, by dividing by the highest power of $X$ first and taking
+normalized reversal quotients. Every such degree contributes at least
+one nonreciprocal irreducible factor by Lemma~\ref{lem:allratios}.
+
+A degree $r=p^u\ell^v$ with $p<\ell$ distinct primes and $u,v\ge1$
+contributes exactly one such factor, with multiplicity one. Indeed
+$f_r=1-X^a-X^b+X^N$ as above, with
+$N-2b=d((p-2)\ell+1)>0$, so Lemma~\ref{lem:reverse} applies.
+This factor alone determines $Q_r$, hence $r$.
+
+In (i) one side has at most one nonreciprocal irreducible factor.
+So the other side has at most one remaining mixed degree as well.
+In (iii) the same bound on degrees is assumed on both sides. In
+either case Lemma~\ref{lem:allratios} forces matching degrees or
+two empty lists. In (ii) unique factorization matches each
+nonreciprocal factor separately, again giving identical lists.
+Returning to the original products and canceling just the mixed parts
+now gives the remaining conditions by Theorem~\ref{thm:main}.
 \end{proof}
 
 \section{How much can one field tell us?}\label{sec:single}
@@ -615,9 +784,17 @@ For the opening pair, appending a singleton at $q=3$ gives ratios zero and $1/3$
 \section{Computation and scope}
 The accompanying \texttt{check.py} independently groups partitions by full integer coefficient vectors and by the data of Theorem~\ref{thm:main}. Through weight 36 the two groupings agree in both directions on $47053$ eligible partitions. There are $44079$ classes, of which $2732$ contain more than one partition. The script checks the unrestricted small examples separately and tests Theorem~\ref{thm:first} for odd prime powers through 101. None of these finite checks is used to infer the general classification.
 
-The script \texttt{two\_primes.py} checks the extension in Section~\ref{sec:several}, including the reflection calculation. Through weight $36$, it tests $99\,102$ eligible partitions, giving $91\,485$ classes by either full coefficients or the extended criterion, with the same members in each class. It also tests the reversal comparison in Lemma~\ref{lem:reverse} on all $9\,920$ triples with $N\le64$. Floating-point examples of the root separation in Lemma~\ref{lem:witness} are illustrative only.
+The script \texttt{two\_primes.py} checks the extension in Section~\ref{sec:several}, including the reflection calculation. Through weight $36$, it tests all $99\,132$ partitions, giving $91\,509$ classes by either full coefficients or the extended criterion, with the same members in each class. It also tests the reversal comparison in Lemma~\ref{lem:reverse} on all $9\,920$ triples with $N\le64$. It compares normalized reversal quotients through degree $500$ and recovers all degrees twice an odd number greater than one in $105$ sample unshifted products. Floating-point examples of the root separation in Lemma~\ref{lem:witness} are illustrative only.
 
-The unrestricted classification in~\eqref{eq:braid} remains open here. For degrees with three distinct prime factors the polynomial replacing the quadrinomial generally has eight terms. The signed coefficient comparison in Lemma~\ref{lem:reverse} no longer applies directly.
+The unrestricted classification in~\eqref{eq:braid} remains open here.
+After Theorem~\ref{thm:all}, $60=2^2\cdot3\cdot5$ is the smallest
+possible remaining mixed degree with three distinct prime divisors.
+Lemma~\ref{lem:allratios} separates any two single degrees. What happens
+for products? For instance, can the quotient of a single degree
+with three distinct prime divisors be a product of the quotients
+of two or more distinct two-prime degrees? A positive answer would
+still require checking the remaining reciprocal and low factors
+before inferring a universal equality.
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}

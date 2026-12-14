@@ -79,12 +79,30 @@ summary{font-size:.94rem;font-weight:560}
 #repeat-code .slots b{width:4.2rem;height:1.4rem;border-radius:.22rem;background:repeating-linear-gradient(90deg,#08705c 0 1.32rem,#d5eee9 1.32rem 1.44rem)}
 #repeat-code .formula{color:#065a4b;font-weight:650}
 </style>
+<style>
+#ratio-test{font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.45}
+#ratio-test p{margin:.65rem 0}
+#ratio-test .choices{display:flex;gap:.4rem;flex-wrap:wrap}
+#ratio-test button{font:560 .94rem var(--sans);min-height:44px;padding:.4rem .8rem;color:#2258a6;background:white;border:1px solid #91a8c7;border-radius:5px;cursor:pointer}
+#ratio-test button[aria-pressed=true]{color:white;background:#2258a6;border-color:#2258a6}
+#ratio-test input{width:100%;min-width:0;margin:0;accent-color:#2359af}
+#ratio-test label{justify-content:space-between;margin-top:1rem}
+#ratio-test output{text-align:right;min-width:1.5rem}
+#ratio-test table{table-layout:fixed;width:100%;margin:.5rem 0 .9rem;border-collapse:separate;border-spacing:2px;font:550 .91rem var(--sans)}
+#ratio-test th,#ratio-test td{text-align:center;border:none;padding:.38rem 0;white-space:nowrap;border-radius:3px}
+#ratio-test th:first-child{width:4rem;text-align:left}
+#ratio-test td{background:#e8eef6;color:#20354e}
+#ratio-test .changed{background:#066556;color:white;font-weight:700}
+#ratio-test .closed{background:#f3f4f6;color:#737984}
+#ratio-test .outcome{font-weight:560}
+@media(max-width:450px){#ratio-test table{font-size:.8rem}#ratio-test th:first-child{width:3rem}}
+</style>
 </head>
 <body><div class="wrap">
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
 <h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 12 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 15 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
@@ -164,12 +182,12 @@ summary{font-size:.94rem;font-weight:560}
 <p class="equation"><span class="math">(<i>A</i><sub>r</sub> − <i>r m</i><sub>r</sub>) / <i>q</i><sup><i>r</i></sup>.</span></p>
 <p>That ratio tells you how many groups of size <i>r</i> there were. If two different splits give the same positive count, there’s always a size where their multiplicities differ. Ask about that size. When the starting count is zero, every extension still has zero ways and this trick can’t help.</p>
 <h2>Which ties last forever?</h2>
-<p>The <a href="papers/collisions/main.pdf">paper</a> gives a complete test when each group has size one or a prime power. You can repeat any size as often as you like. A separate argument lets us include groups of size six, too. That covers all eleven ways of splitting six dots.</p>
-<p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes within this class. A single three can vanish into a four, as we saw above.</p>
+<p>The <a href="papers/collisions/main.pdf">paper</a> starts with a complete test for groups of size one or a prime power. Section 3 extends it to all splits in which every size has at most two distinct prime factors. That covers all eleven ways of splitting six dots. A further step handles sizes like 30 and takes us through every split of 36.</p>
+<p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes. This holds for arbitrary group sizes. A single three can vanish into a four, as we saw above.</p>
 <h2 id="two-primes">Can a group of fifteen disappear?</h2>
 <p>Start with a stranger coincidence. A split into 4, 5 and 9 ties a split into 3, 7 and 8 in every finite field. Both splits use eighteen dots. They have no group size in common.</p>
 <p>Give both sides a group of fifteen. The tie survives because you’ve multiplied both counts by the same factor. Could another split make that fifteen disappear, the way the four disappeared in the first example?</p>
-<p>Section 3 of the paper gives a way to recognize the fifteen. It works when every size has at most two distinct prime factors. That permits 15, 21, 35 and 45 together. A size like 30 has three different prime factors, so it lies outside this result.</p>
+<p>No. Section 3 of the paper shows that every split tied with this one must contain the fifteen. It even rules out trading that fifteen for several other sizes with different prime factors.</p>
 <p>Think of the field size as a variable <i>X</i>. For the first group of fifteen, the number of choices is <i>X</i><sup>15</sup> − <i>X</i><sup>5</sup> − <i>X</i><sup>3</sup> + <i>X</i>. Divide out <i>X</i> and you’re left with four coefficients, two positive and two negative, at positions 0, 2, 4 and 14. Read them backwards and their positions change. The part responsible for this asymmetry identifies the original group size. Two different sizes built from two primes cannot trade that part with one another.</p>
 <p>That tells us whether a fifteen was present. To count repeats, the proof looks at a different part of the polynomial. One step in that argument seems to require a limit on repeats. Try breaking it.</p>
 <section class="widget" id="repeat-code" aria-labelledby="repeat-heading">
@@ -204,14 +222,74 @@ summary{font-size:.94rem;font-weight:560}
 <p>Try allowing that fourth group of six. The one number we just used has lost information. But there’s a second test that takes over exactly when the first can fail.</p>
 <p>Each time we ask for another group of the same size, the choices used by the earlier groups are gone. In the counting polynomial for six dots, the second draw subtracts 6 from the original number of choices, the third subtracts 12 and the fourth subtracts 18.</p>
 <p>The proof looks for a value of <i>X</i> that makes one of these factors zero. We can use complex numbers for this step because we’re comparing entire polynomials. Imagine the complex values as points on a dial with a distance from the center as well as an angle. Cancel the factors shared by the two sides. Among the remaining repeats, pick one with the largest ratio of earlier draws to group size. If this ratio reaches one half, the proof finds a point where that factor vanishes and every competing factor is still nonzero. The angle rules out smaller group sizes. The distance helps rule out larger ones.</p>
-<p>So the limit on repeats disappears. You can use as many groups as you like, provided each size has at most two distinct prime factors. The accompanying <a href="papers/collisions/two_primes.py">checks</a> compare this rule with direct multiplication for all 99,102 eligible splits of totals from 1 to 36. The proof covers arbitrarily large totals.</p>
+<p>The limit on repeats disappears. Whenever two splits give the same polynomial, every group size of at least three used more than once has to appear the same number of times in both splits. There’s no restriction on the number of prime factors.</p>
+<h2>What if a size appears only once?</h2>
+<p>Give both of our eighteen-dot splits one group of 30 and two groups of 105. We now have 258 dots. Every split that ties them over all fields has to contain both groups of 105. What forces it to keep the 30?</p>
+<p>Cancel all the repeat factors and account for the smallest sizes. Now compare the remaining product at <i>X</i> and at −<i>X</i>. For an odd group size, every power in its polynomial is odd, so the entire factor just changes sign. For a multiple of four, every power is even and nothing changes.</p>
+<p>That leaves sizes like 6, 10, 14 and 30, each twice an odd number. Their polynomials mix even and odd powers. Divide the two readings and fix the overall sign. The first change from 1 tells us the smallest such size present. Remove it and repeat. This is how we find the 30.</p>
+<p>In fact these are the only groups with two or more distinct prime factors that can occur in any split tied with our 258-dot example. Once they’re accounted for, the remaining counts for prime powers have all their nonzero roots on the unit circle. Any other group with two or more distinct prime factors would leave a root outside it.</p>
+<h2 id="reversal">How long can two sizes look alike?</h2>
+<p>Now take a group size with at least two distinct prime factors. Suppose we’re trying to identify just one such size. The paper shows that this can be done no matter how many primes it has.</p>
+<p>Start with the polynomial that counts choices for the first group. Cross out the powers of <i>X</i> common to all its terms. Copy the coefficients in reverse order, including the zeros in between. Divide the original list by its reversal as a power series and choose the sign that makes the first coefficient 1.</p>
+<p>Why go to that trouble? Some factors in our count read the same forwards and backwards, up to a sign. Dividing cancels them. What remains tells us where the list first departs from symmetry.</p>
+<section class="widget" id="ratio-test" aria-labelledby="ratio-title">
+
+<h3 id="ratio-title">Can you tell it apart from 15?</h3>
+<p>Pick a second group size. Reveal more powers until the two rows disagree.</p>
+<div class="choices" role="group" aria-label="Compare group 15 with">
+<button type="button" aria-pressed="false" value="60">60</button>
+<button type="button" aria-pressed="true" value="84">84</button>
+<button type="button" aria-pressed="false" value="105">105</button>
+</div>
+<label for="ratio-depth">Highest power revealed <output for="ratio-depth">10</output></label>
+<input type="range" min="0" max="14" value="10" id="ratio-depth">
+<table aria-label="Coefficients at even powers"></table>
+<p>The table skips odd powers because their coefficients are zero here. A dot hides a value. Green marks a difference.</p>
+<p class="outcome" role="status" aria-atomic="true"></p>
+<script>
+(()=>{
+ const el=document.getElementById('ratio-test'),slider=el.querySelector('input'),buttons=[...el.querySelectorAll('button')];
+ let r=84;
+ function coefficients(n){
+   const factors=[];let rem=n;
+   for(let p=2;p<=rem;p++)if(rem%p===0){factors.push(p);while(rem%p===0)rem/=p}
+   const M=factors.reduce((a,b)=>a*b,1),d=n/M;
+   let divisors=[[1,1]];
+   for(const p of factors)divisors=divisors.concat(divisors.map(([j,v])=>[j*p,-v]));
+   const num=[],den=[],out=[];
+   for(const [j,v] of divisors){num[d*(j-1)]=v;den[n-n/j]=v}
+   for(let i=0;i<=14;i++){
+     let val=num[i]||0;
+     for(let k=1;k<=i;k++)val-=(den[k]||0)*out[i-k];
+     out.push(val);
+   }
+   return out;
+ }
+ function paint(){
+   const a=coefficients(15),b=coefficients(r),k=+slider.value,first=a.findIndex((v,i)=>v!==b[i]);
+   const powers=[0,2,4,6,8,10,12,14];
+   const cell=(arr,i)=>i>k?'<td class="closed">·</td>':'<td class="'+(a[i]!==b[i]?'changed':'')+'">'+String(arr[i]).replace('-','−')+'</td>';
+   const row=(n,arr)=>'<tr><th scope="row">'+n+'</th>'+powers.map(i=>cell(arr,i)).join('')+'</tr>';
+   el.querySelector('table').innerHTML='<thead><tr><th scope="col">Power</th>'+powers.map(i=>'<th scope="col">'+i+'</th>').join('')+'</tr></thead><tbody>'+row(15,a)+row(r,b)+'</tbody>';
+   el.querySelector('output').textContent=k;
+   buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.value===r)));
+   el.querySelector('.outcome').textContent=k<first?'15 and '+r+' agree through power '+k+'. Keep going.':'The first difference is at power '+first+'. Group 15 gives '+a[first]+' there. Group '+r+' gives '+b[first]+'.';
+ }
+ buttons.forEach(btn=>btn.onclick=()=>{r=+btn.value;slider.value=4;paint()});
+ slider.oninput=paint;paint();
+})();
+</script>
+</section>
+<p>For 15 and 84, the coefficients agree from power zero through power eleven. At power twelve, the seven in 84 finally shows up. The product of the distinct primes in 84 is 42. Dividing 84 by 42 gives a scale of 2, so the seven leaves a mark at 2 × (7 − 1) = 12.</p>
+<p>There’s a difference between recognizing one size and untangling a product of several. The paper solves the latter problem for several families. The smallest size still capable of causing trouble is a single 60. Could its contribution be imitated by a combination of smaller or larger groups? Comparing it with one rival at a time can’t settle that.</p>
+<p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
 
 <p>There’s also a connection with braids. Treat each group as a cycle of a permutation of the dots. A formula of Hyde and Lagarias reads off the coefficients of our counting polynomial from the traces of that permutation on the cohomology of the pure braid group, one degree at a time. Two splits agree over every field exactly when these characters agree in every degree.</p>
 
 <p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
-<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Two-prime checks</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 79 pages)</a></p></aside>
+<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 82 pages)</a></p></aside>
 </main>
 <footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All eight notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
 <script>
