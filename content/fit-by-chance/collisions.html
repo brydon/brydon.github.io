@@ -118,12 +118,28 @@ summary{font-size:.94rem;font-weight:560}
 #lag-lab .lag-answer{font-weight:620}
 @media(max-width:520px){#lag-lab .lag-marks{grid-template-columns:repeat(4,1fr)}#lag-lab button{padding-inline:.54rem}}
 </style>
+<style>
+#root-lab{font:1rem/1.48 var(--sans);font-variant-numeric:tabular-nums}
+#root-lab p{margin:.6rem 0}
+#root-lab .rt-picks{display:flex;gap:.35rem;flex-wrap:wrap;margin:.6rem 0 1.05rem}
+#root-lab button{font:550 .96rem var(--sans);padding:.45rem .72rem;min-height:44px;min-width:44px;border:1px solid #94abc9;border-radius:5px;color:#174887;background:white;cursor:pointer}
+#root-lab button[aria-pressed=true]{color:white;background:#2055a6;border-color:#2055a6}
+#root-lab .rt-pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:.5rem;margin:.5rem 0}
+#root-lab .rt-pair>div{min-width:0}
+#root-lab svg{width:100%;max-width:192px;display:block;margin:.15rem auto .45rem}
+#root-lab .rt-pair b{font-size:1.03rem}
+#root-lab .rt-pair span{display:block;font-size:.92rem;color:#31465e}
+#root-lab .rt-pair strong{display:block;margin:.36rem 0;color:#164c93}
+#root-lab .rt-pair>div+div strong{color:#93410f}
+#root-lab .rt-desc{padding-top:.72rem;border-top:1px solid #bbccdf;margin-top:.75rem}
+@media(max-width:420px){#root-lab .rt-pair b,#root-lab .rt-pair strong{font-size:.92rem}#root-lab .rt-pair span{font-size:.83rem}#root-lab button{padding:.4rem .57rem}}
+</style>
 </head>
 <body><div class="wrap">
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
 <h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 26 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 39 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
@@ -203,7 +219,7 @@ summary{font-size:.94rem;font-weight:560}
 <p class="equation"><span class="math">(<i>A</i><sub>r</sub> − <i>r m</i><sub>r</sub>) / <i>q</i><sup><i>r</i></sup>.</span></p>
 <p>That ratio tells you how many groups of size <i>r</i> there were. If two different splits give the same positive count, there’s always a size where their multiplicities differ. Ask about that size. When the starting count is zero, every extension still has zero ways and this trick can’t help.</p>
 <h2>Which ties last forever?</h2>
-<p>The <a href="papers/collisions/main.pdf">paper</a> starts with a complete test for groups of size one or a prime power. Sections 3 and 4 extend the test to every split in which each size has at most three distinct prime factors. Section 5 covers every size whose odd part is at most 10,000, however many times you double it.</p>
+<p>The <a href="papers/collisions/main.pdf">paper</a> starts with a complete test for groups of size one or a prime power. Sections 3 and 4 extend the test to every split in which each size has at most three distinct prime factors. Section 5 covers every size whose odd part is at most 10,000, however many times you double it. Sections 6 and 7 use <a href="#small-root">the nearest zeros</a> to go further, including a test that <a href="#one-side">leaves one side unrestricted</a>.</p>
 <p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes. This holds for arbitrary group sizes. A single three can vanish into a four, as we saw above.</p>
 <h2 id="two-primes">Can a group of fifteen disappear?</h2>
 <p>Start with a stranger coincidence. A split into 4, 5 and 9 ties a split into 3, 7 and 8 in every finite field. Both splits use eighteen dots. They have no group size in common.</p>
@@ -376,21 +392,88 @@ slider.oninput=paint;setup(60);buttons.forEach(b=>b.onclick=()=>setup(+b.value))
 <p>The distance scores are the coefficients you get by multiplying the polynomial by its reversal. Now imagine that one factor could be traded for another. Reversing only that factor preserves every distance score. This gives us a way to test whether the trade was possible. We look for any other arrangement of signed marks with exactly the same scores.</p>
 <p>For three primes there are eight marks and 28 pairs. Even in the worst case, at least 18 pair contributions survive. That leaves enough distances to constrain where the marks go. The paper splits the argument into several cases. In one, the large distances tell us how far each mark sits from the nearer end of the ruler. In another, we write each distance in separate coordinates and compare those instead. Only <a href="papers/collisions/foldcheck.py" download>41 small triples</a> need an exhaustive search.</p>
 <p>In every case, the only arrangements are the original and its mirror, with the sign adjusted at the start. That pins down the factor that could have been traded. The earlier reversal test tells us which group size it came from.</p>
-<h2 id="density">How much is still open?</h2>
+<h2 id="density">How common are the hard cases?</h2>
 <p>There’s now a test that works for a set of individual sizes whose fraction tends to one. Pick an integer uniformly from 1 through a large limit. As the limit grows, the chance that this test misses your number tends to zero.</p>
 <p>Here’s why that can happen. A typical large integer has two fairly large prime factors. Treat those primes and their product as separate coordinates. The only way the argument can go wrong is if those numbers satisfy one of a finite list of short equations. Once the other factors are fixed, each equation usually lets you choose just one of the two primes freely. There are too few such choices to account for a positive fraction of all integers in the limit.</p>
 <p>That statement concerns individual sizes. A partition can contain a long list of them. We still need to rule out a trade involving several exceptional sizes.</p>
 <p>There’s also an exact result with a simple boundary. Take each remaining size and divide by two until you reach an odd number. If all those odd numbers are at most 10,000, the classification holds for the whole comparison. This allows arbitrarily large groups. For example, double 105 as many times as you want and the odd part is still 105.</p>
 <details><summary>Why a finite calculation can cover infinitely many doubles</summary>
 <p>Doubling an even size doubles every power in its polynomial. We can use that to group the possible factors by the number of times their exponents can be halved. At the first level where two products disagree, recording whether each coefficient of a logarithmic derivative is odd or even makes every higher level vanish.</p>
-<p>The <a href="papers/collisions/rank.py" download>binary rank calculation</a> checks which entries could cancel at that first level. It leaves just one ambiguous pair, the patterns for 6 and 10. Going back to integer coefficients separates them at the first or fifth power, depending on which side each is on.</p></details><p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
+<p>The <a href="papers/collisions/rank.py" download>binary rank calculation</a> checks which entries could cancel at that first level. It leaves just one ambiguous pair, the patterns for 6 and 10. Going back to integer coefficients separates them at the first or fifth power, depending on which side each is on.</p></details>
+<h2 id="small-root">What can one circle tell us?</h2>
+<p>Take a group of 12. Its prime factors are 2, 2 and 3. Multiply each <em>different</em> prime just once and you get 6. This number is called the radical of 12. Groups of 6, 12 and 24 all have the same radical.</p>
+<p>For a group of 6, take out the power of <i>X</i> and fix the sign so the constant term is 1. The polynomial left over is</p>
+<p style="text-align:center">1 − <i>X</i> − <i>X</i>² + <i>X</i>⁵.</p>
+<p>The nearest zero to the origin is about 0.6823. For 12 we replace <i>X</i> with <i>X</i>². Now we get two nearest zeros, the positive and negative square roots of that number. Go to 24 and we get four, equally spaced around a larger circle.</p>
+<section class="widget" id="root-lab" aria-labelledby="root-lab-title" hidden>
+
+<p id="root-lab-title"><strong>Compare the nearest zeros</strong></p>
+<p>Keep 12 on the left. Choose another group on the right.</p>
+<div class="rt-picks" role="group" aria-label="Second group size">
+<button type="button" value="6">6</button><button type="button" value="24">24</button><button type="button" value="15">15</button><button type="button" value="60">60</button><button type="button" value="420">420</button><button type="button" value="1680">1,680</button>
+</div>
+<div class="rt-pair"><div></div><div></div></div>
+<p class="rt-desc" role="status" aria-live="polite" aria-atomic="true"></p>
+<script>
+(()=>{
+ const el=document.getElementById('root-lab'),cells=el.querySelectorAll('.rt-pair>div'),choices=el.querySelectorAll('button');
+ function data(n){
+   const primes=[2,3,5,7].filter(p=>n%p===0),m=primes.reduce((v,p)=>v*p,1),g=primes[0]===2?1:2;
+   const divs=[[1,1]];
+   for(const p of primes)divs.push(...divs.map(([a,c])=>[a*p,-c]));
+   let a=0,b=.75;
+   for(let j=0;j<54;j++){
+     const x=(a+b)/2;
+     if(divs.reduce((v,[k,c])=>v+c*x**((k-1)/g),0)>0)a=x;else b=x;
+   }
+   const z=(a+b)/2,d=n/m*g;
+   return {n,m,d,z,r:z**(1/d)};
+ }
+ function draw(i,{n,m,d,z,r}){
+   const ink=i?'#ac4a10':'#1f59a6',t=86*r;
+   let dots='';
+   for(let k=0;k<d;k++){
+     const a=k*2*Math.PI/d;
+     dots+='<circle class="rt-zero" cx="'+(100+t*Math.cos(a))+'" cy="'+(100-t*Math.sin(a))+'" r="5.6" fill="'+ink+'" stroke="white" stroke-width="1.4"/>';
+   }
+   cells[i].innerHTML='<b>Size '+n.toLocaleString('en-US')+'</b><span>Radical '+m+'</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="#fff" stroke="#afc0d6" stroke-width="1.5"/><path d="M14 100H186M100 14V186" stroke="#d5dfea"/><circle cx="100" cy="100" r="'+t+'" stroke="'+ink+'" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/><path d="M100 100h'+t+'" stroke="'+ink+'" stroke-width="2.3"/><circle cx="100" cy="100" r="2.6" fill="#49627f"/>'+dots+'</svg><span>'+d+(d===1?' zero':' zeros')+'</span><span>Radius '+r.toFixed(4)+'</span><strong>R<sup>'+d+'</sup> ≈ '+z.toFixed(4)+'</strong>';
+ }
+ function pick(n){
+   choices.forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.value===n)));
+   const v=data(n);draw(1,v);
+   const reason=v.m===6?'The powers give the same answer because the primes stayed the same. The number of zeros changed, so the two groups still look different.':v.d===2?'Both groups have two nearest zeros. Look at the distance from the center. Squaring it gives a different answer for each set of primes.':'The radical and the number of zeros both changed. Raising the radius to the eighth power gives the same answer as for 420.';
+   el.querySelector('.rt-desc').textContent='For '+n.toLocaleString('en-US')+', the radius raised to power '+v.d+' is about '+v.z.toFixed(4)+'. '+reason;
+ }
+ choices.forEach(btn=>btn.addEventListener('click',()=>pick(+btn.value)));
+ draw(0,data(12));pick(24);el.hidden=false;
+})();
+</script>
+</section>
+<p>Call the radius <i>R</i> and count the dots on its circle. Raise <i>R</i> to that count. The result depends only on the set of primes. Try 420 and 1,680 above. The circles change, but both give about 0.5826. For odd sizes, the primes themselves can create extra rotations. That’s why a group of 15 already has two nearest zeros.</p>
+<p>Now imagine two different products that still agree after we’ve removed the common groups, repeats and other factors we can identify. A zero of one product must also be a zero of the other. Start with the smallest circle that appears anywhere, and on that circle choose a group with the most dots. Suppose it has eight.</p>
+<p>Look one eighth of a turn from the positive axis. A group with fewer equally spaced dots can’t put a dot there. A group whose nearest circle is farther out can’t reach that point either. So the other product needs a group with <em>exactly</em> the same radius and eight dots. Two groups with the same set of primes and the same dot count would be identical, and we already canceled those.</p>
+<p><strong>That leaves a very specific way the conjecture could fail.</strong> Two different prime sets would have to give the same number when we raise each radius to its dot count. Finding that match would be the beginning of a counterexample. The rest of the polynomials would still have to agree.</p>
+
+<h2 id="one-side">How far does that take us?</h2>
+<p>The <a href="papers/collisions/main.pdf#page=28">first test</a> covers every comparison in which all the remaining radicals are at most <strong>1,000,000</strong>. That allows arbitrarily many copies of a prime inside a group size. For instance, every number built from 2, 3, 5 and 7 has radical at most 210, even if the number itself has a thousand digits.</p>
+<p>The <a href="papers/collisions/main.pdf#page=35">second test</a> lets us put all the restrictions on one side. Suppose your remaining groups use only the primes 2, 3, 5, 7 and 11. Even using all five gives a radical of just 2,310. If every remaining radical on your side is at most <strong>6,000</strong>, a rival can use any primes whatsoever and still can’t secretly replace those groups.</p>
+<details><summary>Can rounded numbers really prove this?</summary>
+<p>Two numbers can look identical on a calculator. The picture rounds them to four places. The <a href="papers/collisions/radii.py" download>proof by calculation</a> encloses each value between two fractions, using integers to keep track of which way every rounding error goes. Among the 529,427 prime sets in the first test, some of the resulting intervals still overlap.</p>
+<p>When that happens we can subtract the polynomials that produced the two numbers. Sometimes nearly all the early terms cancel. Strip off the initial power of <i>X</i> and we can often tell the sign of the remaining difference throughout the interval. The paper explains how to cancel a few more terms when necessary. The calculation settles every comparison it needs.</p>
+<p>For the second test, a theorem of Smyth bounds how small a certain product of distances can be. That rules out a shared root with most rivals above a million. The only remaining rivals have two primes and just 61 possible pairs of low exponents. A <a href="papers/collisions/rivals.py" download>second calculation</a> eliminates them. Save both scripts together to reproduce the two checks.</p>
+</details>
+<h2 id="whats-left">Where could a counterexample hide?</h2>
+<p>Pick a limit on the number of different primes per group, say four. There’s a finite list of prime sets that could take part in a counterexample with that limit. There’s even a way of turning a stronger version of the question into a finite matrix calculation. The bounds in <a href="papers/collisions/main.pdf#page=29">Section 7</a> are enormous. We haven’t run that calculation for the general four-prime case.</p>
+<p>One more fact survives even when we remove the prime limit. Start with any particular prime set and ask which others could share a polynomial factor that matters to the test. The <a href="papers/collisions/main.pdf#page=36">last theorem in Section 7</a> gives a finite list of candidates, however high the powers get. What’s missing is a way to stop a chain where one group shares a factor with a second, the second shares a different factor with a third, and so on.</p>
+
+<p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
 
 <p>There’s also a connection with braids. Treat each group as a cycle of a permutation of the dots. A formula of Hyde and Lagarias reads off the coefficients of our counting polynomial from the traces of that permutation on the cohomology of the pure braid group, one degree at a time. Two splits agree over every field exactly when these characters agree in every degree.</p>
 
 <p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
-<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a><a href="papers/collisions/foldcheck.py" rel="nofollow" download>41 finite cases</a><a href="papers/collisions/rank.py" rel="nofollow" download>Binary rank check</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 102 pages)</a></p></aside>
+<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a><a href="papers/collisions/foldcheck.py" rel="nofollow" download>41 finite cases</a><a href="papers/collisions/rank.py" rel="nofollow" download>Binary rank check</a><a href="papers/collisions/radii.py" rel="nofollow" download>First roots</a><a href="papers/collisions/rivals.py" rel="nofollow" download>One unrestricted list</a><a href="papers/collisions/five.py" rel="nofollow" download>Even radicals</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 115 pages)</a></p></aside>
 </main>
 <footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All eight notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
 <script>

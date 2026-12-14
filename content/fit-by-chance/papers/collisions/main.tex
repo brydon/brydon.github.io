@@ -39,8 +39,22 @@
 \maketitle
 
 \begin{abstract}
-We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. For arbitrary partitions the polynomial of graded traces determines every repeated degree at least three, and every degree twice an odd number greater than one. We give a complete criterion for equality when all remaining degrees have at most three distinct prime divisors. The proof compares signed distances in the support of a necklace polynomial and transfers sparse identities to Laurent polynomials in several variables. We prove that a set of individual degrees of natural density one has a unique nonreciprocal irreducible factor after removing the power of $X$. This gives the classification for lists drawn from that set. An independent binary rank calculation proves it when the remaining degrees have odd part at most $10\,000$.
-The same classification describes equal leading mixed moments for a hyperelliptic trace formula. We give a subfamily where one odd field suffices, the first positive field-dependent coincidence among singles and pairs, and a way to distinguish any positive tie with one additional factor.
+We ask when two conjugacy classes in a symmetric group have the
+same character values on every cohomology group of the pure braid
+group. We recover repeated degrees at least three and all degrees
+twice an odd number greater than one. For the remaining degrees
+with at least two distinct prime factors, we prove the proposed
+classification when each has at most three distinct prime factors.
+A second argument locates all nearest zeros of a normalized
+necklace polynomial. With certified computations this gives the
+classification when every remaining radical is at most $10^6$, or
+when one side alone has radicals at most $6\,000$. Prime powers are
+unbounded. For each fixed bound on the number of primes per degree
+we confine every possible exception to an effectively finite set
+of radicals and reduce a stronger independence question to matrix
+rank. These results also describe equal limiting mixed moments
+in a hyperelliptic trace formula. The unrestricted classification
+remains open.
 \end{abstract}
 
 \section{The question behind six dots}
@@ -65,13 +79,23 @@ The classification asks for exact multiplicities at degrees with two
 or more distinct prime factors. After canceling these degrees it asks
 for just the data of Theorem~\ref{thm:main}. Theorem~\ref{thm:all}
 first reduces unrestricted comparisons to lists of distinct degrees.
-Theorems~\ref{thm:upgrade} and~\ref{thm:binary} give two sufficient
-conditions on those lists for this classification to be exact.
-For example $60,105,180$ are covered by the first, $210,420,840$
-by the second. The two results impose no bound on multiplicities.
-Theorem~\ref{thm:density} bounds the exceptions to our
-factorization test among all individual degrees up to $x$ by
-$O(x/\log\log x)$. The last section describes the outstanding case.
+Throughout, the \emph{radical} of a positive integer is the product
+of its distinct prime divisors. We give several ways of recognizing
+a list, with no bound on multiplicities.
+\begin{itemize}[leftmargin=1.4em]
+\item Theorems~\ref{thm:upgrade} and~\ref{thm:density} handle up
+to three distinct prime factors per degree, and a set of individual
+degrees of density one. Theorem~\ref{thm:binary} gives a separate
+check via reduction modulo two.
+\item Section~\ref{sec:roots} gives a necessary pair of equal
+algebraic numbers in any counterexample. Theorem~\ref{thm:million}
+excludes this for radicals up to a million. An infinite family in
+Corollary~\ref{cor:spaced} allows arbitrarily many distinct primes.
+\item Section~\ref{sec:bounded} bounds exceptional radicals at fixed
+prime count and gives a finite rank test for independence with
+arbitrary dilations. Theorem~\ref{thm:oneside} leaves one list
+completely unrestricted. Theorem~\ref{thm:local} bounds the possible partners of any fixed radical without a prime-count assumption.
+\end{itemize}
 
 \subsection{Two interpretations}
 Let $z_\lambda=\prod_r r^{m_r}m_r!$. The number of squarefree monic polynomials of factorization type $\lambda$ over $\mathbb F_q$ is $C_\lambda(q)/z_\lambda$, by choosing sets of irreducibles. The permutation probability of cycle type $\lambda$ is $1/z_\lambda$. For $n\ge2$ the ratio of the squarefree probability to the permutation probability is
@@ -94,7 +118,7 @@ For the arithmetic interpretation take $f$ uniformly among monic squarefree poly
 We use this earlier asymptotic as an input for the trace interpretation only. The algebraic results below are independent of it. Equal limits alone give no identity of finite-genus averages.
 
 \section{Classification}
-From here through Section~\ref{sec:single}, assume that every part is $1$ or a positive power of a prime, unless stated otherwise. For $r=p^s$ the formula simplifies to
+In this section and in Section~\ref{sec:single}, assume that every part is $1$ or a positive power of a prime, unless stated otherwise. For $r=p^s$ the formula simplifies to
 \[
  A_r(X)=X^r-X^{r/p}=X^{r/p}(X^{\varphi(r)}-1),
  \qquad \varphi(r)=r-r/p .
@@ -1513,6 +1537,968 @@ hypothetical relation. The truncation and size bound here are choices
 for the calculation. We do not infer an infinite rank statement
 from the table.
 
+\section{The zeros nearest the origin}\label{sec:roots}
+
+There is a test on the \emph{sets} of primes alone. It works
+simultaneously for every choice of their multiplicities. The test
+uses the modulus and the argument of a zero, so it can separate
+different dilations even when their least moduli happen to coincide.
+
+For a finite set $S$ of primes put $M=\prod_{p\in S}p$ and
+\[
+ F_S(X)=\sum_{j\mid M}\mu(j)X^{j-1},\qquad H_S(X)=XF_S(X).
+\]
+For nonempty $S$ let $g_M=\gcd_{p\in S}(p-1)$. This is also the gcd
+of all the positive exponents of $F_S$. Write
+\[
+ B_M(Y)=\sum_{j\mid M}\mu(j)Y^{(j-1)/g_M},
+ \qquad F_S(X)=B_M(X^{g_M}).
+\]
+Here $B_M$ is a polynomial and is independent of the binary
+normalization used in Section~\ref{sec:rank}.
+
+\begin{lemma}\label{lem:circle}
+For every integer $b\ge2$, the series $F_S(X^b)/F_S(X)$ has
+nonnegative integer coefficients. For nonempty $S$, let $\rho_S$
+be the least positive zero of $F_S$. It is $1$ for a singleton
+and strictly decreases whenever a new prime is adjoined.
+The zeros of smallest modulus are simple and are precisely
+$\rho_S\zeta$ with $\zeta^{g_M}=1$.
+\end{lemma}
+
+\begin{proof}
+Start with $F_\varnothing=1$. For a new prime $q$ put
+\[
+ R(X)=X^{q-1}\frac{F_S(X^q)}{F_S(X)},\qquad
+ F_{S\cup\{q\}}(X)=F_S(X)(1-R(X)).
+\]
+If $R$ has nonnegative integer coefficients and zero constant term,
+then $R^b-R(X^b)$ has nonnegative coefficients. Indeed at exponent $bi$ the diagonal contribution alone is $([X^i]R)^b$. Hence
+\[
+ \frac{1-R(X^b)}{1-R(X)}
+   =\sum_{i=0}^{b-1}R(X)^i+\frac{R(X)^b-R(X^b)}{1-R(X)}
+\]
+has the same positivity property. Multiplying by the old quotient
+proves the induction for all $b$ at once. It also shows that each
+$p-1$ for $p\in S$ occurs with positive coefficient in the old
+quotient, since each step retains all earlier terms and adds the
+new exponent $q-1$.
+
+For $|S|=1$ the zero assertion follows from $1-X^{p-1}$.
+Assume it for nonempty $S$. On $0<x<\rho_S$, the convergent
+series $R(x)$ increases strictly from zero, with $R'(x)>0$.
+If $\rho_S<1$ its numerator is still positive at $\rho_S$,
+so its limit is infinite. For a singleton the limit is $q$
+by the geometric sum. In either case $R(x)=1$ has a unique
+solution there, a simple zero of $F_{S\cup\{q\}}$. There are
+no zeros closer to the origin by $|R(z)|\le R(|z|)$.
+At equal modulus $R(z)=1$ requires every nonzero term to have
+positive real phase. The exponents $q-1$ and $q-1+(p-1)$
+for all $p\in S$ force the stated roots of unity. Conversely
+all those rotations preserve the polynomial, hence preserve
+the simplicity of the zero.
+\end{proof}
+
+The first zero also varies strictly with any single prime in a
+mixed radical. To see this, $-\log F_S$ has nonnegative series
+coefficients by the same recursion and $-\log(1-R)=\sum_{i\ge1}R^i/i$.
+For nonempty $S$ some coefficient is positive. Thus
+$\log H_S(\exp u)$ is strictly concave for $u<\log\rho_S$.
+At $x=\rho_{S\cup\{q\}}$ we have $H_S(x^q)=H_S(x)$. For a larger
+new prime $q'$ strict concavity gives $H_S(x^{q'})<H_S(x^q)$.
+The increasing ratio for $q'$ shows
+$\rho_{S\cup\{q'\}}>x$.
+
+\begin{lemma}\label{lem:nopole}
+For $|S|\ge2$ the reversed polynomial $F_S^*$ has no zero in
+$|X|\le\rho_S$.
+\end{lemma}
+\begin{proof}
+Let $p<q$ be the two smallest primes and $t=\rho_{\{p,q\}}$.
+With $a=t^{p-1}\ge b=t^{q-1}$, we have
+$1=b(1+a+\cdots+a^{q-1})$, so $b<0.55$.
+Apart from its unit constant term the reversal has exponents
+$M-M/j$ for $1<j\mid M$, with coefficients of magnitude one.
+For $k=|S|\ge3$ the smallest such exponent is at least
+$(q-1)5^{k-2}$. Since $\rho_S\le t$, the sum of the absolute
+values of these terms is at most
+$(2^k-1)0.55^{\,5^{k-2}}<1$ (the bound decreases from $k=3$).
+For $k=2$ and $p\ge3$ use $3(0.55)^2<1$.
+For $k=2$ and $p=2$ we have $a\ge\sqrt b$, giving
+$b(1+\sqrt b+b)\le1$, hence $b<0.47$. The sum is at most
+$b+2b^2<1$ from the exponents $q,2q-2,2q-1$.
+\end{proof}
+
+\begin{theorem}\label{thm:obstruction}
+For a mixed degree $r=dM$ with $M=\operatorname{rad}(r)$ and
+prime set $S$, put
+\[
+ z_M=\rho_S^{g_M},\qquad D_r=d g_M .
+\]
+Suppose $\prod_r Q_r^{n_r}=1$ is a nonempty finite relation
+at distinct mixed degrees with nonzero integer exponents. There
+must be two entries $r,s$ of opposite signs with
+\[
+ M=\operatorname{rad}(r)\ne N=\operatorname{rad}(s),\qquad
+ D_r=D_s,\qquad z_M=z_N .
+\]
+Consequently the classification of Theorem~\ref{thm:several}
+holds whenever the distinct radicals on its two lists have
+pairwise different $z_M$.
+\end{theorem}
+\begin{proof}
+By the two lemmas, the nearest zeros or poles of $Q_r$ are
+simple zeros at the vertices of a regular $D_r$-gon on the
+circle of radius $z_M^{1/D_r}$, with a vertex on the positive
+axis. For $D_r=1$ there is just one vertex. Take the least of
+these radii $u$ and, among terms attaining it, the largest
+$D=D_r$. At $u\exp(2\pi\ii/D)$ only terms with radius $u$
+and $D_s$ divisible by $D$ can contribute an order. Thus
+$D_s=D$ and $z_N=u^D$. Their orders must sum to zero.
+Two distinct degrees with this same $D$ cannot have the
+same radical, since $d=D/g_M$. This proves the assertion.
+The product relation required by a failure of the classification
+was established in the proof of Theorem~\ref{thm:several}.
+\end{proof}
+
+There is an arithmetic restriction as well. Every prime of $g_M$
+is smaller than the least prime of $M$, whereas every prime of
+$d$ divides $M$. Thus $g_M$ is exactly the part of $D_r$ supported
+on primes below the least prime of $M$. For a possible pair, one
+of $g_M,g_N$ must divide the other. In particular two radicals
+with the same least prime would require the same $g$.
+
+\subsection{A family with no bound on the number of primes}
+
+\begin{proposition}\label{prop:six}
+Among even squarefree mixed radicals, any one divisible by six
+has a different $z_M$ from every other one. Thus if the two
+residual lists have only even entries and every radical is
+divisible by six, the classification holds without any bound
+on primes, powers or list lengths.
+\end{proposition}
+\begin{proof}
+Here $g_M=1$. Write $v=683/1000$. The first root for $\{2,3\}$
+is below $v$, since $1-X-X^2+X^5=(1-X^2)(1-X-X^3)$.
+For an even radical omitting three, pair each odd $j$ with
+$2j$. For $0<x\le v$ we have
+\[
+ F_S(x)\ge 1-x-\sum_{p\in\{5,7,11,13\}}x^{p-1}(1-x^p)
+                  -\frac{x^{16}}{1-x^2}>0.
+\]
+Indeed there are no other possible odd divisors between $1$
+and $17$ exclusive. Each subtracted term increases on this
+interval, and at $v$ the lower bound exceeds $1/1000$.
+
+Now suppose both radicals contain six and let $h\ge5$ be the
+least prime on just one side. At $0<x\le v$ its pair contributes
+$x^{h-1}(1-x^h)$ in magnitude to the difference. After division
+by $x^{h-1}$ the tail is bounded by $x^2/(1-x^2)$, since each
+odd divisor has the same sign wherever present. For $h\ge7$ this
+is less than $1-x^h$. For $h=5$ subtract $x^4$ from the tail
+bound because $9$ cannot occur. Again the bound is strictly
+smaller, as can be checked at $v$ using the series with that
+term omitted. Thus the two polynomials cannot vanish together
+at their first roots.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+Among even squarefree mixed radicals, any one divisible by ten
+has a different $z_M$ from every other one. In particular the
+classification holds for residual lists in which each degree is
+divisible by six or by ten, with no size restriction.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:six} both radicals may be assumed to omit
+three. Put $v=755/1000$. An even radical containing five has first root
+below $0.7549$, by
+$1-X-X^4+X^9=(1-X^4)(1-X-X^5)$.
+If both contain five, take the first differing prime $h\ge7$ and
+pair the terms as before. Now odd indices are coprime to six.
+For $0<x\le v$ the tail after division by $x^{h-1}$ is bounded by
+\[
+ \frac{x^4+x^6}{1-x^6}<1-x^7\quad(h\equiv1\bmod6),\qquad
+ \frac{x^2+x^6}{1-x^6}<1-x^{11}\quad(h\equiv5\bmod6).
+\]
+Both inequalities follow at $v$. In the second case $h\ge11$,
+so in either case the first pair dominates.
+
+For the case where only one contains five we give a finite
+calculation, reproduced by \texttt{five.py}. Fix the selected
+primes $L$ through $p\ge5$, including two. For $0<x\le v$,
+adding a prime $q\ge5$ to any such set $T$
+subtracts $x^{q-1}F_T(x^q)$, strictly positive and at most $x^{q-1}$.
+Indeed $y=x^q<1/2$ and $|F_T(y)-(1-y)|\le y^2/(1-y)$.
+Thus every completion $S$ satisfies
+\[
+ F_L(x)-\sum_{q>p\ \mathrm{prime}}x^{q-1}
+ \le F_S(x)\le F_L(x).
+\]
+A positive lower bound puts $x$ below the first root, since every
+prefix starting at two is then positive and the recursion of
+Lemma~\ref{lem:circle} applies at each step. A negative upper
+bound puts $x$ above it.
+
+Here are details of the interval calculation. Set $K=192$,
+$U=2^{112}$, and work in integer units of $1/U$. At $x=m/U$ use
+$w_0=U$, $w_j=\lfloor mw_{j-1}/U\rfloor$ through $j=K$.
+In both bounds truncate to exponents $j<K$ and replace $Ux^j$
+by $w_j$. Allow error
+$K^2+10(w_K+K)$ in each result. Each power loses at most $j$
+units, and the two geometric tails together cost at most
+$2Ux^K/(1-v)$. Bisect $[0,\lfloor vU\rfloor]$ twice, each time
+for 64 steps with midpoint rounded down. In the first run retain
+the right half only when the lower bound is certified positive,
+otherwise the left half. Its final left endpoint bounds every
+candidate root from below. In the second run retain the left half
+only when the upper bound is certified negative, otherwise the
+right half. Its final right endpoint bounds every candidate root
+in the initial interval from above.
+
+Start with $(\{2,5\},\{2\})$. At each successive prime from seven
+onwards, branch independently on including it in each set and
+retain exactly the pairs whose closed root intervals overlap.
+The successive counts through $139$ are
+\[
+ 1,1,1,2,2,1,2,2,3,6,7,5,4,6,5,7,10,7,8,4,1,1,3,4,9,10,1,1,1,1,0.
+\]
+Any common first root would have survived every step, regardless
+of the primes beyond $139$.
+\end{proof}
+
+\begin{corollary}\label{cor:spaced}
+Allow even radicals divisible by six or ten. Also allow even radicals
+whose least odd prime $p$ is at least seven, provided consecutive
+odd primes in that radical differ by at least $p-1$. Any mixture
+of these radicals satisfies the separation test.
+\end{corollary}
+\begin{proof}
+The first two families have already been separated from every
+even rival. In the remaining family let $u=\rho_{\{2,p\}}$,
+so $u+u^p=1$ by factoring out $1-X^{p-1}$. For $x\le u$,
+adjoining any prime $h\ge p$ to a set $T$ containing two
+subtracts $x^{h-1}F_T(x^h)$. At $y=x^h\le1-u<1/2$ we have
+$1-y/(1-y)\le F_T(y)\le1$ by the geometric series.
+If the rival has larger least odd prime $q$, the total it
+subtracts from $1-x$ is at most
+\[
+ \frac{x^{q-1}}{1-x^{q-1}}
+ \le \frac{x(1-x)}{1-x(1-x)}<1-x ,
+\]
+since $q\ge p+2$ and $x^p\le1-x$.
+
+Otherwise take the first differing prime $h\ge2p-1$.
+After division by $x^{h-1}$ its contribution is at least
+$1-y/(1-y)$ with $y\le(1-u)^2/u$. All further subtractions
+on its side help. The other side can subtract at most
+$u^2/(1-u^{p-1})$ in these units, starting at $h+2$.
+The strict advantage follows on simplifying to
+\[
+ (u^2+u-1)(u-(1-u)^2)>(1-u)(2u-1).
+\]
+Indeed $u>3/4$, and the left side is at least
+$(5/16)(11/16)$ while the right side is at most $1/8$.
+\end{proof}
+
+\subsection{A calculation allowing arbitrary prime powers}
+
+\begin{theorem}\label{thm:million}
+The classification of Theorem~\ref{thm:several} holds if every
+entry on the two residual lists has radical at most $10^6$.
+\end{theorem}
+\begin{proof}
+We give the algorithm and counts of the computer-assisted step.
+The file \texttt{radii.py} verifies strict separation of the
+$529\,427$ numbers $z_M$ for mixed squarefree $M\le10^6$.
+Theorem~\ref{thm:obstruction} then applies whatever the powers
+of the primes.
+
+Sieve for the prime divisors of each integer, keeping exactly
+products of two or more distinct primes. First bracket the
+least positive zero of $B_M$ in $(0,1)$. Use the divisor sums
+for successive prefixes of the increasing prime list, with
+\emph{the final} $g_M$ in the exponents of every prefix.
+Positivity of all prefixes at the lower endpoint proves that
+it precedes the first zero. Indeed at each step we are before
+the previous first zero and $R$ in Lemma~\ref{lem:circle} is
+strictly increasing there. A negative value for any prefix at
+the upper endpoint proves the first zero lies below it, by
+inclusion. Floating point only proposes brackets on a mesh
+of $2^{-47}$. Both endpoint tests must pass using integers.
+
+All subsequent bounds use units of $2^{-96}$. At a dyadic
+endpoint in these units, compute a power $x^n$ by squaring with
+each product rounded down. Its error is at most $\max(0,n-1)$
+units. Each multiplication of two numbers in $[0,1]$ adds at
+most one unit to the sum of their errors, and the expanded
+multiplication tree has $n-1$ internal nodes for $n>0$.
+Multiplication by one is exact. This also bounds a polynomial
+over an interval by using both endpoints for each monomial
+and respecting coefficient signs.
+
+Group overlapping brackets transitively. For a pair $P,Q$ of
+normalized polynomials in a group, seek integer polynomials $A,B$
+strictly positive on the whole group interval with $AP-BQ$ of
+strict constant sign there. A negative sign at the first root
+of $Q$ puts the first root of $P$ earlier. A positive sign at
+the first root of $P$ reverses that order. Start with $A=B=1$.
+If the current lowest nonzero term of the difference is $cX^j$,
+try subtracting $cX^j$ from $A$ or adding it to $B$. The constant
+terms of $P,Q$ are one, so either move cancels this term.
+Try at most five successive cancellations, testing at each step
+and removing an initial power of $X$ before bounding a sign.
+Any inconclusive comparison stops the verification.
+
+Sort each group by these certified comparisons and verify again
+each consecutive pair in the proposed order. The run found
+$14\,165$ nonsingleton groups, the largest containing $20\,648$
+radicals. All $250\,286$ adjacent comparisons were strict.
+Disjoint groups are already ordered by their endpoints.
+\end{proof}
+
+\begin{example}
+For $r=2^a3^b5^c7^d$ with all four exponents positive, $M=210$
+no matter how large the exponents are. The theorem applies even
+to comparisons with many other radicals in the range. The earlier
+odd-part test follows as a special case since the radical is at
+most twice the odd part, though the two computations are independent.
+\end{example}
+
+\section{Bounding the radicals, independently of the powers}\label{sec:bounded}
+We now leave the numerical cutoff behind. The first argument
+bounds exceptions to the factorization theorem. The second
+bounds every radical that could occur in a relation, even one
+which itself passes the factorization test.
+
+\subsection{Finitely many exceptional radicals at each fixed number of primes}
+
+The lifting argument can retain all short relations among the
+divisors of a product of large primes. This gives a uniform statement
+even when just one prime grows. We allow arbitrary positive integer
+dilations, writing
+\[
+ F_{M,d}(X)=\sum_{j\mid M}\mu(j)X^{d(j-1)}
+\]
+for squarefree $M$ with at least two prime divisors. Taking
+$M=\operatorname{rad}(n)$ and $d=n/M$ gives the polynomial $f$ of
+Section~\ref{sec:folding}.
+
+\begin{theorem}\label{thm:bounded}
+Fix $k\ge2$. For all but finitely many squarefree $M$ with
+$2\le\omega(M)\le k$, the following holds for every $d\ge1$.
+$F_{M,d}$ has exactly one nonreciprocal monic irreducible factor
+over $\mathbb Q$, counted with multiplicity.
+
+More explicitly, put $m=2^{\omega(M)}$ and $H=(m+1)4^m$.
+Write $M=BT$ where $T$ is the product of the $s$ largest primes
+of $M$, for any $1\le s\le\omega(M)$. The property holds if the
+least prime $p$ of $T$ satisfies
+\begin{equation}\label{eq:blockbound}
+ p>(mBH)^m .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first prove the explicit assertion. For $t\mid T$ let $e_t$ be
+the corresponding coordinate vector in $\mathbb Q^{2^s}$. Take
+the quotient $V$ by the span of all vectors
+\[
+ \sum_{t\mid T} a_t e_t,\qquad
+ a_t\in\mathbb Z,\quad |a_t|\le BH,\quad
+ \sum_{t\mid T} a_t t=0 .
+\]
+Write $v_t$ for the image of $e_t$. Evaluation $\pi(v_t)=t$
+defines a linear functional on $V$. Every relation used to form
+the quotient has $a_T=0$, since the sum over proper divisors has
+absolute value at most $(2^s-1)BH\,T/p<T$. Thus $v_T$ is
+independent of the subspace $W$ spanned by the other $v_t$.
+
+If $s\ge2$ then $\dim W\ge2$. Otherwise, writing $r=2^s-1$,
+we could choose $r-1$ independent relation rows on the proper
+divisors, with entries bounded by $BH$. The signed maximal minors
+of this matrix give a nonzero integer kernel vector proportional
+to $(t)_{t\mid T,\ t<T}$. Its entry at $1$ is a nonzero integer,
+so an entry at a prime divisor of $T$ has magnitude at least $p$.
+But Hadamard's inequality bounds every minor by
+$(rBH)^{r-1}<p$.
+
+\paragraph{Lifting the distances.}
+Take $P$ as in the proof of Theorem~\ref{thm:folding}, with
+$f=F_{M,d}$. In particular $P$ has at most $m$ nonzero coefficients.
+Encode the positions $d(jt-1)$ of $f$, after division by $d$,
+by $jv_t-v_1$ for $j\mid B$, $t\mid T$. Each encoded difference
+uses coefficients of magnitude at most $B$ on the $v_t$.
+We recall why these vectors suffice for the lifting argument
+of Proposition~\ref{prop:lift}.
+
+Use the positions of $P$ divided by $d$ as unknowns. Record all
+equalities between their ordered differences and all matches with
+ordered differences of the scaled support of $f$. The row norms
+in $\ell^1$ are at most four. For a basis of $h$ rows choose a
+nonsingular $h$-column minor. Expressing any other row in this
+basis and clearing the determinant gives a dependence with at most
+$h+1$ integer coefficients, each bounded by $4^h$ in magnitude
+by Cramer's rule and Hadamard's inequality. The induced relation
+among the right sides has coefficients on the $t$ bounded by
+$B(h+1)4^h\le BH$, so it holds in $V$. Equalities between
+differences within $f$ are preserved as well, since these require
+only the bound $2B$.
+
+The vector system is therefore consistent. Assign each free variable
+its scaled position times $v_1$ and solve for the others. Evaluation
+by $\pi$ recovers the original scaled positions, so distinct
+differences remain distinct. Choose a basis of $W$ and complete it
+by $v_T$. Multiply all vectors by a common positive integer $L$
+clearing denominators. Writing monomials with these exponent vectors
+gives
+\[
+ \widetilde P\,\overline{\widetilde P}
+   =\widetilde f\,\overline{\widetilde f},
+\]
+where the bar inverts every variable. Put $G=A_B$, write $Z$ for
+the variable of $v_T$ and $\mathbf X$ for the variables of $W$.
+Up to a Laurent monomial and sign, $\widetilde f$ is
+\[
+ F=G(Z^L)+
+   \sum_{\substack{t\mid T\\t<T}}\mu(T/t)\,
+       G(\mathbf X^{Lv_t}).
+\]
+This follows by separating the divisors of $B$ and $T$ in the
+formula for $A_M$. Here $G(X)=X$ when $B=1$.
+
+\paragraph{Two or more primes in $T$.}
+Choose a real linear functional $\lambda$ on $W$ with a positive
+maximum $a$ attained by at least two of the $v_t$ for $t<T$.
+Indeed $\pi$ has a unique maximizer $v_u$ among these vectors.
+Interpolate linearly from $\pi$ to a functional zero on $v_u$
+and positive on some $v_t$ independent of $v_u$. At the first tie
+for the maximum, the value on $v_u$ is still positive.
+
+Weight the $\mathbf X$ exponents by $\lambda$ and give $Z$
+weight $a$. Since $G$ is monic of degree $B$ with no constant
+term, the terms of highest weight in $F$ give
+\[
+ Z^{D}-J,\qquad D=BL,\qquad
+ J=-\!\!\sum_{\substack{t\mid T,\ t<T\\ \lambda(v_t)=a}}
+       \mu(T/t)\,\mathbf X^{Dv_t}.
+\]
+The monomials in $J$ are distinct by evaluation. We claim that
+no Laurent polynomial with at least two terms and all coefficients
+in $\{1,-1\}$ is a proper power in $\mathbb C(\mathbf X)$.
+By unique factorization a rational function whose $b$th power is
+Laurent must itself be Laurent. Substitute integer powers of a
+single variable for the variables, choosing the exponents to
+separate the finitely many monomials of the proposed power.
+After removing the lowest power and making the result monic, we
+would have a monic integral polynomial equal to the $b$th power
+of a monic complex polynomial, $b>1$. Its monic root has rational
+coefficients by comparison from the top down, hence integral
+coefficients by Gauss's lemma. The coefficient immediately after
+the leading one among the nonzero terms of the power must then
+be divisible by $b$, a contradiction.
+
+Consequently $Z^D-J$ is irreducible over $\mathbb C(\mathbf X)$.
+Indeed, for $\alpha^D=J$, the constant term of a monic factor
+of degree $0<e<D$ would give $\alpha^e\in\mathbb C(\mathbf X)$,
+since all the roots are constant multiples of $\alpha$.
+Then $\alpha^{\gcd(e,D)}$ would lie in that field, making $J$
+a proper power.
+
+Now work over $\mathbb C[\mathbf X^{\pm1}]$ with $Z$ not yet
+inverted. As $F$ is monic in $Z$, any nontrivial factorization
+has both factors of positive $Z$-degree. Their highest-weight
+parts multiply to $Z^D-J$, which retains the full $Z$-degree,
+so each part must retain its own full $Z$-degree. This contradicts
+the preceding irreducibility. Inverting $Z$ preserves irreducibility
+since the constant term in $Z$ is nonzero.
+
+\paragraph{One prime in $T$.}
+Here $B>1$. Using $v_1$ as basis of $W$ gives
+\[
+ F=G(Z^L)-G(X^L)=(Z^L-X^L)R(Z^L,X^L),\qquad
+ R(U,V)=\frac{G(U)-G(V)}{U-V}.
+\]
+We first show $R$ is absolutely irreducible. For prime $B$ we have
+$G(U)=U^B-U$. Substituting $V=zU$ gives
+\[
+ R(U,zU)=U^{B-1}(1+z+\cdots+z^{B-1})-1 .
+\]
+The reciprocal in $U$ is Eisenstein at any nontrivial $B$th
+root of unity in the $z$-line. This proves irreducibility in the
+Laurent ring by the invertible monomial substitution, hence in
+the polynomial ring since $R$ has nonzero constant term.
+
+For composite $B$, $G$ is indecomposable over $\mathbb C$.
+Indeed in a nontrivial decomposition $G=h\circ g$ normalize
+$g$ to be monic with $g(0)=0$ and put $e=\deg g\le B/2$.
+All coefficients of $G$ in degrees $B-1$ down to $B-e+1$ vanish,
+since every proper divisor of $B$ is at most $B/2$.
+Only $g^{B/e}$ contributes in these degrees. Comparing successively
+forces $g(U)=U^e$, contradicting $G'(0)=\mu(B)\ne0$.
+Turnwald's divided-difference criterion
+\cite[Theorem~4.5]{Turnwald} now gives the assertion, since in
+characteristic zero its extra exceptions concern only prime degree.
+
+To pass to $R(Z^L,X^L)$, note that $G(0)=G(1)=0$ and
+$G'(1)=\varphi(B)\ne0$. On the irreducible curve $R(U,V)=0$,
+the function $U$ is a uniformizer at $(0,1)$ because the partial
+derivative in $V$ is $\varphi(B)$ there. Thus $Z^L-U$ is
+Eisenstein in the discrete valuation ring of this smooth point.
+Adjoining $Z$ to the coordinate ring gives a domain, since the
+extension is free and becomes a field after tensoring with the
+fraction field of the original ring. This proves irreducibility
+of $R(Z^L,V)$.
+On this new curve the partial derivative in $Z$ at $(1,0)$
+is $L\varphi(B)$, so $V$ is a uniformizer there.
+The same argument with $X^L-V$ proves absolute irreducibility of
+$R(Z^L,X^L)$.
+
+\paragraph{Returning to one variable.}
+Every irreducible factor of $Z^L-X^L$ over $\mathbb Q$ is associated
+to its reversal, since it is a homogenized cyclotomic polynomial.
+In either case the lift therefore contains at most one irreducible
+factor not associated to its reversal, with multiplicity at most
+one. Unique factorization in the rational Laurent ring forces
+$\widetilde P$ to be $\widetilde f$ or its reversal up to a unit.
+The scalar in the unit has square one. Evaluating exponents by
+$(d/L)\pi$ gives the two original possibilities $P=f$ and
+$P=\mu(M)f^*$ after fixing the endpoints. The sufficient condition
+in Theorem~\ref{thm:folding} applies, since $F_{M,d}$ is
+nonreciprocal by its gap above the proper divisors.
+
+Finally put $m_0=2^k$, $H_0=(m_0+1)4^{m_0}$ and define
+\[
+ C_0=1,\qquad C_{i+1}=C_i(m_0 H_0 C_i)^{m_0}.
+\]
+If~\eqref{eq:blockbound} fails for every final block of primes,
+the product of the first $i$ primes of $M$ is at most $C_i$ by
+induction. Thus every exceptional $M$ is at most $C_k$.
+\end{proof}
+
+\subsection{Bounding the radicals in a product relation}
+
+The preceding theorem leaves open whether an exceptional radical
+could interact with arbitrarily large radicals through its dilations.
+We bound those interactions by first bounding the denominators
+that arise in a factor reversal.
+
+For a monic polynomial $g$ of positive degree with nonzero constant
+term, let $b(g)$ be the greatest common divisor of the positive
+exponents with nonzero coefficients. Write
+\[
+ g(X)=H_g(X^{b(g)}).
+\]
+We call $H_g$ the reduced polynomial of $g$. For the following two results,
+we identify a polynomial with its reversal made monic.
+
+\begin{lemma}\label{lem:denominators}
+Let $M$ be squarefree with $\omega(M)\ge2$, set $m=2^{\omega(M)}$
+and $U_M=2^{m-1}$. If $g$ is any nonreciprocal monic irreducible
+factor of $F_{M,d}$, then for some $D\mid d$ with $D\le U_M$,
+\[
+ g(X)=h(X^{d/D})
+\]
+where $h$ is a nonreciprocal monic irreducible factor of $F_{M,D}$.
+In particular $\deg H_g\le U_M(M-1)$.
+\end{lemma}
+\begin{proof}
+Write $f=F_{M,d}$. First consider any integral $P$ of degree
+$d(M-1)$ with $P(0)=1$ and $PP^*=ff^*$. Its support has
+$r\le m$ points $0=i_0<i_1<\cdots<i_{r-1}$ by the squared
+coefficient norm. Use variables $x_j=i_j/d$, fixing $x_0=0$.
+As before, impose every equality between two ordered differences
+of the $x_j$ and every equality between such a difference and
+an ordered difference from the support of $F_{M,1}$.
+The right sides are integers.
+
+This system has column rank $r-1$. Otherwise there is a nonzero
+integral nullvector $(y_j)$ with $y_0=0$. Move the exponents
+$i_j$ to $i_j+t y_j$ for integer $t$, keeping their coefficients.
+The resulting Laurent polynomial $P_t$ satisfies
+\[
+ P_t(X)P_t(X^{-1})=f(X)f(X^{-1}).
+\]
+Indeed every group of pairs at a common ordered difference moves
+together. Groups matching a difference of $f$ stay at that
+difference, and each remaining group has coefficient sum zero.
+For all sufficiently large $t$ the moved exponents are distinct.
+Their width tends to infinity because at least one $y_j$ is
+nonzero and $y_0=0$. Yet the highest exponent in the displayed
+product on the left is exactly that width, a contradiction.
+
+Choose a nonsingular minor of order $r-1$. Each row is an oriented
+incidence vector $e_i-e_j$ or a sum of two such vectors, with
+the column at $0$ omitted. Expanding the determinant by
+multilinearity gives at most $2^{r-1}$ determinants of absolute
+value at most one. Indeed in each of these one can expand along
+any row with at most one nonzero entry, and if every row has two
+entries their row sums are zero. By Cramer's rule the least common
+denominator $D$ of the $x_j$ divides the absolute determinant,
+so $D\le 2^{r-1}\le U_M$. Also $D\mid d$. We have proved
+\[
+ P(X)=P_0(X^{d/D}),\qquad f(X)=F_{M,D}(X^{d/D})
+\]
+for an integral polynomial $P_0$.
+
+Now take $P=g(0)g^*f/g$ as in Theorem~\ref{thm:folding}.
+Since $g^*$ and $g$ are coprime, the reduced monic denominator
+of $P/f$ is $g$. Reduce $P_0/F_{M,D}$ first, writing $h$ for
+its monic denominator. Coprimality survives substitution by
+B\'ezout's identity. Hence $g(X)=h(X^{d/D})$, and $h$ must
+itself be irreducible and nonreciprocal. Its degree is at most
+$D(M-1)$ and the two reduced polynomials agree.
+\end{proof}
+
+For each $M$ the dilations where uniqueness fails are precisely the
+multiples of the failing dilations $D\le U_M$. Indeed if uniqueness
+fails, the sufficient condition in Theorem~\ref{thm:folding} supplies
+a $P$ different from $f$ and its normalized reversal. The preceding
+argument descends it to such a $P_0$ at scale $D$. Conversely such a
+witness persists under all further dilations. A witness rules out
+uniqueness, since when there is only one nonreciprocal factor with
+multiplicity one, unique factorization leaves only the two stated
+orientations. Together with Theorem~\ref{thm:bounded}, this gives a
+finite procedure to determine all exceptional radicals at fixed $k$.
+
+\begin{theorem}\label{thm:shapes}
+Fix $k\ge2$, let $C_k$ be the bound at the end of the proof of
+Theorem~\ref{thm:bounded}, and put
+\[
+ U=2^{2^k-1},\qquad R_k=36(U C_k)^2 .
+\]
+In any relation $\prod_n Q_n^{a_n}=1$ with finitely many nonzero
+integer exponents on mixed degrees having $\omega(n)\le k$, every
+$n$ with $a_n\ne0$ satisfies $\operatorname{rad}(n)\le R_k$.
+\end{theorem}
+\begin{proof}
+Call a degree simple here if its $F_{M,d}$ has exactly one
+nonreciprocal monic irreducible factor $g$, counted with
+multiplicity, where $n=dM$ and $M=\operatorname{rad}(n)$.
+For such a degree the reduced numerator and denominator of $Q_n$
+are $g$ and $g^*$ up to constants. We show that
+\[
+ \deg H_g>\sqrt M/6 .
+\]
+
+Put $l=\deg g$. Two successive nonzero coefficients in the expansion
+of $Q_n$ at zero have exponents at distance at most $l$. Otherwise,
+at the later exponent, multiplication by the denominator would
+still give a nonzero coefficient, beyond the numerator degree.
+Let $p<q$ be the first two prime divisors of $M$. In the formula
+of Lemma~\ref{lem:allratios}, the last proper divisor term of the
+numerator is at $b=d(M/p-1)$, and the first denominator correction
+is at $c=dM(1-1/p)$. We have $b<c<d(M-1)$, so $b,c$ are successive
+nonzero exponents. For $p\ge3$ their distance exceeds $dM/3$.
+For $p=2$ the exponent immediately preceding $b$ is $d(M/q-1)$,
+at distance $dM(1/2-1/q)\ge dM/6$. Thus $l\ge dM/6$ in either case.
+Since $Q_n$ is a rational function of $X^{b(g)}$, its first
+nonconstant exponent $d(p-1)$ is divisible by $b(g)$. It follows that
+\[
+ \deg H_g=\frac{l}{b(g)}\ge\frac{M}{6(p-1)}>\frac{\sqrt M}{6}.
+\]
+
+Distinct simple degrees cannot share a factor of their reduced
+quotients. A common factor would give equal or inverse quotients
+after normalization. Equality is excluded by
+Lemma~\ref{lem:allratios}, and inverse quotients are impossible
+since all first nonconstant coefficients are negative. Therefore
+each simple degree occurring in the relation must share its
+nonreciprocal factor, up to reversal, with a degree that is not
+simple. Every such latter degree has radical at most $C_k$ by
+Theorem~\ref{thm:bounded}. Its nonreciprocal factors have reduced
+polynomial degree at most $U C_k$ by Lemma~\ref{lem:denominators}.
+The lower bound just proved gives $M<36(U C_k)^2$ for every
+simple degree in the relation as well.
+\end{proof}
+
+There is also a finite description of the factors needed at all
+remaining scales. Set $L_M=\operatorname{lcm}(1,\ldots,U_M)$ and
+write $c=\gcd(d,L_M)$, $a=d/c$. The complete list of nonreciprocal
+monic irreducible factors of $F_{M,d}$, with multiplicity, is obtained
+by replacing each such factor $h$ of $F_{M,c}$ by $h(X^a)$.
+Indeed every $D$ in Lemma~\ref{lem:denominators} divides $c$,
+so every nonreciprocal factor at scale $d$ is a polynomial in $X^a$.
+For irreducible $h$ at scale $c$, a nonreciprocal irreducible divisor
+$v(X^a)$ of $h(X^a)$ would force $v\mid h$ by polynomial division,
+and hence $v=h$ for monic factors. If $h$ is nonreciprocal then
+$h(X^a)$ is coprime to its reversal, so all its factors are
+nonreciprocal. If $h$ is reciprocal it cannot give such a divisor.
+This proves the description. The possible radicals and the lists
+before substitution are finite for fixed $k$, but the substitutions
+in a product relation still range over unbounded integers.
+
+\subsection{Two finite tests at fixed prime count}
+
+We give the precise status of the reduction. One finite test looks
+only at real algebraic numbers. A second decides a stronger
+independence problem by allowing arbitrary dilations.
+
+\begin{corollary}\label{cor:finitepairs}
+For fixed $k$, all pairs of distinct mixed squarefree radicals
+$M,N$ with $\omega(M),\omega(N)\le k$ and $z_M=z_N$ satisfy
+\[
+ \max(M,N)\le36 C_k^2.
+\]
+In particular testing the separation hypothesis of
+Theorem~\ref{thm:obstruction} for this $k$ is a finite problem.
+\end{corollary}
+\begin{proof}
+Call $M$ good if $F_{M,1}$ has exactly one nonreciprocal monic
+irreducible factor with multiplicity one. Its normalized polynomial
+$B_M$ then has this property too. Indeed $B_M$ has a nonreciprocal
+factor, the minimal polynomial of $z_M$ by Lemma~\ref{lem:nopole}.
+Each nonreciprocal irreducible factor remains coprime to its reversal
+after substituting $X^{g_M}$, so each supplies at least one such
+factor of $F_{M,1}$.
+
+If two good radicals shared $z_M$, the same minimal polynomial would
+determine both normalized reversal quotients of $B_M,B_N$.
+This contradicts Lemma~\ref{lem:allratios}. More explicitly,
+substitute $X^{\operatorname{lcm}(g_M,g_N)}$ into the proposed
+identity. The proof of that lemma recovers the pair $(M,d)$ for
+\emph{any} integral scale $d>0$ in the two divisor sums, without
+requiring that the primes of $d$ divide $M$.
+Thus at least one radical, say $M$, is not good, so $M\le C_k$.
+If $N$ is good, let $h$ be the minimal polynomial of the common
+root. We have $\deg h\le\deg B_M\le C_k$. Then $h(X^{g_N})$ is
+the unique nonreciprocal factor for $N$ by the coprimality just
+proved. Its reduced polynomial has degree at most $\deg h$, so the
+lower bound in Theorem~\ref{thm:shapes} gives $N<36 C_k^2$.
+If $N$ is not good it too is at most $C_k$.
+\end{proof}
+
+This test could be implemented by gcds and real root isolation.
+Its bound is far too large to identify it with the numerical
+range checked in Section~\ref{sec:roots}. A shared root would
+only invalidate this sufficient test.
+
+For the second test write
+\[
+ W_{M,d}=\mu(M)F_{M,d}/F_{M,d}^* .
+\]
+It equals $Q_{dM}$ if every prime of $d$ divides $M$. Allow
+\emph{all} positive integers $d$, treating $(M,d)$ as the index.
+The proof of Theorem~\ref{thm:shapes} applies verbatim to these
+pairs, by the same observation about Lemma~\ref{lem:allratios}.
+Thus for $2\le\omega(M)\le k$ we need only consider the finite
+set $\mathcal M$ of those squarefree $M$ up to $R_k$.
+
+\begin{theorem}\label{thm:ranktest}
+The multiplicative independence of all $W_{M,d}$ with
+$2\le\omega(M)\le k$ and $d\ge1$ is decidable by a single finite
+matrix rank over a rational function field.
+\end{theorem}
+\begin{proof}
+Take $L=\operatorname{lcm}(1,\ldots,U)$ from
+Theorem~\ref{thm:shapes}. Factor each reduced $W_{M,L}$ over
+$\mathbb Q$. Every monic irreducible factor $g$ occurring with
+nonzero signed multiplicity $e_{M,g}$ stays irreducible upon
+every substitution $X\mapsto X^d$. Indeed the preceding
+description of factors applies at $Ld$ with $L_M\mid L$.
+Each factor at $L_M$ is irreducible after substitution by
+$X^{Ld/L_M}$, which includes the two successive substitutions
+by $X^{L/L_M}$ and $X^d$. This also holds for reversals.
+
+In this matrix keep both orientations of a reduced polynomial
+\emph{separate}. Introduce variables $T_p$ for primes and put
+$[b]=\prod_p T_p^{v_p(b)}$, so $[bc]=[b][c]$. Form a column
+per $M\in\mathcal M$ and a row per oriented reduced polynomial $H$, with entry
+\[
+ V_{H,M}=\sum_{g:\ H_g=H}e_{M,g}[b(g)] .
+\]
+Only finitely many variables occur. Substitution by $X^d$ simply
+multiplies a column by $[d]$, since a monic factor is determined
+by its oriented reduced polynomial and exponent gcd. For finitely supported
+integers $a_{M,d}$ we therefore have
+\[
+ \prod_{M,d}W_{M,d}^{a_{M,d}}=1
+ \quad\Longleftrightarrow\quad
+ \sum_M V_{\cdot,M}\left(\sum_d a_{M,d}[d]\right)=0 .
+\]
+Indeed substitution by $X^L$ in the product is injective, and
+after matching all factors the constant is fixed by evaluation
+at zero. Additional variables from the $d$ do not change rank.
+Conversely any rational function dependence can be cleared of
+denominators to give integer polynomial coefficients, whose
+distinct monomials specify the $d$. Thus independence is
+equivalent to full column rank.
+\end{proof}
+
+Full rank would suffice for the trace classification at this $k$.
+Rank loss would allow unrestricted dilations and integer powers.
+For an actual residual comparison, the polynomial multiplying
+column $M$ may use only $T_p$ for $p\mid M$, its coefficients
+must be $0,1,-1$, and degrees congruent to two modulo four have
+already been removed. Even such a quotient relation must still
+pass the other factors in the original counting identity.
+
+\subsection{Leaving one entire list unrestricted}
+
+\begin{theorem}\label{thm:oneside}
+If one of the residual lists in Theorem~\ref{thm:several} contains
+only degrees with radical at most $6\,000$, its classification
+holds with \emph{no restriction on the other list}.
+\end{theorem}
+
+\begin{proof}
+We show that $z_M$ with $M\le6\,000$ differs from $z_N$ for every
+other mixed squarefree $N$. Theorem~\ref{thm:obstruction} then
+gives the assertion since the required pair has opposite signs.
+By Theorem~\ref{thm:million} only $N>10^6$ needs consideration.
+Suppose the common root exists and has monic minimal polynomial
+$P$ of degree $h\le\deg B_M<6\,000$. By Lemma~\ref{lem:nopole}
+it is nonreciprocal. It has integer coefficients and unit constant
+term up to sign since it divides $B_N$.
+
+Write $k=\omega(N)$, let $p$ be its least prime and $g=g_N$.
+The leading term of $B_N$ is separated from every other term by
+at least $T=N(1-1/p)/g$ in degree. Thus for any conjugate
+$\alpha$ of the common root,
+\[
+ \log^+|\alpha|\le\frac{\log(2^k-1)}{T}.
+\]
+Indeed if $|\alpha|>1$ compare the leading term with the sum of
+the other $2^k-1$ terms. Smyth's bound~\cite{Smyth} for the
+Mahler measure of a nonreciprocal algebraic integer gives
+\begin{equation}\label{eq:house}
+ 0.28<\log\theta\le\sum_{P(\alpha)=0}\log^+|\alpha|
+          \le h\,\frac{\log(2^k-1)}{T},
+ \qquad \theta^3=\theta+1,\quad\theta>1 .
+\end{equation}
+In particular this is an effective bound on possible partners of
+\emph{any} fixed $M$, since $T\ge N/p>\sqrt N$ and $2^k\le N$.
+
+\paragraph{At least four primes.}
+Each prime is one plus a distinct positive multiple of $g$, so
+$N>k!\,g^k$. For $k=4$ we get $T>2N^{3/4}$. Indeed for $p\ge11$
+use $(10/11)24^{1/4}>2$, and for $p\le7$ use $T\ge N/7$.
+Thus $\log(15)/T<0.000045$. For $k\ge5$ we have
+$T>\frac54 N^{1-1/k}$, using $(k!)^{1/k}\ge120^{1/5}>5/2$.
+The function $sN^{1/s}$ has its maximum on $[5,\log_2 N]$
+at an endpoint, by differentiation. Hence
+\[
+ \frac{\log(2^k-1)}{T}
+ <\frac45\max\{5(\log 2)N^{-4/5},\,2(\log N)/N\}
+ <0.000045.
+\]
+Either bound contradicts~\eqref{eq:house}, since
+$6\,000\cdot0.000045=0.27$.
+
+\paragraph{Two or three primes.}
+By the single-factor conclusion in the proof of Theorem~\ref{thm:upgrade},
+$N$ is good in the sense of Corollary~\ref{cor:finitepairs}.
+Hence $P$ determines the normalized quotient of $B_N$. Apply
+the coefficient gap argument of Theorem~\ref{thm:shapes}, now
+with all exponents divided by $g$. It gives $h\ge N/6$ for $p=2$,
+and $h>N(1-2/p)/g$ for $p\ge3$. Thus $p\ge50$, since for
+$3\le p<50$ one has $g\le48$ and $h>N/144$.
+Consequently $N/g<6\,000/0.96=6\,250$. For $k=3$ this is
+impossible since $N/g>N^{2/3}$.
+
+For $N=pq$ put $a=(p-1)/g$, $b=(q-1)/g$. We have
+\[
+ B_N(Y)=1-Y^a-Y^b+Y^{(N-1)/g},\qquad
+ ab<N/g^2<6\,250^2/10^6<40,\qquad (N-1)/g>1\,000 .
+\]
+If $M$ has at most three prime factors, it too is good, so the
+two cannot share $z_M$ by Corollary~\ref{cor:finitepairs} and
+its proof. For the remaining $228$ choices of $M$ use the exact
+bracket $[l,u]$ from Theorem~\ref{thm:million}. At $z_M$ the
+last display lies in
+\[
+ [\,1-u^a-u^b,\ 1-l^a-l^b+u^{1000}\,].
+\]
+The file \texttt{rivals.py} checks that zero is excluded in all
+$13\,908$ comparisons, using the same outward bounds on powers.
+It uses all $61$ coprime pairs $1\le a<b$ with $ab\le40$.
+This eliminates every remaining case.
+\end{proof}
+
+For example one list may consist of any number of distinct sizes
+built from the primes $2,3,5,7,11$ since their product is $2310$.
+Even a list built from arbitrarily many other primes cannot replace
+them. The theorem is conditional on the \emph{whole} first residual
+list satisfying the bound. It does not isolate a small entry in an
+otherwise unrestricted comparison.
+
+\subsection{Finitely many possible partners without fixing the prime count}
+
+A factor in a quotient relation has to appear somewhere else.
+For each fixed radical we can bound every radical with which this
+could happen, including for factors away from the first circle.
+Here we allow all positive dilations.
+
+\begin{theorem}\label{thm:local}
+For $M$ mixed squarefree, $k=\omega(M)$ and $d\ge1$, every monic
+nonreciprocal irreducible factor $g$ of $F_{M,d}$ satisfies
+\[
+ \deg H_g>\min\left\{\frac{M}{125 k^3},\frac{\sqrt M}{5k}\right\}.
+\]
+For fixed $M$, only finitely many squarefree $N$ can share such
+a factor with $M$, even up to reversal and allowing the two
+dilations to vary independently.
+\end{theorem}
+\begin{proof}
+Take a root $\beta$ of $g$. Comparing the leading term with
+all the others as in~\eqref{eq:house}, every conjugate has
+positive part of its logarithmic modulus at most
+$2k\log 2/(dM)$. Smyth's lower bound applies directly to $\beta$,
+so
+\[
+ \deg g>\frac{dM}{5k}.
+\]
+Put $\alpha=\beta^d$, $b=b(g)$ and $c=b/\gcd(b,d)$.
+The $b$ rotations of $\beta$ are roots of $g$, hence every
+$c$th root of unity $\zeta$ gives $F_{M,1}(\zeta\alpha)=0$.
+Also
+\[
+ c[\mathbb Q(\alpha^c):\mathbb Q]\ge \deg g/d>M/(5k),
+\]
+since $\beta$ satisfies $X^{dc}-\alpha^c=0$.
+
+Multiplying the vanishing sums by $\zeta\alpha$ and using
+orthogonality of the $c$th roots of unity gives
+\[
+ \sum_{\substack{j\mid M\\j\equiv a\bmod c}}\mu(j)\alpha^j=0
+ \qquad\text{for every residue }a .
+\]
+Let $T=M/\gcd(M,c)$. The terms with $j$ coprime to $c$ are
+exactly those with $j\mid T$, by squarefreeness. In each occupied
+class of these divisors, subtract the smallest exponent and
+divide exponents by $c$. The resulting nonzero polynomial
+vanishes at $\alpha^c$. Thus the largest and smallest divisors
+in that class differ by more than $M/(5k)$. Each class therefore
+contains some $j>T/(5k)$. Taking complementary divisors shows
+that every occupied class of divisors of $T$ has a representative
+dividing $T$ of size at most $5k$, since $a\mapsto T/a$ permutes
+these classes modulo $c$.
+
+Suppose $c>25k^2$. These small representatives are unique.
+For coprime divisors of $T$ their representatives multiply as
+ordinary integers, since the product is at most $25k^2<c$.
+In particular the product of the representatives of the primes
+of $T$ divides the squarefree integer $T$. Each prime at most
+$5k$ represents itself, so a larger prime can only be represented
+by one. Indeed any prime divisor of its representative would
+already occur in the product. Let $J$ be the product of those
+larger primes. The divisors in the class of one are now precisely
+the divisors of $J$. Their sum gives $\alpha F_{J,1}(\alpha)=0$,
+using the divisor formula also for $J=1$ or prime. Neither is
+possible because $\alpha$ is nonzero and is not a root of unity.
+Thus at least two primes dividing $M$ are $1\bmod c$, and
+$c<\sqrt M$.
+
+In both cases $b\le dc\le d\max(25k^2,\sqrt M)$. Dividing
+$\deg g$ by $b$ proves the bound. For fixed $M$, Lemma~\ref{lem:denominators}
+bounds the same degree from above by $U_M(M-1)$. Apply the new
+lower bound to a partner $N$. It tends to infinity effectively
+since $\omega(N)\le\log_2 N$. Reversing preserves the degree and
+the exponent gcd, proving the last assertion.
+\end{proof}
+
+This controls the immediate partners of a given radical. It does
+not bound chains in which successive pairs share different factors.
+
 \section{How much can one field tell us?}\label{sec:single}
 \begin{theorem}[One-field rigidity]\label{thm:one}
 Suppose $m_1\le2$ and $m_r\le1$ for every $r\ge2$, with parts as in Theorem~\ref{thm:main}. For two such partitions of the same weight and any one odd prime power $q$, equality of $C_\lambda(q)$ implies universal equality.
@@ -1568,17 +2554,20 @@ The accompanying \texttt{check.py} independently groups partitions by full integ
 The script \texttt{two\_primes.py} checks the extension in Section~\ref{sec:several}, including the reflection calculation. Through weight $36$, it tests all $99\,132$ partitions, giving $91\,509$ classes by either full coefficients or the extended criterion, with the same members in each class. It also tests the reversal comparison in Lemma~\ref{lem:reverse} on all $9\,920$ triples with $N\le64$. It compares normalized reversal quotients through degree $500$ and recovers all degrees twice an odd number greater than one in $105$ sample unshifted products. Floating-point examples of the root separation in Lemma~\ref{lem:witness} are illustrative only.
 
 \paragraph{The remaining obstruction.}
-The question about a single three-prime degree posed in the earlier
-draft is resolved by Theorem~\ref{thm:upgrade}. For an unrestricted
-counterexample there would have to be a residual degree with at least
-four distinct prime factors and cancellation of opposite sign products
-at equal distances. Furthermore some entry would have odd part above
-$10\,000$. These two conditions need not be witnessed by the same
-entry. A sufficient route to the full result would be to show that
-the normalized quotients have no nonempty product relation with
-exponents in $\{-1,1\}$ at distinct mixed degrees outside the class
-$2\bmod4$. A relation alone would still leave the reciprocal factors
-and powers of $X$ to check.
+After the cancellations of Theorem~\ref{thm:several}, a failure
+would require two nonempty lists and a quotient relation on their
+union. Among the terms of smallest zero modulus, choose the largest
+number of rotations. Two opposite terms there must have distinct
+radicals, equal normalized first roots and identical rotation counts.
+One of these two radicals must exceed a million and both must exceed
+$6\,000$. At least one must fail the single-factor property at
+scale one, hence have at least four distinct prime factors.
+For any fixed maximum prime count, Theorem~\ref{thm:shapes}
+also bounds every radical in the relation from above. Those bounds
+are very large. We have neither carried out the general rank test
+nor proved that the first roots always separate. Either a proof of
+separation or full column rank for every prime count would suffice.
+A shared root alone would give no equality of counting polynomials.
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
