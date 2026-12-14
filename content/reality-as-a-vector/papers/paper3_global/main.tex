@@ -19,9 +19,10 @@
 \newcommand{\Stab}{\operatorname{Stab}}
 
 \title{Recovering three-qubit product states from energy probabilities}
-\author{Brydon Eastman\thanks{Affiliation to be added.}}
+\author{Brydon Eastman}
 \date{Draft, 30 November 2026}
 
+\hypersetup{pdftitle={Recovering three-qubit product states from energy probabilities},pdfauthor={Brydon Eastman}}
 \begin{document}
 \maketitle
 
@@ -79,7 +80,7 @@ Since $Z'_{\lambda^\ast}\subseteq Z_{\lambda^\ast}=T_{\lambda^\ast}$, it suffice
 
 \Cref{lem:spread} plays the role of the generic-constancy step in Cotler et al.'s Theorem~2~\cite{Cotler2019}. It needs no dimension count: one certified point gives a statement for almost every parameter.
 
-\section{Certificates at $n=3$}\label{sec:cert}
+\section{Certificates at \texorpdfstring{$n=3$}{n=3}}\label{sec:cert}
 
 We use two classes, matching the model classes of~\cite{PastHypothesis} on open chains:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -149,7 +150,7 @@ Four steps would extend \cref{thm:main}:
 
 \appendix
 \section{Reproducibility}
-The following computation files are separate from this manuscript archive. The script \texttt{fibre\_count.py} builds the Hamiltonian, the initial state and all chart systems from a seed, calls msolve, and writes the counts. The script \texttt{make\_cert.py} produces the Singular input for the verified computations. Exact Hamiltonians and states for every row of \cref{tab:cert} are stored with the code.
+{\raggedright The following computation files are separate from this manuscript archive. The script \texttt{fibre\_count.py} builds the Hamiltonian, the initial state and all chart systems from a seed, calls msolve, and writes the counts. The script \texttt{make\_cert.py} produces the Singular input for the verified computations. Exact Hamiltonians and states for every row of \cref{tab:cert} are stored with the code.\par}
 
 \bibliographystyle{unsrtnat}
 \bibliography{../refs}

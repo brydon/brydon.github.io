@@ -1,0 +1,18 @@
+/* Reading choices in the same type as the series byline. */
+.versions,.paper-list ol{font-family:"Archivo",system-ui,sans-serif;font-stretch:87%;font-size:.92rem;line-height:1.45}
+.versions{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin:.7rem 0 0;color:var(--soft);font-weight:550}
+.versions a,.versions [aria-current]{padding:.22rem 0}
+.versions [aria-current]{border-bottom:2px solid var(--z);color:var(--ink)}
+.versions a,.paper-list a{color:#225bb2;text-underline-offset:.19em}
+.paper-list,#walkthroughs{scroll-margin-top:1.5rem}
+.paper-list ol{list-style:none;padding:0}
+.paper-list li{padding:1rem 0;margin:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:2rem 1fr}
+.paper-list li>div>a{font-weight:600;font-size:1.04rem}
+.paper-list .number{padding-top:.08em;color:var(--soft);font-variant-numeric:tabular-nums}
+.paper-list .length{display:inline-block;font-size:.8rem;color:var(--soft)}
+.read-with{color:var(--soft);margin-top:.26rem;font-size:.88rem}
+a:focus-visible{outline:2px solid var(--x);outline-offset:3px}
+@media(max-width:480px){.versions{column-gap:1rem}.versions a{padding:.32rem 0}.paper-list li{grid-template-columns:1.75rem 1fr}}
+@media print{.versions{display:none}}
+
+.tablewrap,.katex-display{position:relative}

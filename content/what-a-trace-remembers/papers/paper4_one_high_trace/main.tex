@@ -1,0 +1,555 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\setlength{\emergencystretch}{1em}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={One high trace and the finite Weil spectrum},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.075}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{RESEARCH NOTES   /   IV}\hfill TRACE FORMULAS\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\U}{\operatorname{USp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\av}{\operatorname{Avg}}
+\newcommand{\sq}{\square}
+\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+
+\newcommand{\vpa}{v_p}
+\newcommand{\Dlt}{\Delta}
+\begin{document}\color{ink}
+{\sffamily\footnotesize\color{slate}Brydon Eastman\par}\vspace{2pt}
+{\sffamily\bfseries\color{accent}FINITE FIELDS \quad / \quad SPECTRAL THEORY \quad / \quad INVERSE PROBLEMS}
+\par\vspace{9pt}
+{\sffamily\bfseries\fontsize{29pt}{33pt}\selectfont One high trace and the\\ finite Weil spectrum\par}
+\vspace{9pt}\hrule height .7pt\vspace{9pt}
+A family of curves is sorted by its point count over a finite field. Erase the labels. How many high powers of Frobenius do we need to average within each group to get its label back?
+
+\boxnote{\textbf{One average suffices.} For the monic squarefree odd-degree hyperelliptic family over any odd field of size $q$, use power $2g+q-2$. The rule works for all genera $g\ge\lceil 7q/2\rceil$. For $q=3$ and $5$ its exact starting genera are $3$ and $4$. The rule concerns the mean over a whole group. A trace from a single curve is a different problem.}
+
+\sub{Why this is a random matrix question}
+The normalized Frobenius matrix has size $2g$. At this odd power the Haar symplectic mean is zero, by symmetry. The same is true of the arithmetic mean over the entire family. Sorting by a single low point count reveals $2q+1$ different limiting values after scaling. Their order on the real line is irregular. Divisibility by the field characteristic rules out most possible coincidences, and inequalities settle the rest.
+
+\sub{When the random matrix answer changes}
+For one high trace multiplied by the $j$th power of the first trace, Haar gives $-1$ at high power $2g+j$. The arithmetic mean depends on the probability that $j$ draws from the field are all different. In a growing field with $j\sim\sqrt q$ and $g\ge 2j$, the answer tends to $-e^{-1/2}$, about $-0.607$. Sections 08--10 prove the formula for general products.
+
+\sub{Other results}
+\textbf{The finite Weil form.} A proposed spectral law identifies the exponential rate of each fixed negative eigenvalue with the distance of an exceptional zero quartet from the critical line. The proof covers the possibility that no such quartets exist. It does not decide the Riemann hypothesis.
+
+\textbf{Prime lengths.} The upper constant for directed unitary graphs drops from about $9.47$ to $4.19$. A separate construction reaches the lower constant $1$ for simple point spectra. Realizing those spectra by finite graphs remains open.
+
+\textbf{Finite covers and elliptic curves.} Twisted returns on two number fields hide how inertia and Frobenius sit together in a labelled group. In ordinary elliptic isogeny classes, two extension degrees suffice to extract everything visible to point groups.
+
+{\footnotesize\color{slate}The accompanying archive contains the proofs, code, data and earlier notes. These are working results. Priority and independent peer review are outstanding.}
+\newpage
+\titleline{01}{A dictionary for one trace}
+Let $q=p^a$ be odd. Sample monic squarefree $f\in\F_q[x]$ of degree $m=2g+1$ uniformly. Use the smooth projective curve $C_f$ given by $y^2=f(x)$. Write
+\[
+ B_n=q^n+1-\#C_f(\F_{q^n}),\quad K=\#C_f(\F_q),\quad d=K-q-1.
+\]
+Thus $q^{-n/2}B_n$ is the trace of the $n$th power of normalized Frobenius. The group statistic is $Y_g(d)=q^{-g}\E[B_{2g+q-2}\mid d]$. Define $C_q=(1+q^{-1})^q/(1-q^{-1})$.
+
+\boxnote{\textbf{The rule.} Compute $M(d)=C_q L(d)$ below for $-q\le d\le q$. Given just the group mean, find its nearest $M(d)$ and output $q+1+d$. For $g\ge\lceil 7q/2\rceil$ all groups exist and the nearest match is unique and correct. For each $\epsilon>0$ the same holds for $g\ge(5/2+\epsilon)q$ when $q$ is sufficiently large.}
+
+Put $L(0)=0$ and $L(-d)=-L(d)$. For $1\le d\le q$ let $r=0$ for odd $d$ and $r=1$ otherwise. For $z=r,r+2,\ldots,q-d$ put
+\[
+ W_z=\binom qz\binom{q-z}{(q-z+d)/2}2^z q^{q-z},\quad
+ N_d=\sum_z W_z,\quad \rho_d=W_r/N_d .
+\]
+With $s_d=(-1)^{1+(q-r+d)/2}$ and $P(d)=(q^2-2q+2)d^2-q(q^2+q-1)$,
+\[
+ L(d)=s_d\,\rho_d\begin{cases}
+ P(d)/(2q^2),&d\text{ odd},\\
+ -(q-1)d/q,&d\text{ even}.
+ \end{cases}\tag{1}
+\]
+\sub{A seven-label example}
+For $q=3$ the table is visibly out of numerical order. Sign reversal comes from multiplying the variable by a nonsquare $u$ and taking $u^{-m}f(ux)$, a bijection of the models which reverses every odd trace.
+\begin{center}
+\begin{tabular}{c@{\quad}rrrrrrr}
+\toprule
+$K$&1&2&3&4&5&6&7\\
+\midrule
+$M(K-4)$&$-\frac{64}{27}$&$-\frac{128}{27}$&$-\frac{448}{117}$&$0$&$\frac{448}{117}$&$\frac{128}{27}$&$\frac{64}{27}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sub{Reading the table on a number line}
+{\small The position is the mean, and the number above each dot is the recovered point count. The six taller ticks mark the decision boundaries.}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(412,46)
+\color{slate}\put(6,19){\line(1,0){400}}
+\multiput(6,15)(80,0){6}{\line(0,1){4}}
+\put(6,5){\makebox(0,0){\scriptsize $-5$}}
+\put(86,5){\makebox(0,0){\scriptsize $-3$}}
+\put(166,5){\makebox(0,0){\scriptsize $-1$}}
+\put(246,5){\makebox(0,0){\scriptsize $1$}}
+\put(326,5){\makebox(0,0){\scriptsize $3$}}
+\put(406,5){\makebox(0,0){\scriptsize $5$}}
+\put(34.61,14){\line(0,1){10}}\put(82.01,14){\line(0,1){10}}\put(158.59,14){\line(0,1){10}}
+\put(253.41,14){\line(0,1){10}}\put(329.99,14){\line(0,1){10}}\put(377.39,14){\line(0,1){10}}
+\color{accent}
+\def\labeldot#1#2{\put(#1,19){\circle*{6}}\put(#1,34){\makebox(0,0){\bfseries #2}}}
+\labeldot{16.37}{2}\labeldot{52.84}{3}\labeldot{111.19}{1}\labeldot{206}{4}\labeldot{300.81}{7}\labeldot{359.16}{5}\labeldot{395.63}{6}
+\end{picture}
+\end{center}
+For context see \refpaper{0811.3649}{Rudnick on high powers} and \refpaper{0804.0808}{Kurlberg and Rudnick on point counts}. Our starting conditional trace identity is in the enclosed \emph{Trace Recovery}, Theorem 2.
+\newpage
+\titleline{02}{Where the values come from}
+At each $x\in\F_q$ write $\sigma_x$ for the quadratic symbol of $f(x)$, including zero. Let $z$ count zeros and $D=q-z$. We have $d=\sum_x\sigma_x$. The limiting probabilities for each sign are $q/(2q+2)$ and that for a zero is $2/(2q+2)$, independently over the rational places. Thus the limiting probability for given $z,d$ is $W_z/(2q+2)^q$. Use the same weights at zero and $N_{-d}=N_d$ for negative labels.
+
+For a fixed sign vector let $H(t)=\prod_x(1-\sigma_x t)$. The conditional identity in the first note gives the limiting scaled mean at offset $j=q-2$, divided by $C_q$, as
+\[
+ (-1)^{1+(D+d)/2}[t^{D-j}]
+ \frac{(1-t^2/q^2)^{q+1}}{(1-t^2/q)(1-t^2/q^3)^q}
+ \frac{H(t)}{H(t/q)} .
+\]
+The even prefactor has zero quadratic coefficient. The first three coefficients of the last quotient are
+\[
+ 1,\quad -(1-1/q)d,\quad
+ \tfrac12\big((1-1/q)^2d^2-(1-1/q^2)D\big).
+\]
+If $d$ is even, only $z=1$ contributes. If $d$ is odd the two possible contributions at $z=0,2$ have opposite signs. Since $W_2/W_0=(q^2-d^2)/(2q^2)$, interpreting an absent term as zero, the weighted sum gives (1).
+
+\sub{A useful real estimate}
+Write $u=(q-r+d)/2,\ v=(q-r-d)/2$ and use falling factorials. Then
+\[
+ \frac{W_{r+2i}}{W_r}
+ =\frac{(u)_i(v)_i\,4^i r!}{q^{2i}(r+2i)!}
+ \le\frac1{(2i)!}.
+\]
+Summing gives $1/\rho_d\le\cosh(1)<2$. For fixed parity each ratio decreases weakly with $d$ since each paired factor $(u-k)(v-k)$ does. Consequently $\rho_d>1/2$ and $\rho_d$ is nondecreasing within each parity.
+
+\boxnote{\textbf{Why this offset?} At offset $q$ all even labels give zero in the limit. At $q-1$ the central group has a nonzero limit and reflection makes distinct labels coincide. The first offset below those two already distinguishes every label.}
+
+\newpage
+\titleline{03}{No collisions at any odd field size}
+For $q=3,5,7,9,11,13,17,19,23$ direct rational substitution into (1) gives $2q+1$ distinct entries. The script \texttt{bounds.py} checks these and independently expands the generating function. Assume $q=p^a\ge25$ below. The polynomial $P(d)$ cannot vanish. Otherwise $q^2-2q+2$, coprime to $q$, would divide $q^2+q-1$ and hence $3(q-1)$.
+
+\sub{Divisibility leaves few candidates}
+For $1\le k\le q$ one has $\vpa\binom qk=a-\vpa(k)$, since $\binom{q-1}{k-1}$ is a unit modulo $p$ by expanding $(1+x)^q$ there. For $d>0$ put $b=\vpa(d)$. The last weight $W_{q-d}$ has valuation $ad+a-b$. All earlier weights have valuation at least $a(d+2)$. Thus $\vpa(N_d)=ad+a-b$. Also $\vpa(W_0)=aq+a-b$ for odd $d$, and $\vpa(W_1)=aq$ for even $d$. Substitution gives
+\[
+ \vpa(L(d))=a(q-2-d)+\Dlt_d,\qquad
+ \Dlt_d=\begin{cases}\vpa(P(d))&d\text{ odd},\\2b&d\text{ even}.\end{cases}
+\]
+Since $0<|P(d)|<q^4$, equal magnitudes at $d>l>0$ force $d-l\le3$ and $\Dlt_d\ge a$. When $2b<a$, both cases give $\Dlt_d=2b$. Hence $p^{\lceil a/2\rceil}\mid d$.
+
+\sub{Real size eliminates the survivors}
+If $d=\sqrt q$, then $a$ is even and $P(d)=-3q(q-1)$, giving $\Dlt_d=a+\vpa(3)<2a$. Thus $l=d-1$, yet $|L(d)|<3/2$ and $|L(l)|>(1-1/q)(\sqrt q-1)/2>3/2$.
+
+Otherwise $d\ge\sqrt{3q}$, and even $d$ must be at least $2\sqrt q$. On odd inputs $x\ge\sqrt{3q}-3$, $P(x)>0$ since $(1-2/25)(\sqrt3-3/5)^2>1+1/25$. Thus $|L(x)|$ increases strictly there. For odd $x\ge\sqrt{3q}$,
+\[
+ |L(x)|>\big((1-2/q)x^2-q-1\big)/4>x+1 .
+\]
+The second inequality holds already at $x=\sqrt{3q}$ for $q\ge25$. Even inputs give $|L(x)|\le x$. This excludes odd $d$. For even $d$, $\Dlt_d<2a$ forces $l=d-1\ge\sqrt{3q}$, again impossible. Reflection now finishes the proof.
+\newpage
+\titleline{04}{An explicit bound on the mean}
+{\small
+Here are details for using the conditional trace calculation with $q$ varying. Set $j=q-2$, $n=2g+j$, $m=2g+1$, $g\ge q$. Write
+\[
+ H_0=\frac q{q-1}\left(\frac{2q+2}q\right)^q,\quad
+ B=\binom{g+q-1}{q-1},\quad
+ b=6H_0B(q+1)(q+5)^q q^{-m}.
+\]
+Let $S=(5+\sqrt q)^q$. For $q=7,9$ we may replace it by the tighter bound
+\[
+ S=\max_{0\le d\le q}\frac{q^q}{N_d}
+ \sum_z\binom qz\binom{q-z}{(q-z+d)/2}3^z
+       \left(\frac{2+\sqrt q}{2}\right)^{q-z},
+\]
+using the same admissible $z$ as before. Set $R=28/\sqrt q$ for $q\ge7$ and $R=72$ otherwise,
+\[
+ D=2(q+1)B\left(Rg^2+2(1-q^{-1/2})^{-q-1}\right).
+\]
+Whenever $b<1$, every group occurs and $|Y_g(d)-M(d)|\le E_1+E_2+E_3$, where
+\begin{align*}
+ E_1&=H_0DS q^{-g+j-1},\\
+ E_2&=(2g+1)\big(3q^{-g}+2bq^{j/2}\big),&
+ E_3&=2gn q^{n/6-g}.
+\end{align*}
+
+\sub{Counting the models}
+In the first note's proof, expand each pattern in $\chi_A(f)\one_{(f,B')=1}$ with $A,B'$ disjoint products of linear places. Write $a'=\deg A$, $b'=\deg B'$. Weight each absolute coefficient by $2^{b'}t^{a'}$. The total over all patterns is at most $(5+t)^q$. A zero costs $1+2$, either specified sign costs $(2+t)/2$. Restricting to one group gives the tighter sum above.
+
+The main group count is $N_{\rm main}=(1-1/q)q^m N_d/(2q+2)^q\ge q^m/H_0$, since $W_r\ge q^q$. For $A\ne1$, the coefficient sum of $L_A$ in absolute value is at most $q^{a'}$. The remaining numerator costs $(q+1)2^{b'}$, and the denominator $(1-u^2)^{-a'-b'}$ costs at most $B$ per coefficient through degree $m$. For $A=1$ keep the same denominator after separating the pole. The discarded pole tail costs at most
+\[
+ (q+1)2^{b'}B\sum_{\ell\ge1}\binom{q+\ell}{q}q^{-\ell}<6(q+1)2^{b'}B.
+\]
+Here the binomial absorbs the increase past $m$ by the factorial formula. Taking $t=q$ proves $|N/N_{\rm main}-1|\le b$ for the actual count $N$.
+}
+\newpage
+\titleline{05}{Primes, reversal and the gap}
+{\small
+For a prime $P$ of degree $n$, insert $\chi_P$ into that counting series and reverse the completed polynomial $L^*_{PA}$ as in equations (4)--(5) of the first note. Its degree is $2h=n+a'-1-\nu$ with $\nu=\one_{2\mid n+a'}$. Each numerator subset $T\mid B'$ gives inputs $Tf_0$ for monic $f_0$ of degree $k$ (at most $k$ if $\nu=1$). The coefficient at reversed index $k$ carries factor $q^{h-k}$.
+
+For $k\le2h$, $\deg(Tf_0)\le n+q-1\le4g$ and the square part cannot contain $P^2$. For a nonsquare input apply the curve bound to its nonconstant squarefree kernel. The sum including infinity costs at most $4gq^{n/2}$, removing proper powers at most $2q^{n/2}$. Divide by $n\pi_q(n)\ge q^n-2q^{n/2}$. The average is at most $6gq^{-n/2}$ for $q\ge7$ and $12gq^{-n/2}$ otherwise. There are at most $q^k q/(q-1)$ inputs. Since $h-n/2\le(a'-1)/2$ and $2h+1\le4g$, summing costs at most $Rg^2q^{a'/2}$.
+
+The infinite square model past $2h$ costs at most $2q^{-\ell/2}$ at $k=2h+\ell$, since $Tf_0$ square requires $f_0=Tw^2$. Convolution with the denominator costs at most $B\binom{q+\ell}q$. Summing this tail and allowing $(1-qu^2)(1-u)^\nu$ and all $T$ costs at most $D\,2^{b'}q^{a'/2}$ including the preceding error. The replacement in (5), scaled by $q^{n-g}/N_{\rm main}$, therefore costs $E_1$. The resulting square model is exactly $M(d)$ since $n$ is odd.
+
+The actual scaled prime term has magnitude at most $(2g+1)q^{j/2}$ by the curve bound and the estimate $\sum_{i\le n/3}q^i\le q^{n/2}$. The normalization error is at most $E_2$ since
+\[
+ |1-q^nN/(n\pi_q(n)N_{\rm main})|\le3q^{-n/2}+2b .
+\] Finally for odd $n$, M\"obius inversion gives $n\sum_{\deg P=n}(f/P)=-\sum_{k\mid n}\mu(k)B_{n/k}$. The terms $k\ge3$ cost at most $E_3$ by Weil.
+
+\sub{The main term from squares}
+For $T\mid B'$ the reversed square terms sum in $v=1/(qu)$ to
+\[
+ \frac{v^{\deg T}(1-v^2)^{a'}}{(1-v)^\nu(1-qv^2)}.
+\]
+The numerator enforces coprimality of $w$ with $A$. Convolving on $q^{-1/2}<|u|<1$ gives the coefficient identity in Section 02 by Steps 4--5 of the first note. The proof of those algebraic steps needs only $P\nmid AB'$, $2n>m$ and that the square root degree is below $n$, all true here before extending the square sum.
+\sub{Separating the answers}
+Both $W_0$ and $W_1$, when relevant, are multiples of $q^q$. Thus $2q^2 L(d)$ is $q^q$ times an integer divided by $N_d$. Since $C_q>1$ and $N_d\le(2q+2)^q$, the minimum gap satisfies
+\[
+ G_q=\min_{d\ne l}|M(d)-M(l)|\ \ge\ \frac{q^q}{2q^2(2q+2)^{2q}} .\tag{2}
+\]
+}
+
+\newpage
+\titleline{06}{How large must the genus be?}
+It suffices that $b<1$ and $2(E_1+E_2+E_3)<G_q$. The unrounded bounds decrease with $g\ge q$ by adjacent-term ratios. In particular $B(g+1)/B(g)<2$ and $E_1(g+1)/E_1(g)\le 2(1+1/g)^2/q$ for $q\ge5$. For $q=3$, use the sharper ratio $(g+3)/(g+1)$ in place of 2 from $g=4$ onward.
+
+For $g=\lceil cq\rceil$, fixed $c>5/2$, the binomials and fixed-base exponentials are $q^{o(q)}$. Equation (2) gives $G_q\ge q^{-q-o(q)}$. The three errors are bounded by
+\[
+ q^{(3/2-c)q+o(q)},\qquad q^{-cq+o(q)},\qquad
+ q^{(1/6-2c/3)q+o(q)},
+\]
+respectively, and $b=o(1)$. This proves the asymptotic statement.
+
+\sub{A uniform version}
+At $g=\lceil7q/2\rceil$ and $q\ge400$, use $B\le14^q$, $H_0\le2(2.1)^q$, $S\le(1.5)^q q^{q/2}$ and $(1-1/\sqrt q)^{-1}\le10/9$. Substitution gives
+\begin{align*}
+ b&\le30\cdot32^q q^{-6q}, & E_1&\le10^5 q^3\,60^q q^{-2q-3},\\
+ E_2&\le30q^{1-7q/2}+600q\,32^q q^{-11q/2},&
+ E_3&\le72q^2 q^{-13q/6}.
+\end{align*}
+Multiplying each error by $4q^2(4.1)^q q^q\ge2/G_q$ gives less than $1/3$ in each case, since even the largest resulting exponential base $246/q$ is at most $0.615$.
+
+For all odd prime powers $7\le q<400$, \texttt{fields/bounds.py} checks the same criterion with the actual rational gap. It brackets $\sqrt q$ to $10^{-4}$ and rounds exponents $j/2,n/6$ upward when evaluating the upper bounds. For $q=7$ this gives error below $0.345$ versus a gap above $1.110$. Selected sufficient genera are shown below.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$q$&7&9&11&13&17&19&23&25\\\midrule
+First genus certified by this bound&25&29&37&41&50&54&62&66\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two smallest fields use stronger finite calculations on the next page.
+\newpage
+\titleline{07}{Sharp cases and failures}
+\sub{The exact starts for this rule}
+For $q=3,5$ the analytic bounds from Section 04 at genera 33 and 35 are below $0.00059$ and $0.0000015$, respectively. The gaps exceed $0.911$ and $0.377$. The earlier finite computations cover the remaining genera. For a certified interval $[x-r,x+r]$ and target $t=M(d)$, check each competing $u$ by
+\[
+ \operatorname{sgn}(u-t)\big((u+t)/2-x\big)-r>0.
+\]
+This tests both endpoints against each decision boundary. A global error test could miss a correct label. At $q=5,g=4$ the maximum error exceeds half the minimum gap.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+&$\F_3$&$\F_5$\\\midrule
+Exact means used&$g=3$--$8$&$g=4$--$10$\\
+Certified enclosures&$g=9$--$32$&$g=11$--$34$\\
+Labels checked across those genera&210&341\\
+Smallest margin, rounded down&0.2161&0.1133\\
+Failures one genus earlier ($K$)&2, 6&3, 5, 7, 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+All the preceding-genus failures are strict. Thus $3$ and $4$ are sharp eventual thresholds for the stated nearest-limit decoder. The archive includes the original enumerations and interval methods, and \texttt{checkone.py} checks all 551 successful cases.
+
+\sub{What happens before convergence}
+An independent prime-field enumeration uses changes of variable and the Frobenius recurrence to count models with their full multiplicities. These are finite results for this rule alone.
+\begin{center}
+\begin{tabular}{@{}rrrcc@{}}
+\toprule
+$q$&$g$&Models represented&Power&Correct labels\\\midrule
+5&5&39,062,500&13&11/11\\
+7&4&34,588,806&13&9/15\\
+7&5&1,694,851,494&15&13/15\\
+11&3&17,715,610&15&3/23\\
+11&4&2,143,588,810&17&1/23\\
+13&3&57,921,708&17&1/27\\
+13&4&9,788,768,652&19&3/27\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=7$ the sharp start lies between 6 and 12 inclusive. Pairing odd and even degrees using projective coordinate changes and adding a second exact identity certifies all 195 labels across genera 12--24. The minimum margin exceeds $0.033$. Genus 11 remains inconclusive. See \texttt{bound7.md}.
+
+\newpage
+\newpage
+\titleline{08}{A direct comparison with Haar}
+Write $T_r=q^{-r/2}B_r$. Choose positive $j$, nonnegative multiplicities $m_r$ and total low degree $k=\sum_{r\ge1}r m_r\le j$. Consider
+\[
+ \mathcal M=\E\left[T_{2g+j}\prod_{r\ge1}T_r^{m_r}\right].
+\]
+For the Haar comparison take $T_r=\Tr(U^r)$ with $U$ Haar in $\U(2g)$. The high trace appears once. The other factors together have degree at most its excess above the matrix size.
+
+\boxnote{\textbf{A collision formula.} Write $\pi_q(r)$ for the number of monic irreducibles of degree $r$ and $(x)_m$ for a falling factorial. As $g\to\infty$, uniformly over odd $q$ and $1\le j\le(2/3-\epsilon)g$ for fixed $\epsilon>0$,
+\[
+ \mathcal M=
+ \begin{cases}
+ o(1),& k<j,\\[2pt]
+ \displaystyle-\frac{1}{1-q^{-1}}
+   \prod_{r\ge1}\frac{r^{m_r}(\pi_q(r))_{m_r}}{q^{r m_r}}+o(1),&k=j.
+ \end{cases}
+\]
+The Haar answers are exactly $0$ and $-1$ for every $g$, respectively.}
+
+The product is a probability. For every $r$ draw $m_r$ independent uniform elements of $\F_{q^r}$. Each must have full degree $r$, and no two in the same field may be Frobenius conjugates. There are $r$ representatives of each full orbit and $\pi_q(r)$ such orbits. In degree one this is the familiar birthday problem.
+
+\sub{Exact enumeration at $q=5$}
+Take $m_1=j$. The Haar answer is $-1$ in every column. These moments use the exact means grouped by base-field point count.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&$j=3$&$j=4$&$j=5$\\\midrule
+$g=5$&$-0.600591$&$-0.242959$&$-0.061742$\\
+$g=10$&$-0.600000$&$-0.240000$&$-0.047999$\\
+$g\to\infty$&$-0.600000$&$-0.240000$&$-0.048000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=101$ the magnitude of the limiting moment at $m_1=j$ falls from $1.010$ at $j=1$ to $0.135$ at $j=20$. Each bar uses the formula above.
+\begin{center}
+\small
+\begin{tabular}{r@{\qquad}lr}
+\textcolor{slate}{Haar}&\textcolor{slate}{\rule{215pt}{5pt}}&$1.000$\\
+$j=1$&\textcolor{accent}{\rule{217.15pt}{5pt}}&$1.010$\\
+$j=5$&\textcolor{accent}{\rule{196.38pt}{5pt}}&$0.913$\\
+$j=10$&\textcolor{accent}{\rule{137.05pt}{5pt}}&$0.637$\\
+$j=15$&\textcolor{accent}{\rule{72.77pt}{5pt}}&$0.338$\\
+$j=20$&\textcolor{accent}{\rule{28.94pt}{5pt}}&$0.135$\\
+\end{tabular}
+\end{center}
+For related moment ranges and methods see \refpaper{1105.4476}{Roditty-Gershon} and \refpaper{2409.04844}{Entin and Pirani}. The comparison here singles out a high power matched by low powers of prescribed total degree.
+\newpage
+\titleline{09}{Why distinct primes survive}
+\sub{The Haar calculation}
+In eigenangles on $[0,\pi]^g$ the density is proportional to $\big(\det[\sin(i\theta_l)]_{i,l=1}^g\big)^2$. A term of the high trace $2\cos((2g+j)\theta_l)$ needs the full frequency $2g$ of this density and another $j$ in the same angle. This is impossible for $k<j$. For $k=j$ all low factors must choose that angle and both determinants must use row $g$ there. In that variable the normalized integral becomes
+\[
+ \int_0^\pi 2\cos((2g+j)\theta)\prod_r(2\cos r\theta)^{m_r}
+     (1-\cos(2g\theta))\,\frac{d\theta}\pi=-1 .
+\]
+The other angles give the smaller normalized determinant integral. The choice of angle cancels the ratio $(g-1)!/g!$ from normalization.
+
+\sub{The arithmetic calculation}
+Expand each $T_r=-q^{-r/2}\sum_{d\mid r}d\sum_{\deg P=d}(f/P)^{r/d}$. A monomial yields $W=\chi_A\one_{(f,B')=1}$ after collecting odd and positive even exponents. Write $a'=\deg A$, $s=\deg(AB')$, so $a'\le s\le k$. The sum of absolute scalar weights before collecting terms is $q^{k/2}$, since $\sum_{d\mid r}d\pi_q(d)=q^r$.
+
+By equation (6) and Step 5 of \emph{Trace Recovery}, the main term for $\E[WT_{2g+j}]$ is $-1/(1-q^{-1})$ times the Laurent coefficient at $t^{-j}$ around zero of
+\[
+ \frac{1-t^2/q}{1-t^2}
+ \prod_{P\mid A}\frac{q^{-d/2}(t^d-t^{-d})}{1-q^{-2d}t^{2d}}
+ \prod_{P\mid B'}\frac{1-q^{-d}}{1-q^{-2d}t^{2d}},\qquad d=\deg P .
+\]
+Here including the even powers in the explicit formula is essential. The lowest possible exponent is $-a'$. Reaching $-j$ requires $a'=s=k=j$. Every choice must have full degree and all primes must be distinct. The surviving local factor $-q^{-r/2}$ combines with $-r q^{-r/2}$ from the low trace to give $r/q^r$. Counting ordered choices yields the formula in Section 08.
+\sub{Same weight, different answers}
+For $q=3$ take $j=3$. The low products $T_1^3$, $T_1T_2$ and $T_3$ have limiting mixed moments $-1/3$, $-1$ and $-4/3$ respectively. Direct enumeration at $g=7$ gives $-0.333772$, $-1.000190$ and $-1.335224$. The three corresponding Haar moments are all $-1$.
+\newpage
+\titleline{10}{The scale of the discrepancy}
+{\small
+\sub{Uniformity in the partition and the field}
+Here $n=2g+j$, $1\le j\le g$. For the scaled quantity $q^{j/2}\E[WT_n]$, the replacement error in the preceding calculation is at most
+\[
+ C^g g^2 q^{-g+j+k/2}
+   +O\big(gq^{-g}+q^{(j-g)/3}\big)
+ \tag{3}
+\]
+for an absolute $C$. To see this, use Sections 04--05 for one basis term, dividing by the exact family size $(1-q^{-1})q^m$. Degrees of places can now exceed one. If $b$ distinct places occur, each coefficient of $\prod_{P\mid AB'}(1-u^{2\deg P})^{-1}$ through degree $m$ is at most $\binom{g+b}b\le4^g$, by counting tuples of exponents. The increase at $m+\ell$ costs at most $\binom{b+\ell}b$. Thus the reversed square tail costs an extra factor at most $2(1-q^{-1/2})^{-b-1}$, bounded by an absolute constant to the power $g$.
+
+The numerator subsets cost $2^b$ and the nonsquare reversal still costs $O(g^2 q^{a'/2})$, since the input degree is at most $n+s-1$. After multiplication by $O((q+1)q^{n-g-m})$ this gives the first term of (3). The prime-count replacement costs $O(gq^{-g})$ by the actual prime bound, also for even $n$. Even proper powers give $-\one_{2\mid n}q^{j/2}\E W+O(mq^{-g})$. Replacing $\E W$ by its main term costs at most $C^g q^{j/2+a'-2g}$ by the same counting series. Proper odd powers cost $O(q^{n/3-g})$.
+
+The scalar weights contribute $q^{k/2}$ and undoing the high scaling contributes $q^{-j/2}$, so the error cannot increase. For $j\le(2/3-\epsilon)g$ the first exponent is at most $-3\epsilon g/2$. This dominates $C^g$ for all sufficiently large $q$ depending on $\epsilon$. For each of the finitely many smaller $q$, $b=O_q(g/\log g)$ by counting small places, so the binomial and other exponential losses above are $q^{o_q(g)}$. This proves uniformity.
+
+\sub{A family of limiting answers}
+Let $g,q\to\infty$ in this range with $k=j$, with a fixed finite set of degrees and $m_r/q^{r/2}\to c_r$. Taking logarithms of the collision product and using $r\pi_q(r)=\sum_{d\mid r}\mu(d)q^{r/d}$ gives
+\[
+ \mathcal M\longrightarrow
+ -\exp\left[-\sum_r\left(\tfrac r2 c_r^2+\one_{2\mid r} c_r\right)\right].
+\]
+Indeed the falling factorial contributes $-m_r(m_r-1)/(2\pi_q(r))+o(1)$ after removing $\pi_q(r)^{m_r}$. Only the subfield of index two contributes at first order to the remaining factor. For $T_1^j$ alone and $j\sim\sqrt q$ this gives $-e^{-1/2}$.
+}
+\newpage
+\titleline{11}{What a negative eigenvalue measures}
+On $[-L/2,L/2]$ take the real span of $\cos(2\pi kx/L)$ for $0\le k\le N$ and extend by zero. Write $F(z)=\int f(x)e^{izx}\,dx$. For all ordinates $z$ with $\xi(1/2+iz)=0$, counted with multiplicity, form
+\[
+ Q_L(f)=\sum_z F(z)^2,\qquad \|f\|^2=\int_{\mathbb R}|f(x)|^2\,dx .
+\]
+This is the exact even Weil form with full archimedean term, as in \refpaper{2607.02828}{Groskin, Theorem 2.5}. A nonreal quartet contributes $4m\Re(F(z)^2)$ at multiplicity $m$. The complex square allows the contribution to be negative.
+
+\sub{A fixed-index law}
+Let $\lambda_1\le\lambda_2\le\cdots$ be its eigenvalues relative to this norm. For one representative per distinct nonreal quartet take $b(z)=|\Im z|$. If there are at least $j$ quartets, put $\beta_j=\sup\min_i b(z_i)$ over choices of $j$ different quartets. This accommodates depths which approach a supremum without reaching it.
+
+\boxnote{Fix $j$ and let $L\to\infty$, $N/L\to\infty$, $\log\log(3+N)=o(L)$. If at least $j$ quartets exist, $\lambda_j<0$ eventually and
+\[
+ \lim_{L\to\infty}L^{-1}\log(-\lambda_j)=\beta_j .
+\]
+If fewer exist, $\lambda_j>0$ whenever defined and $\lambda_j=O_{A,j}(e^{-AL})$ for every $A>0$.}
+
+This statement separates two possibilities. It does not infer which one describes zeta from a finite experiment. A very high first exception could be invisible at every practical cutoff.
+
+\sub{One dominant quartet}
+If a unique deepest quartet at $z=\tau+ib$ is separated from all other depths by a fixed gap, its rank-two contribution dominates. The accompanying proof gives the oscillating leading factor. It also shows that the limiting fraction of ground-state mass farther than $r$ from both window endpoints is at most $O_z(e^{-2br})$ in the sense of a limsup.
+\sub{Relation to convergence}
+On failure of RH, every unit even ground state tends weakly to zero as $L\to\infty$ with $N/L\to\infty$. A single nonzero weak subsequential limit would therefore imply RH. The proof needs a lower bound on exponential growth and a dense family of tests. It does not require any upper restriction on $N$. The full details are in \texttt{weil/depth.md}.
+\newpage
+\titleline{12}{Interpolating off the line}
+\sub{Why the exponent appears}
+Set $\omega_k=2\pi k/L$, $M=\lfloor\kappa L\rfloor$ and take the normalized Fourier transform of $\cos^{2M}(\pi x/L)$ on the window,
+\[
+ W_M(z)=\frac{\sin(Lz/2)}{Lz/2}\prod_{k=1}^{M}(1-z^2/\omega_k^2)^{-1}.
+\]
+Every $W_M(z)P(z^2)$ with $\deg P\le M$ is in the finite transform space. At a fixed nonreal ordinate the sine grows like $e^{bL/2}$. The product takes away at most $2\kappa[1+\log(1+|z|/(2\pi\kappa))]$ from the exponential rate, tending to zero with $\kappa$.
+
+Choose $j$ quartets deeper than $a>0$, then choose $\kappa$ small. On a sufficiently large fixed disk interpolate $P(z_i^2)=i u_i/W_M(z_i)$ for real $u_i$, impose conjugate data, and set the other squared-node values to zero. The real polynomial has coefficients $O(e^{-aL/2}|u|)$. Outside the disk, the $2M$ powers of decay in the product suppress even the exponential growth of the sine in the zero strip. Choose the disk first and let $L$ tend to infinity last.
+
+The resulting tests have squared norm $O(e^{-aL}|u|^2)$ and form value $-4\sum_i m_i u_i^2+o(|u|^2)$. Min--max gives the lower growth bound. In the reverse direction impose $\Im F(z)=0$ at each quartet strictly deeper than $\beta_j$. At most $j-1$ constraints are needed. Disk averaging at radius $1/L$, local zero counts and Plancherel bound the remaining absolute sum for unit vectors by
+\[
+ O\big(L\log(3+N/L)e^{\beta_jL}\big).
+\]
+If there are fewer than $j$ quartets, kill all nodes in the fixed disk and use $j$ polynomial multiples. The tail then yields arbitrary exponential decay. Strict positivity on the constrained subspace uses the real ordinates outside the unused harmonic grid.
+
+\sub{An unresolved step}
+For least-degree even minimizers, convergence of $|F|$ in measure to $c|\xi(1/2+it)|$, $c>0$, on just one real set of positive measure would imply RH and simplicity. The companion proof in \texttt{weil/rigidity.md} uses real roots in $t^2$ and compactness. No such convergence is established.
+\newpage
+\titleline{13}{A test at the third zeta zero}
+For a finite positive lowest even eigenvalue $\epsilon$, let $b_j$ denote a nearby transform root to the $j$th positive zeta ordinate $\gamma_j$. Here $R_j=(b_j-\gamma_j)/\epsilon$. The prime-side matrix is built without supplying these ordinates. The comparison with zeta is made after solving for the eigenvector.
+
+\sub{A prediction using the first zero}
+Put $\Xi(t)=\xi(1/2+it)$ and integrate with measure $dt/(2\pi)$. With
+\[
+ S=\int\Xi^2,\quad I_j=\int\frac{\Xi(t)^2}{t^2-\gamma_j^2},\qquad
+ H_j=-S/I_j,\quad T_j=-\gamma_j I_j/\Xi'(\gamma_j)^2,
+\]
+the third predicted limit is $T_3\simeq8.12358\cdot10^9$. The trial function $(1+\eta t^2)\Xi(t)$ gives $\log(T_j/R_j)\approx2\eta H_j$ to first order. Fit $\eta$ from $R_1$ alone and predict $R_3$. The error column gives the prediction divided by $R_3$, minus one.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$c=e^L$&$N$&$R_1$&$R_3/10^9$&Error\\\midrule
+13&64&6,998.66&1.19614&$+0.5851\%$\\
+23&115&9,114.10&2.84765&$+0.1252\%$\\
+37&185&10,409.44&4.39998&$+0.0292\%$\\
+53&265&11,107.64&5.44065&$+0.0083\%$\\
+67&335&11,455.22&6.01716&$+0.0030\%$\\\midrule
+31&78&12,179.72&7.39853&$-0.6266\%$\\
+31&248&9,846.45&3.66757&$+0.0713\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\boxnote{\textbf{One of the two held-out cases missed the $0.5\%$ target.} At the same $c=31$, changing the harmonic count changed the measured ratio by a factor of two. Along $N\simeq5c$ the fit improves, although the final observed ratio is still about $26\%$ below its conjectured limit.}
+
+These are high-precision floating-point experiments. Repeated runs and residual checks do not certify the matrix entries or prove isolation of the eigenvalue. See \texttt{weil/measurements.md} for the full table, precision settings and sensitivity calculation.
+
+\newpage
+\titleline{14}{The cost of prime lengths}
+For a finite directed graph with positive lengths $\ell_b$ and constant unitary scattering $U$, set $D(s)=\operatorname{diag}(e^{-s\ell_b})$. Match the formal expansion
+\[
+ -\log\det(I-D(s)U)=\sum_{t>0}c_t e^{-st},\qquad
+ c_{m\log p}=-p^{-m/2}/m
+\]
+through $t\le\log X$, requiring zero at every other delay in that range. Let $L_*(X)$ be the infimum of $\sum_b\ell_b$ for such graphs. This is a finite problem motivated by the Berry--Keating program and \refpaper{1307.6055}{Kuipers, Hummel and Richter}.
+
+\boxnote{The earlier lower bound and a revised construction give
+\[
+ 1\le\liminf_{X\to\infty}\frac{L_*(X)}{\sqrt X}
+ \le\limsup_{X\to\infty}\frac{L_*(X)}{\sqrt X}
+ \le e+4/e=4.189799\ldots .
+\]
+The graph can have all lengths logarithms of rationals. The graph changes with $X$.}
+
+\sub{Sharing paths}
+Group large primes into narrow logarithmic intervals with lower ends $Y$. Use $R\sim c\sqrt Y$ visits, $c=2/e$. Each visit rotates an active channel and an auxiliary one. With $\sin^2\theta=2/(R+1)$ the product of a launch weight and a neighboring exit weight is
+\[
+ \frac2{R+1}\left(1-\frac2{R+1}\right)^{(R-1)/2}\sim\frac{2}{eR}.
+\]
+This is close enough to $p^{-1/2}$ to interpolate exact weights over fixed runs. Interior channels serve first as exits, then as launches. Positive extra delays encode the differences between the prime logarithms. Along the chain a detour through the root costs enough delay to exceed the cutoff.
+
+The short returns contribute at most $2/c$ in the limit and extra delays between intervals contribute at most $2c$. Leftover primes and prime powers use the earlier blocks of lower order. In a test with 136 targets at $X=3000$, exact delay arithmetic left precisely 136 singleton paths through the cutoff. The largest floating-point amplitude error was below $2.1\cdot10^{-17}$. The proof in \texttt{graph/chain.md} is independent of this test.
+\newpage
+\titleline{15}{Simple spectra reach constant one}
+What explains the gap between $1$ and $4.19$? To isolate positivity, set $L=\log X$. With $\widehat\mu(t)=\int e^{-itx}\,d\mu(x)$, prescribe on the whole open interval $(-L,L)$
+\[
+ \widehat\mu=T\delta_0-
+ \sum_{2\le n<X}\frac{\Lambda(n)}{\sqrt n}
+  (\delta_{\log n}+\delta_{-\log n}) .
+\]
+Here $\Lambda$ is the von Mangoldt function. This models the prime oscillations with constant mean density. The full explicit formula also has pole and archimedean terms.
+
+On $L^2(0,L)$ let $A$ sum zero-extended shifts through $\pm\log n$ with weights $\Lambda(n)/\sqrt n$. Positivity requires $T\ge T_*=\|A\|\sim\sqrt X$ by the previous note. The estimate for the norm uses the prime number theorem and the weight $e^{-u/2}+e^{-(L-u)/2}$.
+
+\boxnote{For each $T>T_*+\pi L$, there is a simple spectrum $\mu=\sum_{j\in\mathbb Z}\delta_{x_j}$ with exactly the prescribed data and gaps bounded above and away from zero. Thus even unit weights and separation permit leading constant one.}
+
+\sub{The rounding argument}
+Extend the data at $T_*$ to a positive measure, smooth it and restore the finitely many affected coefficients. The extra constant gives a density $\rho$ with $\inf\rho>L/2$. For a small correction $\alpha$, put points at all half-integer quantiles of $\rho+\alpha$. The discrepancy
+\[
+ D(x)=U(x)-\lfloor U(x)+1/2\rfloor,\qquad
+ U(x)=\int_0^x(\rho+\alpha)
+\]
+has size at most $1/2$. Choose a real kernel $J$ with $\widehat J(t)=it$ on the band and $\|J\|_1$ arbitrarily close to $L$. At a fixed point $\alpha=J*D$, the correction cancels the entire rounding error on the band. Compactness and continuity give such a point.
+
+For fixed $\epsilon>0$ and large $X$, at $T=(1+\epsilon)\sqrt X$ a second argument gives a smooth quasiperiodic deformation of a lattice with all gaps comparable to $1/\sqrt X$. Its Fourier measure is atomic. The proof leaves open whether frequencies accumulate outside the band. Finite graphs have only finitely many delays in bounded intervals. This remains a substantive difference.
+\newpage
+\titleline{16}{Two covers with identical traces}
+The periodic prime picture in \refpaper{2301.11643}{Deninger's work} and the \href{https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf}{Frobenius suspension discussed by Scholze} suggest a finite test. A prime of norm $p$ contributes a period $\log p$. Can all twisted returns identify the finite fibre, including its inertia group?
+
+For the labelled Galois action of $G$ write $S=G/I$, $R(xI)=xFI$ with $F$ normalizing $I$. The counts at every deck twist $g$ and every power $m$ are
+\[
+ N_m(g)=\#\operatorname{Fix}(gR^m;S)
+ =\frac{|C_G(g)|}{|I|}\,|g^G\cap IF^{-m}|.
+\]
+They see the class distribution in each coset. Passing to intermediate quotient traces only averages these same numbers.
+
+\sub{A tame example over the prime five}
+In $G=S_6$ let
+\[
+ I=\langle(12)(34)\rangle,\qquad F_A=(13)(24),\qquad F_B=(12)(56).
+\]
+All nonidentity elements of either decomposition subgroup are double transpositions. At odd powers both trace functions are 16 on each of the 45 double transpositions and zero elsewhere. At even powers both are 360 at identity, 8 on double transpositions and zero elsewhere. Yet the first subgroup fixes two letters in common and the second fixes none, ruling out conjugacy.
+
+The file \texttt{graph/covers.md} constructs two explicit global splitting fields with exactly these local actions at 5. Both completions are isomorphic to $\mathbb Q_5(\sqrt2,\sqrt5)$. The lost information is the relative position of the labelled subgroups.
+
+\boxnote{\textbf{One return time suffices with subgroup tests.} Count fixed points of $gR$ on the subset $S^H$ fixed pointwise by $H$, for $g\in N_G(H)$. At $(H,g)=(I,F_A)$ these counts are $8$ and $0$. In general a positive witness of maximal $|H|$ recovers $(I,FI)$ up to simultaneous conjugacy.}
+
+Indeed a witness $xI$ forces $H\subseteq xIx^{-1}$, and equality is attainable. At equality $g^{-1}H=xFIx^{-1}$. For tame inertia it suffices to test cyclic $H$. The result concerns finite fibres and does not construct a global arithmetic flow.
+\newpage
+\titleline{17}{What elliptic point groups forget}
+Fix an ordinary elliptic isogeny class over $\F_q$. Write its Frobenius as $\pi=A+B\omega$ in an integral basis of the maximal order, $B>0$. The possible endomorphism orders have conductors $f\mid B$. At each $\ell\mid B$ put $b_\ell=v_\ell(B)$ and $d_\ell=v_\ell(B/f)$. Define
+\[
+ h_\ell=\begin{cases}
+ \min(b_\ell,v_\ell(A^{m_\ell}-1)),\quad
+ m_\ell=\operatorname{ord}_{\F_\ell^\times}(A),&\ell\ne2,\\
+ \min(b_2,\max(v_2(A-1),v_2(A+1))),&\ell=2 .
+ \end{cases}
+\]
+The tower of abstract groups $E(\F_{q^n})$ sees exactly $z_\ell=\min(d_\ell,h_\ell)$. This reorganizes the criteria of \refpaper{1605.03474}{Heuberger and Mazzoli}. For $\pi^n=A_n+B_n\omega$, the smaller invariant factor is $\gcd(A_n-1,B_n/f)$, which gives the local calculation.
+
+\sub{How much data is necessary?}
+Two extension degrees always capture the entire tower. For $q=31$, $\omega^2-\omega+1=0$, $\pi=-1+6\omega$, the trace is 4. Odd degrees miss the distinction at 3 and even degrees miss it at 2. Degrees 1 and 2 together distinguish all four orders. In other classes the number of orders hidden even after observing every group can be arbitrarily large.
+
+\sub{Adding Frobenius tensor data}
+Pair the unknown curve with a known reference over a common field of size $Q$. Measure the individual Smith factors of $F\otimes G-QI$ on the relevant local Tate modules. These contain information lost in the determinant. Together with the point groups, a single suitable reference over an extension of degree at most three identifies the order. The degree bound is sharp when one requires a different trace.
+
+At $q=2{,}444{,}161$ an example requires degree three for a single different-trace reference. The archive gives a cubic reference of trace $-1{,}702{,}489{,}682$ and verifies its Smith factors. Checks across 14,130 ordinary classes with $q\le1000$ found 128 needing two point-group degrees and 274 with hidden coordinates at the maximal order.
+
+{\small\color{slate}See \texttt{tensor/inverse.md} and \texttt{allow\_all\_partners.md}. This identifies the endomorphism order within the class. Curves with the same trace and order remain indistinguishable.}
+\end{document}

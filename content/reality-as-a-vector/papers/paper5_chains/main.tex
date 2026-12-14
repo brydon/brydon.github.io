@@ -1,0 +1,376 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=19pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{16283C}
+\definecolor{teal}{HTML}{08695F}
+\definecolor{grey}{HTML}{4B6073}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={Energy probabilities on chains of any length},colorlinks=true,urlcolor=teal}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\renewcommand{\baselinestretch}{1.06}
+\emergencystretch=1.9em
+\clubpenalty=9999\widowpenalty=9999
+\newsavebox{\mymath}
+\newcommand{\fitmath}[1]{\sbox{\mymath}{$\displaystyle #1$}\ifdim\wd\mymath>\linewidth\resizebox{\linewidth}{!}{\usebox{\mymath}}\else\usebox{\mymath}\fi}
+\newcommand{\headpart}[1]{\vspace{6pt}\par{\sffamily\bfseries\Large\color{teal}#1\par}\nobreak}
+\makeatletter
+\def\ps@drafts{\def\@oddhead{\sffamily\footnotesize\color{grey}REALITY AS A VECTOR\hfill PRODUCT STATES}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{grey}RESEARCH DRAFT\quad / \quad 14 DEC 2026\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{drafts}
+\begin{document}\color{ink}\raggedbottom
+{\sffamily\color{teal}\small\bfseries BRYDON EASTMAN\quad / \quad PAPER 5\par}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont Energy probabilities on chains of any length\par}
+\vspace{3pt}\hrule\vspace{7pt}
+{\large\color{grey}A certificate at three sites, two extensions by one site and a joining argument give a proposed answer for every chain of at least three qubits. The Hamiltonian is known.\par}
+\vspace{5pt}
+\headpart{A self-contained three-site seed certificate}
+
+This proof supplies both three-qubit seeds used in four.md, five.md and blocks.md, independently of the earlier solution counts. It needs no polynomial solver. The calculations use exact arithmetic in the prime field of order 101. The determinant construction is a multihomogeneous Dixon--Bézout elimination. We give the argument for these equations directly, without invoking a general resultant theorem.
+
+\section*{Model and genericity argument for all sizes}
+
+On an open chain allow independent real coefficients of $X,Y,Z$ at each site and $XX,YY,ZZ,XY-YX$ on each adjacent pair for the complex class. The real class has $X,Z$ and $XX,ZZ$ instead. In the algebraic parameter spaces allow complex coefficients of the same strings, and take independent product ket and bra marks with sites $(1,c_i)^{\mathsf T}$ and $(1,d_i)$. A physical parameter has real Hamiltonian coefficients and $d_i=\bar c_i$.
+
+For $n$ sites use the moment equations below with $1\le k<2^n$. The trial sites range over $(\mathbb P^1)^{2n}$, including the points at infinity. For simple spectrum and a physical trial pair, equality of normalized moments is equivalent to equality of all energy probabilities, by the invertible Vandermonde transform with the zeroth moment included. Simple spectrum is an open condition attained by independent $Z$ fields with strengths successive powers of two. Each mark solves the equations, and exchanging its ket and bra also solves them in the symmetric class.
+
+Here is the spreading argument used throughout. The equations define a closed incidence set over the affine parameter space. The union of the indicated sections is closed. Remove it, take the Zariski closure of what remains, and project to the parameters. The image is closed by projectivity of the trial space. Suppose a witness has just the indicated solutions, each with full fibre Jacobian rank $2n$, with the two sections distinct in the symmetric case. Near each such solution the holomorphic implicit function theorem applied to $2n$ independent equations gives just one solution branch, already occupied by its known section. Thus no additional solutions approach any point of this fibre. The Euclidean and Zariski closures of a constructible set over $\mathbb C$ agree, since a Zariski-open dense subset of an irreducible variety is Euclidean dense. Hence the projected closed set excludes the witness. On a nonempty Zariski-open set the fibre has exactly the indicated points, still reduced by the same nonvanishing minors.
+
+The physical slice is Zariski dense by writing $c_i=u_i+iv_i,\ d_i=u_i-iv_i$, a complex-linear change of variables whose real slice gives conjugate marks. A nonzero polynomial cannot vanish on a positive-measure subset of this real parameter space. Removing the affine boundaries of the physical marks also costs measure zero. Thus the algebraic conclusions apply to almost every physical Hamiltonian and product ray, even when the examples establishing nonvanishing use independent marks or non-Hermitian matrices.
+
+\section*{The two witnesses}
+
+Use the coefficient order
+
+\[
+\fitmath{X_1,X_2,X_3,X_1X_2,X_2X_3,Z_1,Z_2,Z_3,Z_1Z_2,Z_2Z_3 .}
+\]
+
+Site one is the low bit. The real witness $H_r$ has coefficients
+
+\[
+\fitmath{(113,73,32,33,176,147,211,64,46,149).}
+\]
+
+For the complex chain take $H_c=H_r+13iY_1$. This is an integer matrix in the complexification of the complex chain class, since $iY=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. The seed need not be Hermitian. In both cases the marked ket and bra have sites $(1,c_i)^{\mathsf T}$ and $(1,d_i)$, with $c=(1,2,3)$, $d=(4,5,6)$. Their overlap is $5\cdot11\cdot19$, nonzero also modulo 101.
+
+Write $u=(z_1,z_2,z_3,w_1,w_2,w_3)\in(\mathbb P^1)^6$. For $1\le k\le7$, let
+
+\[
+\fitmath{E_k(u)=\langle d|c\rangle\,\langle w|H^k|z\rangle
+       -\langle d|H^k|c\rangle\,\langle w|z\rangle.}
+\]
+
+These are multilinear in the six homogeneous site pairs. The whole projective fibre is their common zero set. No division by $\langle w|z\rangle$ is used.
+
+\section*{A matrix of size 720}
+
+Write $E=(E_1,\ldots,E_7)$. Introduce a second tuple $v\in(\mathbb P^1)^6$. Form the determinant whose seven rows, in order $r=0,\ldots,6$, are
+
+\[
+\fitmath{E(v_1,\ldots,v_r,u_{r+1},\ldots,u_6).}
+\]
+
+For each $i$, rows $i-1$ and $i$ become proportional when the homogeneous pairs $u_i,v_i$ are proportional. In fact both rows are obtained from the same two row vectors by taking the two combinations specified by $u_i,v_i$. Multilinearity of the determinant therefore gives the factor
+
+\[
+\fitmath{[u_i,v_i]=u_{i0}v_{i1}-u_{i1}v_{i0}.}
+\]
+
+The six factors are relatively prime. Divide by their product to obtain a polynomial $\Delta(u,v)$, of multidegrees
+
+\[
+\fitmath{(0,1,2,3,4,5)\quad\text{in }u,\qquad
+ (5,4,3,2,1,0)\quad\text{in }v .}
+\]
+
+Indeed $u_i$ appears in $i$ rows and $v_i$ in $7-i$ rows before division. Each monomial basis thus has $6!=720$ elements. Write $\Delta(u,v)=m(u)^\mathsf T B n(v)$ in these bases.
+
+For \textbf{every} projective solution $u$, the first row of the undivided determinant vanishes. Since $\prod_i[u_i,v_i]$ is a nonzero polynomial in $v$ at any fixed projective $u$, it follows that $\Delta(u,\cdot)=0$ identically. Thus $m(u)$ is a nonzero vector in the left nullspace of $B$. This also works at infinity and when the ket and bra are orthogonal.
+
+Evaluate $\Delta$ on two Cartesian grids of affine sites $(1,t)$. At index $i=1,\ldots,6$, use $t=0,\ldots,i-1$ in the first grid and $t=8,\ldots,14-i$ in the second. The two grids each have 720 points. Every bracket is nonzero modulo 101. Evaluation in either monomial basis is an invertible tensor product of univariate Vandermonde matrices over this field, and also over $\mathbb Q$. Thus the rank of the grid matrix equals the rank of $B$. A nonzero minor modulo 101 lifts to a nonzero minor in characteristic zero.
+
+The script Three.cs checks the following ranks modulo 101.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lrrrr}\toprule Class & Grid matrix & Fibre Jacobian at mark & At exchange & Trace Gram matrix\\\midrule Complex & 719 & 6 & n/a & 8\\ Real & 718 & 6 & 6 & 8\\\bottomrule\end{tabular}\end{center}
+
+The trace Gram matrix is $(\operatorname{Tr} H^{i+j})_{0\le i,j\le7}$, with determinant the squared Vandermonde of the eigenvalues. In particular both Hamiltonians have simple spectrum. The script evaluates the Jacobian by increasing one affine coordinate by one. This gives the exact derivative because each equation is affine linear separately in each coordinate and vanishes at the section.
+
+\newpage\section*{Why these ranks suffice}
+
+The map $u\mapsto [m(u)]$ forgets the first site coordinate $u_1$ and embeds the other five projective lines by taking products of all their monomials of degrees $1,2,3,4,5$, respectively. Equivalently its value is a pure tensor of five monomial vectors. Every positive-degree monomial map on a projective line is injective, including the point at infinity.
+
+In the complex case the left nullspace has dimension at most one. The marked point already gives a nonzero vector in it, so the last five coordinates of every solution agree with those of the mark.
+
+In the real case the two known solutions are the mark and its exchange. They give independent null vectors because they differ in each of the last five coordinates. The nullspace thus has dimension exactly two. Their projective line contains no further image points. To see this, flatten the five factors into the first factor and the remaining four together. Both pairs of corresponding vectors are independent. A linear combination using both coefficients nonzero consequently has matrix rank two, whereas every image point has matrix rank one. Hence the last five coordinates of any solution agree with those of one of the two sections.
+
+Fix those five coordinates. The equations are homogeneous linear in the omitted $u_1$. They cannot all vanish identically because the Jacobian at the corresponding known solution has rank six, in particular its first column is nonzero. A nonzero homogeneous linear equation on $\mathbb P^1$ has just one root. This proves that no other solutions exist. The same Jacobian ranks prove reducedness at all the known solutions. No assumption on the behaviour of solution counts under reduction modulo a prime is needed.
+
+Applying the spreading lemma to these witnesses gives both generic three-qubit assertions. The nonphysical parameters of a witness are harmless because the Hermitian slice with conjugate marks is Zariski dense.
+
+\section*{Reproduction}
+
+In PowerShell from the directory containing Three.cs run
+
+
+\begin{verbatim}
+Add-Type -Path ./Three.cs
+[ThreeDixon]::Test($true)
+[ThreeDixon]::Test($false)
+\end{verbatim}
+
+
+The expected output is
+
+
+\begin{verbatim}
+complex Jacobian 6 Dixon rank 719
+real Jacobian 6 swap 6 Dixon rank 718
+\end{verbatim}
+
+
+The script throws on a degenerate trace Gram matrix or a vanishing marked overlap. All calculations are integer operations modulo 101, with the largest unreduced dot products bounded by $64\cdot100^2$. No machine-precision approximation or external eigensolver is used.
+
+\clearpage
+\headpart{Adding a fourth qubit by separating the two energy bands}
+
+\section*{Result and the three-qubit input}
+
+In the notation of \emph{Recovering three-qubit product states from energy probabilities}, the complex chain and the real chain are globally unique at \textbf{four qubits} as well. More precisely, on a nonempty Zariski-open subset of the complexified parameters, the full projective fibre is a single reduced point in the complex class and consists of the two reduced points related by exchanging the ket and bra sites in the real class. This includes exclusion of every zero-overlap solution. The real-slice conclusions follow as in the paper. The result concerns the stated symmetry orbit and does not classify other local presentations.
+
+The independent certificate in three.md supplies the three-qubit input, including simplicity. Simplicity holds generically by openness of a nonzero Jacobian minor along each known section. The additional exact certificate in check\_four.py concerns only eight-dimensional matrices and multilinear forms on at most four copies of the projective line. Both certificates concern algebraic witnesses in the complexified parameter spaces. In the physical conclusion the original ket is paired with its conjugate transpose and the Hamiltonian is Hermitian.
+
+\section*{Notation and three open conditions}
+
+Write $H$ for the old three-qubit Hamiltonian, with distinct eigenvalues $\lambda_i$, $1\le i\le8$, right eigenvectors $v_i$, and dual left rows $l_i$ with $l_i v_j=\delta_{ij}$. Write $X$ for Pauli $X$ on the last old site. Fix $s=2$ and require that $H$ and $H+sI$ have disjoint spectra. Put
+
+\[
+\fitmath{M(H+sI)-HM=X,\qquad NH-(H+sI)N=X.}
+\]
+
+These Sylvester equations have unique solutions. In particular
+
+\[
+\fitmath{Mv_i=((\lambda_i+s)I-H)^{-1}Xv_i .}
+\]
+
+For old projective product kets $x$ and bras $y$ define three vectors of length eight by
+
+\[
+\fitmath{A_i=(l_i x)(y v_i),\qquad
+ C_i=(l_i x)(y Mv_i),\qquad
+ D_i=-(l_i Nx)(y v_i).}
+\]
+
+Use representatives in local projective charts whenever limits or derivatives are taken.
+
+We require the following.
+
+\par 1. For any four indices, the four linear forms $l_i x$ have no common zero on product kets. Likewise the four $y v_i$ have no common zero on product bras.\par
+\par 2. For any five indices, the five forms $y(\alpha I+\beta M)v_i$ have no common zero on product bras times $(\alpha:\beta)\in\mathbb P^1$. Likewise the five forms $l_i(\alpha I+\beta N)x$ have no common zero on product kets times that projective line.\par
+\par 3. At the marked old pair $(x_*,y_*)$ with $y_*x_*\ne0$, the vectors $A_*,C_*,D_*$ are linearly independent.\par
+
+In particular $A(x,y)\ne0$ for every product pair, as each of its two factors is nonzero at five or more indices. The same support argument gives
+
+\[
+\fitmath{C(x,y)\notin \mathbb C A(x,y),\qquad
+ D(x,y)\notin \mathbb C A(x,y)
+ \qquad (1)}
+\]
+
+for \textbf{every} pair, including pairs with $yx=0$. For example $C=\mu A$ would force $y(M-\mu I)v_i=0$ at the five or more indices with $l_i x\ne0$.
+
+These are Zariski-open conditions. One can work over the finite cover ordering the distinct eigenvalues, take local eigenvector frames, and use properness of the product of projective lines to exclude common zeros. The bad sets do not depend on scaling eigenvectors and their finite union over index sets descends under the finite map. For condition 3 the columns are independent of choices of frames up to permutation. The certificate below proves nonemptiness already on the real-chain linear space with complexified parameters. The complex-chain linear space contains this space. Thus the three conditions hold generically in each class. Intersect their open set with the generic open set of the three-qubit theorem \textbf{separately for each class}. The symmetric certificate is not being used as a unique complex-chain seed. The parameter spaces are irreducible, so both intersections are nonempty.
+
+\section*{Perturbation and the projective boundary}
+
+Take any old parameter in the intersection. Order the new qubit first in the block notation and use
+
+\[
+\fitmath{H_\epsilon=\begin{pmatrix}H&\epsilon X\\ \epsilon X&H+sI\end{pmatrix}.}
+\]
+
+Subtracting $sI/2$ from the full matrix places it in the specified four-qubit chain class. This scalar shift does not change any fibre by binomial expansion. Only a new on-site $Z$ field and the final $XX$ bond have been used. Choose the marked ket and bra
+
+\[
+\fitmath{(1,0)^{\mathsf T}\otimes x_*,\qquad (1,1)\otimes y_* .}
+\]
+
+They belong to the complexified parameter space. Real-slice genericity will follow by spreading.
+
+For small complex $\epsilon$ the spectrum stays simple. The change of eigenbasis from the block-diagonal problem is
+
+\[
+\fitmath{I+\epsilon\begin{pmatrix}0&M\\N&0\end{pmatrix}+O(\epsilon^2).}
+\]
+
+Indeed conjugating the unperturbed matrix by this expression gives precisely the indicated first derivative by the Sylvester equations. Analytic eigenvectors exist near a simple spectrum. Their individual scalings cancel from the spectral projectors.
+
+Let the unknown ket and bra be $z\otimes x,w\otimes y$, with $z=(z_0,z_1)^{\mathsf T}$, $w=(w_0,w_1)$. Denote their raw spectral coefficients in the first and second bands by $a,b$. The upper-energy-labelled second block has
+
+\[
+\fitmath{b=z_1w_1 A+\epsilon(z_1w_0 C+z_0w_1D)+O(\epsilon^2),
+ \qquad a=z_0w_0 A+O(\epsilon).
+ \qquad (2)}
+\]
+
+The word ``band'' distinguishes the two copies, without requiring their real energy ranges to be ordered. The marked coefficients are $a_*=A_*+O(\epsilon)$ and $b_*=\epsilon D_*+O(\epsilon^2)$. Put
+
+\[
+\fitmath{\tau=(z_0w_0+z_1w_1)\frac{yx}{y_*x_*}.}
+\]
+
+The moment equations are exactly $a=\tau a_*, b=\tau b_*$ by the Vandermonde transform, even when $\tau=0$. The zeroth-moment equation holds identically.
+
+Take any sequence of solutions with $\epsilon\ne0$ tending to zero. By projective compactness pass to a convergent subsequence and use local charts at its limit. Since $A\ne0$ there, the second-band equation gives $z_1w_1=O(|\epsilon|)$. Pass further so $z_1w_1/\epsilon\to\lambda$. In the following displays all site variables are limiting values. The first-band equation and the divided second-band equation give
+
+\[
+\fitmath{z_0w_0 A=\tau A_*,\qquad
+ \lambda A+z_1w_0 C+z_0w_1 D=\tau D_*.
+ \qquad (3)}
+\]
+
+If $z_0w_0=0$, then $\tau=0$ and exactly one of $z_1w_0,z_0w_1$ is nonzero. The second equation contradicts (1). This is the step that excludes solutions escaping into the base locus of the decoupled problem.
+
+Otherwise work with $z_0=w_0=1$. The first equation is exactly the old projective fibre problem. Its only choices are the marked pair and, in the real class, its exchange. Choose representatives agreeing with those fixed vectors so $\tau=1$ at the limit. At the marked pair independence in condition 3 forces $\lambda=0,z_1=0,w_1=1$. In the real class the matrices are symmetric before and after perturbation, $N=-M^{\mathsf T}$, and $C,D$ interchange under exchange of the old ket and bra. Hence the sole other limit is the exchanged full marked point.
+
+\section*{Excluding nearby secondary branches}
+
+In the charts $z_0=w_0=1$ introduce an extra affine coordinate $\lambda$. Keep the first-band equations, adjoin $z_1w_1=\epsilon\lambda$, and use the holomorphic second-band equations
+
+\[
+\fitmath{\lambda A+\frac{b-z_1w_1 A}{\epsilon}=\tau\,\frac{b_*}{\epsilon}.}
+\]
+
+Both quotients extend analytically across zero by (2). At the limiting marked solution the differential of the added constraint imposes $dz_1=0$ in the fibre. The first-band equations then impose zero variation in all six old coordinates by simplicity of the old point. The new second-band equations impose $A_*\,d\lambda+D_*\,dw_1=0$, so the two remaining variations vanish. The exchanged case follows by symmetry. The fibre Jacobian has full rank nine.
+
+The implicit function theorem applied to nine independent equations now leaves only the known section through each limit, with $\lambda=0$. For $\epsilon\ne0$ the augmented system is equivalent even infinitesimally to the original one by eliminating $\lambda$. The compactness argument excludes any other solutions for all sufficiently small nonzero $\epsilon$, as any contrary sequence would have one of these limits. Thus we have a finite reduced witness in the full projective space. The spreading lemma in the original paper proves the result.
+
+\section*{Exact certificate}
+
+The coefficient order for the old matrix is $X_1,X_2,X_3,X_1X_2,X_2X_3,Z_1,Z_2,Z_3,Z_1Z_2,Z_2Z_3$, with site 1 the low bit. Take
+
+\[
+\fitmath{(113,73,32,33,176,147,211,64,46,149).}
+\]
+
+Modulo 257 the distinct eigenvalues are $30,51,61,65,120,223,224,254$. Translation by 2 gives a disjoint set. Since the matrix is symmetric, the dual rows are proportional to the transposes of the eigenvectors, and $N=-M^{\mathsf T}$. It thus suffices to check the forms from the right eigenvectors for conditions 1 and 2. For condition 3 take old sites $(1,u_i)$ with $u=(1,2,3)$ on the ket and $(4,5,6)$ on the bra. Their overlap is $5\cdot11\cdot19\ne0\bmod257$.
+
+For $d+1$ multilinear forms on $(\mathbb P^1)^d$, multiply each by all monomials of multidegree $(0,1,\ldots,d-1)$. Express the results in multidegree $(1,2,\ldots,d)$. Both counts are $(d+1)!$. Full rank precludes a common zero over the algebraic closure, since not all monomials of this multidegree vanish anywhere. The script checks every one of the $\binom84=70$ matrices of size 24 and $\binom85=56$ matrices of size 120 by modular Gaussian elimination.
+
+All the nonvanishing tests lift to characteristic zero. The eight simple roots lift by Hensel's lemma, the corresponding eigenvectors lift using a unit minor, and the inverses defining $Mv_i$ exist integrally at 257. The tested nonzero minors remain nonzero on the lifts. These lifted data lie in a number field generated by the eigenvalues and admit a complex embedding. This is an argument by explicit nonvanishing, not an inference from point counts modulo a single prime.
+
+Run the standard-library script with Python 3.8 or newer, assertions enabled. No eigensolver or Gröbner software is needed for this extra step.
+
+\clearpage
+\headpart{Five sites from two determinants}
+
+The perturbation argument of the four-site note also adds a fifth site. Replace the old dimension eight by sixteen and the old site count three by four. The key cost would appear to be a separate calculation for every subset of eigenvectors. A single integer Hamiltonian with the right Galois group does them all.
+
+\section*{The witness}
+
+Take four qubits, numbering the low bit first. In the order
+
+\[
+\fitmath{X_1,X_2,X_3,X_4,X_1X_2,X_2X_3,X_3X_4,}
+\]
+
+use coefficients $10,64,35,98,34,47,63$. On the same supports with $Z$ in place of $X$ use $80,78,91,37,35,93,52$. This gives a real symmetric integer matrix $H$. Write $f(t)=\det(tI-H)$. Use $s=2$ and the new coupling through $X_4$.
+
+The script check\_five.py verifies the following degrees of the irreducible factors of $f$, with no repeated factors.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lr}\toprule Prime & Degrees\\\midrule 29 & 1, 15\\ 31 & 16\\ 37 & 1, 2, 13\\ 101 & 1, 1, 1, 1, 1, 1, 10\\\bottomrule\end{tabular}\end{center}
+
+Newton's recursion here uses division only by integers through 16. For each prime $p$ the degree of $\gcd(t^{p^r}-t,f)$ counts the roots in the degree-$r$ extension. Subtracting contributions from proper divisors recovers the number of factors of degree $r$. After degree eight at most one factor can remain.
+
+By \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{Dedekind's cycle theorem}, the Galois group contains a 16-cycle and a 15-cycle. The former gives transitivity. The latter gives a transitive point stabilizer and hence double transitivity. Raising the element of type $1,2,13$ to the thirteenth power gives a transposition. Its conjugates include every transposition, so the group is $S_{16}$.
+
+\section*{The two determinants}
+
+Modulo 101 the six linear roots, in order, are $4,21,22,52,80,98$, and $f(t)$ is coprime to $f(t-2)$. Choose corresponding eigenvectors $v_i$ and compute
+
+\[
+\fitmath{u_i=((\lambda_i+2)I-H)^{-1} X_4 v_i.}
+\]
+
+The script checks the following full ranks by elimination modulo 101, using the multidegrees specified in the four-site proof.
+
+\par\hangindent=1.4em\hangafter=1\textcolor{teal}{\textbullet}\quad Order 120 for the first five forms $yv_i$ on four projective lines.\par
+\par\hangindent=1.4em\hangafter=1\textcolor{teal}{\textbullet}\quad Order 720 for the six forms $y(\alpha v_i+\beta u_i)$ on five projective lines.\par
+
+The separate three-column test for $A,C,D$ has rank three on these same six rows. The old ket sites are $(1,j)$ and bra sites $(1,4+j)$ for $j=1,2,3,4$. Their pairing is nonzero. Symmetry permits the transpose tests as in the four-site proof.
+
+The simple roots and eigenvectors lift at 101. The nonzero determinants lift with them, since the needed inverses have unit determinants there. For this rational matrix the Sylvester solution $M$ is rational, and $u_i=Mv_i$. The lifted data therefore live in a splitting field after choosing eigenvector representatives by minors. Changing representatives scales the forms by nonzero constants. The full Galois group carries the nonvanishing result for one five-set to every five-set and the result for one six-set to every six-set. No condition on the ordering of real eigenvalues is needed. Nonvanishing of the three-column test at one mark is already sufficient.
+
+Each old product vector now has at most four zero coordinates in the energy basis. Its support has size at least twelve, which both forces any two such supports to overlap and leaves at least six indices available for the augmented exclusion. This is precisely what is required for the two nonproportionality tests. These open conditions can be intersected with the generic four-site conclusion in each chain class separately. The real symmetric witness tests the open conditions in both classes. The complex-class old mark need not belong to the symmetric subspace.
+
+\section*{Conclusion}
+
+Repeat the first-order expansion and boundary argument in four.md. The augmented fibre has eleven coordinates, eight old, two new and the divided coordinate. The first-band equation kills the old variations after the added constraint kills one new variation. Independence of the old three columns kills the last two variations. Thus the same compactness and implicit-function argument gives the generic reduced fibre at five sites. Together with the block lemma this removes the last missing size.
+
+The finite part uses Python with NumPy and assertions enabled. Matrix residues are reduced after every elimination step. At these moduli the products, dot products and elimination updates fit in signed 64-bit integers. This calculation certifies polynomial nonvanishing. It does not involve floating-point eigenvectors.
+
+\clearpage
+\headpart{Joining chains and removing the independent transposes}
+
+\section*{Consequence}
+
+For both classes in \emph{Recovering three-qubit product states from energy probabilities}, the entire complexified projective fibre is generically reduced and contains exactly the trivial sections for every
+
+\[
+\fitmath{n\ge3.}
+\]
+
+The starting cases are the independent certificate in three.md, the one-site extension in four.md and the five-site certificate in five.md. No earlier three-site counts or solver logs are needed. The conclusion holds for almost every physical pair by Zariski density of the Hermitian slice with the marked bra equal to the conjugate transpose of the ket. In the real class the two sections are simultaneous exchange of all ket and bra sites and the original point. This concerns the symmetry orbit of a given decomposition, with a marked product state and a common time origin.
+
+\section*{Block lemma}
+
+For the same class, suppose this reduced-fibre result holds at sizes $m$ and $n$. It then holds at $m+n$.
+
+Choose old Hamiltonians $A,B$, states $(x,y),(z,w)$ with projective product kets $x,z$ and independent product bras $y,w$, and simple spectra $\alpha_i,\beta_j$. Require that all sums $\alpha_i+\beta_j$ are distinct. This is an open condition attainable by generic relative scaling. Assume $yx,wz\ne0$. Write $P_i,Q_j$ for the respective projectors. The old spectral coordinate vectors are $(yP_i x)_i$ and $(wQ_j z)_j$, with sums $yx,wz$.
+
+At each generic seed there is no product pair whose whole vector of raw spectral coordinates vanishes. Such a pair would be a zero-overlap solution of every old fibre at that Hamiltonian. The known sections have nonzero overlap and are the full old fibre at the chosen mark.
+
+Start at $H_0=A\otimes I+I\otimes B$. Each raw spectral vector for a product pair is an outer product of the two old vectors, so it never vanishes. A zero-overlap solution is impossible. After normalizing the vectors to have coordinate sum one, agreement of outer products is equivalent to agreement in each block separately, by taking the two marginals. This also proves simplicity of every resulting point. Indeed a tangent vector killing the new probabilities kills both marginals, so vanishes by old simplicity. Equivalence with the original moment equations, including their tangent spaces at these points, follows by the invertible Vandermonde transform and nonvanishing overlap.
+
+For complex chains this proves the lemma immediately by the spreading argument. In the real class there are generically four points, corresponding to independent transposes in the two blocks. It remains to exclude the two partial transposes.
+
+\newpage\section*{A first-order witness transverse to every product variation}
+
+Assume now the two old matrices are symmetric. Let
+
+\[
+\fitmath{a=\frac{yAx}{yx},\quad b=\frac{wBz}{wz},\quad
+ W=(A-aI)\otimes(B-bI).}
+\]
+
+There is a unique polynomial $f$ of degree less than $2^{m+n}$ with $f(H_0)=W$. Indeed the required values at the distinct sums of eigenvalues are $(\alpha_i-a)(\beta_j-b)$. Its coefficients are rational functions of the matrix entries and marks on the open set in question. For example solve the trace Gram system of the powers of $H_0$, whose determinant is the nonzero squared Vandermonde. Freeze this polynomial throughout the following perturbation.
+
+For any product ket and bra, normalize the expectation by the overlap. At $H_0$ the expectation of $f(H_0)$ is a product of two centred expectations. At all four marked or transposed points both factors vanish, by symmetry of $A,B$. Thus its differential in the state coordinates vanishes at each point.
+
+Perturb to $H_\epsilon=H_0+\epsilon V$, where $V=X_m\otimes X_{m+1}$ denotes the allowed $XX$ bond across the cut, with identities elsewhere. The derivative at zero of the normalized expectation of $f(H_\epsilon)$ at each \textbf{fixed} point is rational in the old data, simply by differentiating the matrix polynomial. The marked derivative and the partially transposed derivative are generically unequal, as the following witness shows.
+
+Take both old Hamiltonians diagonal sums of site $Z$ fields with all combined energies distinct, for example using successive powers of two as field strengths. Put ket and bra at every spectator site equal to $(1,0)$, up to transpose. At both boundary sites put the ket $(1,1)^{\mathsf T}$ and bra $(1,0)$. On the four basis vectors indexed by the boundary bits, denote the two single-bit energy changes from 0 to 1 by $\Delta_A,\Delta_B$. Then $f$ takes the value zero at $00,01,10$ and the value $\Delta_A\Delta_B$ at $11$. For a diagonal matrix with distinct entries $\lambda_j$, the derivative of a polynomial in a direction $V$ has off-diagonal entries
+
+\[
+\fitmath{V_{ij}\frac{f(\lambda_i)-f(\lambda_j)}{\lambda_i-\lambda_j}.}
+\]
+
+This follows by summing the geometric progression for each monomial. The bond connects $00$ with $11$ and $10$ with $01$. The marked derivative therefore equals $\Delta_A\Delta_B/(\Delta_A+\Delta_B)\ne0$, whereas transposing one block leaves only the $10,01$ entry in the expectation, giving zero. Both partial transposes have the same derivative by simultaneous transposition. This diagonal example tests only a nonzero rational function. It need not itself have simple product fibres. Irreducibility lets us impose this nonvanishing together with all the previous generic conditions.
+
+At either partial transpose, simplicity gives a square subsystem of the original moment equations with invertible state Jacobian. By the holomorphic implicit function theorem every nearby solution must lie on its one analytic branch over $\epsilon$. Along that branch, the difference between its normalized $f(H_\epsilon)$ expectation and the marked one has nonzero derivative at zero. Indeed the state variation contributes zero and the two fixed-state derivatives differ. But this difference must vanish at any solution, since the degree of $f$ lies within the measured moments. Hence no nearby solution remains for sufficiently small nonzero $\epsilon$. The two other simple sections persist and are locally unique. Projective compactness excludes all other limits. The spreading lemma proves the real case.
+
+Finally every integer at least six is a nonnegative sum of threes and fours, starting with $6=3+3,\ 7=3+4,\ 8=4+4$ and adding three repeatedly. This explains why five sites alone require the separate argument in five.md.
+
+\section*{What the certificates establish}
+
+The resulting statement concerns \textbf{every size at least three} and almost every pair of Hamiltonian and marked product ray in each of the two specified open-chain models. At a physical point the independent bra is the adjoint of its ket. In the complex model the product ray is unique. In the real model the second solution is its entrywise complex conjugate in the given product basis. The ambiguity is simultaneous across the entire chain.
+
+The argument fixes the Hamiltonian and asks about a product state. It neither recovers an arbitrary entangled state nor classifies all factorizations that could make an unknown Hamiltonian local. Exceptional parameters are unavoidable. For example a diagonal Hamiltonian with simple spectrum loses all relative phases of a product state.
+
+The checks can be read in three stages.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lrr}\toprule Sites & Check & Role\\\midrule 3 & Three.cs & Bounds the entire projective fibre\\ 4 & check\_four.py & Excludes limiting pairs in three old sites\\ 5 & check\_five.py & Uses one five-set and one six-set\\\bottomrule\end{tabular}\end{center}
+
+Run the two Python checks with assertions enabled. The last requires NumPy. The three-site test uses the PowerShell commands in the first part. The modular arithmetic certifies ranks and nonvanishing. The analytic continuation, genericity and assembly arguments are ordinary proofs, outside the scope of these computations.
+
+\end{document}

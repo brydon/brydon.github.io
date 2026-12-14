@@ -1,0 +1,266 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={Two sharp bounds for trace models},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{RESEARCH NOTES   /   III}\hfill TRACE FORMULAS\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\U}{\operatorname{USp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\av}{\operatorname{Avg}}
+\newcommand{\sq}{\square}
+\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\begin{document}\color{ink}
+{\sffamily\footnotesize\color{slate}Brydon Eastman\par}\vspace{2pt}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont Two sharp bounds for trace models\par}
+{\large Recovering point counts over $\F_5$ and the cost of prime oscillations\par}
+\vspace{6pt}\hrule height .5pt\vspace{6pt}
+The two questions have a common starting point. Which arithmetic information can a finite list of traces carry? In the first problem we read a hidden group label from three numbers. In the second we ask how small a quantum graph can be if its spectrum must reproduce every prime oscillation up to a cutoff.
+
+\sub{I \quad The exact genus thresholds}
+Group monic squarefree hyperelliptic models over $\F_5$ by the number of points they have over $\F_5$. Give each model equal weight. Hide the label of each group, keeping only three high Frobenius trace averages.
+\boxnote{\textbf{The parity rule succeeds from genus five. Ordinary rounding succeeds from genus six.} These thresholds are sharp for the two rules fixed in the preceding study. The proof covers all higher genera, using exact calculations, rational intervals and an analytic estimate.}
+
+A change in how we compute the averages made four further exact tests possible. Genera 7 through 10 contain a total of 397,363,281,250,000 models. The new method computes their totals through smaller curves. It reproduces 192 directly enumerated trace totals from earlier genera. Pages 2--4 explain the calculation.
+
+\sub{II \quad A different growth rate for quantum graphs}
+To match the prime terms in the zeta trace formula through length $\log X$, consider finite directed graphs with positive lengths and constant unitary scattering. Require zero for every unwanted frequency in that window. The cost is the sum of all channel lengths.
+\boxnote{\textbf{The least possible cost has order $\sqrt X$.} The lower bound holds for arbitrary positive lengths. The upper construction uses only logarithms of rational numbers greater than one. It simultaneously uses at most $(3+o(1))\pi(X)$ channels.}
+
+With lengths restricted to logarithms of integers, the earlier minimum was asymptotic to $X$. The new graphs share short paths between many primes. Even the improved growth is far above the $\log X$ cost suggested by the mean density of zeta zeros at height $2\pi X$. Pages 5--8 give the construction, the obstruction and a comparison with weighted spectra.
+
+\sub{Status}
+These are proposed results, with detailed proofs, programs and data in the accompanying archive. The recovery statements concern conditional averages. The graphs depend on the cutoff. Neither problem settles the Riemann hypothesis. Priority and independent peer review remain open.
+\newpage
+\titleline{01}{Three averages reveal a point count}
+Let $C_f$ be the smooth projective curve $y^2=f(x)$ for $f$ monic squarefree of degree $2g+1$ over $\F_5$. Let $K=\#C_f(\F_5)$, including the point at infinity, and set
+\[
+ B_n(f)=5^n+1-\#C_f(\F_{5^n}),\qquad
+ Y_j(K)=5^{-g}\E[B_{2g+j}(f)\mid K],\quad j=3,4,5.
+\]
+Here the expectation is uniform among the polynomial models in the group. For a Haar matrix in the compact symplectic group of size $2g$, the mean trace vanishes above power $2g$. These arithmetic averages retain information beyond that cutoff.
+
+\sub{The rule, fixed before the new tests}
+Choose $d=5$ if $|Y_5|>324/311$ and $d=4$ otherwise. Form
+\[
+ \widehat K=6-\frac54\,\frac{Y_{d-1}}{Y_d}.
+\]
+Ordinary rounding uses the nearest integer. The parity rule takes the nearest integer congruent to $d$ modulo two. The cutoff is half the smallest nonzero magnitude of the limiting $Y_5$. The limiting ratio recovers $K$ by Theorem 1 of the first note.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Genus & Models & Worst raw error & Ordinary & Parity\\
+\midrule
+4&1,562,500&5.115542&1/11&3/11\\
+5&39,062,500&0.673055&9/11&11/11\\
+6&976,562,500&0.050976&11/11&11/11\\
+7&24,414,062,500&0.042315&11/11&11/11\\
+8&610,351,562,500&0.003459&11/11&11/11\\
+9&15,258,789,062,500&0.001786&11/11&11/11\\
+10&381,469,726,562,500&0.000129&11/11&11/11\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The error column shows the actual maximum of $|\widehat K-K|$ to six decimals. The exact fractions are in \texttt{exact\_means.csv}. The counts are $4\cdot5^{2g}$. All eleven labels occur at each genus displayed here.
+
+\boxnote{\textbf{Where ordinary rounding fails.} At genus five the two extreme groups give $1.673055$ and $10.326945$. The nearest integers are 2 and 10. Their top traces select odd parity, giving 1 and 11. The parity rule had been introduced after those misses, so genus five is a calibration case.}
+
+Genus four rules out an earlier permanent threshold for the parity rule. To show permanence for both rules, we still need every genus above ten. The missing argument is on page 4.
+\newpage
+\titleline{02}{Compute the totals using smaller curves}
+The earlier note used the functional equation to extract a limiting mean. Keeping the terms usually discarded gives an exact method. The main saving comes from changing the degree of the polynomials we enumerate.
+
+\boxnote{\textbf{Algorithmic claim.} For fixed odd $q$ and fixed $C$, one can compute the conditional trace totals for all $n\le2g+C$ in $q^g g^{O(1)}$ bit operations using a polynomial-time point counter. The largest auxiliary genus is $g/2+O_{q,C}(1)$. The elementary implementation here has the weaker bound $q^{3g/2}g^{O(1)}$.}
+
+\sub{Interchange the two sums}
+For a nonconstant monic squarefree $J$, let $\alpha_J$ equal one for even degree and zero otherwise. Write $U_d(J)=d\sum_{\deg P=d}(J/P)$, where $P$ runs over monic irreducibles. Let $D_t(J)$ be the degree of $\gcd(J,x^{q^t}-x)$. The explicit formula gives
+\[
+ B_n(J)=-\alpha_J-\sum_{\substack{k\mid n\\k\ {\rm odd}}}U_{n/k}(J)
+ -\one_{2\mid n}\big(q^{n/2}-D_{n/2}(J)\big).
+\]
+Invert the odd-divisor sum by M\"obius inversion to evaluate $U_d$ from smaller-curve data. For $J=1$ use the number of irreducibles directly.
+
+For the original family, first fix $P$ of degree $d>q$. Expand each prescribed pattern of rational signs using the indicator for a zero and the two quadratic sign indicators. The sign characters in one term involve a set $A$ of $a$ rational places. The completed quadratic $L$-polynomial for $PA$ has degree $2h\le d+a-1$. Its functional equation reduces the required coefficients to degrees at most $h$.
+
+Each resulting polynomial is multiplied by a product of rational factors outside $A$. Removing squares leaves a kernel $J$ satisfying
+\[
+ \deg J\le h+q-a\le\lfloor(d-1)/2\rfloor+q .
+\]
+Now sum over $P$. This is precisely the smaller $U_d(J)$ problem. The finitely many prime degrees $d\le q$ can also be treated directly. The number of kernels is $O_{q,C}(q^g)$.
+
+\sub{Making the computation exact}
+The factor $(1-u^{2d})^{-1}$ must be retained for short primes. The corrections $D_t$ are counted by multiplying distributions on the five rational signs. The proof and the handling of short primes are in \texttt{ExactMethod.md}.
+
+{\small\color{slate}For background see \refpaper{0811.3649}{Rudnick} on high traces, and \refpaper{math/0105031}{Kedlaya} and \refpaper{1006.4206}{Harrison} for the point-counting algorithms underlying the faster theoretical bound.}
+\newpage
+\titleline{03}{Closing the gap at genus eleven}
+The exact calculations through genus ten leave infinitely many genera to check. A direct estimate covers every genus from 13 onward. At 11 and 12 the elementary estimate loses too much by treating related curves separately.
+
+\sub{Combine curves before bounding the error}
+A monic squarefree polynomial $J$ of degree $e$ and genus $h$ defines a binary form of degree $2h+2$ after including infinity. If its five finite rational signs have $r$ zeros and $p$ plus signs, put
+\[
+ R=r+(e\bmod 2),\qquad \beta=2p+r-5+\one_{2\mid e}.
+\]
+These record the number of rational branch points and the excess of split over inert points on the projective line. At fixed $(h,R,|\beta|)$ the projective means agree after reversing odd traces when $\beta<0$. A nonsquare twist interchanges the signs. Projective changes of coordinate allow us to choose the branch set in advance.
+
+We combine the signed coefficients belonging to each common mean. For an uncomputed mean we apply the Weil bound to the combined coefficient. For the others we use exact power sums. The table covers all cases with $2h+2-R\le14$ and $1\le h\le7$ that occur. The computer checks the orbit sizes by a separate inclusion-exclusion formula.
+
+\boxnote{\textbf{The last difficult power.} At $g=11$ the top power is 27. All proper divisors of 27 divide 9, so $U_{27}(J)=-B_{27}(J)+B_9(J)$ for nonconstant squarefree kernels. The corresponding error in the original scaled mean is at most $22\cdot5^{9/2-11}<0.000630$.}
+
+\sub{The certificate}
+The code verifies the threshold on $|Y_5|$, excludes zero from the chosen denominator interval and checks the four corners of the ratio rectangle. All endpoints are rational. The table rounds each upper bound on $|\widehat K-K|$ upward.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Genus & 11 & 12 & 13 & 14 & 15--17 & 18--34 & $\ge35$\\
+\midrule
+Bound & .399 & .371 & .366 & .150 & .034 & .001 & .086\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The final column uses an analytic estimate. Each scaled mean differs from its limit by at most $0.028$ at genus 35 and the bound decreases thereafter. The smallest limiting denominator magnitude is $648/311$. The ratio error is at most
+\[
+ \frac{(5+5/4)\,0.028}{648/311-0.028}<0.086 .
+\]
+See \texttt{bridge.py}, \texttt{certificate5.py} and \texttt{bound5.md} for the finite checks and the analytic tail.
+\newpage
+\titleline{04}{How small can the graph be?}
+A finite directed graph has positive channel lengths $\ell_b$ and a constant unitary scattering matrix $U$. Define the complex coefficients $c_t$ by the formal expansion
+\[
+ -\log\det(I-D(s)U)=\sum_{t>0}c_t e^{-st},\qquad
+ D(s)=\operatorname{diag}(e^{-s\ell_b}).
+\]
+Only finitely many paths occur below any fixed length. Through $T=\log X$ require
+\[
+ c_{m\log p}=-p^{-m/2}/m\quad(p^m\le X),\qquad
+ c_t=0\quad\text{at every other }0<t\le T.
+\]
+These are the finite oscillatory data motivated by \href{https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/berry-keating1.pdf}{Berry and Keating} and the graphs of \refpaper{1307.6055}{Kuipers, Hummel and Richter}. Set $L=\sum_b\ell_b$. Write $L_*(X)$ for its infimum over exact realizations.
+
+\boxnote{\textbf{Proposed bounds for positive directed graphs}
+\[
+ 1\le\liminf_{X\to\infty}\frac{L_*(X)}{\sqrt X}
+ \le\limsup_{X\to\infty}\frac{L_*(X)}{\sqrt X}
+ \le6+\tfrac52\log4\approx9.466 .
+\]
+The upper bound already holds with $\ell_b=\log r_b$ for rational $r_b>1$. For integer $r_b$ the minimum for large $X$ is $\psi(X)=\sum_{p^m\le X}\log p\sim X$.}
+
+\sub{Why positivity forces the square root}
+The graph's eigenvalue counting measure $\mu$ is positive. Its constant density term is $L/(2\pi)$. For $g$ supported on $(0,T)$, the trace formula applied to the squared modulus of its Fourier transform gives
+\[
+ 0\le\int|\widehat g|^2\,d\mu=L\norm g_2^2-\langle Ag,g\rangle,\qquad
+ (Ag)(u)=\sum_{1<n<X}\frac{\Lambda(n)}{\sqrt n}
+ [g(u+\log n)+g(u-\log n)].
+\]
+Use zero extension, $\Lambda(p^a)=\log p$ and zero elsewhere. First test smooth functions, then take limits in the quadratic form. Hence $L\ge\norm A$, since replacing $g$ by $|g|$ bounds the absolute quadratic form from above.
+
+With $b(u)=e^{-u/2}+e^{-(T-u)/2}$, the prime number theorem gives $Ab/b=(1+o(1))\sqrt X$ uniformly away from jump conventions. The Rayleigh quotient and Schur test give $\norm A\sim\sqrt X$. This estimate has a direct precedent in \href{https://rstation.ai/problems/riemann_hypothesis/papers/144}{bramble\_trace, Lemma 2}. We apply it to graph length. Details are in \texttt{relative.md}.
+\newpage
+\titleline{05}{A construction that shares paths}
+Here $T=\log X$. A block will realize $k$ large primes with one adjustable delay per prime. Its main task is to prevent paths that combine different delays from generating unwanted frequencies.
+
+\sub{The routing rule}
+Use $d\ge2$ levels modulo $d$, each with two channels $A_j,B_j$. One extra channel $C$ carries the adjustable delays. There are $k+1$ successive vertices. At vertex $n$ only three channels interact, with $j=n\bmod d$. Rotate $B_j$ with $C$ first, then $A_j$ with $C$. A path from $A_j$ cannot reach $B_j$ within that vertex.
+
+Between vertices $n$ and $n+1$ every channel takes time $\epsilon>0$, with an additional $\delta_n$ on $C$. At the end, $B_{j+1}$ returns to $A_j$ in time $\beta_j-k\epsilon>0$. All other returns take time $G>T$. Choose
+\[
+ \delta_n=\log p_n-\beta_{n\bmod d}\ge\lambda>0,\quad
+ \min_j\beta_j>T/2,\quad \min_j\beta_j+(d+1)\lambda>T .
+\]
+
+\boxnote{\textbf{Why a single prime survives.} A closed walk in the window has exactly one return. Every trip on $C$ increases its level by one. To close, the number of trips must be $1$ modulo $d$. The delays exclude $d+1$ or more. A single trip at $n$ has total time $\beta_{n\bmod d}+\delta_n=\log p_n$.}
+
+\sub{Setting the amplitudes}
+Write $r_n=p_n^{-1/2}$. Require $\sum_{n\equiv j}r_n<1$ in each level. Choose the launch and exit angles by
+\[
+ \sin^2\alpha_n=\frac{r_n}{1-\sum_{i<n,\ i\equiv n}r_i},
+ \qquad
+ \sin^2\gamma_{n+1}=\frac{r_n}{1-\sum_{i>n,\ i\equiv n}r_i}.
+\]
+Use zero for the initial exit and final launch. There is only one path using the extra channel just at $n$. It stays on $A_j$ before launch and on $B_{j+1}$ after exit. Each sine times its intervening cosines telescopes to $\sqrt{r_n}$. The two rotations contribute opposite signs, giving $-r_n$. The cyclic choices of starting vertex cancel the divisor in the logarithm.
+
+\sub{A complete small test}
+For the ten primes in $(50,100]$ use $d=2$. Of the 45 two-trip paths within the length cutoff, none closed. The 112 closed paths with three trips all exceeded the cutoff. Exactly ten paths survived. The largest coefficient error in double precision was below $2.8\cdot10^{-17}$. See \texttt{lanes\_check.py}.
+\newpage
+\titleline{06}{The cost across all primes}
+Consider the primes $Y<p\le 2Y$, starting at $Y=X/2$, halving $Y$ until the last lower endpoint with $Y\ge2\sqrt X$. For $k$ primes use $M=\lfloor\sqrt Y\rfloor$ and $d=\lceil k/M\rceil$ levels. Assign each level a consecutive group in increasing prime order, of size at most $M$. The capacity condition holds since each weight is strictly below $1/\sqrt Y$.
+
+Choose $\lambda$ between $(T-\log Y+1)/d$ and $(T-\log Y+2)/d$. Put $\beta_j=\min_{n\equiv j}\log p_n-\lambda$. For large $X$ the prime number theorem gives $d\asymp\sqrt Y/\log Y$. Then $\lambda=o(1)$ uniformly, so the hypotheses on page 6 hold. We can choose all length exponentials rational.
+
+\sub{Where the saving comes from}
+The sum of the logarithmic spans of the consecutive groups is at most $\log 2$. Therefore
+\[
+ \sum_n\delta_n\le k\lambda+M\log 2
+ \le M(T-\log Y+2+\log 2).
+\]
+The remaining cost is $O(dT)=O(\sqrt Y)$ with $G\in(T,T+1)$ and $k\epsilon<1$. Summing over the shells gives $O(\sqrt X)$. The smaller primes below $4\sqrt X$ cost $O(\sqrt X)$ using the separate rotation construction of the earlier note.
+
+\sub{How many channels are needed?}
+Concatenate the deterministic portions of each wire between consecutive scatterings. This preserves the total length and spectrum. Only three coordinates interact at each vertex, leaving $3(k+1)$ channels per block. Conversely, each $\log p$ must be a sum of channel lengths. Unique factorization makes these prime logarithms linearly independent over $\mathbb Q$. At least $\pi(X)$ channels are necessary.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$X$ & $\pi(X)$ & Channels used & Integer cost $\psi(X)$ & New cost\\
+\midrule
+$10^4$ & 1,229 & 3,681 & 10,013 & 2,119\\
+$10^5$ & 9,592 & 28,755 & 100,052 & 6,371\\
+$10^6$ & 78,498 & 235,439 & 999,587 & 18,817\\
+$10^7$ & 664,579 & 1,993,659 & 9,998,539 & 55,643\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here \texttt{scaling.py} uses shells of ratio four and the simple small-prime construction. It checks the routing inequalities with integers. Costs are rounded to the nearest unit.
+
+The sharper asymptotic constant on page 5 uses an additional correction for products of two middle-sized primes and averages over the cuts between groups. The full proof is in \texttt{lanes\_refinement.md}. Whether the constant can be reduced to one remains open.
+\newpage
+\titleline{07}{What changing the spectrum buys}
+At the reference height $2\pi X$, the leading smooth density of the zeta zeros is $\log X/(2\pi)$. Our finite matching problem imposes a constant smooth density on the entire real line and exact oscillatory data in a frequency window. It excludes the pole and other terms in the full explicit formula. These restrictions matter.
+
+\sub{Positive spectra with variable weights}
+For the open frequency band and operator $A$ on page 5, the infimum of $L$ is \emph{exactly} $\norm A$ if one admits weighted point masses of arbitrary positive size. There is a concrete extension argument. For $L>\norm A$ write $Q=LI-A$ and give $L^2(0,T)$ the inner product $\langle Qg,h\rangle$. This is an equivalent Hilbert norm.
+
+The derivative $-i\,d/du$ on compactly supported smooth functions is symmetric for this inner product. Its closure has domain $H_0^1$. Solving the first-order equation gives deficiency indices $(1,1)$. A self-adjoint extension has compact resolvent. For each normalized eigenvector $h_\lambda$, the adjoint equation forces $Qh_\lambda$ to be a multiple of $e_\lambda(u)=e^{i\lambda u}$. Parseval gives a representing measure, with weights
+\[
+ w_\lambda=\frac{1}{\langle Q^{-1}e_\lambda,e_\lambda\rangle},
+ \qquad
+ \frac{L-\norm A}{T}\le w_\lambda\le\frac{L+\norm A}{T}.
+\]
+See \texttt{atomic.md} for the proof. These weights need not be integers. The construction identifies the positivity threshold and leaves graph realization as a separate constraint.
+
+\sub{What if we subtract another graph?}
+In the integer-label model one can match the net density by subtracting spectra. For integer $X$, write $\vartheta(X)=\sum_{p\le X}\log p$ and $P_X=p$ if a prime $p\le X$ satisfies $p^{\lfloor T/\log p\rfloor}\mid X$, taking $P_X=1$ if none qualifies. At most one qualifies since each such power exceeds $\sqrt X$.
+
+With net length exactly $T=\log X$, the least total length of the two graphs for all sufficiently large $X$ is
+\[
+ 2\vartheta(X)-2\log P_X+\log X.
+\]
+Allowing error $O(\log X/X)$ in the net length reduces the achievable total to $\vartheta(X)$. The construction and bounds are in \texttt{relative.md}.
+
+\boxnote{\textbf{The remaining obstruction.} At $X=10{,}000$ the positive test on page 5 already requires $L\ge105.735$, while $\log X\approx9.210$. Any subtraction reaching the latter target leaves negative spectral mass. This comparison concerns a fixed, whole-line model. It does not exclude a different approximation on a moving energy interval.}
+\end{document}
