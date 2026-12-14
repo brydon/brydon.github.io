@@ -1,50 +1,86 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={Which powers recover an elliptic trace?},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\parskip}{4.2pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 02\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/matrix.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=2}{PAPER II, P.\ 2}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
-\begin{document}\color{ink}
-{\sffamily\small\color{accent}\textbf{MONTGOMERY AND DYSON}}\par
-{\sffamily\bfseries\fontsize{21}{24}\selectfont Which powers recover an elliptic trace?\par}
-\vspace{2pt}\hrule height .5pt\vspace{4pt}
-\sub{The eighteen models}
-Take the smooth projective curves $y^2=f(x)$ over $\mathbb F_3$ with $f$ monic, squarefree and cubic. Give each polynomial equal weight. Put $t=4-\#C(\mathbb F_3)$ and $s_n=3^n+1-\#C(\mathbb F_{3^n})$. The \href{https://math.mit.edu/classes/18.783/2019/LectureNotes8.pdf}{Frobenius formula} gives
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\hypersetup{pdftitle={Which powers recover an elliptic trace?},pdfauthor={Brydon Eastman}}
+\title{Which powers recover an elliptic trace?}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the eighteen monic squarefree cubic models over the field of three elements, the trace of the \(n\)th power of Frobenius recovers the original trace exactly when \(n\) is coprime to six. Two congruences and a single explicit cosine formula suffice. All odd powers have mean zero, irrespective of whether recovery is possible.
+\end{abstract}
+
+\section{The model and its traces}
+For a monic squarefree cubic \(f\in\mathbb F_3[x]\), let \(C_f\) be the smooth projective curve with affine equation \(y^2=f(x)\). We give each polynomial equal weight, so multiplicities reflect equations rather than isomorphism classes. Define
 \[
-  s_0=2,\qquad s_1=t,\qquad s_n=t s_{n-1}-3s_{n-2}.
+ t=4-\#C_f(\mathbb F_3),\qquad
+ s_n=3^n+1-\#C_f(\mathbb F_{3^n}) \quad(n\ge1).
 \]
-Here $s_0$ denotes the trace of the identity. To reproduce the first two rows, loop over $a,b,c\in\{0,1,2\}$, discard $f=x^3+ax^2+bx+c$ when $\gcd(f,2ax+b)\ne1$, and sum the negative quadratic characters of $f(0),f(1),f(2)$, with character zero at zero.
+The two Frobenius eigenvalues have sum \(t\) and product \(3\). The point-counting formula \cite{Sutherland} expresses \(s_n\) as their \(n\)th power sum, whence
+\[
+ s_0=2,\qquad s_1=t,\qquad s_n=t s_{n-1}-3s_{n-2}\quad(n\ge2).
+\]
+Here \(s_0\) denotes the trace of the identity.
+
+For the enumeration write \(f=x^3+ax^2+bx+c\). Run through the \(27\) triples over \(\mathbb F_3\), retaining those with \(\gcd(f,2ax+b)=1\). The projective model has one point at infinity, so \(t=-\sum_{x\in\mathbb F_3}\chi(f(x))\), where \(\chi\) is the quadratic character extended by zero. Direct substitution and the recurrence give the following table.
+
 \begin{center}
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-$t$ & $-3$ & $-2$ & $-1$ & 0 & 1 & 2 & 3\\
+\(t\) & \(-3\)&\(-2\)&\(-1\)&0&1&2&3\\
+\midrule
 Models & 1&3&3&4&3&3&1\\
-$s_3$ & 0&10&8&0&$-8$&$-10$&0\\
-$s_5$ & 27&$-2$&$-31$&0&31&2&$-27$\\
+\(s_3\) & 0&10&8&0&\(-8\)&\(-10\)&0\\
+\(s_5\) & 27&\(-2\)&\(-31\)&0&31&2&\(-27\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-\boxnote{\textbf{Recovery criterion.} One value $s_n$, for a known positive integer $n$, determines $t$ on the whole family exactly when $\gcd(n,6)=1$.}
 
-\sub{Two small moduli suffice}
-Even powers give the same clue for $t$ and $-t$. At $t=3$ the eigenvalues are $\sqrt3\,e^{\pm i\pi/6}$, so $s_n=2\cdot3^{n/2}\cos(n\pi/6)$. For odd multiples of three this vanishes, just as at $t=0$.
+\section{Recovery from one power}
+\begin{theorem}
+For a known positive integer \(n\), one value \(s_n\) determines \(t\) throughout this family if and only if \(\gcd(n,6)=1\).
+\end{theorem}
 
-Conversely, take $n$ coprime to six. Modulo three, $s_n\equiv t^n\equiv t$. Modulo two, an even $t$ gives only zeros. An odd $t$ gives the repeating pattern $0,1,1$ starting at $n=0$, so $s_n\equiv t$ here too. Thus we recover $t$ modulo six. The sole remaining pair is $\{-3,3\}$. Their traces are opposite and nonzero by the cosine formula.
+\begin{proof}
+The recurrence gives \(s_n(-t)=(-1)^n s_n(t)\), so even powers identify distinct opposite traces. For \(t=3\) the two eigenvalues are \(\sqrt3\,e^{\pm i\pi/6}\), giving
+\[
+ s_n(3)=2\cdot3^{n/2}\cos(n\pi/6).
+\]
+For odd multiples of three this equals \(s_n(0)=0\).
 
-\sub{The mean loses the distinction}
-At every odd $n$, the mean of $3^{-n/2}s_n$ vanishes by the symmetric counts. The Haar mean of $\operatorname{tr}(U^n)$ on $\mathrm{USp}(2)$ also vanishes, by $U\mapsto -U$. This equality of means permits both perfect recovery and collisions. It makes no assertion about zeta spacing statistics.
+Suppose now that \(n\) is coprime to six. Modulo three the recurrence gives \(s_n\equiv t^n\equiv t\). Modulo two, even \(t\) gives only zeros, whereas odd \(t\) gives the repeating pattern \(0,1,1\) starting at \(n=0\). Thus \(s_n\equiv t\pmod 2\) as well. The two congruences determine \(t\) modulo six. Only \(-3\) and \(3\) coincide modulo six in the table. Their power sums are opposite and nonzero by the cosine formula.
+\end{proof}
+
+\section{A comparison of means}
+By the symmetric counts the family mean of \(3^{-n/2}s_n\) vanishes for every odd \(n\). The Haar mean of \(\operatorname{tr}(U^n)\) on \(\mathrm{USp}(2)\) also vanishes, by invariance under \(U\mapsto -U\). The third and fifth powers show why this equality of means does not decide recoverability. The comparison concerns just the first moment and makes no assertion about zeta spacing statistics.
+
+\paragraph{Related material.}
+This note accompanies \cite{EastmanII}. An
+\href{https://brydon.ai/content/strogatz/matrix.html}{expository walkthrough}
+is available separately.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

@@ -1,63 +1,74 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in,headheight=15pt,headsep=19pt,footskip=28pt]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
-\definecolor{ink}{HTML}{16283C}
-\definecolor{teal}{HTML}{08695F}
-\definecolor{grey}{HTML}{4B6073}
-\hypersetup{pdfauthor={Brydon Eastman},pdftitle={How closely can two spectra add up?},colorlinks=true,urlcolor=teal}
-\setlength\parindent{0pt}\setlength\parskip{5pt}
-\renewcommand{\baselinestretch}{1.06}
-\emergencystretch=1.9em
-\clubpenalty=9999\widowpenalty=9999
-\newsavebox{\mymath}
-\newcommand{\fitmath}[1]{\sbox{\mymath}{$\displaystyle #1$}\ifdim\wd\mymath>\linewidth\resizebox{\linewidth}{!}{\usebox{\mymath}}\else\usebox{\mymath}\fi}
-\newcommand{\headpart}[1]{\vspace{6pt}\par{\sffamily\bfseries\Large\color{teal}#1\par}\nobreak}
-\makeatletter
-\def\ps@drafts{\def\@oddhead{\sffamily\footnotesize\color{grey}REALITY AS A VECTOR\hfill SPECTRAL PARTITIONS}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{grey}RESEARCH DRAFT\quad / \quad 14 DEC 2026\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{drafts}
-\begin{document}\color{ink}\raggedbottom
-{\sffamily\color{teal}\small\bfseries BRYDON EASTMAN\quad / \quad PAPER 8\par}
-{\sffamily\bfseries\fontsize{24}{28}\selectfont How closely can two spectra add up?\par}
-\vspace{3pt}\hrule\vspace{7pt}
-{\large\color{grey}Counting fluctuations obstruct uniform fits to random spectra. Repeated differences identify generic planted factors. A final note treats the hopping experiment.\par}
-\vspace{5pt}
-\headpart{A spacing obstruction for additive spectra}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
 
-\section*{Statement}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
-Let $N=m^2\to\infty$, and let $\lambda$ be the increasing eigenvalue list of a GOE or GUE matrix, normalized to the semicircle on $[-2,2]$. Use the Gaussian density proportional to $\exp(-\beta N\,\mathrm{tr}(H^2)/4)$ on the appropriate real vector space, with $\beta=1,2$, respectively. Fix $0<\eta<1/2$, and let $B$ consist of the ranks from $\lceil\eta N\rceil$ through $\lfloor(1-\eta)N\rfloor$.
+\title{How closely can two spectra add up?}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
 
-For $a,b\in\mathbb R^m$ write $y=\mathrm{sort}(a_i+b_j)$. \textbf{Proposed theorem.} With probability tending to one, simultaneously for all choices of both lists, even choices made after inspecting the spectrum,
+\hypersetup{pdftitle={How closely can two spectra add up?},pdfauthor={Brydon Eastman}}
+\begin{document}
+\maketitle
 
+\begin{abstract}
+Let $N=m^2$ and consider ordered eigenvalues from the Gaussian orthogonal or unitary ensemble. With probability tending to one, every list obtained by sorting the sums of two real lists of length $m$ has mean absolute error at least of order $\sqrt{\log N}/N$ on a fixed bulk fraction. Its maximum bulk error is at least of order $(\log N)/N$. The bounds allow the two lists to depend on the sample. We also show how repeated differences identify generic planted factors and report exact reconstruction in a finite control. For a related assignment of sorted energies to momenta, we prove a sharp bandwidth bound on hopping and derive the limiting weights at all distances from the energy quantile function.
+\end{abstract}
+
+\section{Approximation by sums of two spectra}
+
+An uncoupled Hamiltonian $H_A\otimes I+I\otimes H_B$ has levels $a_i+b_j$, with multiplicities. Loizeau and Sels~\cite{LoizeauSels} ask how accurately such additive spectra can approximate observed levels. We study the bulk errors on the scale of the mean level spacing. We then give an exact control for data planted as sums, followed by a separate analysis of the spatial hopping produced when the energies are assigned to momenta in sorted order.
+
+Let $N=m^2\to\infty$, and let $\lambda$ be the increasing eigenvalue list of a matrix from the Gaussian orthogonal ensemble (GOE) or Gaussian unitary ensemble (GUE), normalized to the semicircle on $[-2,2]$. Use the Gaussian density proportional to $\exp(-\beta N\,\mathrm{tr}(H^2)/4)$ on the appropriate real vector space, with $\beta=1,2$, respectively. Fix $0<\eta<1/2$, and let $B$ consist of the ranks from $\lceil\eta N\rceil$ through $\lfloor(1-\eta)N\rfloor$.
+
+For $a,b\in\mathbb R^m$ write $y=\mathrm{sort}(a_i+b_j)$.
+
+\begin{theorem}\label{thm:spacing}
+There exist constants $c_\eta,c'_\eta>0$ such that, with probability tending to one as $N\to\infty$, simultaneously for all choices of both lists, even choices made after inspecting the spectrum,
 \[
-\fitmath{\frac{1}{|B|}\sum_{i\in B}|\lambda_i-y_i|
+\frac{1}{|B|}\sum_{i\in B}|\lambda_i-y_i|
  \ \ge\ c_\eta\frac{\sqrt{\log N}}{N},
  \qquad
  \max_{i\in B}|\lambda_i-y_i|
- \ \ge\ c'_\eta\frac{\log N}{N}.}
+ \ \ge\ c'_\eta\frac{\log N}{N}.
 \]
+\end{theorem}
 
-In particular, the bulk RMS error in units of the bulk mean spacing grows at least as a constant times $\sqrt{\log N}$. Here the bulk is fixed and its mean spacing is of order $1/N$ by semicircle convergence. The theorem is asymptotic. Its constants do not certify a numerical threshold at any of the sizes in the original comment.
+In particular, the bulk root-mean-square (RMS) error in units of the bulk mean spacing grows at least as a constant times $\sqrt{\log N}$. Here the bulk is fixed and its mean spacing is of order $1/N$ by semicircle convergence. The theorem is asymptotic. Its constants do not certify a numerical threshold at any of the sizes in the earlier numerical study~\cite{PartitionComment}.
+The lower bounds allow errors tending to zero in bandwidth units. They concern uncoupled sums and impose no restriction on more general interacting Hamiltonians with unrestricted complexity.
 
-This addresses the additive matching problem posed by \href{https://arxiv.org/abs/2409.01391}{Loizeau and Sels}. It is compatible with error going to zero in bandwidth units. There is no assertion about more general interacting Hamiltonians with unrestricted complexity.
-
-\section*{1. Count fluctuations on short intervals}
-
-Fix a closed interval $J$ of positive length strictly inside the limiting bulk ranks selected by $B$. Split $J$ into $M=\lfloor N^{3/4}\rfloor$ cells of length $h=|J|/M$. In each cell choose an interval $(u,v]$ with endpoints in its first and last thirds. Endpoints can be taken strictly inside each cell. For GUE let $X$ count the levels in such an interval. Uniformly in the cell and the choices,
+\section{Count estimates for the unitary ensemble}\label{sec:counts}
+\subsection{Fluctuations on short intervals}
+\begin{lemma}\label{lem:variance}
+Fix a closed interval $J$ of positive length strictly inside the limiting bulk ranks selected by $B$. Split $J$ into $M=\lfloor N^{3/4}\rfloor$ cells of length $h=|J|/M$. In each cell choose an interval $(u,v]$ with endpoints in its first and last thirds. Endpoints can be taken strictly inside each cell. For GUE let $X$ count the levels in such an interval $I=(u,v]$. Uniformly in the cell and the choices,
 
 \[
-\fitmath{V=\mathrm{Var}(X)\ge c_J\log N .}
+V=\mathrm{Var}(X)\ge c_J\log N .
 \]
-
-
-Here are details of the random-matrix input. The GUE Hermite kernel $K_N$ is a projection, so $V=\int_I\int_{I^c}|K_N(x,y)|^2\,dy\,dx$. In the bulk we use \href{https://arxiv.org/pdf/1010.1294\#page=22}{Ben Arous and Bourgade, equation (2.10), p. 22}, before their further specialization to smaller gaps. For $\Delta=x-y$ this gives
+\end{lemma}
+\begin{proof}
+The GUE Hermite kernel $K_N$ is a projection, so $V=\int_I\int_{I^c}|K_N(x,y)|^2\,dy\,dx$. In the bulk we use Ben Arous and Bourgade~\cite[eq.~(2.10), p.~22 of the preprint]{BenArous}, before their further specialization to smaller gaps. For $\Delta=x-y$ this gives
 
 \[
-\fitmath{K_N(x,y)=\rho_{\rm sc}(x)
+K_N(x,y)=\rho_{\rm sc}(x)
  \frac{\sin(N\pi\Delta\rho_{\rm sc}(x)+O(N\Delta^2))}
- {\pi\Delta\rho_{\rm sc}(x)+O(\Delta^2)}+O(1).}
+ {\pi\Delta\rho_{\rm sc}(x)+O(\Delta^2)}+O(1).
 \]
 
 The semicircle density is smooth and bounded below in this compact bulk region.
@@ -65,237 +76,267 @@ The semicircle density is smooth and bounded below in this compact bulk region.
 Use the triangular strip $x=u+s,\ y=u-t,\ s,t>0,\ 1/N\le s+t\le h/4$ across the left endpoint. Freezing the phase derivative and amplitude at $u$ gives leading term $A(u)\sin(N b(u)(s+t))/(s+t)$ and error $O(1+N(s+t))$, with $|A|,|b|$ uniformly bounded above and below by positive constants. The squared error integrates to $O(h^2+N^2h^4)=o(1)$. The squared leading term integrates to
 
 \[
-\fitmath{|A(u)|^2\int_{1/N}^{h/4}\frac{\sin^2(N b(u)z)}{z}\,dz
- =\tfrac12|A(u)|^2\log(Nh)+O(1).}
+|A(u)|^2\int_{1/N}^{h/4}\frac{\sin^2(N b(u)z)}{z}\,dz
+ =\tfrac12|A(u)|^2\log(Nh)+O(1).
 \]
 
 The bounded oscillatory remainder follows by integration by parts. The reverse triangle inequality in $L^2$ proves the variance bound. No limiting independence of disjoint windows is assumed.
+\end{proof}
 
-The count is a sum of independent Bernoulli variables in distribution, since its generating function is the product of $1+(z-1)p_i$ over eigenvalues of the restricted kernel. Counts in the different cells are \textbf{negatively associated}, by \href{https://arxiv.org/pdf/1406.2707\#page=15}{Lyons, Theorem 3.7}. We apply this last fact to functions that are monotone in the same direction in disjoint cells. In particular it also applies to products of nonnegative decreasing functions, by negating each of two functions in the covariance inequality and then using induction.
+The count is a sum of independent Bernoulli variables in distribution, since its generating function is the product of $1+(z-1)p_i$ over eigenvalues of the restricted kernel. Counts in the different cells are negatively associated, by~\cite[Theorem~3.7]{Lyons}. We apply this last fact to functions that are monotone in the same direction in disjoint cells. In particular it also applies to products of nonnegative decreasing functions, by negating each of two functions in the covariance inequality and then using induction.
 
-\section*{2. Two uniform tail bounds}
-
-Write $S=X-\mathbb EX$, and put $L(t)=\log\mathbb E e^{tS}$. Under exponential tilting the second derivative of $L$ is the variance, and each Bernoulli variance changes by a factor between $e^{-|t|}$ and $e^{|t|}$. For $0\le t\le1$ this yields
+\subsection{Uniform lower bounds for the tails}
+\begin{lemma}\label{lem:tails}
+For $S=X-\mathbb E X$ with $X$ as in Lemma~\ref{lem:variance}, there are $p_0,a>0$ depending only on $J$ such that for either sign and all sufficiently large $N$,
+\[
+ \Pr(\pm S\ge r_0)\ge p_0,\quad r_0=\sqrt{\log N},
+ \qquad
+ \Pr(\pm S\ge r_1)\ge N^{-1/10},\quad r_1=a\log N .
+\]
+\end{lemma}
+\begin{proof}
+Put $L(t)=\log\mathbb E e^{tS}$. Under exponential tilting the second derivative of $L$ is the variance, and each Bernoulli variance changes by a factor between $e^{-|t|}$ and $e^{|t|}$. For $0\le t\le1$ this yields
 
 \[
-\fitmath{tV/e\le L'(t)\le etV,\qquad V/e\le L''(t)\le eV.}
+tV/e\le L'(t)\le etV,\qquad V/e\le L''(t)\le eV.
 \]
 
 These inequalities also hold with $-S$ in place of $S$. For a threshold $r>0$, choose $t=16(r+\sqrt V)/V$ when this is at most one. The tilted probability of the interval $r\le S\le 50(r+\sqrt V)$ is at least one half by Chebyshev's inequality. Untilting and using $L(t)\ge0$ gives
 
 \[
-\fitmath{\Pr(S\ge r)\ge\tfrac12\exp[-800(r+\sqrt V)^2/V].}
+\Pr(S\ge r)\ge\tfrac12\exp[-800(r+\sqrt V)^2/V].
 \]
 
 In particular, on either specified side of the mean we have probability at least $p_0>0$ of a departure of size $r_0=\sqrt{\log N}$, for all large $N$. For $r_1=a\log N$ with a sufficiently small constant $a>0$, the probability is at least $N^{-1/10}$ for all large $N$. These constants are uniform by the preceding variance bound. One can take a slightly larger threshold to make the inequalities strict.
+\end{proof}
 
-In any collection of $k$ disjoint intervals of the type in Section 1 with a deterministic target count for each, choose the upper tail when the target is at or below the mean, the lower tail otherwise. Keep the more numerous direction, at least $k/2$ intervals. For the selected indicators of departures by at least $r_0$, negative association gives
+In any collection of $k$ disjoint intervals of the type in Lemma~\ref{lem:variance} with a deterministic target count for each, choose the upper tail when the target is at or below the mean, the lower tail otherwise. Keep the more numerous direction, at least $k/2$ intervals. For the selected indicators of departures by at least $r_0$, negative association gives
 
 \[
-\fitmath{\mathbb E\exp(-\textstyle\sum I_j)
- \le (1-p_0(1-e^{-1}))^{\lceil k/2\rceil}.}
+\mathbb E\exp(-\textstyle\sum I_j)
+ \le (1-p_0(1-e^{-1}))^{\lceil k/2\rceil}.
 \]
 
-Thus the probability of fewer than $p_0 k/8$ departures is at most $e^{-c k}$. At threshold $r_1$ the probability of \textbf{no} departure is at most $\exp(-k N^{-1/10}/2)$, using the product of the no-departure indicators. In both conclusions we compare with the prescribed targets, which may be far from the means.
+Thus the probability of fewer than $p_0 k/8$ departures is at most $e^{-c k}$. At threshold $r_1$ the probability of no departure is at most $\exp(-k N^{-1/10}/2)$, using the product of the no-departure indicators. In both conclusions we compare with the prescribed targets, which may be far from the means.
 
-\section*{3. How position errors pay for count errors}
-
+\section{From count estimates to a uniform obstruction}\label{sec:uniform}
+\subsection{Position errors and count errors}
 For now fix a deterministic ordered target list $y$ on ranks $B$. Let $G$ be the event that every eigenvalue in $J$ belongs to those ranks. It has probability tending to one by the semicircle law. We impose $G$ before estimating small probabilities, so its complement is paid for only once.
 
 Let $F$ be the difference of the two unnormalised cumulative counts of the restricted lists $\lambda_B,y_B$. The one-dimensional matching identity
 
 \[
-\fitmath{\int_{\mathbb R}|F(x)|\,dx=\sum_{i\in B}|\lambda_i-y_i|}
+\int_{\mathbb R}|F(x)|\,dx=\sum_{i\in B}|\lambda_i-y_i|
 \]
 
 follows by counting the segments joining matched ranks. Oppositely directed segments cannot overlap in their interiors. On $G$ the difference of the full spectral count and the target count in a chosen interval is $F(v)-F(u)$.
 
-Choose the two endpoints independently and uniformly in their indicated thirds in each cell. The conditional expectation over endpoints of the sum of absolute count discrepancies is at most $3h^{-1}\int |F|$, since all the endpoint ranges are disjoint. If the sum of position errors is at most $c_0\sqrt{\log N}$, at least half the endpoint choices therefore give total discrepancy at most $6c_0 M\sqrt{\log N}/|J|$. Taking $c_0$ sufficiently small contradicts the many departures in Section 2 except on an event of probability $e^{-cM}$. Average in the opposite order to bound the probability of the good fit together with $G$ by $2e^{-cM}$.
+Choose the two endpoints independently and uniformly in their indicated thirds in each cell. The conditional expectation over endpoints of the sum of absolute count discrepancies is at most $3h^{-1}\int |F|$, since all the endpoint ranges are disjoint. If the sum of position errors is at most $c_0\sqrt{\log N}$, at least half the endpoint choices therefore give total discrepancy at most $6c_0 M\sqrt{\log N}/|J|$. Taking $c_0$ sufficiently small contradicts the many departures in Section~\ref{sec:counts} except on an event of probability $e^{-cM}$. Average in the opposite order to bound the probability of the good fit together with $G$ by $2e^{-cM}$.
 
 For a maximum error at most $d=c_1\log N/N$, the discrepancy in each interval is bounded by the number of target points within $d$ of either endpoint. The expected total of these deterministic boundary counts over the endpoint choices is at most $6d|B|/h$. Choose one set of endpoints achieving this bound. For sufficiently small $c_1$, at least half of the intervals then have boundary counts below $r_1/2$. The maximum-error event together with $G$ thus has probability at most $\exp(-M N^{-1/10}/4)$.
 
-\section*{4. Transfer to GOE}
+\subsection{Transfer to the orthogonal ensemble}
+For each fixed target and each fit event separately let $p$ be the GOE probability including $G$. Take two independent such GOE matrices of size $N$, the second a principal minor of a GOE matrix of size $N+1$ with the same entry variances. The Forrester--Rains superposition identity~\cite{ForresterRains} gives a GUE sample of size $N$ by taking the even ranks of the first spectrum merged with the enlarged second spectrum. The common spatial normalization is essential here. See also the counting formulation in~\cite[Theorem~12]{Dallaporta}.
 
-For each fixed target and each fit event separately let $p$ be the GOE probability including $G$. Take two independent such GOE matrices of size $N$, the second a principal minor of a GOE matrix of size $N+1$ with the same entry variances. The \href{https://arxiv.org/abs/solv-int/9907008}{Forrester--Rains superposition identity} gives a GUE sample of size $N$ by taking the even ranks of the first spectrum merged with the enlarged second spectrum. The common spatial normalization is essential here. See also the \href{https://dallaporta.perso.math.cnrs.fr/note_central_limit_theorem_eigenvalue_counting_function.pdf\#page=16}{counting version, Theorem 12}.
+On any interval the GUE count differs from the average of the two original GOE counts by at most one. Indeed interlacing changes an interval count by at most one, and taking even ranks has rounding error at most one half. With probability $p^2$ both original fits succeed. For the sum-error event the same endpoint averaging argument now costs at most one extra per cell. For the maximum-error event the same deterministic good half of the intervals works with one extra per interval. The two thresholds tend to infinity, so these additions can be absorbed by taking smaller constants and sufficiently large $N$. Section~\ref{sec:counts} bounds $p^2$ directly. No restriction on the rank of the superposed points is needed. Taking the square root only changes constants in the exponential bounds.
 
-On any interval the GUE count differs from the average of the two original GOE counts by at most one. Indeed interlacing changes an interval count by at most one, and taking even ranks has rounding error at most one half. With probability $p^2$ both original fits succeed. For the sum-error event the same endpoint averaging argument now costs at most one extra per cell. For the maximum-error event the same deterministic good half of the intervals works with one extra per interval. The two thresholds tend to infinity, so these additions can be absorbed by taking smaller constants and sufficiently large $N$. Section 2 bounds $p^2$ directly. No restriction on the rank of the superposed points is needed. Taking the square root only changes constants in the exponential bounds.
-
-\section*{5. Why choosing the fit adaptively cannot help}
-
+\subsection{Adaptive choice of the factors}
+\begin{proof}[Proof of Theorem~\ref{thm:spacing}]
 It suffices to consider targets clipped to $[-3,3]$ since the bulk ranks lie in this box with probability tending to one. Clipping and sorting commute. Quantise clipped values to a grid of mesh $1/N$. The grid comparisons $a_i+b_j\ge t$ are determined by $O(N^2)$ affine hyperplanes in $2m$ variables. Ties can be rounded up, as an arbitrarily small common positive shift realizes the same comparisons away from the hyperplanes. The number of possible rounded lists is therefore at most
 
 \[
-\fitmath{\sum_{\ell=0}^{2m}\binom{O(N^2)}{\ell}
- =\exp(O(\sqrt N\log N)).}
+\sum_{\ell=0}^{2m}\binom{O(N^2)}{\ell}
+ =\exp(O(\sqrt N\log N)).
 \]
 
 The arrangement bound follows by inserting one hyperplane at a time and counting regions in that hyperplane. Restrict each list to $B$. The mesh error adds at most one to the sum and $1/N$ to the maximum. Both are absorbed by the divergent spacing thresholds.
 
-The smaller probability exponent in Sections 3--4 has order $N^{3/4-1/10}=N^{13/20}$. This dominates the logarithm of the net size. A union bound proves both conclusions. The same proof works for any deterministic family of ordered spectra whose clipped rank lists admit a $1/N$ net in the supremum norm of log cardinality $o(N^{13/20})$, including rectangular sums with $m_1m_2=N$ and $(m_1+m_2)\log N=o(N^{13/20})$.
+The smaller probability exponent for the two ensembles has order $N^{3/4-1/10}=N^{13/20}$. This dominates the logarithm of the net size. A union bound proves both conclusions.
+\end{proof}
 
-\clearpage
-\headpart{A direct check on the planted spectra}
+\begin{remark}
+The same proof works for any deterministic family of ordered spectra whose clipped rank lists admit a $1/N$ net in the supremum norm of log cardinality $o(N^{13/20})$, including rectangular sums with $m_1m_2=N$ and $(m_1+m_2)\log N=o(N^{13/20})$.
+\end{remark}
 
-The original comment \emph{Spectral partitions of random matrices} (C2, Table 1) reported a useful failure. Alternating least squares followed by L-BFGS, keeping the best of 20 restarts, left appreciable errors even on Gaussian sums known to have an exact partition. The following control uses fresh draws at the same four sizes. It tests whether the factors can be read off a generic planted spectrum.
+\section{Exact recovery in a planted control}
+In the earlier control~\cite[Table~1]{PartitionComment}, alternating least squares followed by L-BFGS, keeping the best of 20 restarts, left appreciable errors even on Gaussian sums known to have an exact partition. The following control uses fresh draws at the same four sizes. It tests whether the factors can be read off a generic planted spectrum.
 
-\section*{What repeats?}
-
+\subsection{Repeated differences}
+\begin{proposition}\label{prop:recover}
+For $m\ge2$, the multiset of all $m^2$ sums of two generic real lists of length $m$ determines those lists up to permutation, exchange and opposite shifts. It suffices to count multiplicities of positive differences.
+\end{proposition}
+\begin{proof}
 Translate the smallest level to zero. Write the shifted spectrum as $a_i+b_j$ with $\min a=\min b=0$ and $m$ levels in each factor. For each positive observed level $s$, count pairs of levels whose positive difference equals $s$.
 
-\par\hangindent=1.4em\hangafter=1\textcolor{teal}{\textbullet}\quad If $s=a_i>0$, the pairs $b_j,\ a_i+b_j$ give $m$ copies. The same holds for $s=b_j>0$.\par
-\par\hangindent=1.4em\hangafter=1\textcolor{teal}{\textbullet}\quad If $s=a_i+b_j$ has both terms positive, only $0,\ s$ contributes.\par
+\begin{itemize}
+\item If $s=a_i>0$, the pairs $b_j,\ a_i+b_j$ give $m$ copies. The same holds for $s=b_j>0$.
+\item If $s=a_i+b_j$ has both terms positive, only $0,\ s$ contributes.
 
+\end{itemize}
 For generic factors these counts are exact. Comparing coefficients of the original factor entries forces each nonzero contribution to use its specified upper index and the corresponding minimum as its lower index. A zero contribution allows the same index on both sides. Any other equality would impose a nontrivial linear relation, a probability-zero event for independent continuous samples.
 
 The $2m-2$ repeated levels identify the two axes together. Pick the smallest one. Another axis entry belongs to its factor precisely when their difference also has multiplicity $m$. Put the removed minimum back into one factor and verify every regenerated sum against the observed list. The two factors are determined up to exchange and a shift of one list offset by the opposite shift of the other.
+\end{proof}
 
 With observation errors at most $\epsilon$, each difference changes by at most $2\epsilon$. Thus a tolerance of $4\epsilon$ preserves multiplicity tests provided distinct signed pair differences, including zero, were originally separated by more than $8\epsilon$. This sufficient condition may be restrictive.
 
-\section*{Independent trials}
+\subsection{Independent trials}
 
-Run \texttt{python planted.py} from the paper directory. The standard-library script draws independent standard normal entries and rounds the \textbf{factors} to multiples of $2^{-48}$ before forming all $N=m^2$ sums in integer arithmetic. Trial $j=1,\ldots,5$ uses seed $20261214+100N+j$. For each candidate gap, binary searches run over the implicitly sorted rows $E_k-E_i,\ k>i$. This costs $O(N^2\log N)$ time and $O(N)$ memory. The multiplicity comparison allows four grid steps and requires that consecutive levels be more than eight steps apart. The final sum check requires exact equality. Rounding can introduce coincidences, so we verify the recovered factors against the planted ones separately.
+Run \href{https://brydon.ai/content/reality-as-a-vector/papers/paper8_partition/planted.py}{\texttt{planted.py}} with Python. The standard-library script draws independent standard normal entries and rounds the factors to multiples of $2^{-48}$ before forming all $N=m^2$ sums in integer arithmetic. Trial $j=1,\ldots,5$ uses seed $20261214+100N+j$. For each candidate gap, binary searches run over the implicitly sorted rows $E_k-E_i,\ k>i$. This costs $O(N^2\log N)$ time and $O(N)$ memory. The multiplicity comparison allows four grid steps and requires that consecutive levels be more than eight steps apart. The final sum check requires exact equality. Rounding can introduce coincidences, so we verify the recovered factors against the planted ones separately.
 
 For the new trials let $W=E_N-E_1$, $\Delta=W/(N-1)$ and $d=\max_i|E_i-\widehat E_i|$ over the full list. Each new error column gives the worst of five independent trials.
 
-\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lrrrrrr}\toprule $N$ & $m$ & Repeats & Recovered & $d/W$ & $d/\Delta$ & Old RMS / spacing\\\midrule 64 & 8 & 14 & 5/5 & 0 & 0 & 0.73\\ 256 & 16 & 30 & 5/5 & 0 & 0 & 1.34\\ 1024 & 32 & 62 & 5/5 & 0 & 0 & 2.09\\ 4096 & 64 & 126 & 5/5 & 0 & 0 & 3.23\\\bottomrule\end{tabular}\end{center}
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $m$ & Repeats & Recovered & $d/W$ & $d/\Delta$ & Earlier RMS / spacing\\
+\midrule
+64&8&14&5/5&0&0&0.73\\
+256&16&30&5/5&0&0&1.34\\
+1024&32&62&5/5&0&0&2.09\\
+4096&64&126&5/5&0&0&3.23\\
+\bottomrule
+\end{tabular}
+\caption{Exact reconstruction on fresh planted inputs and the earlier bulk error statistic from~\cite{PartitionComment}.}
+\label{tab:planted}
+\end{table}
 
-The last column reproduces the five-spectrum averages from the original comment, which used a central 80\% bulk convention. The samples and error summaries differ. Exact agreement at every rank also gives zero RMS on any bulk subset. The comparison is between two methods of handling a planted input. It makes no claim about the performance of Loizeau and Sels' own optimizer.
+The last column of Table~\ref{tab:planted} reproduces the five-spectrum averages from the earlier control~\cite{PartitionComment}, which used a central 80\% bulk convention. The samples and error summaries differ. Exact agreement at every rank also gives zero RMS on any bulk subset. The comparison is between two methods of handling a planted input. It makes no claim about the performance of Loizeau and Sels' own optimizer.
 
-\section*{Negative controls}
+\subsection{Negative controls}
 
-For $N=64,256$ the same code also tests one GOE spectrum each using seed $20261214+100N$. It samples the \href{https://arxiv.org/abs/math-ph/0206043}{Gaussian tridiagonal model of Dumitriu and Edelman} with diagonal variance $2/N$ and independent off-diagonals $\chi_{N-i}/\sqrt N$, computes the eigenvalues by Sturm bisection and checks the trace and sum of squared eigenvalues against the tridiagonal entries. Both samples gave zero candidate axes. The required counts were 14 and 30.
+For $N=64,256$ the same code also tests one GOE spectrum each using seed $20261214+100N$. It samples the Gaussian tridiagonal model of Dumitriu and Edelman~\cite{DumitriuEdelman} with diagonal variance $2/N$ and independent off-diagonals $\chi_{N-i}/\sqrt N$, computes the eigenvalues by Sturm bisection and checks the trace and sum of squared eigenvalues against the tridiagonal entries. Both samples gave zero candidate axes. The required counts were 14 and 30.
 
 Rejection means the exact recognition test did not find a partition. It gives no estimate of the best approximate fit. These two samples do not test the asymptotic spacing theorem.
 
-\clearpage
-\headpart{A sharp sorting bound and the distribution of hopping distances}
+\section{Sorting and one-particle hopping}
 
-Here we analyse only the one-particle hopping in Comment C1. The input is an arbitrary sorted list $E_1\le\cdots\le E_n$ of odd length $n=2\ell+1$. Assign its energies in turn to momenta $k_j=0,-1,1,-2,2,\ldots,-\ell,\ell$. Put
-
+We next consider a different use of an ordered list. In the construction of Cao et al.~\cite{Cao}, the assignment of sorted energies to alternating momenta induces one-particle hopping on a ring. We sharpen the bound in~\cite{SortingComment} and derive the full limiting distribution of hopping weight.
+The input is an arbitrary sorted list $E_1\le\cdots\le E_n$ of odd length $n=2\ell+1$. Assign its energies in turn to momenta $k_j=0,-1,1,-2,2,\ldots,-\ell,\ell$. Put
 
 \[
-\fitmath{M_n(r)=\frac1n\sum_{j=1}^n E_j e^{2\pi i r k_j/n},
+M_n(r)=\frac1n\sum_{j=1}^n E_j e^{2\pi i r k_j/n},
 \qquad W=E_n-E_1,\qquad
-\sigma_n^2=\frac1n\sum_j(E_j-\bar E)^2.}
+\sigma_n^2=\frac1n\sum_j(E_j-\bar E)^2.
 \]
-
 
 By discrete Parseval, the total off-site squared hopping is $\sum_{r=1}^{n-1}|M_n(r)|^2=\sigma_n^2$. For a nonconstant list, the fraction within distance $R\le\ell$ on the ring is
 
-
 \[
-\fitmath{F_n(R)=\frac{2}{\sigma_n^2}\sum_{r=1}^R|M_n(r)|^2.}
+F_n(R)=\frac{2}{\sigma_n^2}\sum_{r=1}^R|M_n(r)|^2.
 \]
 
-
-\section*{Sharp envelope at each separation}
-
-For any $r$ nonzero modulo $n$, the supremum at bandwidth $W$ is attained and equals
-
+\subsection{A sharp envelope at each separation}
+\begin{proposition}\label{prop:envelope}
+For any $r$ nonzero modulo $n$, put $q=n/\gcd(n,r)$. The supremum at bandwidth $W$ is attained and equals
 
 \[
-\fitmath{\max |M_n(r)|=\frac Wn\,
+\max |M_n(r)|=\frac Wn\,
 \frac{\max_{1\le j<n}|\sin(\pi rj/n)|}{|\sin(\pi r/n)|}
-=\frac Wn\frac{\cos(\pi/(2q))}{|\sin(\pi r/n)|},
-\qquad q=\frac n{\gcd(n,r)} .}
+=\frac Wn\frac{\cos(\pi/(2q))}{|\sin(\pi r/n)|}.
 \]
-
-
+\end{proposition}
+\begin{proof}
 Indeed the first $j$ momenta form a consecutive interval. The partial sum $S_j=\sum_{a=1}^j e^{2\pi i r k_a/n}$ therefore has modulus $|\sin(\pi rj/n)/\sin(\pi r/n)|$. Since $S_n=0$, summation by parts gives
 
-
 \[
-\fitmath{nM_n(r)=-\sum_{j=1}^{n-1}(E_{j+1}-E_j)S_j .}
+nM_n(r)=-\sum_{j=1}^{n-1}(E_{j+1}-E_j)S_j .
 \]
-
 
 The gaps are nonnegative and sum to $W$. Place the entire jump at any maximising index to attain the bound. The sine numerator ranges over the absolute sines at multiples of $\pi/q$, with $q$ odd. This proves the last equality. In particular, for $0<|r|\le n/2$, $|M_n(r)|\le W/(2|r|)$. The maximising step may depend on $r$. A single high outlier gives $|M_n(r)|=W/n$ at every nonzero frequency and $F_n(R)=2R/(n-1)$.
+\end{proof}
 
-\section*{The limit for a given energy distribution}
+\subsection{Limit for a given energy distribution}
+Let the empirical laws $\mu_n=n^{-1}\sum_j\delta_{E_j}$ converge in Wasserstein distance $W_2$ to a law $\mu$ of finite, positive variance $\sigma^2$. Equivalently, in one dimension~\cite[eq.~(2.34)]{PeyreCuturi}, their quantiles $Q_n,Q$ satisfy $\|Q_n-Q\|_2\to0$, with $Q_n(u)=E_j$ on $((j-1)/n,j/n]$. This hypothesis applies almost surely to independent samples from any such law, by convergence of the empirical distribution and the second moment.
 
-Let the empirical laws $\mu_n=n^{-1}\sum_j\delta_{E_j}$ converge in Wasserstein distance $W_2$ to a law $\mu$ of finite, positive variance $\sigma^2$. Equivalently in one dimension their quantiles $Q_n,Q$ satisfy $\|Q_n-Q\|_2\to0$, with $Q_n(u)=E_j$ on $((j-1)/n,j/n]$. This hypothesis applies almost surely to independent samples from any such law, by convergence of the empirical distribution and the second moment.
-
+\begin{theorem}\label{thm:hopping}
 For fixed integer $r\ge1$ put $a_r=\int_0^1 Q(u)\cos(\pi r u)\,du$. For $n>r$,
 
-
 \[
-\fitmath{|M_n(r)-a_r|\le W_2(\mu_n,\mu)+\frac{\sqrt2\,\pi r}{n}\sigma_n.}
+|M_n(r)-a_r|\le W_2(\mu_n,\mu)+\frac{\sqrt2\,\pi r}{n}\sigma_n.
 \]
-
-
+Furthermore, the distribution with masses $2|M_n(r)|^2/\sigma_n^2$ at distances $1\le r\le\ell$ converges in total variation to the distribution with masses $2a_r^2/\sigma^2$ on the positive integers.
+\end{theorem}
+\begin{proof}
 To prove this, first compare to $Q_n$. The real part of the $j$th phase is $\cos(\pi r\cdot 2\lfloor j/2\rfloor/n)$. The argument before multiplication by $\pi r$ lies at one endpoint of the $j$th quantile interval. Both cosine averages annihilate constants for $1\le r<n$. After centring the energies the real-part error is at most $\pi r\sigma_n/n$ by the Lipschitz bound and Cauchy--Schwarz.
 
 For the imaginary part, the two momenta $\pm m$ give a difference of consecutive levels. Put $b_j=|\sin(\pi rj/n)|$, so $b_0=b_n=0$. Then
 
-
 \[
-\fitmath{\begin{aligned}
+\begin{aligned}
 n|\operatorname{Im}M_n(r)|
 &\le\sum_{m=1}^\ell (E_{2m+1}-E_{2m})b_{2m}\\
 &\le\sum_{j=1}^{n-1}(E_{j+1}-E_j)b_j\\
 &=\sum_{j=1}^n(E_j-\bar E)(b_{j-1}-b_j)
 \le\pi r\sigma_n .
-\end{aligned}}
+\end{aligned}
 \]
-
 
 Combining the two errors in quadrature and replacing $Q_n$ by $Q$ using Cauchy--Schwarz proves the estimate for $1\le r<n$. It does not require a bound on the bandwidth.
 
 Consequently, for every fixed $R$,
 
-
 \[
-\fitmath{F_n(R)\longrightarrow \frac{2}{\sigma^2}\sum_{r=1}^R a_r^2 .}
+F_n(R)\longrightarrow \frac{2}{\sigma^2}\sum_{r=1}^R a_r^2 .
 \]
 
-
 In fact the full probability distributions on positive distances converge in total variation. Extend the finite distributions by zero beyond $\ell$. Their point masses converge to $2a_r^2/\sigma^2$, and the cosine Parseval identity for $Q-\int Q$ makes these limiting masses sum to one. Truncating at a large fixed distance and bounding both remaining tails proves the assertion. The conclusion concerns hopping weights. No claim about wave-packet widths or many-body couplings follows from it.
+\end{proof}
 
-\section*{Uniform energies and random assignments}
+\subsection{Uniform energies and random assignments}
 
 For the uniform law on $[0,1]$, $Q(u)=u$, $\sigma^2=1/12$ and
 
-
 \[
-\fitmath{a_r=\frac{(-1)^r-1}{\pi^2r^2}.}
+a_r=\frac{(-1)^r-1}{\pi^2r^2}.
 \]
-
 
 The limiting mass is $96/(\pi^4r^4)$ at odd distances and zero at even distances. Thus both $F_n(1)$ and $F_n(2)$ tend to $96/\pi^4=0.9855342964\ldots$. Affine changes of scale leave the fractions unchanged.
 
 For a uniformly random permutation of any fixed nonconstant list the exact expectation is
 
-
 \[
-\fitmath{\mathbb E_{\rm perm} F_n(R)=\frac{2R}{n-1}.}
+\mathbb E_{\rm perm} F_n(R)=\frac{2R}{n-1}.
 \]
-
 
 The centred entries have variance $\sigma_n^2$ and pairwise covariance $-\sigma_n^2/(n-1)$. Expanding the Fourier square at a nonzero frequency, the diagonal phase sum is $n$ and the off-diagonal sum is $-n$. Thus each expected square is $\sigma_n^2/(n-1)$. At $n=101$ the expected fraction within two sites is exactly $0.04$.
 
-\section*{A finite-sample check for the uniform control}
+\subsection{A finite-sample check for the uniform control}
 
 For independent uniform draws on $[0,1]$, the $n+1$ spacings, including the endpoint gaps, are uniform on the simplex. Indeed the joint density of the ordered draws is constant $n!$ on their ordered region, and changing to spacings has unit Jacobian. Integration gives the interior gaps $\Delta_j=E_{j+1}-E_j$ the moments
 
-
 \[
-\fitmath{\mathbb E[\Delta_i\Delta_j]=\frac{1+\mathbf 1_{i=j}}{(n+1)(n+2)}.}
+\mathbb E[\Delta_i\Delta_j]=\frac{1+\mathbf 1_{i=j}}{(n+1)(n+2)}.
 \]
-
 
 The summation-by-parts formula therefore gives
 
-
 \[
-\fitmath{\mathbb E|M_n(r)|^2=
-\frac{|\sum_{j<n}S_j|^2+\sum_{j<n}|S_j|^2}{n^2(n+1)(n+2)}.}
+\mathbb E|M_n(r)|^2=
+\frac{|\sum_{j<n}S_j|^2+\sum_{j<n}|S_j|^2}{n^2(n+1)(n+2)}.
 \]
 
+Divide twice the sum for $r=1,2$ by $\mathbb E\sigma_n^2=(n-1)/(12n)$. This gives a ratio of expectations, the fraction obtained by pooling squared hopping across many samples. It is a variance-weighted average of the samplewise fractions. Its finite-$n$ value can differ from $\mathbb E[F_n(2)]$.
 
-Divide twice the sum for $r=1,2$ by $\mathbb E\sigma_n^2=(n-1)/(12n)$. This gives a \textbf{ratio of expectations}, the fraction obtained by pooling squared hopping across many samples. It is a variance-weighted average of the samplewise fractions. Its finite-$n$ value can differ from $\mathbb E[F_n(2)]$.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Modes & Pooled fraction & Earlier sorted fraction & Random assignment\\
+\midrule
+11 & 0.958379 & 0.96 & 0.40\\
+101 & 0.981179 & 0.98 & 0.04\\
+\bottomrule
+\end{tabular}
+\caption{Fraction of off-site hopping weight within two sites. The earlier sorted values are from~\cite{SortingComment}. The last column gives the exact permutation mean.}
+\label{tab:hopping}
+\end{table}
 
-\begin{center}\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lrrr}\toprule Modes & Pooled fraction within two sites & C1 reported sorted fraction & Exact random-assignment mean\\\midrule 11 & 0.958379 & 0.96 & 0.40\\ 101 & 0.981179 & 0.98 & 0.04\\\bottomrule\end{tabular}\end{center}
-
+The calculation in \href{https://brydon.ai/content/reality-as-a-vector/papers/paper8_partition/hopping.py}{\texttt{hopping.py}} reproduces the pooled values in Table~\ref{tab:hopping}.
 As a numerical check, enumerating all one-jump positions at every nonzero frequency for odd sizes 3 through 25 reproduced the sharp envelope to within $10^{-12}$. All 120 assignments of the list $(0,1,2,3,4)$ gave mean $F_5(1)=0.5$ to floating-point precision. Equally spaced lists at $n=101$ and $1001$ gave $F_n(2)=0.985551445$ and $0.985534471$ respectively.
 
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

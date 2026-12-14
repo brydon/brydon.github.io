@@ -25,7 +25,7 @@ These commands reproduce both full enumerations and repeat the checks. Allow rou
 
 ## Rebuild the note
 
-main.tex includes the supplied vector figure means.pdf. Compile with Tectonic, or run XeLaTeX twice. To recreate the figure from point_counts.csv, install ReportLab and run the following before compiling.
+main.tex includes the supplied vector figure means.pdf. Use Tectonic, or run XeLaTeX, BibTeX on main and XeLaTeX twice more. The bibliography is refs.bib. To recreate the figure from point_counts.csv, install Tectonic and run the following before compiling.
 
     python figure.py
     tectonic main.tex
@@ -40,7 +40,7 @@ The immediate question was whether a departure from the symplectic mean above po
 
 Three specific follow-ups remain open in this draft.
 
-1. Find an effective genus bound for recovery. For fixed q define the separation threshold from Theorem 1 and estimate how far the top three means can be from their limits relative to that threshold. A first target is to settle whether the q=3 success at g=4 continues for every g above 7.
+1. Find an effective genus bound for recovery. For fixed q define the separation threshold from Theorem 2.1 and estimate how far the top three means can be from their limits relative to that threshold. A first target is to settle whether the q=3 success at g=4 continues for every g above 7.
 2. Test the parity rule on fresh data. Fix the thresholds and tie rule before computing new groups. Genus 6 over the five-element field is the most direct test. For computational economy, count translation orbits and compare quadratic twists.
 3. Distinguish identical limits. Compare the two assignments on page 4 using the next term of the mean or the conditional variance. The rational formula predicts equal leading means, while finite averages can distinguish them. A natural question is whether a higher statistic detects the split and inert pair separately.
 

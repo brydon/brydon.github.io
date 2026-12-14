@@ -1,6 +1,6 @@
 # Two sharp bounds for trace models
 
-Start with **main.tex** in this folder. The archive contains the eight-page research paper, the detailed proofs, the code and data, and the two preceding notes in the adjacent folders. This is an unreviewed research draft. The results are proposed derivations, without a claim of priority or a proof of the classical Riemann hypothesis.
+Start with **main.tex** in this folder. The archive contains the research paper, the detailed proofs, the code and data, and the two preceding notes in the adjacent folders. This is an unreviewed research draft. The results are proposed derivations, without a claim of priority or a proof of the classical Riemann hypothesis.
 
 ## Reproduce the results
 
@@ -33,10 +33,14 @@ The digest check assumes an unchanged archive. Run individual Python scripts fro
 - **graphs/relative.md** gives the positive lower bound, the signed-graph results and the references for the prime-operator estimate. **graphs/atomic.md** gives the discrete extension for positive variable weights. Neither a variable weight nor a negative weight should be interpreted as a positive integer multiplicity.
 - **berry_test.py** and **check_relative.py** are numerical checks of the integer models and the positive test. The interval endpoint is immaterial in the asymptotic norm calculation. Use the slightly wider band described in atomic.md if the last prescribed prime power lies exactly at the endpoint.
 
-To rebuild the eight-page paper with Tectonic, run the following from the top of this directory.
+To rebuild the paper with Tectonic, run the following from the top of this directory.
 
     tectonic main.tex
 
 ## What remains open
 
 The principal graph problem is whether the leading constant for genuine directed unitary graphs can be made one. A positive measure with variable atom weights can approach that threshold. The channel and length bounds above do not settle it for graphs. On the arithmetic side, the algorithm reduces a family to smaller curves, but the sharp genus thresholds have only been proved in this program for the two small fields in the notes. Paper 4 gives a uniform bound for a different rule using one mean.
+
+## Typesetting
+
+Keep main.tex and refs.bib together. Run Tectonic on main.tex, or run XeLaTeX, BibTeX on main and XeLaTeX twice more. The source.zip download also contains the generated bibliography.

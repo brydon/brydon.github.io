@@ -1,41 +1,53 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={How close is a random spectrum to a product?},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SPECTRAL MEASUREMENTS / V}\quad Brydon Eastman\hfill 14 December 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\T}{\mathbb R/\mathbb Z}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\D}{\mathcal D}
-\begin{document}\color{ink}\raggedbottom
-{\sffamily\bfseries\fontsize{23}{26}\selectfont How close is a random spectrum to a product?\par}
-{\large An exact four-level law and a gap comparison for random rotations\par}
-\vspace{6pt}\hrule height .5pt\vspace{6pt}
+
+\title{How close is a random spectrum to a product?}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={How close is a random spectrum to a product?}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the distribution of the bottleneck distance from the eigenphases of a power of a Haar-distributed $4\times4$ unitary matrix to a product of two two-level spectra. The distance has the independent-phase distribution from the third power onwards. We reduce its survival probability to a gap probability for powers of a Haar orthogonal matrix of determinant one in dimension six. In even dimension we give a product formula for the corresponding orthogonal gap probability and prove strict monotonicity along each parity up to saturation.
+\end{abstract}
+
+\section{Introduction}
 A spectrum with four levels can mimic two independent two-level systems surprisingly well. Fix a tolerance of $9^\circ$ per eigenphase and allow any matching. Four independent uniform phases fit with probability $48.8\%$. The eigenphases of a Haar random $4\times4$ unitary fit with probability about $72.5\%$. The advantage decreases on squaring and disappears on cubing.
 
-\sub{The observable}
-Use turns, so one turn is $2\pi$ radians. Write $x=(x_1,\ldots,x_4)$ for the phases of $U$. In $R_n$ we measure the distance of the phases of $U^n$ to the nearest multiset of four sums $a_i+b_j$ modulo one, $1\le i,j\le2$. Distance means the least possible maximum motion of a phase. In Note I we obtained
+\subsection{The observable}
+Use turns, so one turn is $2\pi$ radians. Write $x=(x_1,\ldots,x_4)$ for the phases of $U$. In $R_n$ we measure the distance of the phases of $U^n$ to the nearest multiset of four sums $a_i+b_j$ modulo one, $1\le i,j\le2$. Distance means the least possible maximum motion of a phase. The four-point formula of \cite{EastmanPowers} gives
 \[
  R_n=\tfrac14\min_{j=2,3,4}\|n\delta_j\|,\qquad
  \delta_j=2(x_1+x_j)-\sum_i x_i ,
 \]
 where $\|v\|$ denotes distance to the nearest integer. A split requires one complementary pair of sums to agree. Move the four phases equally in opposite pairs to repair the smallest discrepancy.
 
-\boxnote{\textbf{Four-level law.} For $0<r<1/8$ put $t=1-8r$, $z=\pi t$ and $u=\sin(z)/z$. For Haar $U(4)$,
+\begin{theorem}[Four-level law]\label{thm:law}
+For $0<r<1/8$ put $t=1-8r$, $z=\pi t$ and $u=\sin(z)/z$. For Haar $U(4)$,
 \[
  \Pr(R_n>r)=t^3
  \begin{cases}
@@ -44,47 +56,51 @@ where $\|v\|$ denotes distance to the nearest integer. A split requires one comp
  1,& n\ge3 .
  \end{cases}
 \]
-The three lines increase strictly, at every interior tolerance. Independent uniform phases give $t^3$ for all positive integer powers.}
+The three lines increase strictly, at every interior tolerance. Independent uniform phases give $t^3$ for all positive integer powers.
+\end{theorem}
 
-\sub{A distinction between a statistic and a spectrum}
+\subsection{A distinction between a statistic and a spectrum}
 Already at $n=3$ the distance has its independent-phase law, although
-$\mathbb E|\operatorname{tr}(U^3)|^2=3$ rather than 4. Indeed \href{https://arxiv.org/pdf/math/0008079\#page=2}{Rains, Theorem 1.3}, gives the union of independent Haar spectra of sizes $2,1,1$ for the cube. Each trace has mean zero and second absolute moment one by Haar invariance. Independence of all four phases starts at $n=4$.
+$\mathbb E|\operatorname{tr}(U^3)|^2=3$ rather than 4. Indeed Rains~\cite[Theorem~1.3]{Rains2003} gives the union of independent Haar spectra of sizes $2,1,1$ for the cube. Each trace has mean zero and second absolute moment one by Haar invariance. Independence of all four phases starts at $n=4$.
 
 This question concerns eigenvalues up to a change of basis. Proximity to a product spectrum by itself says little about a particular physical choice of subsystems.
 
-\newpage
-\titleline{01}{Three differences from four phases}
-\sub{The underlying rotation}
+\section{Three differences from four phases}\label{sec:01}
+\subsection{The underlying rotation}
 For independent uniform phases, the three differences $\delta_j$ are jointly uniform on the three-torus. Their integer coefficient matrix has rank three, hence defines a surjective torus homomorphism preserving uniform probability. Multiplication by $n$ has the same property. Each difference avoids distance $4r$ from zero with probability $t$, giving the cube.
 
-Now lift each uniform $x_i$ independently to a uniform point of $[0,2)$, keeping its reduction modulo one. Put $h_j=\delta_j/2$ modulo one. These too are jointly uniform by applying the same integer matrix to the uniform $x_i/2$. The six ordinary phase differences, up to sign and order, are $h_i\pm h_j$ for $2\le i<j\le4$. By the \href{https://case.edu/artsci/math/esmeckes/Haar_book.pdf\#page=70}{Weyl density for $U(4)$}, the change from independent to Haar phases weights the lifted variables by
+Now lift each uniform $x_i$ independently to a uniform point of $[0,2)$, keeping its reduction modulo one. Put $h_j=\delta_j/2$ modulo one. These too are jointly uniform by applying the same integer matrix to the uniform $x_i/2$. The six ordinary phase differences, up to sign and order, are $h_i\pm h_j$ for $2\le i<j\le4$. By the Weyl density for $U(4)$~\cite[Chapter~3]{Meckes2019}, the change from independent to Haar phases weights the lifted variables by
 \[
  \frac1{24}\prod_{i<j}|e^{2\pi i x_i}-e^{2\pi i x_j}|^2
  =\frac{64}{24}\prod_{2\le i<j\le4}
      \big(\cos(2\pi h_i)-\cos(2\pi h_j)\big)^2 .
 \]
-This follows by multiplying the sine factors for $h_i+h_j$ and $h_i-h_j$. Folding each angle into $[0,\pi]$ gives precisely the density of the three conjugate-pair angles of Haar $SO(6)$, by the \href{https://case.edu/artsci/math/esmeckes/Haar_book.pdf\#page=77}{orthogonal Weyl formula}. The folding discards no information needed for $R_n$.
+This follows by multiplying the sine factors for $h_i+h_j$ and $h_i-h_j$. Folding each angle into $[0,\pi]$ gives precisely the density of the three conjugate-pair angles of Haar $SO(6)$, by the orthogonal Weyl formula~\cite[Chapter~3]{Meckes2019}. The folding discards no information needed for $R_n$.
 
-\sub{An orthogonal gap}
+\subsection{An orthogonal gap}
 For Haar $O\in SO(2m)$ let $P_{m,k}(t)$ be the probability that every eigenvalue of $O^k$ lies on the arc
 \[
  E_t=\{e^{i\phi}:\ \pi(1-t)<\phi<\pi(1+t)\},\qquad 0<t<1.
 \]
 The calculation above gives $\Pr(R_n>r)=P_{3,2n}(t)$, since the excluded arc consists of phases within $4r$ turns of 1.
 
-\boxnote{\textbf{General comparison.} For every $m\ge1$, $P_{m,k}(t)$ increases strictly along each parity of $k$ until it reaches the value $t^m$ at $k\ge 2m-1$. Monotonicity across consecutive powers can fail. In particular $P_{3,3}(t)>P_{3,4}(t)$ throughout the interior.}
+\begin{theorem}[Orthogonal gap comparison]\label{thm:gap}
+For every $m\ge1$, $P_{m,k}(t)$ increases strictly along each parity of $k$ until it reaches the value $t^m$ at $k\ge 2m-1$. Monotonicity across consecutive powers can fail. In particular $P_{3,3}(t)>P_{3,4}(t)$ throughout the interior.
+\end{theorem}
 
-\sub{Relation to power maps}
-\href{https://arxiv.org/abs/math/0008079}{Rains, Theorem 1.5}, describes the full distributions of powers of orthogonal matrices. The next pages factor one gap probability directly, making the comparison explicit. See also \href{https://arxiv.org/abs/2112.01306}{Marchal} for arc probabilities of powers of unitary matrices. The claims here are finite-dimensional, without a priority claim.
+\subsection{Relation to power maps}
+Rains~\cite[Theorem~1.5]{Rains2003} describes the full distributions of powers of orthogonal matrices. The following sections factor one gap probability directly, making the comparison explicit. See also Marchal~\cite{Marchal2023} for arc probabilities of powers of unitary matrices. The claims here are finite-dimensional, without a priority claim.
 
-\newpage
-\titleline{02}{A sign on a single arc}
+\section{A sign on a single arc}\label{sec:02}
 Integrate on $E_t$ using normalized angular probability. Let $z$ denote the coordinate on this circle. For $j\ge1$, project $1$ and $z^j$ away from the span of $z,\ldots,z^{j-1}$. Call the two residuals $g,f$, respectively, and their normalized inner product $\rho_j$. The inner product is real by conjugation symmetry. Reflection of coefficients gives $f(z)=z^j\overline{g(z)}$ on the circle, so the norms agree.
 
-\boxnote{\textbf{Arc sign.} For every $0<t<1$ and $j\ge1$, $-1<\rho_j<0$.}
-This known sign is also a consequence of \href{https://perso.uclouvain.be/alphonse.magnus/Jatgrunb.pdf}{Magnus on Legendre polynomials on a circular arc}. Indeed $f-\rho_j g$ is the monic orthogonal polynomial of degree $j$ and has constant coefficient $-\rho_j$. We give a short argument for the sign.
+\begin{lemma}[Sign of the arc correlation]\label{lem:arc}
+For every $0<t<1$ and $j\ge1$, $-1<\rho_j<0$.
+\end{lemma}
 
-\sub{Why the correlation cannot vanish}
+This known sign is also a consequence of Magnus's work on Legendre polynomials on a circular arc~\cite{Magnus2006}. Indeed $f-\rho_j g$ is the monic orthogonal polynomial of degree $j$ and has constant coefficient $-\rho_j$. We give a short argument for the sign.
+
+\subsection{Why the correlation cannot vanish}
 The two residuals are independent, so $|\rho_j|<1$. Suppose they are orthogonal. An angular derivative of $f$ belongs to the span of $f$ and the interior powers. An angular derivative of $g$ belongs to the span of the interior powers alone. Both terms of the integral of $(f\overline g)'$ therefore vanish.
 
 At the two arc endpoints $e^{\pm ia}$, $a=\pi(1-t)$, the product $f\overline g$ must have identical values. The coefficients are real, so those values are real. Since $|f|=|g|$, one of $f-g$ or $f+g$ vanishes at both endpoints. This is impossible for $j=1$. For $j\ge2$ write that polynomial as
@@ -93,7 +109,7 @@ At the two arc endpoints $e^{\pm ia}$, $a=\pi(1-t)$, the product $f\overline g$ 
 \]
 It is orthogonal to $zQ(z)$, since $\deg Q\le j-2$. But their inner product is the integral of $2(\cos\phi-\cos a)|Q(e^{i\phi})|^2$, strictly negative. This proves nonvanishing.
 
-\sub{Choosing the sign and counting the cost}
+\subsection{Choosing the sign and counting the cost}
 As $t$ tends to 1, each fixed nonconstant Fourier coefficient of the arc probability is $-(1-t)+O((1-t)^2)$. The interior Gram matrix tends to the identity. Projecting changes the cross inner product by $O((1-t)^2)$, so $\rho_j<0$ near 1 and hence everywhere by continuity.
 
 Let $v_j$ be the squared distance of $z^j$ from $1,\ldots,z^{j-1}$, with $v_0=1$. The squared norm of $f$ is $v_{j-1}$ by shifting the powers. Projecting away $g$ now gives
@@ -101,37 +117,41 @@ Let $v_j$ be the squared distance of $z^j$ from $1,\ldots,z^{j-1}$, with $v_0=1$
  v_j=v_{j-1}(1-\rho_j^2).
 \]
 
-\newpage
-\titleline{03}{An exact product for every power}
+\section{An exact product for every power}\label{sec:03}
 Take the orthonormal functions $1,\sqrt2\cos\theta,\ldots,\sqrt2\cos((m-1)\theta)$ for uniform angular probability. Their evaluation determinant is a constant times a Vandermonde in the cosines. Expanding the squared determinant and integrating, the Weyl formula gives
 \[
  P_{m,k}(t)=t^m\det G ,
 \]
 where $G$ is their Gram matrix under uniform probability on $\{e^{i\theta}:e^{ik\theta}\in E_t\}$. One may unfold the angles to the full circle since all factors are even. The preimage has uniform mass $t$.
 
-\boxnote{\textbf{Factorization.} Write $N=m-1$. With empty products taken as one,
+\begin{proposition}[Gap factorization]\label{prop:factor}
+Write $N=m-1$. With empty products taken as one,
 \[
  \frac{P_{m,k}(t)}{t^m}
  =\prod_{1\le j\le 2N/k}
  (1-\rho_j^2)^{N-\lfloor kj/2\rfloor}
  (1+\rho_j)^{\mathbf 1_{\{kj\ {\rm even}\}}}.
-\]}
+\]
+\end{proposition}
 
-\sub{Adding one cosine}
-Use the variable $w=e^{i\theta}$ on the preimage. Powers in distinct residue classes modulo $k$ are orthogonal by rotation symmetry. Within one residue class, stripping a common power of $w$ leaves consecutive powers of $z=w^k$ with the arc law from page 3. Projection of a cosine onto all previous Laurent powers $w^{-l+1},\ldots,w^{l-1}$ equals its projection onto the previous cosines, by evenness.
+\begin{proof}[Proof of Proposition~\ref{prop:factor}]
+Use the variable $w=e^{i\theta}$ on the preimage. Powers in distinct residue classes modulo $k$ are orthogonal by rotation symmetry. Within one residue class, stripping a common power of $w$ leaves consecutive powers of $z=w^k$ with the arc law of Section~\ref{sec:02}. Projection of a cosine onto all previous Laurent powers $w^{-l+1},\ldots,w^{l-1}$ equals its projection onto the previous cosines, by evenness.
 
 At step $l$, $1\le l\le N$, add $(w^l+w^{-l})/\sqrt2$. Each endpoint separately sees exactly $b_l=\lfloor(2l-1)/k\rfloor$ previous powers in its residue class. Its residual squared norm is $v_{b_l}$. When $k\nmid 2l$ the two residuals are orthogonal. Otherwise they belong to a single block with endpoint indices separated by $j=2l/k$. Their correlation is $\rho_j$, so the cosine's squared residual norm is $v_{b_l}(1+\rho_j)$.
 
 Multiply these squared norms to obtain the determinant. The factor $1-\rho_j^2$ occurs for the $l$ with $2l>kj$, and $1+\rho_j$ occurs once if $kj=2l$. This proves the product.
 
-\sub{Ordering and a reversal}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
 At fixed parity of $k$, increasing $k$ by two can only remove factors strictly between zero and one. For $k\le2N$, the exponent for $j=1$ decreases or the final endpoint factor disappears. For larger $k$ the product is empty. Yet when $m=3$, powers 3 and 4 respectively give normalized probabilities $1-\rho_1^2$ and $1+\rho_1$. Their ratio is $1-\rho_1>1$.
 
-For $SO(10)$ there is even a crossing. The product gives $P_{5,4}/P_{5,3}=1/[(1-\rho_1)(1-\rho_2^2)]$. This is below one near $t=1$ by page 3. At $t=1/2$ we have $\rho_1=-2/\pi$, $\rho_2=-4/(\pi^2-4)$, giving a ratio above $1.13$.
+For $SO(10)$ there is even a crossing. The product gives $P_{5,4}/P_{5,3}=1/[(1-\rho_1)(1-\rho_2^2)]$. This is below one near $t=1$ by Section~\ref{sec:02}. At $t=1/2$ we have $\rho_1=-2/\pi$, $\rho_2=-4/(\pi^2-4)$, giving a ratio above $1.13$.
 
-\newpage
-\titleline{04}{Four levels and a numerical check}
-\sub{Evaluating the product}
+\end{proof}
+
+\section{Four levels and a numerical check}\label{sec:04}
+\begin{proof}[Proof of Theorem~\ref{thm:law}]
 Return to $m=3$, $k=2n$. The first two nonconstant moments of uniform probability on $E_t$ are $-u$ and $u\cos z$, where $z=\pi t$ and $u=\sin(z)/z$. Thus
 \[
  \rho_1=-u,\qquad
@@ -142,11 +162,15 @@ The second formula subtracts the projection onto the middle power. For $n=1$ the
  (1+\rho_1)(1-\rho_1^2)(1+\rho_2)
  =(1-u)(1+u\cos z-2u^2).
 \]
-For $n=2$ only $1+\rho_1$ remains. For $n\ge3$ the product is empty. This proves the law on page 1. For example at $22.5^\circ$, $t=1/2$ and $u=2/\pi$, giving the exact probabilities without any integration.
+For $n=2$ only $1+\rho_1$ remains. For $n\ge3$ the product is empty. This proves Theorem~\ref{thm:law}. For example at $22.5^\circ$, $t=1/2$ and $u=2/\pi$, giving the exact probabilities without any integration.
 
-\sub{How often does a product fit?}
+\end{proof}
+
+\subsection{How often does a product fit?}
 Entries are $100\Pr(R_n\le r)$, with tolerances given in degrees. The second row of each pair is a simulation from the companion script. It uses $131{,}072$ independent complex Gaussian matrices with QR phase correction. The three powers share the same draws. A separate independent-phase sample checks the last column.
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{Fit probabilities in percent for three angular tolerances.}
 \begin{tabular}{r l rrrr}
 \toprule
 Tolerance& & Haar $U$& $U^2$& $U^3$ & Independent\\
@@ -161,10 +185,13 @@ $22.5^\circ$ & Formula &99.14&95.46&87.50&87.50\\
  & Simulation &99.13&95.45&87.53&87.48\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-\sub{Independent checks}
+\subsection{Independent checks}
 Run \texttt{python check.py} with assertions enabled. The program enumerates the $24^2$ signed terms of the $U(4)$ density. It also compares the orthogonal product with the direct cosine Gram determinant for 585 combinations of rank, power and arc length at increased decimal precision. The optional switch \texttt{--simulate} requires NumPy. The table is a check, separate from the proof.
 
-For comparison, a four-level spectrum in conjugate pairs already splits exactly by taking half-sums and half-differences of its two angles. In particular the Haar unitary calculation is not a law for a symplectic ensemble. Note III gives an eight-level arithmetic example where pairing with conjugates no longer guarantees a split.
+For comparison, a four-level spectrum in conjugate pairs already splits exactly by taking half-sums and half-differences of its two angles. In particular the Haar unitary calculation is not a law for a symplectic ensemble. The calculation in \cite{EastmanInteraction} gives an eight-level arithmetic example where pairing with conjugates no longer guarantees a split.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

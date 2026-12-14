@@ -1,46 +1,78 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={The first return of a rescaled norm},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\parskip}{4.2pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 06\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/norms.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=8}{PAPER II, P.\ 8}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
-\begin{document}\color{ink}
-{\sffamily\small\color{accent}\textbf{SCHOLZE}}\par
-{\sffamily\bfseries\fontsize{21}{24}\selectfont The first return of a rescaled norm\par}
-\vspace{2pt}\hrule height .5pt\vspace{4pt}
-\sub{A field with all iterated \(p\)-th roots}
-Fix a prime \(p\) and a variable \(u\). Adjoin successive \(p\)-th roots of \(u\) to the rational function field over \(\mathbb F_p\), choosing each new root to have \(p\)-th power the preceding one. Write
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\hypersetup{pdftitle={The first return of a rescaled norm},pdfauthor={Brydon Eastman}}
+\title{The first return of a rescaled norm}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the return times, up to isometric field isomorphism, for a perfect rational function field equipped with a rescaled non-Archimedean norm. The positive generator is \(\log p\), as follows from the value group. A finite extension of the constant field illustrates how a Frobenius orbit changes the period of the associated suspension.
+\end{abstract}
+
+\section{A valued field in positive characteristic}
+In his discussion of Berkovich motives, Scholze \cite[Lecture~IX, pp.~85--86]{Scholze} describes a norm-rescaling action for which Frobenius gives a natural equivalence at time \(\log p\) on the characteristic-\(p\) part. We examine the corresponding elementary isometry question on a specified field.
+
+Fix a prime \(p\) and a variable \(u\). Adjoin compatible successive \(p\)-th roots of \(u\) to \(\mathbb F_p(u)\). Put
 \[
-K=\bigcup_{n\ge0}\mathbb F_p(u^{1/p^n}),\qquad
-v(u^{1/p^n})=p^{-n},\qquad |x|=p^{-v(x)}.
+ K=\bigcup_{n\ge0}\mathbb F_p(u^{1/p^n}),\qquad
+ v(u^{1/p^n})=p^{-n},\qquad |x|=p^{-v(x)}\quad (x\ne0).
 \]
-For a nonzero polynomial in \(u^{1/p^n}\), take the smallest exponent of \(u\) occurring with nonzero coefficient. For a fraction subtract the denominator's value from the numerator's. The lowest terms multiply without cancellation, so this gives a valuation independent of presentation and of the chosen level. Its value group is exactly \(D=\mathbb Z[1/p]\), since every element of \(D\) occurs on a monomial. Set \(|0|=0\).
+For a nonzero polynomial at level \(n\), take \(v\) to be the smallest exponent of \(u\) with nonzero coefficient. For a fraction subtract the denominator's valuation from the numerator's. The lowest terms multiply without cancellation. This gives a valuation independent of the presentation, and passing to the next level leaves every exponent unchanged as a rational number. Its value group is exactly \(D=\mathbb Z[1/p]\), since every element of \(D\) occurs on a monomial. Set \(|0|=0\).
 
-\sub{The first return up to isometry}
-Let \(t\ge0\) act by replacing the norm with \(|x|_t=|x|^{e^t}\). Successive changes add their times. At time \(\log p\), Frobenius gives an isometric field isomorphism back to the original field, since
+\section{Exact return times}
+For \(t\ge0\) set \(|x|_t=|x|^{e^t}\). Raising to a positive power preserves the ultrametric inequality. Successive rescalings add their times.
+
+\begin{proposition}
+There is an isometric field isomorphism from \((K,|\cdot|_t)\) to \((K,|\cdot|)\) exactly for \(t=m\log p\) with \(m\) a nonnegative integer.
+\end{proposition}
+
+\begin{proof}
+The Frobenius map \(x\mapsto x^p\) preserves addition and multiplication and satisfies
 \[
-(x+y)^p=x^p+y^p,\qquad |x^p|=|x|_{\log p}.
+ (x+y)^p=x^p+y^p,\qquad |x^p|=|x|_{\log p}.
 \]
-Indeed, replacing \(u^{1/p^n}\) by \(u^{1/p^{n+1}}\) in a fraction gives its \(p\)-th root. At \(p=2\), the new size of \(u+u^2\) equals the original size of \(u^2+u^4\), namely \(1/4\).
+It is bijective since replacing \(u^{1/p^n}\) by \(u^{1/p^{n+1}}\) in a fraction gives its \(p\)-th root. Iteration therefore realizes every stated time.
 
-Conversely, any isometric field isomorphism back must preserve the set of nonzero sizes. Taking logarithms to base \(p\) forces \(e^tD=D\). Thus both \(e^t\) and its reciprocal have reduced denominators dividing powers of \(p\). The numerator and denominator of \(e^t\) are therefore powers of \(p\). The return times are precisely \(m\log p\) for integers \(m\ge0\), all realized by iterating Frobenius.
+Conversely an isometric isomorphism preserves the set of nonzero sizes. Taking logarithms to base \(p\) forces \(e^tD=D\). Thus both \(e^t\) and its reciprocal are rationals with reduced denominators dividing powers of \(p\). The numerator and denominator of \(e^t\) are consequently powers of \(p\). Since \(e^t\ge1\), this proves the necessity.
+\end{proof}
 
-\sub{The suspension}
-Put \(L=\log p\). The identification \((x,t+L)\sim(x^p,t)\) respects sizes. Extending the constants to \(\mathbb F_{p^d}\) preserves the calculation since Frobenius permutes the coefficients. A constant of degree \(d\) has \(d\) conjugates, so gluing their intervals of length \(L\) produces a circle of length \(dL\).
+\begin{example}
+When \(p=2\), the size of \(u+u^2\) is \(1/2\). Its size at time \(\log 2\) equals the original size of \(u^2+u^4\), namely \(1/4\).
+\end{example}
 
-In \href{https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf\#page=86}{Scholze's Lecture IX}, Frobenius supplies a natural equivalence at time \(L\) on a characteristic-\(p\) geometric object. The minimality proof here concerns these valued fields alone. It does not construct absolute shtukas.
+\section{The finite suspension}
+Put \(L=\log p\). The identification \((x,t+L)\sim(x^p,t)\) respects sizes since \(|x|_{t+L}=|x^p|_t\). Replacing the constants by \(\mathbb F_{p^d}\) leaves the value group unchanged, and Frobenius still permutes the coefficients bijectively. The proposition therefore applies to the extended field. A constant of degree \(d\) over \(\mathbb F_p\) has \(d\) conjugates. Gluing the corresponding intervals of length \(L\) along the Frobenius permutation gives a circle of length \(dL\).
+
+The minimality proof concerns these valued fields. It gives no minimality assertion for the geometric object of \cite{Scholze} and does not construct absolute shtukas.
+
+\paragraph{Related material.}
+This note accompanies \cite{EastmanII}. An
+\href{https://brydon.ai/content/strogatz/norms.html}{expository walkthrough}
+is available separately.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

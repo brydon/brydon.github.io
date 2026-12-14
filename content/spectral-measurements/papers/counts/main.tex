@@ -1,35 +1,44 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={Recovering an elliptic trace},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SPECTRAL MEASUREMENTS / II}\quad Brydon Eastman\hfill ELLIPTIC CURVES\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\F}{\mathbb F}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Nlist}{\mathcal N}
-\newcommand{\water}{\href{https://www.numdam.org/article/ASENS_1969_4_2_4_521_0.pdf\#page=17}{Waterhouse, Theorem 4.1}}
-\begin{document}\color{ink}
 
-{\sffamily\bfseries\fontsize{25}{28}\selectfont Recovering an elliptic trace\par}
-{\large Which extension fields determine the base-field point count?\par}
-{\sffamily\small\color{slate}Brydon Eastman \quad / \quad 14 December 2026\par}
-\vspace{6pt}\hrule height .5pt\vspace{6pt}
-Suppose you know how many points an elliptic curve has over the quadratic and cubic extensions of its field of definition. Together the two counts determine the original count over every finite field except the odd-degree extensions of $\F_3$. One count over the fifth-degree extension works everywhere.
+\title{Recovering an elliptic trace}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={Recovering an elliptic trace}}
 
-\sub{The measurement}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the minimum Hamming distance between lists of extension-field point counts of elliptic curves with distinct base-field traces. The formula depends on the ground field and on divisibility by two and three in the list of extension degrees. We also treat ordinary curves separately. The quadratic and cubic counts together determine the base trace except over odd-degree extensions of $\mathbb F_3$, while the fifth-degree count alone determines it over every finite field. We give a decoding criterion in the presence of errors and erasures.
+\end{abstract}
+
+\section{Introduction}
+Let $E$ be an elliptic curve over a finite field. We ask which extension degrees suffice to determine its base-field point count from extension-field counts. The quadratic and cubic extensions together suffice except over odd-degree extensions of $\F_3$. A single extension of degree five suffices in all cases.
+
+\subsection{The measurement}
 Fix $q=p^f$ with $p$ prime. An elliptic curve $E/\F_q$ has Frobenius trace $t=q+1-\#E(\F_q)$. Write $\alpha,\bar\alpha$ for the roots of $X^2-tX+q$. Over $\F_{q^n}$ Frobenius acts by the $n$th power, so the corresponding trace is
 \[
  s_n(t)=q^n+1-\#E(\F_{q^n})=\alpha^n+\bar\alpha^n,\qquad
@@ -42,28 +51,31 @@ The field and the labelled degrees are known. For a finite list $\Nlist$ of posi
  B=\#\{n\in\Nlist:\gcd(n,6)=1\}.
 \]
 
-\boxnote{\textbf{Theorem.} The exact minimum Hamming distance is
+\begin{theorem}[Minimum distance]\label{thm:distance}
+The exact minimum Hamming distance is
 \[
  D=\begin{cases}
  O & q\equiv2\pmod3,\\
- B & p=3\ \text{and }f\text{ odd},\\
+ B & p=3\ \textnormal{and }f\textnormal{ odd},\\
  \min(O,C)&\text{otherwise}.
  \end{cases}
 \]
-The list recovers every base trace exactly when $D>0$. Restricting to ordinary curves gives $\min(O,C)$ if $p\equiv1\pmod3$ and $O$ otherwise.}
+The list recovers every base trace exactly when $D>0$. Restricting to ordinary curves gives $\min(O,C)$ if $p\equiv1\pmod3$ and $O$ otherwise.
+\end{theorem}
 
-\sub{What the result identifies}
-By \water, the attainable traces index the $\F_q$-isogeny classes. Even the entire sequence of counts can fail to distinguish curves up to isomorphism. The proof below first classifies coincidences for arbitrary integer traces in the Hasse interval. It then checks which obstructions occur for actual curves.
+\subsection{What the result identifies}
+By Waterhouse~\cite[Theorem~4.1]{Waterhouse1969}, the attainable traces index the $\F_q$-isogeny classes. Even the entire sequence of counts can fail to distinguish curves up to isomorphism. The proof below first classifies coincidences for arbitrary integer traces in the Hasse interval. It then checks which obstructions occur for actual curves.
 
-\newpage
-\titleline{02}{Six possible orders}
+\section{Six possible orders}\label{sec:02}
 Take distinct integers $t,u$ in $[-2\sqrt q,2\sqrt q]$. Write $\beta,\bar\beta$ for the roots belonging to $u$. If $s_n(t)=s_n(u)$, then the two pairs of $n$th powers have equal sum and product $q^n$. They coincide as multisets. Equivalently, one may choose roots $\alpha,\beta$ so that $\alpha/\beta$ is a root of unity of order $d\mid n$.
 
 Both quadratic splitting fields lie in a common extension of degree at most four whose Galois group has exponent dividing two. The cyclotomic field generated by the ratio therefore has degree at most four and Galois group of exponent dividing two. The integers with $\varphi(d)\le4$ are $1,2,3,4,5,6,8,10,12$. Orders five and ten have cyclic Galois group of order four. Order one would give $t=u$.
 
-\sub{An integer test for each order}
+\subsection{An integer test for each order}
 Let $A=t^2+u^2$ and $P=tu$. The table gives every possible order, with an example $(q,t,u)$ realisable by elliptic curves in each row.
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{Orders that permit equality of extension counts for two distinct traces.}
 \renewcommand{\arraystretch}{1.13}
 \begin{tabular*}{.83\linewidth}{@{\extracolsep{\fill}}clc@{}}
 \toprule
@@ -77,42 +89,46 @@ Order $d$ & Necessary and sufficient condition & Example\\
 12 & $P=0,\ A=q$ & $(4,0,2)$\\
 \bottomrule
 \end{tabular*}
-\end{center}
+\end{table}
 Write $\alpha=\sqrt q\,e^{ix}$. For a primitive angle $\theta=2\pi a/d$, rotating by $\pm\theta$ gives exactly the two possible new traces
 \[
  u=t\cos\theta\ \pm\sqrt{4q-t^2}\sin\theta .
 \]
 Thus such a choice exists exactly when $A-2P\cos\theta=4q\sin^2\theta$. This remains valid at repeated roots. At orders eight and twelve the cosine is irrational and its square rational, forcing $P=0$. Substitution gives the table.
 
-\boxnote{For a fixed pair, retain \emph{every} matching row. The degrees of agreement form the union of the multiples of their orders. The two roots may be matched differently at different degrees.}
+\begin{remark}
+For a fixed pair, retain \emph{every} matching row. The degrees of agreement form the union of the multiples of their orders. The two roots may be matched differently at different degrees.
+\end{remark}
 
-\newpage
-\titleline{03}{Which obstructions occur?}
+\section{Which obstructions occur?}\label{sec:03}
+\begin{proof}[Proof of Theorem~\ref{thm:distance}]
 If a pair never agrees at an odd degree, its distance is at least $O$. The ordinary traces $1,-1$ always exist and agree at every even degree. Any pair agreeing at an odd degree must satisfy the order-three equation
 \[
  t^2+tu+u^2=3q. \tag{1}
 \]
 Modulo three we get $t\equiv u$. Hence $q=tu+(t-u)^2/3\equiv t^2\pmod3$, excluding $q\equiv2\pmod3$.
 
-\sub{When two probes can use different orders}
+\subsection{When two probes can use different orders}
 Suppose (1) holds and a degree prime to three also gives agreement. Its order must be two, four or eight. Order eight contradicts (1) immediately. Order four would give $tu=-q$, hence $(t+u)^2=2q$ and $(t-u)^2=6q$. The ratio of these squares cannot be three. Order two forces $u=-t$ and $t^2=3q$.
 
-The last possibility occurs precisely for $q=3^f$ with $f$ odd. By \water, both traces $\pm3^{(f+1)/2}$ then occur. This pair agrees at every multiple of two or three. Every pair differs at every degree coprime to six, proving $D=B$ in this case. In the remaining cases the lower bound is $\min(O,C)$, improved to $O$ when (1) is impossible.
+The last possibility occurs precisely for $q=3^f$ with $f$ odd. By Waterhouse~\cite[Theorem~4.1]{Waterhouse1969}, both traces $\pm3^{(f+1)/2}$ then occur. This pair agrees at every multiple of two or three. Every pair differs at every degree coprime to six, proving $D=B$ in this case. In the remaining cases the lower bound is $\min(O,C)$, improved to $O$ when (1) is impossible.
 
-\sub{Constructing traces for the upper bounds}
+\subsection{Constructing traces for the upper bounds}
 We use the following parts of Waterhouse's classification. Every integer in the Hasse interval prime to $p$ occurs and is ordinary. If $f$ is even, $\pm2\sqrt q$ occur, as do $\pm\sqrt q$ when $p\not\equiv1\pmod3$. Thus for even $f$ in the latter case the pair $2\sqrt q,-\sqrt q$ realises (1), giving distance at most $C$.
 
 For $p\equiv1\pmod3$ let $\omega$ be a primitive cube root of unity. The ring $\Z[\omega]$ is Euclidean for the squared modulus by rounding both real coordinates in the basis $1,\omega$ (error norm at most $3/4$). Since $X^2+X+1$ has two distinct roots modulo $p$, the quotient by $(p)$ is $\F_p\times\F_p$. A projection kernel lifts to a principal ideal $(\pi)$ of index $p$, hence $|\pi|^2=p$. The image of $\pi^f$ modulo $p$ is nonzero.
 
 Write $\pi^f=a+b\omega$. The traces of $\pi^f,\omega\pi^f$ are $t=2a-b$ and $u=-a-b$. They satisfy (1). If either were divisible by $p$, both would be, forcing $a,b\equiv0\pmod p$ since $p\ne3$. Equality would force $a=0$ and $b^2=q$, again impossible. Both traces therefore occur as distinct ordinary traces.
 
-Finally, (1) has no ordinary pair if $p=3$ by the congruence for $q$ above. For $p\equiv2\pmod3$ an ordinary pair would give a root $t/u$ of $X^2+X+1$ modulo $p$, also impossible. This proves both distance formulas.\hfill$\square$
+Finally, (1) has no ordinary pair if $p=3$ by the congruence for $q$ above. For $p\equiv2\pmod3$ an ordinary pair would give a root $t/u$ of $X^2+X+1$ modulo $p$, also impossible. This proves both distance formulas.
+\end{proof}
 
-\newpage
-\titleline{04}{Two fields and a decoding rule}
-\sub{A pair of incomplete measurements}
+\section{Two fields and a decoding rule}\label{sec:04}
+\subsection{A pair of incomplete measurements}
 Over $\F_7$, count points on $y^2=x^3+b$, including infinity. The recurrence gives the following three rows.
-\begin{center}
+\begin{table}[htbp]
+\centering
+\caption{Examples over the field with seven elements.}
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular}{rrrrrr}
 \toprule
@@ -123,19 +139,22 @@ $b$ & $t$ & $s_2$ & $s_3$ & $\#E(\F_{49})$ & $\#E(\F_{343})$\\
 2&$-1$&$-13$&20&63&324\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 Each column of extension counts has a collision. Together they distinguish every attainable trace over $\F_7$ by the theorem. For the distinction between isogeny and isomorphism, $y^2=x^3+3x+5$ also has trace one. Its $j$-invariant is nonzero, whereas $y^2=x^3+5$ has $j=0$.
 
-\sub{The exceptional pair}
-Over $\F_3$ use $y^2=x^3-x+1$ and $y^2=x^3-x-1$. Since $x^3=x$ on the base field, the counts are seven and one. The traces $-3,3$ both give $(s_2,s_3)=(3,0)$. The curves become isomorphic over each of the two extensions. This example is the $a=1$ case on page 21 of \href{https://arxiv.org/pdf/0801.4614\#page=21}{Goldstein, Guralnick, Howe and Zieve}. Their Theorem 1.7 classifies coprime minimal \emph{isomorphism} degrees for genus-one curves over finite fields. Here the observations compare isogeny classes and the probe degrees can be arbitrary.
+\subsection{The exceptional pair}
+Over $\F_3$ use $y^2=x^3-x+1$ and $y^2=x^3-x-1$. Since $x^3=x$ on the base field, the counts are seven and one. The traces $-3,3$ both give $(s_2,s_3)=(3,0)$. The curves become isomorphic over each of the two extensions. This example is the $a=1$ case in the preprint of Goldstein et al.~\cite{Goldstein2008}. Their Theorem 1.7 classifies coprime minimal \emph{isomorphism} degrees for genus-one curves over finite fields. Here the observations compare isogeny classes and the probe degrees can be arbitrary.
 
-\sub{Errors and missing counts}
-Enumerate the attainable traces using \href{https://www.numdam.org/article/ASENS_1969_4_2_4_521_0.pdf\#page=17}{Waterhouse (1969), Theorem 4.1}, compute the recurrence and minimise the number of disagreements at the observed positions. With at most $e$ altered entries and $h$ marked erasures, uniform recovery is possible exactly when
+\subsection{Errors and missing counts}
+Enumerate the attainable traces using Waterhouse~\cite[Theorem~4.1]{Waterhouse1969}, compute the recurrence and minimise the number of disagreements at the observed positions. With at most $e$ altered entries and $h$ marked erasures, uniform recovery is possible exactly when
 \[
  2e+h<D .
 \]
 Indeed, erasing $h$ entries costs at most $h$ differences. Conversely, take two traces at distance $D$, erase up to $h$ differing coordinates and split the remaining differences into two sets of size at most $e$ when $D\le 2e+h$. A common received word can then be produced from either trace.
 
-\sub{Finite checks}
+\subsection{Finite checks}
 Run \texttt{python verify.py} with Python 3.10 or later. Integer arithmetic checks all 58,573 unordered pairs in the Hasse intervals for the 70 prime powers through 256, at every degree from 1 to 48. The script also checks 143,220 minimum distances over sublists of $(2,3,4,5,6,8,9,12,2,3)$, for all and ordinary curves, and counts the displayed examples directly.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

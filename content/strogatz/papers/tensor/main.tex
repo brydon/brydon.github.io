@@ -1,57 +1,125 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={A common partner distinguishes two curves},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\parskip}{4.2pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 07\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/tensor.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=9}{PAPER II, P.\ 9}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
-\begin{document}\color{ink}
-{\sffamily\small\color{accent}\textbf{ARITHMETIC TENSOR GEOMETRY}}\par
-{\sffamily\bfseries\fontsize{21}{24}\selectfont A common partner distinguishes two curves\par}
-\vspace{2pt}\hrule height .5pt\vspace{4pt}
-Over $\mathbb F_{1237}$ take the curves $E_1,E_3,E_*$ with equations $y^2=x^3+ax+b$ and coefficient pairs $(2,0),(908,193),(314,1034)$ respectively. Counting points including infinity gives $1170,1170,1251$, hence Frobenius traces $68,68,-13$.
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
 
-\sub{Why counting over larger fields misses the distinction}
-The first two curves have Frobenius $\pi=34+9i$ in the orders $\mathbb Z+c\mathbb Z i$ for $c=1,3$. Their groups over the extension of degree $n$ have the same size, and for $\pi^n=A_n+B_ni$ the
-\href{https://arxiv.org/pdf/1605.03474\#page=2}{smaller cyclic factor}
-has order $\gcd(A_n-1,B_n/c)$. Only divisibility by $3$ can differ. The binomial expansion gives
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\hypersetup{pdftitle={A common partner distinguishes two curves},pdfauthor={Brydon Eastman}}
+\title{A common partner distinguishes two curves}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We exhibit two ordinary elliptic curves over \(\mathbb F_{1237}\) whose groups of points are isomorphic over every finite extension. Taking the product of each with a third elliptic curve gives surfaces with equal zeta functions and Brauer groups of the same order. Their Brauer group exponents are \(9\) and \(27\). We compute the distinction using integral Frobenius matrices and their local Smith forms.
+\end{abstract}
+
+\section{The curves and their endomorphism orders}
+Write \(k=\mathbb F_p\) with \(p=1237\). Use the elliptic curves \(E(a,b)\) with equation \(y^2=x^3+ax+b\) given in the table. Here \(F\) is the \(p\)-power Frobenius and the last two columns test whether it acts as \([-2]\) on the indicated geometric torsion.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+Curve & \(a\) & \(b\) & \(\#E(k)\) & Trace & \(E[3]\) & \(E[9]\)\\
+\midrule
+\(E_1\) & 2 & 0 & 1170 & 68 & yes & yes\\
+\(E_3\) & 908 & 193 & 1170 & 68 & yes & no\\
+\(E_*\) & 314 & 1034 & 1251 & \(-13\) & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For reproducibility, the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/examples.md}{order certificates} and the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/curves.py}{verification script} use the following tests. Write \(f=x^3+ax+b\) and \(h=3x^2+a\). Summing the quadratic character of \(f(x)\) over \(k\) and adding \(p+1\) counts the points, including infinity. For \(n=3,9\) the doubling formulas give the two conditions
+\[
+ 4f(x^p+2x)=h^2,\qquad
+ 2f(f^{(p-1)/2}-1)+h(x-x^p)=0
+\]
+modulo the \(n\)-division polynomial. They test both coordinates of \(F(P)=-2P\). The second identity distinguishes the two signs.
+
+All traces are prime to \(p\), so the curves are ordinary. Their Frobenius discriminants are \(-4\cdot9^2\) and \(-59\cdot9^2\), giving index \(9\) in the respective maximal orders. If Frobenius is scalar modulo \(3^a\), its scalar is half its trace modulo \(3^a\), and \(3^{2a}\) divides the discriminant. For these traces the scalar modulo nine would be \(-2\). Moreover \(F-[s]\) kills \(E[3^a]\) exactly when it factors through multiplication by \(3^a\). In an integral basis \(1,\theta\) of the endomorphism order \(\mathcal O\), this means that the \(\theta\)-coefficient of \(F\) is divisible by \(3^a\) for a suitable \(s\). Thus the largest such \(a\) equals \(v_3([\mathcal O:\mathbb Z[F]])\). The table gives \(2,1,2\), respectively. The conductors are therefore \(1,3,1\).
+
+\section{Agreement over every finite extension}
+\begin{proposition}
+For every integer \(n\ge1\), the abstract groups \(E_1(\mathbb F_{p^n})\) and \(E_3(\mathbb F_{p^n})\) are isomorphic.
+\end{proposition}
+
+\begin{proof}
+Use \(\pi=34+9i\) for Frobenius in the orders \(\mathbb Z+c\mathbb Z i\) for \(c=1,3\). The cardinalities agree by the common Frobenius polynomial. Write \(\pi^n=A_n+B_ni\). The smaller cyclic factor has order
+\[
+ \gcd(A_n-1,B_n/c)
+\]
+by the group criterion of Heuberger and Mazzoli \cite[Corollary~2.2]{HM}, equivalently by the module description of Lenstra \cite{Lenstra}. Only the prime three can distinguish the two gcds.
+
+Lifting the exponent gives \(v_3(34^n-1)=1+v_3(n)\). In the binomial expansion the linear term has valuation \(2+v_3(n)\). Each term with \(k\ge2\) copies of \(9i\) has valuation at least \(v_3(n)+2k-v_3(k)\ge v_3(n)+3\), using \(k\binom nk=n\binom{n-1}{k-1}\). Thus
 \[
  v_3(A_n-1)=1+v_3(n),\qquad v_3(B_n)=2+v_3(n).
 \]
-Indeed $34^n-1$ has the first valuation by lifting the exponent. Terms with $k\ge2$ copies of $9i$ have valuation at least $v_3(n)+2k-v_3(k)\ge v_3(n)+3$. Both gcds therefore agree for every $n$. At $n=1$ both groups are $\mathbb Z/3\oplus\mathbb Z/390$.
+Both gcds have valuation \(1+v_3(n)\). At \(n=1\) the groups are both \(\mathbb Z/3\oplus\mathbb Z/390\).
+\end{proof}
 
-\sub{How many maps commute with the two actions?}
-Use the
-\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/examples.md}{certified order data}
-to represent Frobenius at $3$ by
+\section{The common partner}
+Set \(X_c=E_c\times E_*\) for \(c=1,3\). The products have equal point counts over all finite extensions, hence identical zeta functions. Their Frobenius actions on the \(3\)-adic Tate modules of the factors admit the matrices
 \[
- F_c=\begin{pmatrix}34&-9c\\9/c&34\end{pmatrix},
- \qquad G=\begin{pmatrix}-11&-135\\9&-2\end{pmatrix}
- \quad\text{for } E_c,\ E_* .
+ F_c=\begin{pmatrix}34&-9c\\9/c&34\end{pmatrix},\qquad
+ G=\begin{pmatrix}-11&-135\\9&-2\end{pmatrix}.
 \]
-Count matrices $X$ modulo $9$ satisfying $F_cX=XG$. Both $F_1$ and $G$ reduce to $7I$, so all $9^4=6561$ matrices work. For $F_3-7I$ only the lower-left entry survives, equal to $3$. The first row of $X$ must consist of multiples of $3$. This leaves $3^2\,9^2=729$ maps.
+Indeed these are multiplication by \(34+9i\) in the basis \(1,ci\), and by \(-11+9\omega\) in the basis \(1,\omega\), where \(\omega^2-\omega+15=0\). The use of the endomorphism orders as local modules follows from \cite{Lenstra}.
 
-Listing entries row by row represents $X\mapsto F_cX-XG$ by $D_c=F_c\otimes I-I\otimes G^{\mathsf T}$. The alternating pairing gives the same local Smith factors as $F_c\otimes G-1237I$. For $D_1$ and $D_3$ the gcds of all minors of sizes one through four are respectively
+Modulo nine both \(F_1\) and \(G\) equal \(7I\). Thus all \(9^4=6561\) matrices \(X\) satisfy \(F_1X=XG\). The only surviving entry of \(F_3-7I\) is \(3\) in the lower left. The first row of \(X\) must consist of multiples of three. This leaves \(3^2\,9^2=729\) solutions.
+
+\begin{theorem}
+The Brauer groups satisfy
+\[
+ \operatorname{Br}(X_1)\simeq(\mathbb Z/9)^4,\qquad
+ \operatorname{Br}(X_3)\simeq(\mathbb Z/3)^2\oplus(\mathbb Z/27)^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Listing entries row by row represents \(X\mapsto F_cX-XG\) by
+\(D_c=F_c\otimes I-I\otimes G^{\mathsf T}\). Conjugating \(G^{\mathsf T}\) by the standard alternating matrix gives \(\operatorname{adj}(G)\). Right multiplication of the resulting operator by \(I\otimes G\) gives \(F_c\otimes G-pI\). These operations preserve the local Smith factors at three since \(3\nmid p\).
+
+For \(D_1,D_3\) the gcds of all minors of sizes one through four, in that order, are
 \[
  (9,81,729,8115957),\qquad (3,9,243,8115957).
 \]
-Divide each entry by its predecessor, starting with $1$, and retain the powers of $3$. The local Smith forms have diagonals $(9,9,9,9)$ and $(3,3,27,27)$. Summing reciprocals gives $4/9$ and $20/27$ before taking the logarithm in
-\href{https://hexagonmath.org/pdf/2612.01637v1\#page=11}{Eto's Example 5.2}.
+Divide each entry by its predecessor, starting with \(1\), and retain the powers of three. The Smith diagonals over \(\mathbb Z_3\) are \((9,9,9,9)\) and \((3,3,27,27)\).
 
-By the
-\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/tensor.md}{Kummer calculation},
-these entries give the cyclic factors at $3$ of $\operatorname{Br}(E_c\times E_*)$. They exhaust the total order $(68+13)^2$ by \href{https://jmilne.org/math/articles/1968b.pdf\#page=12}{Milne's formula}. The products have identical zeta functions. Only the second Brauer group contains an element of order $27$.
+We recall the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/tensor.md}{Kummer calculation} identifying these factors. For \(m=3^a\), Kummer gives
+\[
+ \#\operatorname{Br}(X_c)[m]
+ =\# H^2(X_c,\mu_m)/\#(\operatorname{Pic}(X_c)/m).
+\]
+Hochschild--Serre over the finite field and Lang's theorem give a factor \(\#(\operatorname{Pic}^0(X_c)(k)/m)\) in the numerator. The remaining geometric invariants have order \(m^2\#\ker(D_c\bmod m)\) by K\"unneth and the Weil pairing. The denominator cancels the first factor and the \(m^2\) from the two factors of the product, since the distinct traces exclude any nonzero \(k\)-homomorphism between the curves. Thus the torsion counts for all \(a\) are those determined by the displayed Smith factors. By Milne's order formula for nonisogenous elliptic curves \cite[p.~102]{Milne}, the full order is \((68+13)^2=3^8\) in both cases. The \(3\)-primary parts therefore exhaust the groups.
+\end{proof}
+
+\begin{remark}
+Only the second group contains an element of order \(27\). The sums of reciprocals of the two local Smith diagonals are \(4/9\) and \(20/27\), respectively. These are the quantities before applying the logarithm in the local matrix example of Eto \cite[Example~5.2]{Eto}. This comparison uses only that example.
+\end{remark}
+
+\paragraph{Related material.}
+This note accompanies \cite{EastmanII}. An
+\href{https://brydon.ai/content/strogatz/tensor.html}{expository walkthrough}
+is available separately.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

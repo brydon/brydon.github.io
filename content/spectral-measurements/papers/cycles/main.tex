@@ -1,31 +1,42 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={A finite matrix cannot count the cycles},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SPECTRAL MEASUREMENTS / IV}\quad Brydon Eastman\hfill 14 December 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\R}{\mathbb R}
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\supp}{\operatorname{supp}}
-\begin{document}\color{ink}\raggedbottom
 
-{\sffamily\bfseries\fontsize{24}{27}\selectfont A finite matrix cannot count the cycles\par}
-{\large Exact spectral measurements and a predator--prey return map\par}
-\vspace{6pt}\hrule height .5pt\vspace{6pt}
+\title{A finite matrix cannot count the cycles}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={A finite matrix cannot count the cycles}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the information about periodic orbits contained in finite polynomial compressions of a predator--prey response function. For a prescribed finite compression and any finite set of scaled amplitudes, we construct smooth increasing concave responses that agree with the Monod law near coexistence and have the same compression, but realize the specified hyperbolic cycles in a shrinking amplitude window. The next compression can be perturbed in a prescribed direction. We extend the construction to finite families of bounded linear measurements and establish a sharp moment constraint on the nonlinear return displacement.
+\end{abstract}
+
+\section{Introduction}
+Functional-response models can be sensitive to the choice of response law even when the observations constrain its local behavior~\cite{Adamson2014,Seo2018}. We consider finite-dimensional information about the response itself.
 
 Let $p_j$ be the orthonormal polynomials of degree $j$ with positive leading coefficients $\ell_j$ on $[0,2]$ for Lebesgue measure. Compress multiplication by a feeding law $q$ to the first $n$ polynomials. The entire Hermitian matrix is available for inspection.
 \[
@@ -37,22 +48,23 @@ The same law determines a chemostat at fixed enrichment and dilution,
 \]
 An admissible law is smooth on $[0,\infty)$, vanishes at zero, tends to one at infinity and satisfies $q'>0$, $q''<0$ for $x>0$. Take the Monod baseline $q_0(x)=x/(1+x)$. Coexistence is at $(1,4)$. On the section $y=4$, $x>1$, put $u=((x-1)/\delta)^2$.
 
-\boxnote{\textbf{Theorem 1.} Fix $n,N\ge1$, $0<A<u_1<\cdots<u_N<B$, $c\in\R$ and a sign in $P(u)=\pm\prod_i(u-u_i)$. For every sufficiently small $\delta>0$ there is an admissible $q_\delta$ identical to $q_0$ near $1$ with $\|q_\delta-q_0\|_{C^2}=O(\delta)$ and
+\begin{theorem}[Prescribed cycles]\label{thm:cycles}
+Fix $n,N\ge1$, $0<A<u_1<\cdots<u_N<B$, $c\in\R$ and a sign in $P(u)=\pm\prod_i(u-u_i)$. For every sufficiently small $\delta>0$ there is an admissible $q_\delta$ identical to $q_0$ near $1$ with $\|q_\delta-q_0\|_{C^2}=O(\delta)$ and
 \[
  M_n(q_\delta)=M_n(q_0),\qquad
  M_{n+1}(q_\delta)-M_{n+1}(q_0)=c\ell_n^2\delta^{2n+4}e_ne_n^*,
 \]
-where $e_n$ is the last coordinate vector. Exactly $N$ periodic orbits meet the section in $A\le u\le B$, at the prescribed $u_i$. Each is hyperbolic and is attracting precisely when $P'(u_i)>0$. The baseline has none there. Both prey nullclines have just one maximum.}
+where $e_n$ is the last coordinate vector. Exactly $N$ periodic orbits meet the section in $A\le u\le B$, at the prescribed $u_i$. Each is hyperbolic and is attracting precisely when $P'(u_i)>0$. The baseline has none there. Both prey nullclines have just one maximum.
+\end{theorem}
 
-\sub{An exact distinction at the next dimension}
+\subsection{An exact distinction at the next dimension}
 Every power trace at dimension $n$ agrees. For $c\ne0$ even the first trace at dimension $n+1$ distinguishes the laws. For example, $p_2(x)=\sqrt{5/2}\,[3(x-1)^2-1]/2$. With $n=2$ the new trace changes by $45c\delta^8/8$. The choice of $c$ is independent of the chosen cycles.
 
 The matrix measures the response, whereas the cycles concern the nonlinear flow. The construction depends on the finite list of measurements. The preserved neighborhood can shrink with $\delta$, and we make no count outside the specified section window.
 
-\newpage
-\titleline{01}{The return on a physical section}
-We give the needed special case of the return calculation in
-\href{https://brydon.ai/content/jet-order/papers/folds/main.pdf}{\emph{A fold between two Hopf endpoints}, \S\S1 and 3}.
+\section{The return on a physical section}\label{sec:01}
+We derive the local return expansion used in the construction, following
+\cite{EastmanFold}.
 Write $q=q_0+\delta^3 W((x-1)/\delta)$ with $W\in C_c^\infty((0,\infty))$ extended by zero. Set
 \[
  F=\frac{x(7-x)}{x+q},\qquad g=\frac{q-1/2}{x+q},\qquad
@@ -63,29 +75,31 @@ Dividing the vector field by $x+q$ and using $\eta=\log(y/4)$ gives $x'=F-4e^\et
  D_\delta(u)=\frac{\omega}{2\pi\delta^2}
  \left(\frac{p_\delta(\sqrt u)}{\sqrt u}-1\right).
 \]
-\textbf{Return lemma.} On $[A,B]$ this extends smoothly to $\delta=0$, with
+\begin{lemma}[Scaled displacement]\label{lem:return}
+On $[A,B]$ this extends smoothly to $\delta=0$, with
 \[
  D_0(u)=\beta u-\gamma L_W(u),\qquad
  L_W(u)=\frac{1}{2\pi u}\int_0^u\frac{W(\sqrt t)}{\sqrt{u-t}}\,dt,\qquad
  \beta=-5/72,\quad \gamma=8/3. \tag{1}
 \]
 The same holds jointly for smooth finite-dimensional families of profiles with common compact support away from zero.
+\end{lemma}
 
-\sub{Proof}
+\begin{proof}
 The scaled field extends smoothly by divided differences. Its limit is $(-\omega V,\omega X)$. The angle increases strictly near the compact annulus throughout a turn, so the return depends smoothly on all parameters. Relative to the baseline the order-$\delta^2$ changes in $X',V'$ are $-\gamma W(X)$ and a function of $X$ alone, since $\partial F/\partial q=-4/(3/2)$ at coexistence. The limiting radial velocity is zero. Thus the order-two change is obtained by integrating the radial projection on the limiting circle, with angular speed $\omega$. The $V'$ contribution integrates to zero by reflection. The other gives $-\gamma L_W$ by putting $t=u\cos^2\theta$ on the two quadrants with positive cosine.
 
 For the baseline introduce $s$ by $bs^2/2=\int_1^x g_0(v)\,dv$, $s'(1)=1$. Multiplying the field by $dx/ds$ gives $s'=F_0(x(s))-4e^\eta$, $\eta'=bs$. Keeping only the even part of $F_0(x(s))$ gives a center by reflection across $s=0$. Small trajectories cross this line twice and close by time reversal. The omitted part starts with $s^3(F_0'''-F_0''g_0''/b)/6$ at $x=1$. Its radial projection uses the mean $\langle\cos^4\theta\rangle=3/8$. Thus $\beta=(F_0'''-F_0''g_0''/b)/16$, using $F_0''=-2/3$, $F_0'''=2/3$, $g_0''=-4/9$. The section change is tangent to the identity, preserving the cubic displacement. This proves (1), including smooth divisibility by $\delta^2$.
+\end{proof}
 
-\newpage
-\titleline{02}{Prescribing cycles and matrix entries}
-\sub{One profile for the return}
+\section{Prescribing cycles and matrix entries}\label{sec:02}
+\subsection{One profile for the return}
 Let $f$ be a polynomial with precisely the desired simple roots in $[A,B]$, initially $f=P$. We want $D_0=-f$. Extend $L=(\beta u+f(u))/\gamma$ from a neighborhood of $[A,B]$ by multiplying by a smooth cutoff supported in $(0,\infty)$. For $t>0$ put
 \[
  W(\sqrt t)=2\frac{d}{dt}\int_0^t\frac{vL(v)}{\sqrt{t-v}}\,dv.
 \]
 This vanishes near zero. Cut it off smoothly above $B$ in the $t$ variable, leaving it unchanged through a neighborhood of $[0,B]$. Applying the integral with kernel $(t-v)^{-1/2}$ twice gives $\pi$ times ordinary integration by the beta integral. Differentiation commutes with the integral since the input vanishes near zero. Hence $L_W=L$ on $[A,B]$.
 
-\sub{A separate correction for the measurements}
+\subsection{A separate correction for the measurements}
 Choose a nonnegative nonzero smooth bump $\rho$ compactly supported in $(\sqrt B+1,\sqrt B+2)$. Add $\rho(v)\sum_{k=0}^{2n}a_kv^k$ to $W(v)$ so that
 \[
  \int_0^\infty v^jW(v)\,dv=c\,\mathbf 1_{\{j=2n\}},\qquad 0\le j\le2n.
@@ -98,12 +112,11 @@ The coefficient matrix is the positive definite Gram matrix of the monomials for
 \]
 for $0\le j\le2n$ and small $\delta$. Applying this to $p_i p_j$ proves both matrix identities.
 
-\sub{Exact locations at positive width}
+\subsection{Exact locations at positive width}
 Replace $f$ by $f+\sum_i\lambda_i h_i$ with $h_i(u_j)=\mathbf 1_{\{i=j\}}$ the Lagrange polynomials. Repeat both linear constructions. At $(\delta,\lambda)=(0,0)$ the Jacobian of $(D_\delta(u_i))_i$ in $\lambda$ is $-I$. The implicit function theorem gives $\lambda=O(\delta)$ with every root exact. Uniform $C^1$ convergence to $-f$ excludes extra roots and gives the alternating signs. At a root the multiplier is $1+(4\pi\delta^2/\omega)u_iD_\delta'(u_i)$, so attraction means $f'(u_i)>0$. A periodic orbit can meet the ray only once, since all crossings are upward and crossings of a simple closed curve along a ray alternate. Hence every such orbit gives a fixed point. For $W=0$ the limit $\beta u$ is strictly negative.
 
-\newpage
-\titleline{03}{Shape and other measurements}
-\sub{Admissibility and the nullcline}
+\section{Shape and other measurements}\label{sec:03}
+\subsection{Admissibility and the nullcline}
 The profiles after tuning lie in a bounded smooth family with common compact support in $(0,\infty)$. For $j=0,1,2$ the changes in the $j$th derivative of the response are $O(\delta^{3-j})$. The changes are supported just to the right of $1$. The strict derivative signs of $q_0$ have a uniform margin there. The endpoint values and the entire equilibrium germ are unchanged.
 
 For the prey nullcline $y=F(x)$ we have
@@ -111,18 +124,22 @@ For the prey nullcline $y=F(x)$ we have
  F_0(x)=\frac{(7-x)(1+x)}{2+x},\qquad
  F_0'(x)=-\frac{(x-1)(x+5)}{(x+2)^2}.
 \]
-On a fixed closed interval about $1$, chosen sufficiently small, $F_0''$ is strictly negative. So is $F''$ by $C^2$ convergence. Since $F'(1)=0$ and the nullcline agrees with the original elsewhere outside this interval, the maximum is unique. This completes the proof of Theorem 1.
+On a fixed closed interval about $1$, chosen sufficiently small, $F_0''$ is strictly negative. So is $F''$ by $C^2$ convergence. Since $F'(1)=0$ and the nullcline agrees with the original elsewhere outside this interval, the maximum is unique. This completes the proof of Theorem~\ref{thm:cycles}.
 
-\sub{Any finite list of bounded linear tests}
-\textbf{Theorem 2.} One can preserve, in addition to the prescribed cycles and germ, any fixed finite list of bounded linear measurements on $C^2[0,2]$. This includes all entries of $M_n$ and finitely many point values and derivatives through order two. Here the nonzero change in the next matrix is dropped, since that matrix itself could be in the list.
+\subsection{Any finite list of bounded linear tests}
+\begin{theorem}[Linear observations]\label{thm:linear}
+One can preserve, in addition to the prescribed cycles and germ, any fixed finite list of bounded linear measurements on $C^2[0,2]$. This includes all entries of $M_n$ and finitely many point values and derivatives through order two. Here the nonzero change in the next matrix is dropped, since that matrix itself could be in the list.
+\end{theorem}
 
-Write $T$ for the joint measurement map, including all entries of $M_n$ if desired. Take a small open interval $J=(1,1+\eta)$ within the concavity interval above. The image $T(C_c^\infty(J))$ has a basis given by images of finitely many test functions supported in $J$. Lifting to these functions gives a bounded linear right inverse $S$ on this image. Use the response change $w_\delta=q_\delta-q_0$ of Theorem 1 and replace it by
+\begin{proof}
+Write $T$ for the joint measurement map, including all entries of $M_n$ if desired. Take a small open interval $J=(1,1+\eta)$ within the concavity interval above. The image $T(C_c^\infty(J))$ has a basis given by images of finitely many test functions supported in $J$. Lifting to these functions gives a bounded linear right inverse $S$ on this image. Use the response change $w_\delta=q_\delta-q_0$ of Theorem~\ref{thm:cycles} and replace it by
 \[
  w_\delta-S T w_\delta.
 \]
 For small $\delta$, $w_\delta$ belongs to $C_c^\infty(J)$. The correction is $O(\delta)$ in $C^2$ and stays a fixed distance from $1$. All first turns from the specified window have $|x-1|=O(\delta)$ by the scaled flow. The return there is therefore exactly unchanged. The shape argument still applies.
+\end{proof}
 
-\sub{A single nonlinear test can suffice}
+\subsection{A single nonlinear test can suffice}
 Even a smooth quadratic measurement can force the baseline on $[0,2]$. Indeed
 \[
  \int_0^2 ((1+x)q(x)-x)^2\,dx=0
@@ -130,18 +147,19 @@ Even a smooth quadratic measurement can force the baseline on $[0,2]$. Indeed
 \]
 by continuity. Thus the linear theorem cannot cover all finite collections of smooth nonlinear measurements. The next result treats a particular nonlinear collection.
 
-\newpage
-\titleline{04}{Moments of the actual return}
+\section{Moments of the actual return}\label{sec:04}
 Write $D_\delta^{\rm base}$ for the normalized displacement of $q_0$ at the same width. These observations use the nonlinear dynamics on the entire section window.
 
-\boxnote{\textbf{Theorem 3.} For any $1\le m\le N$ the laws of Theorem 1 can also satisfy
+\begin{theorem}[Moments of the return]\label{thm:moments}
+For any $1\le m\le N$ the laws of Theorem~\ref{thm:cycles} can also satisfy
 \[
  \int_A^B u^j D_\delta(u)\,du
  =\int_A^B u^j D_\delta^{\rm base}(u)\,du,\qquad 0\le j<m.
 \]
-The equalities hold at every sufficiently small positive width with the response chosen for that width. Both signs of $P$ remain available.}
+The equalities hold at every sufficiently small positive width with the response chosen for that width. Both signs of $P$ remain available.
+\end{theorem}
 
-\sub{Matching the limiting moments without adding zeros}
+\subsection{Matching the limiting moments without adding zeros}
 We seek a polynomial $Q$ strictly positive on $[A,B]$ for which $f=PQ$ satisfies
 \[
  \int_A^B u^j P(u)Q(u)\,du=-\beta\int_A^B u^{j+1}\,du,\qquad 0\le j<m.
@@ -150,12 +168,15 @@ In fact the vectors on the left, as $Q$ varies over strictly positive polynomial
 
 If this open cone were proper, finite-dimensional separation and scaling would give a nonzero polynomial $r$ of degree $<m$ with $\int_A^B r P Q\,du\ge0$ for every such $Q$. Thus $rP\ge0$ pointwise. Indeed a nonnegative continuous bump on a negative interval can be uniformly approximated by strictly positive polynomials by polynomial approximation and a vanishing positive shift. But $P$ changes sign at all $N$ nodes, forcing $r$ to vanish at all of them. This contradicts $\deg r<m\le N$.
 
-\sub{Matching at positive width}
-Use the construction on page 3 with the polynomial
+\subsection{Matching at positive width}
+Use the construction in Section~\ref{sec:02} with the polynomial
 \[
  PQ+\sum_{i=1}^N\lambda_i h_i+P^2\sum_{k=0}^{m-1}\mu_k u^k.
 \]
 Impose the $N$ nodal equations followed by the $m$ moment differences above. At zero width and zero parameters all equations hold by (1). The parameter Jacobian is block lower triangular with diagonal blocks $-I_N$ and $-(\int_A^B u^{j+k}P^2\,du)_{j,k<m}$. Both are invertible. Smooth dependence and the implicit function theorem give exact solutions with $(\lambda,\mu)=O(\delta)$. The limit $-PQ$ has precisely the desired simple zeros. The counting and stability proof is unchanged.
 
 The bound on $m$ is sharp for freedom of sign. Fix the monic $P_0=\prod_i(u-u_i)$ for both choices. With $N+1$ moments fixed, the integral of $P_0 D_\delta$ is fixed. Yet $P_0 D_\delta$ has one strict sign off the nodes, opposite for the two stability choices. Both signs cannot give the same integral.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

@@ -1,6 +1,6 @@
 # One high trace and the finite Weil spectrum
 
-Start with **main.tex** in this folder. Sections 08 to 10 contain the comparison with Haar symplectic matrices. Sections 01 to 07 prove the single-average result. Sections 11 to 17 summarize the spectral, graph, finite-cover and elliptic-curve arguments supplied in full below. The arguments are research drafts. They make no priority claim. None of them settles the Riemann hypothesis.
+Start with **main.tex** in this folder. Sections 9 to 11 contain the comparison with Haar symplectic matrices. Sections 2 to 8 prove the single-average result. Sections 12 to 18 summarize the spectral, graph, finite-cover and elliptic-curve arguments supplied in full below. The arguments are research drafts. They make no priority claim. None of them settles the Riemann hypothesis.
 
 ## What can be checked
 
@@ -36,3 +36,7 @@ This uses only the standard library and does not use the network. It checks file
 * **Paper 1** gives the earlier trace identity. **background/Bound.md** and **background/bound5.md** explain the earlier interval calculations. The folders for papers 2 and 3 retain the original data and scripts, including the direct polynomial averages and the kernel sums used here. Their commands are documented in those directories.
 
 The TeX source for the main draft is **main.tex**. The file was built with Tectonic. Hashes refer to the supplied files before any regeneration.
+
+## Typesetting
+
+Keep main.tex and refs.bib together. Run Tectonic on main.tex, or run XeLaTeX, BibTeX on main and XeLaTeX twice more. The source.zip download also contains the generated bibliography.

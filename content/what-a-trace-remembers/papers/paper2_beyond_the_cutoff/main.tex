@@ -1,22 +1,24 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={Beyond the random-matrix cutoff},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{RESEARCH NOTES   /   II}\quad Brydon Eastman\hfill TRACE FORMULAS\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\F}{\mathbb F}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Tr}{\operatorname{tr}}
@@ -27,21 +29,28 @@
 \newcommand{\Hh}{\mathcal H}
 \newcommand{\av}{\operatorname{Avg}}
 \newcommand{\sq}{\square}
-\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
 
-\begin{document}\color{ink}
+\title{Beyond the random-matrix cutoff}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdftitle={Beyond the random-matrix cutoff},pdfauthor={Brydon Eastman}}
+\begin{document}
+\maketitle
 
-{\sffamily\bfseries\fontsize{25}{28}\selectfont Beyond the random-matrix cutoff\par}
-{\large Point-count recovery, quadratic twists and finite spectral models\par}
-\vspace{6pt}\hrule height .5pt\vspace{6pt}
-The first calculation combines the geometric approach of Weil and Grothendieck with the random matrix perspective of Montgomery and Dyson. Above power $2g$, a Haar matrix in $\U(2g)$ has mean trace zero. These arithmetic families retain a signal.
-\sub{The strongest result}
+\begin{abstract}
+For the odd-degree hyperelliptic ensemble over $\F_3$, we prove that the three-mean point-count rule works for every genus $g\ge4$ and fails at genus three. We bound the errors by finite interval computations followed by a uniform analytic estimate. A family of quadratic twists separates local patterns whose original limiting traces coincide. We also determine the least dimension for matching finitely many prime oscillations by unitary phases and the least directed length in two associated graph models. Further applications concern prime orbits, the Brauer groups of products of elliptic curves and a conditional displacement formula for the finite Weil spectrum.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+For a Haar-distributed matrix in $\U(2g)$ the mean trace vanishes at every power above $2g$~\cite{Rudnick}. In the odd-degree hyperelliptic ensemble the corresponding conditional means retain arithmetic information~\cite{EastmanI}.
+
+\subsection{The threshold over the three-element field}
 Take curves $C_f:y^2=f(x)$ over $\F_3$, one for every monic squarefree polynomial of degree $2g+1$. Use the smooth projective curve, so its base-field point count $K$ includes the point at infinity. Form groups by $K$. Keep three high Frobenius trace averages for each group, and hide the group label.
 
-\boxnote{\textbf{The proposed sharp threshold is $g=4$.} The same three averages recover all seven labels at every genus from four onward. Genus three has counterexamples. This strengthens the eventual recovery result of the first note. The argument combines exact interval arithmetic through genus 32 and a bound for all higher genera.}
+The three averages in~\cite{EastmanI} recover all seven point-count labels at every genus from four onward. Genus three has counterexamples. The proof combines interval arithmetic through genus 32 and an analytic bound for all higher genera.
 
-\sub{Two new tests with the rule fixed in advance}
-The tests used the thresholds, powers and rounding rules from the first note. Model counts include the exact orbit multiplicities from changes of variable. Both ordinary and parity-constrained rounding recovered every group.
+\subsection{Tests on additional families}
+The tests used the thresholds, powers and rounding rules from~\cite{EastmanI}. Model counts include the exact orbit multiplicities from changes of variable. Both ordinary and parity-constrained rounding recovered every group.
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrc@{}}
@@ -54,17 +63,14 @@ $\F_5$, $g=6$ & 976,562,500 & 15, 16, 17 & 0.050976 & 11/11\\
 \end{tabular*}
 \end{center}
 
-\sub{What else emerged}
-\textbf{Quadratic twists, pages 4--5.} Two different choices of local data can have identical limiting means at every offset. A single change to the equation separates the example from the first note. A finite set of changes recovers every labeled local sign. We also compute what the original curves reveal at finite genus.
+\subsection{Other applications}
+\textbf{Quadratic twists (Sections~\ref{sec:03}--\ref{sec:04}).} Two different choices of local data can have identical limiting means at every offset. A single change to the equation separates the example from~\cite{EastmanI}. A finite set of changes recovers every labeled local sign. We also compute what the original curves reveal at finite genus.
 
-\textbf{Quantum graphs, pages 6--7.} For a finite set of zeta oscillations, the minimum directed length in a specified unitary model drops by half when different primes can interact. The proof also gives an exact solution to a finite phase-matching problem.
+\textbf{Quantum graphs (Sections~\ref{sec:05}--\ref{sec:06}).} For a finite set of zeta oscillations, the minimum directed length in a specified unitary model drops by half when different primes can interact. The proof also gives an exact solution to a finite phase-matching problem.
 
-\textbf{Other directions, pages 8--10.} A prime orbit calculation, an elliptic-curve tensor test and a conditional spectral argument explore three further links in \href{https://x.com/stevenstrogatz/status/2132131767465230677}{Strogatz's question}. Each has its own assumptions.
+\textbf{Other directions (Sections~\ref{sec:07}--\ref{sec:09}).} A prime orbit calculation, an elliptic-curve tensor test and a conditional spectral argument explore three further links in Strogatz's question~\cite{Strogatz}. Each has its own assumptions.
 
-\sub{How to read the claims}
-This supplement builds on \emph{Recovering point counts from high Frobenius traces}, the first paper in this series. Detailed arguments, code and exact tables accompany the supplement. The proposed proofs need independent review. No claim of publication priority is made.
-\newpage
-\titleline{01}{When recovery starts over $\F_3$}
+\section{Recovery over the three-element field}\label{sec:01}
 For fixed odd $q$, set $T_n=(q^n+1-\#C_f(\F_{q^n}))/q^{n/2}$. The three inputs are the scaled conditional means
 \[
  Y_j=q^{j/2}\E[T_{2g+j}\mid \#C_f(\F_q)=K],\qquad j=q-2,q-1,q .
@@ -75,9 +81,11 @@ Choose $d=q$ when $|Y_q|$ exceeds the threshold and $d=q-1$ otherwise. The thres
 \]
 Ordinary rounding takes the nearest integer. The parity rule takes the nearest integer of parity $d$. These rules use averages over polynomial models with a shared label.
 
-\boxnote{\textbf{Effective claim.} At $q=3$ and $g\ge4$, all seven groups occur, the threshold gives $d\equiv K\bmod 2$, and $|\widehat K-K|<0.459$. At $g=3$ each rule recovers only three of the seven groups.}
+\begin{theorem}[Sharp threshold over the three-element field]\label{thm:threshold}
+At $q=3$ and $g\ge4$, all seven groups occur, the threshold gives $d\equiv K\bmod 2$, and $|\widehat K-K|<0.459$. At $g=3$ each rule recovers only three of the seven groups.
+\end{theorem}
 
-\sub{The finite part}
+\begin{proof}
 The calculation bounds the means without using the direct enumeration. Expand the three conditions $(f/(x-a))$ into character sums. Use the functional equation to express the degree-$n$ prime contribution in terms of coefficients up to half the conductor degree. Group the resulting character arguments by their squarefree kernels $J$ and the signs of $J$ at $0,1,2$.
 
 For $\deg J\le11$ and $n\le23$ compute the needed projective power sums exactly. For the rest use the Weil bound, with separate allowances for proper prime powers. All retained interval endpoints are rational. The denominator interval excludes zero. Testing the four corners of each ratio rectangle proves the bounds below, rounded upward.
@@ -90,15 +98,17 @@ Error bound&.353&.346&.459&.065&.073&.188&.282&.217\\
 \bottomrule
 \end{tabular*}
 \end{center}
-\sub{The infinite part}
-For $g\ge33$ the explicit estimate (E) in \texttt{Bound.md} gives $|Y_j-M_j|<0.02$ for each input, with $M_j$ its limit. At $g=33$ the bound is $0.018109$ rounded up, and its terms decrease. The smallest limiting denominator magnitude is $32/13$. The top term for even labels tends to zero. Consequently the decision is correct and
+\par\smallskip\noindent\emph{The infinite part.}
+For $g\ge33$ the explicit estimate (E) in \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/Bound.md}{\texttt{Bound.md}} gives $|Y_j-M_j|<0.02$ for each input, with $M_j$ its limit. At $g=33$ the bound is $0.018109$ rounded up, and its terms decrease. The smallest limiting denominator magnitude is $32/13$. The top term for even labels tends to zero. Consequently the decision is correct and
 \[
  |\widehat K-K|\le\frac{(3/2+3)\,0.02}{32/13-0.02}<0.037.
 \]
 The supplied checker recomputes all 609 intervals and compares 105 of them with direct measurements. The remaining genera require no further enumeration.
-\newpage
-\titleline{02}{Two tests on fresh families}
-\sub{The five-element field}
+\end{proof}
+
+\section{Two tests on fresh families}\label{sec:02}
+
+\subsection{The five-element field}
 At genus five, ordinary rounding missed labels 1 and 11. The parity rule was introduced after those errors were seen. Genus six gives a fresh check of both rules. Here $d$ is the chosen offset. The last column gives the common rounded output.
 \begin{center}
 \renewcommand{\arraystretch}{1.13}
@@ -120,28 +130,30 @@ Hidden $K$&Models&$d$&$\widehat K$&Recovered\\
 \bottomrule
 \end{tabular*}
 \end{center}
-This is a finite test. The proof of a sharp threshold on page 2 applies only to $q=3$.
+This is a finite test. The proof of a sharp threshold in Section~\ref{sec:01} applies only to $q=3$.
 
-\sub{The three-element field}
+\subsection{The three-element field}
 The seven estimates at genus eight, rounded to six decimal places, are
 \[
  0.999681,\ 2.000289,\ 2.999535,\ 4.000000,\ 5.000465,\ 5.999711,\ 7.000319 .
 \]
-The largest error was below $0.000465$. All 21 new means lie in the independently constructed intervals on page 2.
+The largest error was below $0.000465$. All 21 new means lie in the independently constructed intervals in Section~\ref{sec:01}.
 
-\sub{How the enumeration fits on a workstation}
+\subsection{How the enumeration fits on a workstation}
 Here $m=2g+1$ is invertible in the base field. The substitution $x\mapsto x+c$ gives a unique representative with zero coefficient of $x^{m-1}$. Next use $f(x)\mapsto a^{-m} f(ax)$ for nonzero $a$. This preserves even powers and multiplies odd powers by the quadratic sign of $a$. A nonsquare sends $K$ to $2q+2-K$.
 
 The program keeps one representative of each orbit of the high coefficients and ranges over every low coefficient. It restores each distinct high tuple once and assigns the translation multiplicity $q$. Newton's identities recover the high powers after direct calculation of the first $g$. The new implementation reproduced all raw sums in two control runs, $(q,g)=(3,6),(5,5)$. Independent inclusion-exclusion verified every group size.
-\newpage
-\titleline{03}{A twist separates identical profiles}
-For a fixed set $S$ of finite places write $\sigma_R=(f/R)$, $d_R=\deg R$ and
-$H_\sigma(z)=\prod_{R\in S}(1-\sigma_R z^{d_R})$. In Theorem 2 of the first note, the limiting conditional trace at every fixed offset depends on the assigned signs only through $H_\sigma$.
 
-\sub{A concrete ambiguity}
+\section{A twist separates identical profiles}\label{sec:03}
+For a fixed set $S$ of finite places write $\sigma_R=(f/R)$, $d_R=\deg R$ and
+$H_\sigma(z)=\prod_{R\in S}(1-\sigma_R z^{d_R})$. By~\cite[Theorem~3.1]{EastmanI}, the limiting conditional trace at every fixed offset depends on the assigned signs only through $H_\sigma$.
+
+\subsection{A concrete ambiguity}
 Over $\F_3$ use $S=(x,x-1,x^2+1)$. The patterns $A=(+,-,0)$ and $B=(0,0,+)$ both give $1-z^2$. Even multiplying one high trace by an arbitrary fixed function of finitely many low traces leaves the limiting averages equal. Indeed, additionally prescribe all missing places up to the largest low power. Each completion has the same limiting conditional probability within either group and gives the same enlarged $H$.
 
-\boxnote{\textbf{A separating measurement.} Take $Q=x^2+x+2$ and replace the curve equation by $y^2=Qf/\gcd(Q,f)^2$. Write $T_n^Q$ for its normalized trace. At $n=2g+3$ the limits of $\sqrt3\,\E[T_n^Q]$ in the two groups are $-320/81$ and zero.}
+\begin{proposition}[Separation by a quadratic twist]\label{prop:twist}
+Take $Q=x^2+x+2$ and replace the curve equation by $y^2=Qf/\gcd(Q,f)^2$. Write $T_n^Q$ for its normalized trace. At $n=2g+3$ the limits of $\sqrt3\,\E[T_n^Q]$ in the two groups are $-320/81$ and zero.
+\end{proposition}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.1}
@@ -157,34 +169,35 @@ Pattern $B$&$-1.019$&0.643&$-0.123$&$-0.063$&0.006&0.022\\
 
 The midpoint $-160/81$ separated the groups at every tested genus. The computation included the polynomials divisible by $Q$, whose new genus is $g-1$ instead of $g+1$. A second enumeration by genus gave identical integer sums through $g=6$.
 
-\sub{Why it works}
-For any fixed squarefree monic $Q$ of even degree $e$, coprime to the places in $S$, put $\tau_R=(Q/R)$. The mean of $q^{j/2}T^Q_{2g+e+j}$ tends to $M_j(\tau\sigma)$ of the first note. In the dual sum the extra character changes the condition that $Tb$ be square to the condition that $QTb$ be square. It shifts the index by $e$ and multiplies each signed local factor by its twist sign. For this $Q$, the two polynomials become $(1+z)^2$ and $1+z^2$.
+\begin{proof}[Proof of Proposition~\ref{prop:twist}]
+For any fixed squarefree monic $Q$ of even degree $e$, coprime to the places in $S$, put $\tau_R=(Q/R)$. The mean of $q^{j/2}T^Q_{2g+e+j}$ tends to $M_j(\tau\sigma)$ of~\cite[Theorem~3.1]{EastmanI}. In the dual sum the extra character changes the condition that $Tb$ be square to the condition that $QTb$ be square. It shifts the index by $e$ and multiplies each signed local factor by its twist sign. For this $Q$, the two polynomials become $(1+z)^2$ and $1+z^2$.
 
 To recover a chosen sign, select $Q$ that flips only that place. The positive offsets recover the two polynomials. Then
 \[
  \sigma_R=\tfrac12[z^{d_R}]\frac{H_{\tau\sigma}(z)}{H_\sigma(z)} .
 \]
-The file \texttt{Twists.md} proves the formula, handles shared factors and constructs such twists of common degree $2\sum_R d_R+4$.
-\newpage
-\titleline{04}{What survives without a twist?}
-Keep the two original groups on page 4. All limiting low-trace statistics agree. At finite genus, however, the first power alone reveals a difference. There is also a visible gap in the high-trace variances.
+The file \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/Twists.md}{\texttt{Twists.md}} proves the formula, handles shared factors and constructs such twists of common degree $2\sum_R d_R+4$.
+\end{proof}
 
-\sub{An exact difference at the first power}
+\section{What survives without a twist?}\label{sec:04}
+Keep the two original groups in Section~\ref{sec:03}. All limiting low-trace statistics agree. At finite genus, however, the first power alone reveals a difference. There is also a visible gap in the high-trace variances.
+
+\subsection{An exact difference at the first power}
 Take $u=g-1\ge1$, let $N_B$ be the number of models in group $B$ and put
 \[
  N_B=\frac{81\cdot9^u-40u+15+64(-1)^u}{160}.
 \]
 The two specified rational places contribute a total of zero to the first power in either group. Thus $\sqrt3\,T_1=-(f/(x-2))$. Counting squarefree models with the last rational symbol gives the following identities.
-\boxnote{\[
+\[
  \E_A T_1=0,\qquad
  \E_B T_1=\frac{u(u^2-4)/3-\one_{u\ \mathrm{odd}}}{\sqrt3\,N_B},
 \]
 \[
  \E_B T_1^2-\E_A T_1^2=\frac{u^2-1}{N_B}\E_A T_1^2.
-\]}
-Hence the point-count distributions differ for every $g\ge2$. Their total variation distance is asymptotic to $80u^3/(243\cdot9^u)$. For instance, at $g=7$ the mean difference is $64/(269041\sqrt3)$, about $0.000137$. The twist on page 4 keeps a nonzero limiting difference. See \texttt{low.md} for the counting proof.
+\]
+Hence the point-count distributions differ for every $g\ge2$. Their total variation distance is asymptotic to $80u^3/(243\cdot9^u)$. For instance, at $g=7$ the mean difference is $64/(269041\sqrt3)$, about $0.000137$. The twist in Section~\ref{sec:03} keeps a nonzero limiting difference. See \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/low.md}{\texttt{low.md}} for the counting proof.
 
-\sub{The original high powers}
+\subsection{The original high powers}
 For each $j$ below, subtract the conditional variance in group $B$ from that in $A$ for the normalized trace $T_{2g+j}$. The entries are rounded to three decimals.
 \begin{center}
 \renewcommand{\arraystretch}{1.11}
@@ -202,53 +215,59 @@ Genus & $j=1$ & $j=2$ & $j=3$ & $j=4$ & $j=5$\\
 \end{tabular*}
 \end{center}
 
-All 30 exact differences are nonzero. Every column changes sign. The data do not establish a nonzero limit or a decay rate. The open question is whether a secondary term for an untwisted high power can be isolated uniformly in genus. The file \texttt{variance.csv} includes the raw sums, sums of squares and exact rational variances.
-\newpage
-\titleline{05}{Exact phases for one prime}
-In a quantum graph with directed channels of length $\log p$, where $p$ is prime, the $m$th repetition has an amplitude determined by $\Tr(U^m)$ for a unitary scattering matrix $U$. The sign and size suggested by the zeta oscillations give a finite problem studied numerically by \href{https://arxiv.org/pdf/1307.6055\#page=7}{Kuipers, Hummel and Richter, Appendix C}. With $r=p^{-1/2}$, ask for
+All 30 exact differences are nonzero. Every column changes sign. The data do not establish a nonzero limit or a decay rate. The open question is whether a secondary term for an untwisted high power can be isolated uniformly in genus. The file \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/variance.csv}{\texttt{variance.csv}} includes the raw sums, sums of squares and exact rational variances.
+
+\section{Exact phases for one prime}\label{sec:05}
+In a quantum graph with directed channels of length $\log p$, where $p$ is prime, the $m$th repetition has an amplitude determined by $\Tr(U^m)$ for a unitary scattering matrix $U$. The sign and size suggested by the zeta oscillations give a finite problem studied numerically by Kuipers, Hummel and Richter~\cite[Appendix~C]{Kuipers}. With $r=p^{-1/2}$, ask for
 \[
  \Tr(U^m)=-r^m,\qquad 1\le m\le R.
 \]
-\boxnote{\textbf{Sharp dimension.} For every $0<r<1$ and integer $R\ge1$ the minimum dimension is $2R$. At that dimension the spectrum is unique. Its determinant is
+
+\begin{theorem}[Minimum dimension]\label{thm:phase}
+For every $0<r<1$ and integer $R\ge1$ the minimum dimension is $2R$. At that dimension the spectrum is unique. Its determinant is
 \[
  D(z)=\det(I-zU)=\sum_{k=0}^{2R} r^{\min(k,\,2R-k)}z^k.
-\]}
+\]
+\end{theorem}
 
-\sub{Why fewer phases cannot work}
+\begin{proof}
 Expanding $-\log D$ at zero forces $D(z)\equiv(1-rz)^{-1}\bmod z^{R+1}$. In particular $D_R=r^R\ne0$ for $D_k=[z^k]D(z)$, so the degree $d$ is at least $R$. Unitarity implies
 \[
  D_{d-k}=D_d\overline{D_k},\qquad |D_d|=1 .
 \]
 If $R\le d<2R$, then $|D_R|=|D_{d-R}|$ would give $r^R=r^{d-R}$. At $d=2R$, the middle coefficient $r^R$ forces $D_{2R}=1$, determining the remaining coefficients.
 
-\sub{Why all phases are real angles}
+\par\smallskip\noindent\emph{Why all phases are real angles.}
 On the unit circle the proposed polynomial satisfies
 \begin{align*}
  &(1-2r\cos\theta+r^2)e^{-iR\theta}D(e^{i\theta})\\
  &\hspace{20mm}=2\cos(R\theta)-2r\cos((R+1)\theta)-(1-r^2)r^R.
 \end{align*}
 At $\theta=j\pi/R$, for $0\le j\le R$, the expression has sign $(-1)^j$ since $2(1-r)>(1-r^2)r^R$. The $R$ intervals in $(0,\pi)$ each contain a root. Their conjugates exhaust the degree. Every root is simple. A direct sum of rotations by those $R$ angles realizes $D$, and the logarithmic expansion proves all the required equalities.
+\end{proof}
 
-\sub{The price of stopping at $R$}
+\subsection{Error beyond the prescribed repetitions}
 At this minimum dimension the next moment necessarily misses. Reading the first different Taylor coefficient gives
 \[
  \Tr(U^{R+1})+r^{R+1}=-(R+1)r^{R-1}(1-r^2).
 \]
 At $p=2$, $R=30$, numerical bisection matched all thirty prescribed moments to within $8\cdot10^{-14}$. No single finite unitary works for all repetitions.
-\newpage
-\titleline{06}{Mixing primes halves the minimum length}
+
+\section{Mixing primes halves the minimum length}\label{sec:06}
 Give each directed channel $b$ a length $\log n_b$ for an integer $n_b\ge2$, and use a constant unitary $U$. Define complex coefficients by the formal expansion
 \[
  -\log\det(I-\operatorname{diag}(n_b^{-s})U)=\sum_{n\ge2}c_n n^{-s}.
 \]
-Through $X$, require $c_{p^m}=-p^{-m/2}/m$ for prime powers and zero otherwise. These give the \href{https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/berry-keating1.pdf}{Berry--Keating} oscillatory coefficients. Write $R_p=\lfloor\log X/\log p\rfloor$ and $\psi(X)=\sum_{p\le X}R_p\log p$.
+Through $X$, require $c_{p^m}=-p^{-m/2}/m$ for prime powers and zero otherwise. These give the Berry--Keating oscillatory coefficients~\cite{Berry}. Write $R_p=\lfloor\log X/\log p\rfloor$ and $\psi(X)=\sum_{p\le X}R_p\log p$.
 
-\boxnote{\textbf{Minimum total directed length.} If the channels labeled by each prime's powers form their own invariant block, the minimum is $2\psi(X)$. Allowing general mixing, the minimum is $\psi(X)$ for every sufficiently large $X$.}
+\begin{theorem}[Minimum total directed length]\label{thm:mix}
+If the channels labeled by each prime's powers form their own invariant block, the minimum is $2\psi(X)$. Allowing general mixing, the minimum is $\psi(X)$ for every sufficiently large $X$.
+\end{theorem}
 
-\sub{Lower bounds}
-A walk of product $p^m$ visits only labels $p^k$. Restrict $U$ to the corresponding principal submatrix $U_p$. The polynomial $\det(I-\operatorname{diag}(z^{k_b})U_p)$ must start with $1,r,\ldots,r^{R_p}$ as on page 6. Thus $\sum_{b:n_b=p^{k_b}} k_b\ge R_p$. Multiply by $\log p$ and sum. For an invariant block the polynomial also has the conjugate symmetry of page 6 by taking adjoints, giving $2R_p$ instead. Separate rotations attain that bound.
+\begin{proof}
+A walk of product $p^m$ visits only labels $p^k$. Restrict $U$ to the corresponding principal submatrix $U_p$. The polynomial $\det(I-\operatorname{diag}(z^{k_b})U_p)$ must start with $1,r,\ldots,r^{R_p}$ as in the proof of Theorem~\ref{thm:phase}. Thus $\sum_{b:n_b=p^{k_b}} k_b\ge R_p$. Multiply by $\log p$ and sum. For an invariant block the polynomial also has the conjugate symmetry of Section~\ref{sec:05} by taking adjoints, giving $2R_p$ instead. Separate rotations attain that bound.
 
-\sub{How to attain the smaller bound}
+\par\smallskip\noindent\emph{How to attain the smaller bound.}
 Use $R_p$ copies of length $\log p$, prescribing their diagonal entries as
 \[
  p^{-1/2}e^{2\pi i k/(R_p+1)},\qquad k=1,\ldots,R_p .
@@ -256,14 +275,15 @@ Use $R_p$ copies of length $\log p$, prescribing their diagonal entries as
 Their $m$th powers sum to $-p^{-m/2}$ for $1\le m\le R_p$. Put each copy for $p\le\sqrt X$ in a triple with two unused primes above $X/2$. There are enough for large $X$ by the prime number theorem. Group the remaining primes above $\sqrt X$ in threes and fives. Every walk changing channels inside a block now has product greater than $X$.
 
 In each block of size $h$, put $a_i=p_i^{-1/2}$, $c=-(1+\sum a_i)/(h-1)$ and $v_i^2=(-a_i-c)/(1-c)$. For large $X$, $-1\le c\le-\max a_i$ and $v$ is a real unit vector. Fix $v$ and rotate orthogonal planes in $v^\perp$ by $\arccos c$. The resulting diagonal is $-a_i$. Multiplying rows by phases sets the required entries.
+\end{proof}
 
-\sub{The obstruction that remains}
-At $X=10{,}000$ the construction uses 1,280 channels and its smallest mixed product is 10,403. Yet the best mean density is $\psi(X)/(2\pi)$, versus the zeta asymptotic $\log X/(2\pi)$ at height $2\pi X$. This model matches a finite list of oscillations at a substantial cost in extra states. The proof and a separate stability calculation are in \texttt{berry.md}.
-\newpage
-\titleline{07}{What one prime can tell us}
+\subsection{The obstruction that remains}
+At $X=10{,}000$ the construction uses 1,280 channels and its smallest mixed product is 10,403. Yet the best mean density is $\psi(X)/(2\pi)$, versus the zeta asymptotic $\log X/(2\pi)$ at height $2\pi X$. This model matches a finite list of oscillations at a substantial cost in extra states. The proof and a separate stability calculation are in \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/berry.md}{\texttt{berry.md}}.
+
+\section{What one prime can tell us}\label{sec:07}
 Deninger's flows, the adelic spaces of Connes and Consani, and Scholze's proposed geometry all give a role to the time $\log p$. A calculation with a finite unramified cover shows why the direction of time matters. We use a suspension with a specified return map. The comparison concerns that local model alone.
 
-\sub{A return time plus a permutation}
+\subsection{A return time plus a permutation}
 Set $L=\log p$. Let $F$ be arithmetic Frobenius in a finite abelian group $G$. Identify $(g,t+L)$ with $(Fg,t)$ on $G\times\mathbb R$. If $F$ has order $d$, the result is $|G|/d$ circles of length $dL$. In character $\chi$, sections satisfy $h(t+L)=\chi(F)h(t)$. With $\chi(F)=e^{i\theta}$ the frequencies are $(\theta+2\pi n)/L$, $n\in\mathbb Z$.
 
 For translation $U(s)h(t)=h(t+s)$ and a smooth compactly supported test $b$, Poisson summation gives
@@ -273,9 +293,11 @@ For translation $U(s)h(t)=h(t+s)$ and a smooth compactly supported test $b$, Poi
 \]
 The positive returns have Laplace transform $-\frac{d}{ds}\log(1-\chi(F)p^{-s})^{-1}$ for $\Re s>0$. Reversing time conjugates the weights.
 
-\boxnote{\textbf{An orientation test.} In $\mathbb Q(\zeta_{15})$, multiplication by 2 cycles through $(1,2,4,8)$ and $(7,14,13,11)$. The character induced from the character modulo 5 sending 2 to $i$ gives first-return weight $i\log2$. The opposite orientation gives $-i\log2$. A quadratic character misses this distinction.}
+\begin{example}[Orientation test]
+In $\mathbb Q(\zeta_{15})$, multiplication by 2 cycles through $(1,2,4,8)$ and $(7,14,13,11)$. The character induced from the character modulo 5 sending 2 to $i$ gives first-return weight $i\log2$. The opposite orientation gives $-i\log2$. A quadratic character misses this distinction.
+\end{example}
 
-\sub{Two limits on extending this calculation}
+\subsection{Two limits on extending this calculation}
 One cannot choose a single real frequency per character that lifts the phase and adds under character products unless $F=1$. Any additive map from a finite group to $\mathbb R$ is zero. Keeping the entire frequency lattice preserves addition.
 
 The bare positive prime measure
@@ -284,26 +306,30 @@ The bare positive prime measure
 \]
 is tempered exactly for real $a\ge1$. Its mass up to $T$ is then $O((1+T)^2)$ by comparison with $\sum_{n\le e^T}(\log n)/n$. For $a<1$ a smooth test cut off near and below zero with tail $e^{-(1-a)t}$ is Schwartz, yet first returns contribute the divergent sum $\sum_p(\log p)/p$. At $a=1/2$, cancellation or a different test space is essential.
 
-{\small\color{slate}See \refpaper{2301.11643}{Deninger}, \refpaper{2501.06560}{Connes and Consani}, \refpaper{2508.15971}{Morishita} and \href{https://people.mpim-bonn.mpg.de/scholze/Gestalten.pdf\#page=85}{Scholze, Lecture IX}. The companion \texttt{dynamics.md} distinguishes the local comparisons from global conjectures.}
-\newpage
-\titleline{08}{Two curves, one distinguishing partner}
-\boxnote{\textbf{The example.} Two ordinary elliptic curves over $\F_{1237}$ have isomorphic point groups over every finite extension. Pair each with the same third curve. The two products have identical zeta functions and equal Brauer group orders, yet their Brauer groups have different exponents, 9 and 27.}
+For background see Deninger~\cite{Deninger}, Connes and Consani~\cite{Connes}, Morishita~\cite{Morishita} and Scholze~\cite[Lecture~IX]{Scholze}. The companion \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/dynamics.md}{\texttt{dynamics.md}} distinguishes the local comparisons from global conjectures.
 
-\sub{Why the point groups agree}
+\section{Two curves, one distinguishing partner}\label{sec:08}
+
+\begin{example}[Different Brauer exponents]
+Two ordinary elliptic curves over $\F_{1237}$ have isomorphic point groups over every finite extension. Pair each with the same third curve. The two products have identical zeta functions and equal Brauer group orders, yet their Brauer groups have different exponents, 9 and 27.
+\end{example}
+
+\subsection{Why the point groups agree}
+For the point-group comparison we use the invariant-factor description in~\cite{Heuberger}.
 Take Frobenius $\pi=34+9i$, with endomorphism orders $\mathbb Z+c\mathbb Z i$ for $c=1,3$. Denote the curves by $E_c$. Write $\pi^n=A_n+B_n i$. The two point groups over the extension of degree $n$ have the same order and smaller invariant factor
 \[
  \gcd(A_n-1,B_n/c).
 \]
 Only the 3-part can differ. The binomial expansion and lifting the exponent give $v_3(A_n-1)=1+v_3(n)$ and $v_3(B_n)=2+v_3(n)$. Indeed, terms of index $k\ge2$ have valuation at least $v_3(n)+2k-v_3(k)\ge v_3(n)+3$. Thus both gcds agree.
 
-\sub{What the tensor sees}
+\subsection{What the tensor sees}
 For two curves of distinct traces $t_1,t_2$ take Frobenius matrices $F_1,F_2$ on their $\ell$-adic Tate modules, $\ell$ away from the characteristic. The map $D(X)=F_1X-XF_2$ has the same Smith factors as $F_1\otimes F_2-qI$. Set $r=v_\ell(t_1-t_2)$ and let $s$ be the largest level at which both are the same scalar modulo $\ell^s$. The four Smith exponents are
 \[
  (s,s,r-s,r-s).
 \]
 Indeed $D/\ell^s$ has rank at least two modulo $\ell$, by the cyclic-vector criterion for a nonscalar matrix. The complementary map $X\mapsto X-qF_1^{-1}XF_2^{-1}$ has the same first two exponents, and composition gives $(t_1-t_2)I$. Kummer and K\"unneth identify the nontrivial factors with the $\ell$-primary Brauer group of the product.
 
-Now choose $E_*$ with Frobenius $-11+9\omega$, $\omega=(1+\sqrt{-59})/2$, and maximal order. The traces differ by 81, so $r=4$ at 3. The common scalar levels are 2 and 1. The last numeric column below uses the local matrix formula in \href{https://hexagonmath.org/pdf/2612.01637v1\#page=11}{Eto, \S5.1}.
+Now choose $E_*$ with Frobenius $-11+9\omega$, $\omega=(1+\sqrt{-59})/2$, and maximal order. The traces differ by 81, so $r=4$ at 3. The common scalar levels are 2 and 1. The last numeric column below uses the local matrix formula in Eto~\cite[Section~5.1]{Eto}.
 \begin{center}
 \begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lccc@{}}
 \toprule
@@ -314,12 +340,12 @@ $E_3,E_*$& $1,1,3,3$ & $20/27$ & $(\mathbb Z/3)^2\oplus(\mathbb Z/27)^2$\\
 \bottomrule
 \end{tabular*}
 \end{center}
-For $y^2=x^3+ax+b$ use $(a,b)=(2,0),(908,193),(314,1034)$ in order $E_1,E_3,E_*$. The files \texttt{tensor.md}, \texttt{examples.md} and \texttt{curves.py} give proofs and exact checks.
-\newpage
-\titleline{09}{A conditional test for the Weil spectrum}
-\refpaper{2611.13129}{Andrews, Connes and La Gatta} report small positive displacements between the early zeros of a finite transform and the corresponding zeta ordinates. The calculation below predicts the leading constant under strong assumptions. It also indicates just how much the proposed convergence would imply.
+For $y^2=x^3+ax+b$ use $(a,b)=(2,0),(908,193),(314,1034)$ in order $E_1,E_3,E_*$. The files \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/tensor.md}{\texttt{tensor.md}}, \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/examples.md}{\texttt{examples.md}} and \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/curves.py}{\texttt{curves.py}} give proofs and exact checks.
 
-\sub{Precisely what is assumed}
+\section{A conditional test for the Weil spectrum}\label{sec:09}
+Andrews, Connes and La Gatta~\cite{Andrews} report small positive displacements between the early zeros of a finite transform and the corresponding zeta ordinates. The calculation below predicts the leading constant under strong assumptions. It also indicates just how much the proposed convergence would imply.
+
+\subsection{Precisely what is assumed}
 Assume RH. Write $\Xi(t)=\xi(\tfrac12+it)$. Let $F_m$ be real even transforms of exact Weil eigenvectors on log windows $[-L_m/2,L_m/2]$ with harmonics $2\pi k/L_m$, $0\le k\le N_m$. Use $d\nu=dt/(2\pi)$, $\int F_m^2d\nu=1$, and assume, for each transform $G$ in the same finite space,
 \[
  \sum_{\gamma'} F_m(\gamma')G(\gamma')=\epsilon_m\int F_mG\,d\nu,
@@ -327,18 +353,27 @@ Assume RH. Write $\Xi(t)=\xi(\tfrac12+it)$. Let $F_m$ be real even transforms of
 \]
 Sum over ordinates of both signs with multiplicity. Assume the frequency band tends to infinity and $F_m\to a\Xi$ locally uniformly on a complex neighborhood of the real axis for a real constant $a\ne0$.
 
-\boxnote{\textbf{Conditional conclusion.} Every positive zero $\gamma$ of $\Xi$ is simple. Its nearby zero $t_m$ of $F_m$ is eventually real and unique in a sufficiently small disk, with
+\begin{theorem}[Conditional displacement formula]\label{thm:displace}
+Every positive zero $\gamma$ of $\Xi$ is simple. Its nearby zero $t_m$ of $F_m$ is eventually real and unique in a sufficiently small disk, with
 \[
  \frac{t_m-\gamma}{\epsilon_m}\longrightarrow
  -\frac{\gamma}{\Xi'(\gamma)^2}\int_{\mathbb R}\frac{\Xi(t)^2}{t^2-\gamma^2}\,d\nu>0.
 \]
-The convergence of these eigenvectors remains unproved.}
+The convergence of these eigenvectors remains unproved.
+\end{theorem}
 
-\sub{The argument in brief}
+\begin{proof}[Proof sketch]
 Pick a nearby root $b_m\to\gamma$. Division by $t^2-b_m^2$ keeps $F_m$ in the same finite space because these transforms share a sine prefactor times a polynomial in $t^2$. Testing the equation with this quotient shows that the probability masses $F_m(\gamma')^2/\epsilon_m$ tend to zero at each fixed ordinate. Hence the mass leaves every compact set.
 
 In the divided equation all terms away from $\pm\gamma$ now vanish in the limit. The terms at $\pm\gamma$ approach $a^2$ times the displayed integral. It is strictly negative by monotonicity of the autocorrelation of the theta kernel. A second nearby root would permit a second division, making those same terms unbounded while the integral stays bounded. This rules out multiplicities. Taking a difference quotient gives the constant.
+\end{proof}
 
-\sub{A testable prediction}
-For the first three ordinates the predicted base-ten logarithms of the ratio are $4.09890$, $7.69440$ and $9.90975$. The first two finite values in \href{https://arxiv.org/pdf/2611.13129\#page=34}{equation (51) and its discussion} are about $4.086$ and $7.66$. This is one window. The third prediction needs an independent test. See \texttt{semilocal.md} for the proof, precedents and numerical method.
+\subsection{A testable prediction}
+For the first three ordinates the predicted base-ten logarithms of the ratio are $4.09890$, $7.69440$ and $9.90975$. The first two finite values in \cite[equation~(51) and discussion]{Andrews} are about $4.086$ and $7.66$. These measurements concern a single window. For a separate test of the third prediction see~\cite{EastmanIV}. See \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/semilocal.md}{\texttt{semilocal.md}} for the proof, precedents and numerical method.
+
+\section*{Supplementary material}
+The \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/README.md}{supplementary guide} indexes the proofs and data. It includes programs for \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/certify.py}{interval certification}, \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/check_bounds.py}{checking the analytic estimates}, \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/twist.py}{computing twisted means} and \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/berry_test.py}{testing the graph construction}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

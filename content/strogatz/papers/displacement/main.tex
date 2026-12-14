@@ -1,51 +1,147 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={A conditional scale for Weil root displacement},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\setlength{\parskip}{4.2pt}
-\setlength{\emergencystretch}{1.5em}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 05\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/displacement.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=10}{PAPER II, P.\ 10}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
-\begin{document}\color{ink}
-{\sffamily\small\color{accent}\textbf{CONNES}}\par
-{\sffamily\bfseries\fontsize{21}{24}\selectfont A conditional scale for Weil root displacement\par}
-\vspace{2pt}\hrule height .5pt\vspace{4pt}
-\sub{The convergence hypothesis}
-Write \(\Xi(t)=\xi(\tfrac12+it)\) and \(d\nu=dt/(2\pi)\). On \([-L_m/2,L_m/2]\) take the cosine modes of frequencies \(2\pi k/L_m\), \(0\le k\le N_m\), extended by zero. Let \(F_m(t)=\int f_m(x)e^{itx}\,dx\) for a real unit Weil eigenvector in this space. Assume RH and the \href{https://arxiv.org/pdf/2607.02828}{exact zero-side identity} for every transform \(G\) in the same space,
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\hypersetup{pdftitle={A conditional scale for Weil root displacement},pdfauthor={Brydon Eastman}}
+\title{A conditional scale for Weil root displacement}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a sequence of even finite Weil eigenvectors has Fourier transforms converging locally uniformly on a complex neighborhood of the real line to a nonzero real multiple of the completed zeta function on the critical line. Under the Riemann hypothesis, an exact zero-side identity and a growing frequency band, this convergence forces simplicity of the zeta zeros. For each fixed positive ordinate the nearby transform root eventually lies to its right, with an explicit limiting displacement per unit eigenvalue. The convergence assumption remains unproved.
+\end{abstract}
+
+\section{The finite problem}
+Andrews, Connes and La Gatta \cite[Sections~6--7]{ACL} report small positive displacements of low roots of finite Weil transforms from zeta ordinates. The quotient test below has precedents in the odd Dirichlet setting, including the discussion by \texttt{bramble\_trace} \cite{bramble} and the stationarity relation in \cite[Section~3]{dilates}.
+
+Write
 \[
- \sum_u F_m(u)G(u)=\epsilon_m\int_{\mathbb R} F_mG\,d\nu,
+ \xi(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \Xi(t)=\xi(\tfrac12+it),\qquad d\nu(t)=\frac{dt}{2\pi}.
+\]
+Fix \(L_m>0\) and an integer \(N_m\ge1\). On \([-L_m/2,L_m/2]\) take the span of the functions \(\cos(2\pi kx/L_m)\) for \(0\le k\le N_m\), extended by zero. Let \(f_m\) be a real unit vector in this space for the \(L^2(dx)\) norm and put
+\[
+ F_m(t)=\int_{\mathbb R} f_m(x)e^{itx}\,dx.
+\]
+Thus \(\int F_m^2\,d\nu=1\). Assume the Riemann hypothesis and impose the exact finite eigenvector identity, in the zero-side formulation of \cite[Theorem~2.5]{Groskin},
+\begin{equation}\label{eq:stationarity}
+ \sum_u F_m(u)G(u)=\epsilon_m\int_{\mathbb R}F_m(t)G(t)\,d\nu(t),
  \qquad \epsilon_m=\sum_u F_m(u)^2>0 .
-\]
-Both signs of the ordinates occur with multiplicity. Assume \(2\pi N_m/L_m\to\infty\) and, crucially, \(F_m\to a\Xi\) locally uniformly on a complex neighbourhood of the real axis, with real \(a\ne0\).
+\end{equation}
+The sum includes both signs of the zeta ordinates with multiplicities. Here \(G\) is any transform from the same finite space, allowing complex coefficients by linearity.
 
-\sub{What division by a root gives}
-Fix a positive ordinate \(\gamma\). Choose a root \(b_m\to\gamma\) by holomorphic convergence. Inside the growing band the transforms share a nonvanishing analytic factor times polynomials in \(t^2\). Hence \(G=F_m/(t^2-b_m^2)\) is admissible. With probability masses \(d\omega_m=\epsilon_m^{-1}\sum_u F_m(u)^2\delta_u\), this gives
+\begin{theorem}\label{thm:displacement}
+In addition to the preceding assumptions, suppose \(2\pi N_m/L_m\to\infty\) and \(F_m\to a\Xi\) locally uniformly on an open complex neighborhood of the real line, with \(a\in\mathbb R\setminus\{0\}\). Every positive zeta ordinate \(\gamma\) is simple. For each fixed \(\gamma\), eventually there is just one root \(b_m\) of \(F_m\) in a sufficiently small fixed disk about \(\gamma\). It is real and
+\begin{equation}\label{eq:scale}
+ \frac{b_m-\gamma}{\epsilon_m}\ \longrightarrow\
+ T_\gamma=-\frac{\gamma I_\gamma}{\Xi'(\gamma)^2}>0,\qquad
+ I_\gamma=\int_{\mathbb R}\frac{\Xi(t)^2}{t^2-\gamma^2}\,d\nu(t).
+\end{equation}
+\end{theorem}
+
+\section{The sign of the integral}
+\begin{lemma}\label{lem:sign}
+At each positive real zero of \(\Xi\), the integral \(I_\gamma\) is strictly negative.
+\end{lemma}
+
+\begin{proof}
+Use the even theta kernel of \cite[Theorem~2.4]{ACL}. For \(x\ge0\) and \(y=\pi e^{2x}\) it is
 \[
- \int\frac{d\omega_m(u)}{u^2-b_m^2}
-   =\int_{\mathbb R}\frac{F_m(t)^2}{t^2-b_m^2}\,d\nu
-   \longrightarrow a^2 I_\gamma,\qquad
- I_\gamma=\int_{\mathbb R}\frac{\Xi(t)^2}{t^2-\gamma^2}\,d\nu .
+ f(x)=\tfrac12 e^{x/2}\sum_{k\ge1} k^2y(2k^2y-3)e^{-k^2y},
+ \qquad \widehat f(t)=\Xi(t)/4.
 \]
-At a coincident atom use the undivided product \(F_mG\). Analytic division controls compact intervals and unit norm bounds the tails by \(O(T^{-2})\) beyond \(T\).
-
-The other atoms contribute a bounded amount, forcing the mass at \(\pm\gamma\) to vanish. This holds at every fixed ordinate, so the mass escapes every compact set. The other atoms now contribute \(o(1)\). The \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/semilocal.md}{full argument} gives \(I_\gamma<0\) by pairing half periods against the decreasing theta autocorrelation. A second nearby root would permit another division, making the contribution at \(\pm\gamma\) unbounded. Thus \(\gamma\) is simple and its nearby root eventually unique and real. Taking a difference quotient at this fixed ordinate gives
+Its even extension is smooth, positive and rapidly decreasing. To check strict decrease, put \(p(y)=-4y^2+15y-15/2\). Differentiation shows that \(f'(x)\) equals a positive factor times
 \[
- R_m(\gamma)=\frac{b_m-\gamma}{\epsilon_m}\longrightarrow
- T_\gamma=-\frac{\gamma I_\gamma}{\Xi'(\gamma)^2}>0 .
+ D(y)=p(y)+\sum_{k\ge2}k^2p(k^2y)e^{-(k^2-1)y}.
 \]
+Evenness gives \(D(\pi)=0\). Since \(p'(k^2y)<0\) for \(y\ge\pi\), \(k\ge2\), we have
+\[
+ D'(y)\le -8y+15+4\sum_{k\ge2} k^8y^2e^{-(k^2-1)y}
+ \le -8\pi+15+36\sum_{k\ge2} k^8 e^{-3(k^2-1)}<0.
+\]
+The second inequality uses monotonicity of \(y^2e^{-(k^2-1)y}\) for \(y\ge3\). The final positive term including its factor \(36\) is below two by the first summand and the successive ratio bound \((3/2)^8 e^{-15}\).
 
-\sub{Three finite comparisons}
-At indices \(1,2,10\), subtracting the rounded entries of \href{https://arxiv.org/pdf/2611.13129\#page=34}{Andrews, Connes and La Gatta, (51)} from \(1345.94\) gives \(\log_{10}R_m\) near \(4.08,7.66,25.25\) for \(e^L=250,\ N=4000\). Trapezoidal quadrature on \([-100,100]\) at steps \(1/2,1/4\) gives \(\log_{10}T_\gamma\) near \(4.09890,7.69440,25.42315\). In a \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper4_one_high_trace/weil/measurements.md}{separate run} at \(e^L=67,\ N=335\), the first three ratios reached \(91.2\%,81.0\%,74.1\%\) of their predicted limits. These numerical comparisons establish neither convergence nor a rate.
+For \(C=f*f\) we then have, when \(x>0\),
+\[
+ C'(x)=\int_0^\infty f'(v)\big(f(x-v)-f(x+v)\big)\,dv<0.
+\]
+By partial fractions the inverse transform of the principal value of \(1/(t^2-\gamma^2)\) is \(-\sin(\gamma|x|)/(2\gamma)\). In \(I_\gamma\) the zeros of \(\Xi\) make the singularities removable. Consequently
+\[
+ I_\gamma=-\frac{16}{\gamma}\int_0^\infty C(x)\sin(\gamma x)\,dx<0,
+\]
+where the sign follows by pairing each positive half period with the following negative one.
+\end{proof}
+
+\section{Testing by division}
+\begin{proof}[Proof of Theorem~\ref{thm:displacement}]
+Integrating the cosine basis and taking a common denominator shows that the transforms at \(L=L_m,\ N=N_m\) are precisely
+\[
+ \frac{\sin(Lt/2)}{t\prod_{k=1}^{N}(t^2-(2\pi k/L)^2)}P(t^2),
+ \qquad \deg P\le N .
+\]
+Indeed the inclusion is immediate and the two spaces have dimension \(N+1\). The prefactor has nonzero removable values at the retained grid points and no zero inside the growing band. By holomorphic convergence choose a root \(b_m\to\gamma\), initially allowing complex values. Eventually \(G=F_m/(t^2-b_m^2)\) is an admissible transform, even at a retained grid point.
+
+Define probability measures \(\omega_m=\epsilon_m^{-1}\sum_u F_m(u)^2\delta_u\). Let \(J_m\) be the contribution of the two ordinates \(\pm\gamma\) to the left side of \eqref{eq:stationarity} divided by \(\epsilon_m\). Thus \(J_m=\omega_m(\{\pm\gamma\})/(\gamma^2-b_m^2)\) unless the root coincides with \(\gamma\), in which case the undivided product \(F_mG\) gives zero there. We obtain
+\[
+ J_m+\int_{u\ne\pm\gamma}\frac{d\omega_m(u)}{u^2-b_m^2}
+ =\int_{\mathbb R}\frac{F_m(t)^2}{t^2-b_m^2}\,d\nu(t)
+ \longrightarrow a^2 I_\gamma .
+\]
+On compact intervals, analytic division is justified by uniform convergence on the boundaries of small disks about \(\pm\gamma\), then the maximum modulus principle. Beyond a large \(T\) the unit norm bounds the absolute tails by \(O(T^{-2})\).
+
+Other ordinates are separated from \(\pm\gamma\), so the other-atom term is bounded. Thus \(J_m\) is bounded and \(\omega_m(\{\pm\gamma\})\to0\). The argument applies at every fixed ordinate. Since bounded intervals contain only finitely many ordinates, these measures escape every compact set. Splitting at large \(T\) now shows that the other-atom term tends to zero. Hence \(J_m\to a^2 I_\gamma\ne0\) by Lemma~\ref{lem:sign}. In particular \(b_m\ne\gamma\) eventually.
+
+If \(\gamma\) were multiple, holomorphic convergence would give a second root \(c_m\to\gamma\) counting multiplicity. Divide the test transform once more by \(t^2-c_m^2\). The integral and all other atoms together remain bounded by the same argument, whereas the contribution \(J_m/(\gamma^2-c_m^2)\) is unbounded. Here \(c_m=\gamma\) is excluded eventually since \(F_m(\gamma)\ne0\). Thus \(\gamma\) is simple. The nearby root is eventually unique by the argument principle and is real by conjugation symmetry.
+
+Finally the two simple ordinates give
+\[
+ J_m=-\frac{2(b_m-\gamma)}{\epsilon_m(\gamma+b_m)}
+ \left(\frac{F_m(\gamma)-F_m(b_m)}{\gamma-b_m}\right)^2.
+\]
+Derivative convergence and the limit of \(J_m\) give \eqref{eq:scale}.
+\end{proof}
+
+\section{Finite comparisons and scope}
+Write \(R_m(\gamma)=(b_m-\gamma)/\epsilon_m\). For \(e^L=250,\ N=4000\), subtracting the rounded displacement entries in \cite[equation~(51)]{ACL} from \(1345.94\) gives the second column below. The third column records trapezoidal quadrature of \eqref{eq:scale} on \([-100,100]\), with mesh sizes \(1/2\) and \(1/4\).
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Positive zero index & Approximate \(\log_{10}R_m\) & Estimated \(\log_{10}T_\gamma\)\\
+\midrule
+1 & 4.08 & 4.09890\\
+2 & 7.66 & 7.69440\\
+10 & 25.25 & 25.42315\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper4_one_high_trace/weil/measurements.md}{separate computation} at \(e^L=67,\ N=335\), the first three ratios reached \(91.2\%\), \(81.0\%\) and \(74.1\%\) of the corresponding predicted limits. See the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper4_one_high_trace/weil/experiment.py}{matrix computation}, the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper4_one_high_trace/weil/predict.py}{comparison script} and the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/semilocal.md}{autocorrelation calculation}. The figures are numerical comparisons without certified rounding. They establish neither the convergence hypothesis nor a rate. The theorem concerns a fixed ordinate and gives no uniformity as its index grows.
+
+\paragraph{Related material.}
+This note accompanies \cite{EastmanII}. An
+\href{https://brydon.ai/content/strogatz/displacement.html}{expository walkthrough}
+is available separately.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

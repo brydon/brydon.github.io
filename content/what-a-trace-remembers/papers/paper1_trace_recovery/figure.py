@@ -1,46 +1,46 @@
-"""Rebuild the vector figure from the exact data using ReportLab."""
+"""Regenerate the vector figure from point_counts.csv with Python and Tectonic."""
 import csv
+import subprocess
 from fractions import Fraction
-from pathlib import Path
-from reportlab.pdfgen.canvas import Canvas
-from reportlab.lib.colors import HexColor
 from math import sqrt
-folder = Path(__file__).resolve().parent
-with (folder/'point_counts.csv').open() as f:
-    points = [r for r in csv.DictReader(f) if r['genus']=='7']
-assert len(points)==7, 'Run verify.py --genus 7 first'
-c=Canvas(str(folder/'means.pdf'),pagesize=(468,177),invariant=1)
-c.setTitle('Genus 7. Mean normalized Frobenius trace by rational point count')
-ink,gray,line,teal,clay='#142B3B','#4A6474','#D9E4E9','#007569','#BC492A'
-def segment(x0,y0,x1,y1,color,width):
-    c.setLineWidth(width)
-    c.setStrokeColor(HexColor(color))
-    c.line(x0,y0,x1,y1)
-def txt(x,y,t,size=9,color=gray,font='Helvetica',align='center'):
-    c.setFillColor(HexColor(color))
-    c.setFont(font,size)
-    if align=='left': c.drawString(x,y,t)
-    else: c.drawCentredString(x,y,t)
-txt(0,166,'MEAN NORMALIZED TRACE',8.7,gray,'Helvetica-Bold','left')
-txt(386,166,'GENUS 7    /    q = 3',8.7,gray,'Helvetica-Bold')
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+root = Path(__file__).resolve().parent
+with (root/'point_counts.csv').open(encoding='utf8') as f:
+    points = [row for row in csv.DictReader(f) if row['genus']=='7']
+assert [int(row['points']) for row in points] == list(range(1,8))
+
+tex = [r"""\documentclass[11pt]{article}
+\usepackage[paperwidth=468bp,paperheight=184bp,margin=0bp,noheadfoot]{geometry}
+\usepackage{xcolor}
+\pagestyle{empty}
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\unitlength}{1bp}
+\noindent\begin{picture}(468,178)
+\put(234,168){\makebox(0,0){\small Mean normalized Frobenius trace}}
+\put(234,10){\makebox(0,0){\small Number of rational points}}
+"""]
 for k in range(3):
-    x0 = 18+153*k
-    center = 84
-    space = 17.7
-    txt(x0+69,144,'Power '+str(k+15),11,ink,'Helvetica-Bold')
-    for unit in [-2,-1,0,1,2]:
-        y = center+unit*space
-        segment(x0,y,x0+138,y,gray if not unit else line,0.8 if not unit else 0.4)
-        if k==0:
-            txt(7,y-3,str(unit),9)
+    x0,center,step = 19+151*k, 88, 17
+    tex.append(r'\put(%d,153){\makebox(0,0){\small Power $%d$}}' % (x0+68,15+k))
+    for tick in range(-3,4):
+        y = center+step*tick
+        tex.append(r'\put(%d,%d){\color[gray]{%s}\rule{136bp}{%sbp}}'
+                   % (x0,y,'0.4' if not tick else '0.86','0.55' if not tick else '0.3'))
+        if not k:
+            tex.append(r'\put(9,%d){\makebox(0,0){\footnotesize $%d$}}' % (y,tick))
     for i,row in enumerate(points):
-        y = float(Fraction(row['Y'+str(k+1)]))/sqrt(3**(k+1))
-        color = (teal if y>0 else clay) if abs(y)>.03 else gray
-        x = x0+10+19.6*i
-        segment(x,center,x,center+y*space,color,2.2)
-        c.setFillColor(HexColor(color))
-        c.circle(x,center+y*space,3.1,stroke=0,fill=1)
-        txt(x,20,str(i+1),9,ink)
-txt(234,2,'Rational points in the group',10,gray)
-c.showPage()
-c.save()
+        v = float(Fraction(row['Y'+str(k+1)]))/sqrt(3**(k+1))
+        x = x0+11+19*i
+        y = center+step*v
+        tex.append(r'\put(%.2f,%.4f){\rule{0.8bp}{%.4fbp}}' % (x-0.4,min(y,center),abs(y-center)))
+        tex.append(r'\put(%d,%.4f){\circle*{4}}' % (x,y))
+        tex.append(r'\put(%d,26){\makebox(0,0){\footnotesize $%d$}}' % (x,i+1))
+tex.append(r'\end{picture}\end{document}')
+with TemporaryDirectory() as tmp:
+    source = Path(tmp)/'means.tex'
+    source.write_text('\n'.join(tex),encoding='utf8')
+    subprocess.run(['tectonic','means.tex'],cwd=tmp,check=True)
+    (root/'means.pdf').write_bytes((Path(tmp)/'means.pdf').read_bytes())

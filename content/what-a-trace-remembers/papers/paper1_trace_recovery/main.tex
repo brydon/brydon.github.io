@@ -1,22 +1,24 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
-\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
-\definecolor{ink}{HTML}{142B3B}
-\definecolor{accent}{HTML}{007569}
-\definecolor{slate}{HTML}{486478}
-\definecolor{light}{HTML}{EDF6F4}
-\hypersetup{pdftitle={Recovering point counts from high Frobenius traces},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\renewcommand{\baselinestretch}{1.04}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\makeatletter
-\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{ARITHMETIC STATISTICS}\hfill HYPERELLIPTIC CURVES\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
-\def\@oddfoot{\sffamily\footnotesize\color{slate}RESEARCH DRAFT\quad / \quad NOT PEER REVIEWED\hfill \textbf{\thepage}}\let\@evenfoot\@oddfoot}
-\makeatother
-\pagestyle{note}
-\newcommand{\titleline}[2]{\noindent{\sffamily\bfseries\large\color{accent}#1}\hspace{10pt}{\sffamily\bfseries\LARGE #2}\par\vspace{3pt}\hrule height .5pt\vspace{7pt}}
-\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
-\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
 \newcommand{\F}{\mathbb F}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Tr}{\operatorname{tr}}
@@ -27,28 +29,33 @@
 \newcommand{\Hh}{\mathcal H}
 \newcommand{\av}{\operatorname{Avg}}
 \newcommand{\sq}{\square}
-\newcommand{\refpaper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
-\begin{document}\color{ink}
-{\sffamily\footnotesize\color{slate}Brydon Eastman\par}\vspace{2pt}
-{\sffamily\bfseries\fontsize{25}{28}\selectfont Recovering point counts from\\[3pt] high Frobenius traces\par}
-\vspace{5pt}
-{\large An inverse problem for hyperelliptic curves over a fixed finite field\par}
-\vspace{5pt}
-If a random matrix has size $2g$ and comes from the compact symplectic group with Haar measure, the average trace of every power above $2g$ is zero. Arithmetic matrices carry more information. Take the curves $y^2=f(x)$ over $\F_q$, with $f$ uniform among monic squarefree polynomials of degree $2g+1$ and $q$ odd. Group the curves by their number $K$ of rational points, including the point at infinity.
 
-\boxnote{\textbf{Main result.} For fixed $q$ and sufficiently large genus, three group averages at powers $2g+q-2$, $2g+q-1$ and $2g+q$ determine the group's point count $K$. Only two of those averages enter the final ratio.}
+\title{Recovering point counts from high Frobenius traces}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdftitle={Recovering point counts from high Frobenius traces},pdfauthor={Brydon Eastman}}
+\begin{document}
+\maketitle
 
-\sub{What the three averages look like}
-For a curve $C$ write $T_n=\Tr(\Theta_C^n)=(q^n+1-\#C(\F_{q^n}))/q^{n/2}$, where $\Theta_C$ is normalized Frobenius. The plots show the exact ensemble averages of $T_n$ at $q=3$, $g=7$, using all $9{,}565{,}938$ polynomial models.
+\begin{abstract}
+Let $f$ range uniformly over monic squarefree polynomials of degree $2g+1$ over a fixed finite field of odd order $q$. We compute the conditional mean of the normalized Frobenius trace at power $2g+j$ for the curves $y^2=f(x)$ with prescribed local splitting. After multiplication by $q^{j/2}$, the error tends to zero uniformly when the total degree of the marked places and $|j|$ are at most $(1/2-\epsilon)g$. The positive offsets recover a polynomial that characterizes which local patterns have identical limiting means. Grouping instead by the number of rational points, we show that three means at offsets $q-2,q-1,q$ recover the group label for all sufficiently large genera. Exact computations illustrate the transition over $\F_3$ and $\F_5$.
+\end{abstract}
 
-\smallskip
+\section{Introduction}\label{sec:intro}
+If a random matrix has size $2g$ and comes from the compact symplectic group with Haar measure, the average trace of every power above $2g$ is zero~\cite{Rudnick}. Arithmetic matrices carry more information. Take the curves $y^2=f(x)$ over $\F_q$, with $f$ uniform among monic squarefree polynomials of degree $2g+1$ and $q$ odd. Group the curves by their number $K$ of rational points, including the point at infinity.
+
+For fixed $q$ and sufficiently large genus, three group averages at powers $2g+q-2$, $2g+q-1$ and $2g+q$ determine the group's point count $K$. Only two of those averages enter the final ratio.
+
+For a curve $C$ write $T_n=\Tr(\Theta_C^n)=(q^n+1-\#C(\F_{q^n}))/q^{n/2}$, where $\Theta_C$ is normalized Frobenius. Figure~\ref{fig:means} shows the exact ensemble averages of $T_n$ at $q=3$, $g=7$, using all $9{,}565{,}938$ polynomial models.
+
+\begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{means.pdf}
-{\small\color{slate}Each dot represents a group average. At power 17 the groups with even point counts are already close to zero. At power 16 the same groups have strong signals.}\par
+\caption{Exact means by point count over $\F_3$ at genus seven. Each point represents a group. For even point counts the means at power 17 are close to zero, whereas those at power 16 are separated from zero.}\label{fig:means}
+\end{figure}
 
-\sub{What the calculation establishes}
 The proof uses quadratic reciprocity, the functional equation and the Weil bound. It also gives a formula for arbitrary prescribed local splitting and a precise description of what those means can distinguish. The recovery statement concerns averages over a specified family. It gives no rule for reading a single curve from three high traces.
-\newpage
-\titleline{01}{The point-count identity}
+
+\section{The point-count identity}\label{sec:01}
 Fix an odd prime power $q$. Throughout, a curve means the smooth projective model and each polynomial has equal weight. Define the scaled averages
 \[
  Y_{g,j}(K)=q^{j/2}\E[T_{2g+j}\mid \#C(\F_q)=K],\qquad
@@ -56,30 +63,33 @@ Fix an odd prime power $q$. Throughout, a curve means the smooth projective mode
 \]
 The scaling makes the exact finite averages rational. For the $2q+1$ possible values $1\le K\le 2q+1$, each group occurs for all sufficiently large $g$.
 
-\boxnote{\textbf{Theorem 1.} The three limits at $j=q-2,q-1,q$ exist. Put $d_*=q$ if $M_q(K)\ne0$ and $d_*=q-1$ otherwise. Then $M_{d_*}(K)\ne0$ and
+\begin{theorem}[Recovery from three means]\label{thm:count}
+The three limits at $j=q-2,q-1,q$ exist. Put $d_*=q$ if $M_q(K)\ne0$ and $d_*=q-1$ otherwise. Then $M_{d_*}(K)\ne0$ and
 \[
- \boxed{\displaystyle K=q+1-\frac{q}{q-1}\frac{M_{d_*-1}(K)}{M_{d_*}(K)}.}
+ K=q+1-\frac{q}{q-1}\frac{M_{d_*-1}(K)}{M_{d_*}(K)}.
 \]
-In fact $d_*=q$ for odd $K$ and $d_*=q-1$ for even $K$.}
+In fact $d_*=q$ for odd $K$ and $d_*=q-1$ for even $K$.
+\end{theorem}
 
-\sub{Why the ratio survives averaging}
+\begin{proof}
 At every $a\in\F_q$ let $\sigma_a$ be $+1,0,-1$ according as $f(a)$ is a nonzero square, zero or a nonsquare. There are $1+\sigma_a$ points above $a$. Consequently
 \[
  \delta=K-q-1=\sum_a\sigma_a,\qquad D=\#\{a:\sigma_a\ne0\}\equiv \delta\pmod2.
 \]
-For a prescribed vector $\sigma$, Theorem 2 on the next page gives the following facts about its scaled limiting means $M_j(\sigma)$. All terms with $j>D$ vanish. At $D$ and $D-1$ they satisfy
+For a prescribed vector $\sigma$, Theorem~\ref{thm:trace} gives the following facts about its scaled limiting means $M_j(\sigma)$. All terms with $j>D$ vanish. At $D$ and $D-1$ they satisfy
 \[
  M_D(\sigma)=-(-1)^{(D+\delta)/2}\frac{(1+q^{-1})^q}{1-q^{-1}},
  \qquad \frac{M_{D-1}(\sigma)}{M_D(\sigma)}=-(1-q^{-1})\delta .
 \]
-Indeed, the first two coefficients of $\prod_a(1-\sigma_a x)$ are $1,-\delta$, and the prefactor in Theorem 2 is even in $x$. There are $(D+\delta)/2$ positive signs.
+Indeed, the first two coefficients of $\prod_a(1-\sigma_a x)$ are $1,-\delta$, and the prefactor in Theorem~\ref{thm:trace} is even in $x$. There are $(D+\delta)/2$ positive signs.
 
-For fixed $K$, the largest attainable $D$ is the largest integer at most $q$ of the same parity as $\delta$. It is attained by taking $(D+\delta)/2$ plus signs and $(D-\delta)/2$ minus signs. Every such vector has positive limiting probability by (3). All smaller values of $D$ are at least two lower, so they contribute zero to \emph{both} target terms. Among the maximizing vectors the leading signs agree. The common positive mass cancels in the ratio, proving the identity.
+For fixed $K$, the largest attainable $D$ is the largest integer at most $q$ of the same parity as $\delta$. It is attained by taking $(D+\delta)/2$ plus signs and $(D-\delta)/2$ minus signs. Every such vector has positive limiting probability by \eqref{eq:3}. All smaller values of $D$ are at least two lower, so they contribute zero to \emph{both} target terms. Among the maximizing vectors the leading signs agree. The common positive mass cancels in the ratio, proving the identity.
+\end{proof}
 
-\sub{From limits to finite groups}
-For fixed $q$, the finitely many nonzero $|M_q(K)|$ have a positive minimum. Use half that minimum as a threshold for $|Y_{g,q}|$, then apply the ratio and round to the nearest integer. Convergence proves eventual correctness for all groups. Page 8 gives a direct test with a convenient threshold at $q=3$.
-\newpage
-\titleline{02}{The conditional trace formula}
+\subsection{From limits to finite groups}
+For fixed $q$, the finitely many nonzero $|M_q(K)|$ have a positive minimum. Use half that minimum as a threshold for $|Y_{g,q}|$, then apply the ratio and round to the nearest integer. Convergence proves eventual correctness for all groups. Section~\ref{sec:07} gives a direct test with a convenient threshold at $q=3$.
+
+\section{The conditional trace formula}\label{sec:02}
 Let $S$ be any finite set of distinct monic irreducibles $R\in\F_q[x]$. For each $R$, put $d_R=\deg R$ and prescribe the quadratic residue symbol $(f/R)=\sigma_R\in\{0,1,-1\}$. These choices describe ramification, splitting and inertia, respectively. Write $s=\sum_S d_R$, and set
 \[
  H(x)=\prod_{R\in S}(1-\sigma_R x^{d_R}),\qquad
@@ -90,21 +100,24 @@ An empty product is one. The notation $[x^k]$ means the Taylor coefficient at ze
  K_S(x)=\frac{1-x^2/q^2}{(1-q^{-1})(1-x^2/q)}
  \prod_{R\in S}\frac{(1+q^{-d_R})(1-x^{2d_R}/q^{2d_R})}{1-x^{2d_R}/q^{3d_R}} .
 \]
-\boxnote{\textbf{Theorem 2.} For fixed $q,S,\sigma$ and integer $j$,
-\[
- \lim_{g\to\infty} q^{j/2}\E[T_{2g+j}\mid\sigma]
- = M_j(\sigma)=-\lambda [x^{D-j}] K_S(x)\frac{H(x)}{H(x/q)} .\tag{1}
-\]
-More generally put $L=\max(s,|j|)$. For $L\le g/2$ the difference between the scaled finite mean and the coefficient in (1) is
-\[
- O_q\!\left(q^{-g+2L+o_q(g)}+q^{-(g-L)/3}\right).\tag{2}
-\]
-Thus the error tends to zero uniformly when $L\le(1/2-\epsilon)g$ for fixed $\epsilon>0$. The bound alone gives no convergence at $L=g/2$.}
 
-\sub{What changes beyond the matrix dimension}
+\begin{theorem}[Conditional trace formula]\label{thm:trace}
+For fixed $q,S,\sigma$ and integer $j$,
+\begin{equation}\label{eq:1}
+ \lim_{g\to\infty} q^{j/2}\E[T_{2g+j}\mid\sigma]
+ = M_j(\sigma)=-\lambda [x^{D-j}] K_S(x)\frac{H(x)}{H(x/q)} .
+\end{equation}
+More generally put $L=\max(s,|j|)$. For $L\le g/2$ the difference between the scaled finite mean and the coefficient in \eqref{eq:1} is
+\begin{equation}\label{eq:2}
+ O_q\!\left(q^{-g+2L+o_q(g)}+q^{-(g-L)/3}\right).
+\end{equation}
+Thus the error tends to zero uniformly when $L\le(1/2-\epsilon)g$ for fixed $\epsilon>0$. The bound alone gives no convergence at $L=g/2$.
+\end{theorem}
+
+\subsection{What changes beyond the matrix dimension}
 The furthest nonzero offset is exactly $D$. Its scaled mean is $-\lambda K_S(0)$. Only the degrees of places with nonzero signs extend the range. The ramified places still affect the magnitude.
 
-\textbf{No conditions.} With $S$ empty, the ordinary limiting average of $T_{2g+j}$ is $-1$ for negative even $j$, $-q/(q-1)$ at zero and zero otherwise. This recovers the transition in \refpaper{0811.3649}{Rudnick's Theorem 1}. The Haar value at $j=0$ is $-1$.
+\textbf{No conditions.} With $S$ empty, the ordinary limiting average of $T_{2g+j}$ is $-1$ for negative even $j$, $-q/(q-1)$ at zero and zero otherwise. This recovers the transition in Rudnick~\cite[Theorem~1]{Rudnick}. The Haar value at $j=0$ is $-1$.
 
 \textbf{One linear place.} With $S=\{x\}$, the limiting unscaled average at $j=1$ is
 \[
@@ -112,11 +125,14 @@ The furthest nonzero offset is exactly $D$. Its scaled mean is $-\lambda K_S(0)$
    =\sigma\frac{q+1}{(q-1)\sqrt q}.
 \]
 At $q=3$ this predicts $\pm1.154701$ for the two nonzero signs. At genus seven the measured values are $\pm1.154388$. The unconditional average at that power is zero.
-\newpage
-\titleline{03}{Which information can be recovered?}
-Suppose the places $S$ are known and the signs are hidden. The limiting means for $1\le j\le s$ determine the whole polynomial $H$. Conversely $H$ and $S$ determine every limiting mean, including those below the matrix dimension.
 
-\sub{A triangular reconstruction}
+\section{Reconstruction of the local polynomial}\label{sec:03}
+
+\begin{proposition}[Triangular reconstruction]\label{prop:inverse}
+Suppose the places $S$ are known and the signs are hidden. The limiting means for $1\le j\le s$ determine the whole polynomial $H$. Conversely $H$ and $S$ determine every limiting mean, including those below the matrix dimension.
+\end{proposition}
+
+\begin{proof}
 If all positive offsets vanish, $D=0$ and $H=1$. Otherwise the largest nonzero index is $D$, and $M_D=-\lambda K_S(0)$ gives its leading coefficient. From the means form
 \[
  B(x)=\frac{K_S(0)}{K_S(x)}
@@ -129,8 +145,9 @@ Writing $h_k=[x^k]H$ and $b_i=[x^i]B$, the identity $BH(x/q)=H(x)$ gives $h_0=1$
  \qquad 1\le k<D.
 \]
 This gives every remaining coefficient, since $h_D=\lambda$. For fixed $S$, the same recipe on finite means succeeds eventually if one detects the leading term at threshold $K_S(0)/2$, uses the exact signed value $\pm K_S(0)$ for $M_D$, and rounds each $h_k$ immediately.
+\end{proof}
 
-\sub{Two different patterns with the same answer}
+\subsection{Two different patterns with the same answer}
 For example, choose two linear places and one quadratic place. All three signs can differ and still give the same limiting averages.
 \[
 \begin{array}{c@{\qquad}c@{\qquad}c@{\qquad}l}
@@ -139,21 +156,22 @@ For example, choose two linear places and one quadratic place. All three signs c
  0&0&+1&1-x^2
 \end{array}
 \]
-This is an exact ambiguity of (1). At finite genus the means may differ. More generally, let $p_d$ and $i_d$ count split and inert places of degree $d$. The complete invariant for fixed $S$ is the sequence
+This is an exact ambiguity of \eqref{eq:1}. At finite genus the means may differ. More generally, let $p_d$ and $i_d$ count split and inert places of degree $d$. The complete invariant for fixed $S$ is the sequence
 \[
  e_d=p_d-i_d+\one_{2\mid d}\,i_{d/2},\qquad H(x)=\prod_{d\ge1}(1-x^d)^{e_d},
 \]
 where the last summand is zero for odd $d$. This follows from $1+x^d=(1-x^{2d})/(1-x^d)$. Uniqueness follows by comparing the first coefficient at which two exponent sequences differ.
 
-\sub{More than one point count}
+\subsection{More than one point count}
 If $S$ includes all finite places of degrees at most $\ell$, then for $1\le k\le\ell$ the explicit formula gives
 \[
  \#C(\F_{q^k})=q^k+1-k[x^k]\log H(x).
 \]
-The logarithm is formal. Thus reconstruction yields all these low point counts at once. This conclusion assumes the full set of local conditions, whereas Theorem 1 only assumes grouping by the base-field count.
-\newpage
-\titleline{04}{Proof of the trace formula}
-\sub{Step 1. Count the family and separate powers}
+The logarithm is formal. Thus reconstruction yields all these low point counts at once. This conclusion assumes the full set of local conditions, whereas Theorem~\ref{thm:count} only assumes grouping by the base-field count.
+
+\section{Proof of Theorem~\ref{thm:trace}}\label{sec:04}
+
+\subsection{Count the family and separate powers}\label{step:1}
 Put $m=2g+1$, $n=2g+j$, $c=1-q^{-1}$ and $\Hh_m=\{f\text{ monic squarefree}:\deg f=m\}$. Its size is $cq^m$ by the squarefree generating function $(1-qu^2)/(1-qu)$. Use $\E$ for the uniform average over $\Hh_m$. Write $r=s-D$ for the total degree prescribed ramified.
 
 Set $\chi_A(f)=(f/A)$, using the quadratic Jacobi symbol. By expanding the three indicators $1-X^2$ and $(X^2\pm X)/2$ for $X=(f/R)$, the pattern indicator is a linear combination of
@@ -168,12 +186,12 @@ where $A,B$ are coprime squarefree products drawn from $S$, $a=\deg A\le D$. Onl
 \]
 For $A=1$ the pole of $L_1=(1-qu)^{-1}$ gives the main term
 $M_W=\one_{A=1}\prod_{R\mid B}(1+q^{-d})^{-1}$ for $\E W$.
-For $A\ne1$, $L_A$ has degree at most $a-1$. The coefficient bounds on page 7 give $\E W=M_W+O(q^{a-m+o_q(g)})$. Expanding back, the pattern probability is
-\[
+For $A\ne1$, $L_A$ has degree at most $a-1$. The coefficient bounds in Section~\ref{step:6} give $\E W=M_W+O(q^{a-m+o_q(g)})$. Expanding back, the pattern probability is
+\begin{equation}\label{eq:3}
  \Pr(\sigma)=p_\sigma(1+O(q^{s-m+o_q(g)})),\qquad
  p_\sigma=\prod_{\sigma_R=0}\frac{q^{-d}}{1+q^{-d}}
- \prod_{\sigma_R\ne0}\frac{1}{2(1+q^{-d})}. \tag{3}
-\]
+ \prod_{\sigma_R\ne0}\frac{1}{2(1+q^{-d})}.
+\end{equation}
 
 The logarithmic derivative of the zeta numerator of the curve yields
 \[
@@ -181,17 +199,16 @@ The logarithmic derivative of the zeta numerator of the curve yields
 \]
 where $P$ runs over monic irreducibles and $e\ge1$. Even $e$ contribute $-\eta_n+O(mq^{-n/2})$, with $\eta_n=\one_{2\mid n}$. Indeed, $\sum_{d\mid n/2}d\,\pi_q(d)=q^{n/2}$ for even $n$, and missing places divide $f$. Here $\pi_q(d)$ counts monic irreducibles of degree $d$. Odd $e\ge3$ cost $O_q(q^{-n/6})$ pointwise since $\deg P\le n/3$.
 
-\sub{Step 2. The primes of degree $n$}
+\subsection{The contribution of primes of full degree}\label{step:2}
 For $P$ of degree $n$, we have $P\nmid AB$ and $2n>m$ in the stated range for large $g$. Inserting $\chi_P$ in the Euler product gives
-\[
+\begin{equation}\label{eq:4}
  \sum_{f\in\Hh_m}W(f)\chi_P(f)
  =[u^m]\,(1-qu^2)L_{PA}(u)
- \frac{\prod_{R\mid B}(1-\chi_{PA}(R)u^d)}{\prod_{R\mid AB}(1-u^{2d})} . \tag{4}
-\]
+ \frac{\prod_{R\mid B}(1-\chi_{PA}(R)u^d)}{\prod_{R\mid AB}(1-u^{2d})} .
+\end{equation}
 The omitted factor $(1-u^{2n})^{-1}$ cannot affect this coefficient.
-\newpage
-\titleline{05}{Averaging the dual coefficients}
-\sub{Step 3. Reverse the polynomial}
+
+\subsection{Reverse the polynomial}\label{step:3}
 Let $\nu=\one_{2\mid n+a}$, $2h=n+a-1-\nu$, and $v=1/(qu)$. The functional equation for the quadratic character of squarefree modulus $PA$ gives
 \[
  L_{PA}(u)=(1-u)^\nu q^h u^{2h}L^*_{PA}(v),\qquad
@@ -200,63 +217,65 @@ Let $\nu=\one_{2\mid n+a}$, $2h=n+a-1-\nu$, and $v=1/(qu)$. The functional equat
 Here $L^*$ is a polynomial of degree $2h$. For an even-degree monic modulus the trivial factor accounts for infinity. For odd degree the reciprocity convention can replace the curve variable by its negative, preserving this functional equation because $2h$ is even.
 
 Expand the numerator over divisors $T\mid B$. Average over degree-$n$ primes $P$. Inside the reversed expression we replace
-\[
+\begin{equation}\label{eq:5}
  \av_P\chi_{PA}(T)L^*_{PA}(v)
  \quad\longrightarrow\quad
- \frac{v^{\deg T}\prod_{R\mid A}(1-v^{2d})}{(1-v)^\nu(1-qv^2)} . \tag{5}
-\]
+ \frac{v^{\deg T}\prod_{R\mid A}(1-v^{2d})}{(1-v)^\nu(1-qv^2)} .
+\end{equation}
 Indeed the degree-$k$ coefficient before averaging, for $0\le k\le2h$, is
 \[
  \sum_{\ell\in I_k}\ \sum_{\substack{b\ \mathrm{monic}\\\deg b=\ell}}\chi_{PA}(Tb),
  \qquad I_k=\begin{cases}\{k\}&\nu=0,\\ \{0,\ldots,k\}&\nu=1.\end{cases}
 \]
-Only $Tb$ square contributes a main term. Then $b=T w^2$ and the fixed symbol imposes $(w,A)=1$. In the actual range $\deg b\le2h$ one has $\deg w<n$, so $P\nmid w$. Summing $w$ gives (5). Page 7 controls the remaining terms and the extension to an infinite series.
+Only $Tb$ square contributes a main term. Then $b=T w^2$ and the fixed symbol imposes $(w,A)=1$. In the actual range $\deg b\le2h$ one has $\deg w<n$, so $P\nmid w$. Summing $w$ gives \eqref{eq:5}. Section~\ref{step:6} controls the remaining terms and the extension to an infinite series.
 
-\sub{Step 4. Extract the odd part}
-The $T$-sum becomes $\prod_{R\mid B}(1-q^{-d})$ since $uv=q^{-1}$. Also $(1-qu^2)/(1-qv^2)=-qu^2$. Thus the rational main term in (4) is the coefficient of $u^m$ in
+\subsection{Extract the odd part}\label{step:4}
+The $T$-sum becomes $\prod_{R\mid B}(1-q^{-d})$ since $uv=q^{-1}$. Also $(1-qu^2)/(1-qv^2)=-qu^2$. Thus the rational main term in \eqref{eq:4} is the coefficient of $u^m$ in
 \[
  -q^{h+1}u^{2h+2}\left(\frac{1-u}{1-v}\right)^\nu
  \frac{\prod_{R\mid A}(1-v^{2d})\prod_{R\mid B}(1-q^{-d})}{\prod_{R\mid AB}(1-u^{2d})}.
 \]
 Use $q^{-1/2}<|u|<1$. Since $m$ is odd, $\nu=0$ gives zero. For $\nu=1$, replace the parenthesis by its odd part $(v-u)/(1-v^2)$. Multiply by $-q^{n/2}/(cq^m)$ for the trace average, using $n\pi_q(n)\sim q^n$, and put $t=qu$. The main term for the primes in $\E[W T_n]$ is
-\[
+\begin{equation}\label{eq:6}
  -c^{-1}[t^{-j}]_{\rm out} F_W(t),\qquad
- F_W(t)=\frac{1-t^2/q}{1-t^2}\prod_{R\mid A} V_d(t)\prod_{R\mid B} U_d(t), \tag{6}
-\]
+ F_W(t)=\frac{1-t^2/q}{1-t^2}\prod_{R\mid A} V_d(t)\prod_{R\mid B} U_d(t),
+\end{equation}
 \[
  V_d(t)=\frac{q^{-d/2}(t^d-t^{-d})}{1-q^{-2d}t^{2d}},\qquad
  U_d(t)=\frac{1-q^{-d}}{1-q^{-2d}t^{2d}}.
 \]
-The outer expansion is on $1<|t|<q$ after cancellation. For $\nu=0$ the coefficient in (6) vanishes by parity as required.
-\newpage
-\titleline{06}{Completing the proof}
-\sub{Step 5. Include squares and impose the signs}
-At $t=\pm1$ the product of the local factors in (6) equals $M_W$. Subtracting $cM_W/(1-t^2)$ from $F_W$ removes both poles. Its Laurent coefficients are then unchanged across the unit circle. For $1/(1-t^2)$ the inside coefficient minus the outside coefficient at $t^{-j}$ is $\eta_n$, including when $j$ is negative. Thus adding the even-power term $-\eta_n M_W$ to (6) gives exactly $-c^{-1}[t^{-j}]_{\rm in}F_W$, expanded at zero.
+The outer expansion is on $1<|t|<q$ after cancellation. For $\nu=0$ the coefficient in \eqref{eq:6} vanishes by parity as required.
 
-By linearity use $1-U_d$ for a zero and $(U_d+\sigma_R V_d)/2$ for a nonzero sign. Divide each by the corresponding factor of (3). In both cases the result is
+\subsection{Include squares and impose the signs}\label{step:5}
+At $t=\pm1$ the product of the local factors in \eqref{eq:6} equals $M_W$. Subtracting $cM_W/(1-t^2)$ from $F_W$ removes both poles. Its Laurent coefficients are then unchanged across the unit circle. For $1/(1-t^2)$ the inside coefficient minus the outside coefficient at $t^{-j}$ is $\eta_n$, including when $j$ is negative. Thus adding the even-power term $-\eta_n M_W$ to \eqref{eq:6} gives exactly $-c^{-1}[t^{-j}]_{\rm in}F_W$, expanded at zero.
+
+By linearity use $1-U_d$ for a zero and $(U_d+\sigma_R V_d)/2$ for a nonzero sign. Divide each by the corresponding factor of \eqref{eq:3}. In both cases the result is
 \[
  \frac{(1+q^{-d})(1-q^{-d}t^{2d})}{1-q^{-2d}t^{2d}}
  \frac{1-\sigma_R q^{-d/2}t^{-d}}{1-\sigma_R q^{-d/2}t^{d}}.
 \]
-Now put $t=x/\sqrt q$. The product of the last ratios is $H(1/x)/H(x/q)$, and $H(1/x)=\lambda x^{-D}H(x)$. More explicitly, $[x^{-j}]F(x/\sqrt q)=q^{j/2}[t^{-j}]F(t)$. This proves the main term of (1).
+Now put $t=x/\sqrt q$. The product of the last ratios is $H(1/x)/H(x/q)$, and $H(1/x)=\lambda x^{-D}H(x)$. More explicitly, $[x^{-j}]F(x/\sqrt q)=q^{j/2}[t^{-j}]F(t)$. This proves the main term of \eqref{eq:1}.
 
-\sub{Step 6. Error bounds uniform in the prescribed places}
+\subsection{Error bounds uniform in the prescribed places}\label{step:6}
 All subexponential losses below are $q^{o_q(g)}$. There are $b=O_q(g/\log(g+2))$ places in $S$, by splitting degrees at $\tfrac12\log_q g$. Thus $C^b$ for fixed $C$ and $\binom{C'g+b}{b}$ for fixed integral $C'>0$ cost only this loss. These bound the indicator expansions and the coefficients through degree $C'g$ of $\prod_{R\in S}(1-u^{2d})^{-1}$. A geometric tail beyond that range has the same loss by
 $\binom{N+\ell+b}{b}\le\binom{N+b}{b}\binom{\ell+b}{b}$.
-This proves the mass estimate on page 5 by bounding the coefficients of $L_A$ by $q^k$ in degree $k<a$, or taking the geometric tail after the pole for $A=1$.
+This proves the mass estimate in Section~\ref{step:1} by bounding the coefficients of $L_A$ by $q^k$ in degree $k<a$, or taking the geometric tail after the pole for $A=1$.
 
 For monic nonsquare $J$ the Weil bound and reciprocity give
 $|\av_{\deg P=n}(J/P)|\ll_q(1+\deg J)q^{-n/2}$.
-Indeed the logarithmic derivative for the nontrivial character modulo $J$ bounds the prime-power sum by $O_q((1+\deg J)q^{n/2})$ and proper powers cost $O_q(q^{n/2})$. Thus at degree $k\le2h$ in (5) the error is $O_q(gq^{k-n/2})$, including the cumulative sum for $\nu=1$. Reversal multiplies by $q^{h-k}$, giving $O_q(gq^{a/2})$. For $k>2h$ the model counts $O_q(q^{k/2})$ squares, giving a summable tail $O_q(q^{h-k/2})$ after reversal. Convolution therefore costs $q^{a/2+o_q(g)}$ in (4).
+Indeed the logarithmic derivative for the nontrivial character modulo $J$ bounds the prime-power sum by $O_q((1+\deg J)q^{n/2})$ and proper powers cost $O_q(q^{n/2})$. Thus at degree $k\le2h$ in \eqref{eq:5} the error is $O_q(gq^{k-n/2})$, including the cumulative sum for $\nu=1$. Reversal multiplies by $q^{h-k}$, giving $O_q(gq^{a/2})$. For $k>2h$ the model counts $O_q(q^{k/2})$ squares, giving a summable tail $O_q(q^{h-k/2})$ after reversal. Convolution therefore costs $q^{a/2+o_q(g)}$ in \eqref{eq:4}.
 
-After scaling by $q^{j/2}$ and division by $p_\sigma\ge q^{-r-o_q(g)}$, the error is at most $q^{-g+j+a/2+r+o_q(g)}$. Since $a+r\le s$, this meets (2). For clarity, the prime-count replacement uses $n\pi_q(n)/q^n=1+O_q(q^{-n/2})$. Apply it to the actual prime contribution after combining the weights for the pattern. The Weil bound $|T_n|\le2g$ and the pointwise proper-power bounds make that conditional contribution $O_q(g)$. Hence after scaling, the prime-count and relative mass errors together cost
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:trace}]
+After scaling by $q^{j/2}$ and division by $p_\sigma\ge q^{-r-o_q(g)}$, the error is at most $q^{-g+j+a/2+r+o_q(g)}$. Since $a+r\le s$, this meets \eqref{eq:2}. For clarity, the prime-count replacement uses $n\pi_q(n)/q^n=1+O_q(q^{-n/2})$. Apply it to the actual prime contribution after combining the weights for the pattern. The Weil bound $|T_n|\le2g$ and the pointwise proper-power bounds make that conditional contribution $O_q(g)$. Hence after scaling, the prime-count and relative mass errors together cost
 \[
  O_q\!\left(gq^{-g}+gq^{j/2+s-m+o_q(g)}\right).
-\] The scaled errors from even and higher odd powers are $O_q(mq^{-g}+q^{-(g-j)/3})$, as claimed. \hfill$\square$
-\newpage
-\titleline{07}{Exhaustive check over the three-element field}
-\sub{Three inputs per group}
-For $q=3$ the possible limiting values of the last scaled mean $M_3(K)$ are $0$, $\pm32/13$ and $\pm32/9$. These follow by mixing the local assignments in (1) with weights $1/4$ for zero and $3/8$ for each nonzero sign, then conditioning on their sum. Take $d=3$ if $|Y_{g,3}|>1$ and $d=2$ otherwise. The numerical estimate uses only the three means in that row,
+\] The scaled errors from even and higher odd powers are $O_q(mq^{-g}+q^{-(g-j)/3})$, as claimed.
+\end{proof}
+
+\section{Exhaustive check over the three-element field}\label{sec:07}
+
+\subsection{Three inputs per group}
+For $q=3$ the possible limiting values of the last scaled mean $M_3(K)$ are $0$, $\pm32/13$ and $\pm32/9$. These follow by mixing the local assignments in \eqref{eq:1} with weights $1/4$ for zero and $3/8$ for each nonzero sign, then conditioning on their sum. Take $d=3$ if $|Y_{g,3}|>1$ and $d=2$ otherwise. The numerical estimate uses only the three means in that row,
 \[
  \widehat K=4-\tfrac32\,Y_{g,d-1}/Y_{g,d}.
 \]
@@ -278,7 +297,7 @@ $K$ & Models & $Y_{7,1}$ & $Y_{7,2}$ & $Y_{7,3}$ & $\widehat K$ & Rounded\\
 \end{tabular*}
 \end{center}
 
-\sub{How early does it work?}
+\subsection{How early does it work?}
 \begin{center}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
@@ -289,18 +308,19 @@ Nonempty patterns &141&241&256&256&256&256&256\\
 \bottomrule
 \end{tabular*}
 \end{center}
-The second test uses $x,x-1,x-2,x^2+1$. Each is left free or given one of three signs. The 256 choices overlap. For each nonempty pattern the reconstruction on page 4 receives only the marked places and positive-offset means. It recovers $H$, which can agree for distinct assignments. Empty groups are omitted from the computations.
+The second test uses $x,x-1,x-2,x^2+1$. Each is left free or given one of three signs. The 256 choices overlap. For each nonempty pattern the reconstruction in Section~\ref{sec:03} receives only the marked places and positive-offset means. It recovers $H$, which can agree for distinct assignments. Empty groups are omitted from the computations.
 
-\sub{Independent computation of the finite means}
+\subsection{Independent computation of the finite means}
 The accompanying code sieves out multiples of squares. For every remaining $f$ it computes residue symbols at all primes of degrees through $g$, hence the first $g$ integer power sums. Newton's identities and the reciprocal symmetry of the zeta numerator give the remaining coefficients, then the power sums through $2g+5$. The raw sums are integral. The scaled means and reconstruction use rational arithmetic. The conditional formula never enters the computation of these traces.
 
 The checks cover genera 1 through 7. Success at genus four does not establish that four is a threshold. The proof gives eventual recovery without an explicit minimal genus.
-\newpage
-\titleline{08}{A second field and a sharper rule}
-\sub{A failure of ordinary rounding}
-Over $\F_5$ there are eleven possible counts. The top three powers at genus five are 13, 14 and 15. To decide between offsets 5 and 4, take half the smallest absolute nonzero limiting $M_5(K)$. Formula (3) gives the threshold $324/311$. As on page 8 this threshold is independent of the group's hidden label.
 
-With ordinary rounding, the two extreme groups fail. The estimate $1.6731$ rounds to 2 and $10.3269$ rounds to 10. This suggests using the parity information already present in Theorem 1. Once the threshold has selected $d$, round to the nearest integer congruent to $d$ modulo 2. With the correct parity, this tolerates errors smaller than one instead of one half.
+\section{A second field and a sharper rule}\label{sec:08}
+
+\subsection{A failure of ordinary rounding}
+Over $\F_5$ there are eleven possible counts. The top three powers at genus five are 13, 14 and 15. To decide between offsets 5 and 4, take half the smallest absolute nonzero limiting $M_5(K)$. Formula \eqref{eq:3} gives the threshold $324/311$. As in Section~\ref{sec:07}, this threshold is independent of the group's hidden label.
+
+With ordinary rounding, the two extreme groups fail. The estimate $1.6731$ rounds to 2 and $10.3269$ rounds to 10. This suggests using the parity information already present in Theorem~\ref{thm:count}. Once the threshold has selected $d$, round to the nearest integer congruent to $d$ modulo 2. With the correct parity, this tolerates errors smaller than one instead of one half.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.11}
@@ -323,21 +343,24 @@ $K$ & Models & $d$ & Estimate & Nearest & By parity\\
 \end{tabular*}
 \end{center}
 
-\textbf{Scope of this check.} The parity refinement was selected after inspecting the two misses. Its 11/11 score uses the same data. In genera 2, 3 and 4 it recovered only 3 of 11 groups each time. Both rules are eventually correct by Theorem 1, since the threshold eventually chooses the right parity and the unrounded ratio converges.
+\textbf{Scope of this check.} The parity refinement was selected after inspecting the two misses. Its 11/11 score uses the same data. In genera 2, 3 and 4 it recovered only 3 of 11 groups each time. Both rules are eventually correct by Theorem~\ref{thm:count}, since the threshold eventually chooses the right parity and the unrounded ratio converges.
 
-\sub{How the second enumeration was checked}
+\subsection{How the second enumeration was checked}
 Translation $x\mapsto x+c$ changes the coefficient of $x^{m-1}$ by $mc$ while preserving the curve up to isomorphism. For $m=11$ in characteristic five, every orbit has exactly one polynomial with this coefficient zero. The computation took all $7{,}812{,}500$ squarefree representatives with weight five, covering $39{,}062{,}500$ models.
 
 An independent check of every group size in both fields used
 $\one_{\mathrm{squarefree}}(f)=\sum_{h^2\mid f}\mu(h)$. In $f=h^2 b$ only the rational roots of $h$ affect the base-field contribution from $b$. For an exact prescribed set of $k$ such roots the generating series of the weights $\mu(h)$ is $(-u)^k(1-qu)/(1-u)^q$. Evaluating the remaining monic $b$ at the rational inputs reproduces every recorded group size.
-\newpage
-\titleline{09}{Consequences and prior work}
-\sub{Recovery with more prescribed places}
-The reconstruction on page 4 also works uniformly for $s\le(1/2-\epsilon)g$ once $g$ is sufficiently large at fixed $q,\epsilon$. Indeed (2) gives exponentially small errors for all $1\le j\le s$, so the threshold and leading sign are correct. Use the exact leading term after detection. The sum of absolute Taylor coefficients of $K_S(0)/K_S(x)$ is at most $C_q^{|S|+1}$ by the geometric series for each denominator. Hence the errors in $b_i$ remain exponentially small. Since $\sum_i|h_i|\le 2^{|S|}$, each recursion with previously rounded coefficients has error below $1/2$ for large $g$. Both losses are $q^{o_q(g)}$. This proves the assertion by induction.
+
+\section{Consequences and prior work}\label{sec:09}
+
+\subsection{Recovery with more prescribed places}
+The reconstruction in Section~\ref{sec:03} also works uniformly for $s\le(1/2-\epsilon)g$ once $g$ is sufficiently large at fixed $q,\epsilon$. Indeed \eqref{eq:2} gives exponentially small errors for all $1\le j\le s$, so the threshold and leading sign are correct. Use the exact leading term after detection. The sum of absolute Taylor coefficients of $K_S(0)/K_S(x)$ is at most $C_q^{|S|+1}$ by the geometric series for each denominator. Hence the errors in $b_i$ remain exponentially small. Since $\sum_i|h_i|\le 2^{|S|}$, each recursion with previously rounded coefficients has error below $1/2$ for large $g$. Both losses are $q^{o_q(g)}$. This proves the assertion by induction.
 
 Taking all places through degree $\ell$ costs $s\le\sum_{d=1}^{\ell}q^d$. Thus one can recover the first $\lfloor\log_q g\rfloor-O_q(1)$ extension counts from a growing list of positive-offset means under these local conditions.
 
-\sub{A two-trace statistic with no conditioning}
+\subsection{A two-trace statistic with no conditioning}
+
+\begin{proposition}[Mixed moment]\label{prop:mixed}
 For each fixed integer $j$, summing the single-linear-place formula gives
 \[
  \lim_{g\to\infty}\E[T_1T_{2g+j}]=
@@ -347,19 +370,26 @@ For each fixed integer $j$, summing the single-linear-place formula gives
  0,&\text{otherwise}.
  \end{cases}
 \]
-Indeed $T_1=-q^{-1/2}\sum_a(f/(x-a))$. Use (6) with $A=x-a$, $B=1$, in the inside expansion. The factors $t-t^{-1}$ and $1-t^2$ cancel, leaving
+\end{proposition}
+
+\begin{proof}
+Indeed $T_1=-q^{-1/2}\sum_a(f/(x-a))$. Use \eqref{eq:6} with $A=x-a$, $B=1$, in the inside expansion. The factors $t-t^{-1}$ and $1-t^2$ cancel, leaving
 \[
  \lim_{g\to\infty}\E[T_1T_{2g+j}]
  =-\frac{1}{c}[t^{-j}]\frac{t^{-1}(1-t^2/q)}{1-t^2/q^2}.
 \]
+\end{proof}
 At $q=3$, $g=7$ the empirical mixed moments at $j=-3,-1,1,3$ are $0.04014$, $0.33434$, $-1.49959$ and $0.00013$. The limits are $1/27$, $1/3$, $-3/2$ and zero.
 
-\sub{What was already known}
-{\small
-\textbf{Traces and points.} \refpaper{0811.3649}{Rudnick, \emph{Traces of high powers of the Frobenius class in the hyperelliptic ensemble}}, (1.2), Theorem 1 and Sections 2--6, supplies the Haar comparison, the unconditioned transition and the character-sum method. His two-power comparison assumes growing smaller power. \refpaper{0804.0808}{Kurlberg and Rudnick} study the base-field count. \refpaper{1510.06350}{Chinis} treats even degree and moduli averages. \refpaper{1610.00164}{Bucur et al.} use prescribed splitting counts in averages over families.
+\subsection{Related work}
 
-\textbf{Ratios.} The local ratio in Step 5 is consistent with the reflected term in \refpaper{1407.3099}{Andrade and Keating}, (7.8)--(7.10). \refpaper{2402.01214}{Wang}, Section 5, discusses congruence conditions as a possible extension. This argument concerns trace means only and uses no ratios conjecture.
+Rudnick~\cite[Theorem~1 and Sections~2--6]{Rudnick} gives the Haar comparison, the unconditioned transition and the character-sum method. His comparison for two powers assumes that the smaller power grows. Kurlberg and Rudnick~\cite{Kurlberg} study the base-field count. Chinis~\cite{Chinis} treats even-degree and moduli averages. Bucur et al.~\cite{Bucur} use prescribed splitting counts in averages over families.
 
-\textbf{Status.} The conditional formula, inverse statement and point-count application are presented as a research draft. The literature check did not establish priority. Independent mathematical review is still needed.
-}
+The local ratio in Section~\ref{step:5} is consistent with the reflected term in Andrade and Keating~\cite[equations~(7.8)--(7.10)]{Andrade}. Wang~\cite[Section~5]{Wang} discusses congruence conditions as a possible extension. The argument here concerns trace means and uses no ratios conjecture.
+
+\section*{Supplementary material}
+The \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/README.md}{\texttt{README.md}} describes the computations. The supplementary programs \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/verify.py}{\texttt{verify.py}}, \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/audit.py}{\texttt{audit.py}}, \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/five.py}{\texttt{five.py}} and \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/figure.py}{\texttt{figure.py}} provide the enumerations, checks and figure.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
 \end{document}

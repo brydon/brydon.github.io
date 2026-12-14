@@ -6,13 +6,13 @@ Start with **main.tex** in this folder. **Paper 1** is the first note and suppli
 
 | Perspective | Where to look | What the calculation addresses |
 |---|---|---|
-| Weil and Grothendieck | pp. 2–5 and 9 | Point counts, Frobenius and the integral structure of two elliptic curves |
-| Montgomery and Dyson | pp. 2–5 | A finite-field symplectic analogue of spectral statistics, beyond the Haar mean cutoff |
-| Berry and Keating | pp. 6–7, berry.md | Two sharp finite bounds for a directed unitary graph and the excess of its mean density |
-| Deninger | p. 8, dynamics.md | Prime return times, multiplicities and trace normalization |
-| Connes and collaborators | pp. 8 and 10, semilocal.md | Monodromy and a conditional displacement prediction that assumes RH and strong convergence |
-| Scholze | p. 8, dynamics.md | What the local Frobenius suspension captures and why it needs a lattice of frequencies |
-| Arithmetic tensor geometry | p. 9, tensor.md, examples.md | A two-leg measurement, explicit equations and Smith factors |
+| Weil and Grothendieck | Sections 2–5 and 9 | Point counts, Frobenius and the integral structure of two elliptic curves |
+| Montgomery and Dyson | Sections 2–5 | A finite-field symplectic analogue of spectral statistics, beyond the Haar mean cutoff |
+| Berry and Keating | Sections 6–7, berry.md | Two sharp finite bounds for a directed unitary graph and the excess of its mean density |
+| Deninger | Section 8, dynamics.md | Prime return times, multiplicities and trace normalization |
+| Connes and collaborators | Sections 8 and 10, semilocal.md | Monodromy and a conditional displacement prediction that assumes RH and strong convergence |
+| Scholze | Section 8, dynamics.md | What the local Frobenius suspension captures and why it needs a lattice of frequencies |
+| Arithmetic tensor geometry | Section 9, tensor.md, examples.md | A two-leg measurement, explicit equations and Smith factors |
 
 The geometric and spectral proposals suggested these narrower questions. No identification of the full global theories is asserted. The source papers and precise references are linked inside the notes.
 
@@ -72,3 +72,7 @@ Paper 3 settles the first item. Paper 4 develops the spectral tests further.
 1. Adapt the effective interval argument to the five-element field. First check whether the ordinary rule is correct for every genus starting at six. The fresh result at six alone cannot establish this.
 2. Analyze the difference of the untwisted high-power variances. The exact low-moment calculation and the nonvanishing twisted limit give reference cases. The 30 high-power measurements do not establish a limiting separation.
 3. For the graph model, examine how the minimum changes with restrictions on the scattering matrix or the allowed lengths. For the Weil transform, test the third displacement ratio while tracking eigenvector residuals. The conditional proof specifies the precision issue.
+
+## Typesetting
+
+Keep main.tex and refs.bib together. Run Tectonic on main.tex, or run XeLaTeX, BibTeX on main and XeLaTeX twice more. The source.zip download also contains the generated bibliography.

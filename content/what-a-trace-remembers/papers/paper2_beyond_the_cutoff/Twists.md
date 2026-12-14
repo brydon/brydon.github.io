@@ -32,7 +32,7 @@ For any signs \(\rho\) and any fixed integer \(j\), put
 \[
  M_j(\rho)=[z^{-j}]\left(-K_S(z)\frac{H_\rho(1/z)}{H_\rho(z/q)}\right)
 \]
-using the Laurent expansion at zero. For \(Q=1\) this is the formula of Theorem 2 in the draft. The extension is
+using the Laurent expansion at zero. For \(Q=1\) this is the formula of Theorem 3.1 in the draft. The extension is
 \[
  \boxed{\lim_{g\to\infty}q^{j/2}\mathbb E[T_{2g+e+j}(C_f^Q)\mid\sigma]= M_j(\tau\sigma).}
 \]
@@ -40,7 +40,7 @@ The indexing uses the maximal possible genus \(g+e/2\). If \(L=\gcd(Q,f)\), the 
 
 ## First proof by changing the genus
 
-This proof requires only Theorem 2 and the local probabilities (3) from the draft. First let \(Q\) be irreducible of even degree \(e\). Put \(r=q^{-e}\) and \(\rho=\tau\sigma\). On the set of curves with signs \(\rho\) at \(S\), write \(F(z)=-K_S(z)H_\rho(1/z)/H_\rho(z/q)\). Use \(F_0\) for the same generating function with the additional condition of ramification at \(Q\), and \(F_*\) for the limiting generating function with \(Q\) unramified, allowing either sign. Theorem 2 and (3) give
+This proof requires only Theorem 3.1 and the local probabilities (3) from the draft. First let \(Q\) be irreducible of even degree \(e\). Put \(r=q^{-e}\) and \(\rho=\tau\sigma\). On the set of curves with signs \(\rho\) at \(S\), write \(F(z)=-K_S(z)H_\rho(1/z)/H_\rho(z/q)\). Use \(F_0\) for the same generating function with the additional condition of ramification at \(Q\), and \(F_*\) for the limiting generating function with \(Q\) unramified, allowing either sign. Theorem 3.1 and (3) give
 \[
  F_0=(1+r)\frac{1-r^2 z^{2e}}{1-r^3 z^{2e}}F,\qquad
  F_*=(1+r)F-rF_0 .
@@ -56,7 +56,7 @@ This proves the example and the prime case, including the contribution from the 
 
 ## Second proof for all even-degree squarefree twists
 
-Here are the changes to the proof of Theorem 2. Write \(m=2g+1\), \(n=2g+e+j\), and \(\chi_C(b)=(b/C)\). By the explicit trace formula, replacing the smoothed equation by the unreduced character sum
+Here are the changes to the proof of Theorem 3.1. Write \(m=2g+1\), \(n=2g+e+j\), and \(\chi_C(b)=(b/C)\). By the explicit trace formula, replacing the smoothed equation by the unreduced character sum
 \[
  -q^{-n/2}\sum_{k\deg P=n}\deg P\, (f/P)^k (Q/P)^k
 \]
@@ -91,6 +91,6 @@ For the same \(S\), suppose \(H_\sigma=H_{\sigma'}\). Fix \(k\) and any function
 \[
  \Phi(T_1,\ldots,T_k)\,q^{j/2}T_{2g+j},
 \]
-agree for the two patterns. Indeed, additionally condition on every place through degree \(k\) outside \(S\). Each such completion has the same limiting relative probability under both original patterns by (3). Its polynomial is the original \(H\) times the same new factors. The completed polynomial determines every low trace by the explicit formula, and it determines the limiting high mean by Theorem 2. Sum over the finitely many completions.
+agree for the two patterns. Indeed, additionally condition on every place through degree \(k\) outside \(S\). Each such completion has the same limiting relative probability under both original patterns by (3). Its polynomial is the original \(H\) times the same new factors. The completed polynomial determines every low trace by the explicit formula, and it determines the limiting high mean by Theorem 3.1. Sum over the finitely many completions.
 
 This includes every fixed low-trace moment and every mixed moment with one high trace. It leaves open whether the variance of an untwisted high trace or a secondary term of its mean distinguishes these patterns. The twist uses a different observable on the same original models. No conclusion about an individual curve follows.
