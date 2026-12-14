@@ -139,7 +139,7 @@ summary{font-size:.94rem;font-weight:560}
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
 <h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 39 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 41 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
@@ -464,7 +464,13 @@ slider.oninput=paint;setup(60);buttons.forEach(b=>b.onclick=()=>setup(+b.value))
 </details>
 <h2 id="whats-left">Where could a counterexample hide?</h2>
 <p>Pick a limit on the number of different primes per group, say four. There’s a finite list of prime sets that could take part in a counterexample with that limit. There’s even a way of turning a stronger version of the question into a finite matrix calculation. The bounds in <a href="papers/collisions/main.pdf#page=29">Section 7</a> are enormous. We haven’t run that calculation for the general four-prime case.</p>
-<p>One more fact survives even when we remove the prime limit. Start with any particular prime set and ask which others could share a polynomial factor that matters to the test. The <a href="papers/collisions/main.pdf#page=36">last theorem in Section 7</a> gives a finite list of candidates, however high the powers get. What’s missing is a way to stop a chain where one group shares a factor with a second, the second shares a different factor with a third, and so on.</p>
+<p>One more fact survives even when we remove the prime limit. Start with any particular prime set and ask which others could share a polynomial factor that matters to the test. The <a href="papers/collisions/main.pdf#page=36">factor bound in Section 7</a> gives a finite list of candidates, however high the powers get. That still allows a chain where one group shares a factor with a second, the second shares a different factor with a third, and so on.</p>
+
+<details><summary>Why does the number 72 help with four primes?</summary>
+<p>One row of the matrix tracks a polynomial factor. We need to know what happens to it when we multiply all the exponents by the same number. Sometimes the factor splits into smaller ones. For instance, replacing <i>X</i> by <i>X</i>² in <i>X</i>² − 3<i>X</i> + 1 gives the product of <i>X</i>² − <i>X</i> − 1 and <i>X</i>² + <i>X</i> − 1.</p>
+<p>For the calculation we first cancel everything a polynomial has in common with its reversal. We want a multiplier big enough to expose every possible split of the factors that survive. The first proof for four primes gives a multiplier with 14,218 digits. <a href="papers/collisions/main.pdf#page=37">Theorem 7.8</a> shows that <strong>72 is enough</strong>. Once we multiply the exponents by 72 and factor the reduced fraction, no further multiplication of the exponents can split those factors.</p>
+<p>That makes the entries of the matrix much easier to describe. The number of prime sets we’d have to put into the matrix is still the bottleneck.</p>
+</details>
 
 <p>The <a href="papers/collisions/two_primes.py" download>Python checks</a> compare the classification with direct multiplication for all 99,132 splits of totals from 1 to 36. They give the same 91,509 classes. The script also checks the individual ratios for all 385 sizes through 500 with at least two distinct prime factors.</p>
 
@@ -473,7 +479,7 @@ slider.oninput=paint;setup(60);buttons.forEach(b=>b.onclick=()=>setup(+b.value))
 <p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
 <div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Classification checks</a><a href="papers/collisions/foldcheck.py" rel="nofollow" download>41 finite cases</a><a href="papers/collisions/rank.py" rel="nofollow" download>Binary rank check</a><a href="papers/collisions/radii.py" rel="nofollow" download>First roots</a><a href="papers/collisions/rivals.py" rel="nofollow" download>One unrestricted list</a><a href="papers/collisions/five.py" rel="nofollow" download>Even radicals</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 115 pages)</a></p></aside>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 117 pages)</a></p></aside>
 </main>
 <footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All eight notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
 <script>

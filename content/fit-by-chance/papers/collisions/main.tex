@@ -2499,6 +2499,176 @@ the exponent gcd, proving the last assertion.
 This controls the immediate partners of a given radical. It does
 not bound chains in which successive pairs share different factors.
 
+\subsection{A smaller common substitution for the rank test}
+
+For four primes the integer $L$ used in Theorem~\ref{thm:ranktest}
+is the least common multiple through $32\,768$. It has $14\,218$
+decimal digits. We will show that $72$ suffices in its place.
+The improvement comes from factoring the quotient \emph{after}
+cancellation. In this subsection only, write $\mathcal H(f)$ for
+the Mahler measure of a monic polynomial and $\mathcal H(\xi)$ for
+that of the monic minimal polynomial of an algebraic integer.
+
+\begin{theorem}\label{thm:smallscale}
+Fix $k\ge2$ and put
+\[
+ B=\lfloor31k/25\rfloor,\qquad
+ A_k=\operatorname{lcm}(1,\ldots,B)\prod_{p\le B,\ p\ \mathrm{prime}}p .
+\]
+For $2\le\omega(M)\le k$ let $g$ be a monic irreducible factor
+in the reduced numerator or denominator of $W_{M,d}$. Then
+\[
+ D=\frac{d}{\gcd(d,b(g))}\ \mid\ A_k .
+\]
+In particular every factor of the reduced quotient at $A_k$
+remains irreducible after any further substitution by a positive
+power of $X$. Theorem~\ref{thm:ranktest} holds with $A_k$ in
+place of $L$.
+\end{theorem}
+\begin{proof}
+By reversal we may use the numerator. Let $\gamma$ be a root of
+$g$, $s=\gcd(d,b(g))$, $\beta=\gamma^s$, $\alpha=\beta^D$ and
+$K=\mathbb Q(\alpha)$. Write $g(X)=h(X^s)$. Then $h$ is the
+minimal polynomial of $\beta$, and $\gcd(b(h),D)=1$. For
+$p\mid D$, the conjugates of $\beta$ cannot include all its
+rotations by $p$th roots of unity. Otherwise conjugating that
+orbit shows that the whole root set is invariant under these
+rotations. Since $h(0)\ne0$ this would give $p\mid b(h)$.
+
+The minimal polynomial of $\alpha$ occurs in the reduced numerator
+at scale one, since substitution preserves coprimality. In
+particular $\alpha$ is a nonreciprocal algebraic unit. So is
+any root of any positive order of $\alpha$, since conjugacy
+to its inverse would descend to $\alpha$. Jensen's formula and
+the mean-square bound give
+\[
+ \log\mathcal H(\alpha)
+ \le\log\mathcal H(\mu(M)F_{M,1})
+ \le\tfrac12\log\!\sum_{j\mid M}\mu(j)^2\le k(\log 2)/2 .
+\]
+For the first inequality all monic integral factors have measure
+at least one. For the second, take the mean of the logarithm
+of the squared modulus on the unit circle, apply concavity and
+use orthogonality.
+
+\paragraph{An abelian extension.}
+Let $\mu_D$ denote the group of $D$th roots of unity. Over
+$K(\mu_D)$ adjoining $\beta$ splits $X^D-\alpha$. The Galois
+group of this splitting field over $K(\mu_D)$ embeds in $\mu_D$
+via $\sigma\mapsto\sigma(\beta)/\beta$. A nontrivial subgroup
+would give all rotations of prime order for some $p\mid D$,
+already excluded. Thus $\beta\in K(\mu_D)$ and $K(\beta)/K$
+is abelian Galois.
+
+Order the prime factors of $D$ with repetitions as
+$p_1\ge\cdots\ge p_j$. Set $P_i=\prod_{t=1}^i p_t$,
+$\alpha_i=\beta^{D/P_i}$ and $K_i=\mathbb Q(\alpha_i)$,
+starting with $P_0=1$, $\alpha_0=\alpha$, $K_0=K$.
+Write $\ell_i=[K_i:K_{i-1}]\le p_i$. Above each conjugate of
+$\alpha_{i-1}$ are $\ell_i$ conjugates of $\alpha_i$ with
+modulus the $p_i$th root of its modulus. By Smyth's bound in
+\eqref{eq:house} we obtain
+\[
+ \prod_i\frac{p_i}{\ell_i}
+ =\frac{\log\mathcal H(\alpha)}{\log\mathcal H(\beta)}
+ <\frac{k\log 2}{0.56}<\frac{31k}{25}.
+\]
+
+\paragraph{Steps of degree less than the prime.}
+If $\ell_i<p_i=p$, the relative norm of $\alpha_i$ has $p$th
+power $\alpha_{i-1}^{\ell_i}$. Since $(p,\ell_i)=1$, B\'ezout's
+identity gives $\delta\in K_{i-1}$ with $\delta^p=\alpha_{i-1}$.
+Then $\mathbb Q(\delta)=K_{i-1}$ and
+\[
+ p\log\mathcal H(\delta)=\log\mathcal H(\alpha_{i-1})
+ \le\log\mathcal H(\alpha).
+\]
+Again $\log\mathcal H(\delta)>0.28$, so $p\le B$.
+If $\ell_i>1$, the ratio $\alpha_i/\delta$ is a primitive $p$th
+root of unity in $K_i$. For every later step at this prime
+of degree less than $p$ the same norm argument now gives degree
+one, since the preceding field contains all $p$th roots of unity.
+
+\paragraph{Steps of full prime degree.}
+Suppose $\ell_i=p_i=p$. Choose $\tau\in
+\operatorname{Gal}(K_j/K_{i-1})$ of $p$-power order moving
+$\alpha_i$. Indeed restriction onto the group of order $p$
+is surjective, so take a lift of a generator and raise it to
+the prime-to-$p$ part of its order. Write $R=D/P_i$ and
+$\tau(\beta)=\xi\beta$. Then $\xi^{pR}=1$ and $\xi^R\ne1$.
+All primes dividing $pR$ are at most $p$, by our ordering.
+
+The order $m$ of $\xi$ is a power of $p$. For a component of
+order $q^a$ with $q<p$, the action of $\tau$ on that component
+is trivial since $p\nmid\varphi(q^a)$. Iterating through the
+order of $\tau$ would raise this component to a power coprime
+to $q$ and give one, so no such component occurs.
+
+Write $\tau(\xi)=\xi^u$. For odd $p$ we have $u\equiv1\bmod p$
+because the action has $p$-power order. In that case, and also
+for $p=2$ when $u\equiv1\bmod4$, one has
+\[
+ \tau^a(\beta)=\xi^{1+u+\cdots+u^{a-1}}\beta,\qquad
+ v_p(1+u+\cdots+u^{a-1})=v_p(a).
+\]
+For trivial action take $u=1$. Otherwise the binomial expansion
+shows that raising $u$ to the $p$th power raises the valuation
+of $u-1$ by one under these congruences, while a power prime
+to $p$ leaves it unchanged. This proves the formula by factoring
+$u^a-1$. Hence the first $m$ iterates, starting at zero, are
+distinct and give all $m$ rotations, a contradiction.
+
+Only $p=2$ is left. Now $R$ is a power of two and $m=2R$.
+If $m=2$ the sign change alone is impossible. For $m\ge4$ we
+must have $u\equiv-1\bmod4$. Two such steps would give
+automorphisms $\tau,\sigma$ with multipliers $\xi,\xi'$ of
+different orders $m,m'$, since $R$ strictly decreases. Commuting
+them on $\beta$ gives
+\[
+ \sigma(\xi)/\xi=\tau(\xi')/\xi'.
+\]
+Both automorphisms act by inversion on the fourth roots of unity,
+so the two sides have orders $m/2$ and $m'/2$, impossible.
+
+\paragraph{Putting the steps together.}
+All primes of $D$ are at most $B$ (which is at least two).
+For each prime, at most one step has $\ell_i>1$. This follows
+from the norm argument for odd primes and the last paragraph
+for two. Consequently
+\[
+ D/\operatorname{rad}(D)\le\prod_i p_i/\ell_i<31k/25.
+\]
+The left side divides $\operatorname{lcm}(1,\ldots,B)$,
+proving $D\mid A_k$. For $d=A_k a$ this implies $a\mid b(g)$.
+Every factor at that scale is therefore a polynomial in $X^a$.
+As in the argument following Theorem~\ref{thm:shapes}, a proper
+factorization after substitution would descend to one before
+substitution. This proves the last assertions.
+\end{proof}
+
+For $k=4$ we have $B=4$ and $A_4=12\cdot6=72$. This reduces
+the common substitution in the matrix, leaving the bound on
+the number of columns very large. The restriction to reduced
+quotients matters. For instance the reciprocal irreducible
+$X^2-3X+1$ becomes $(X^2-X-1)(X^2+X-1)$ at $X^2$, with both
+factors nonreciprocal. The argument about the original
+$\alpha$ excludes this situation only after cancellation.
+
+\begin{corollary}
+In Theorem~\ref{thm:shapes} one may replace $U$ by
+$\min(U,A_k)$. In the partner bound of Theorem~\ref{thm:local}
+one may use $\min(U_M,A_k)(M-1)$ for the upper bound on the
+degree of $H_g$ if $g$ survives cancellation for $M$.
+\end{corollary}
+\begin{proof}
+In the notation of Theorem~\ref{thm:smallscale}, the polynomial
+$h$ divides the numerator or denominator at scale $D$, by
+coprimality and division before substituting $X^s$. Hence
+$\deg H_g\le\deg h\le A_k(M-1)$. In a relation the factor of
+a simple degree has to match a surviving factor of another term,
+so the proof of Theorem~\ref{thm:shapes} uses only this case.
+\end{proof}
+
 \section{How much can one field tell us?}\label{sec:single}
 \begin{theorem}[One-field rigidity]\label{thm:one}
 Suppose $m_1\le2$ and $m_r\le1$ for every $r\ge2$, with parts as in Theorem~\ref{thm:main}. For two such partitions of the same weight and any one odd prime power $q$, equality of $C_\lambda(q)$ implies universal equality.
@@ -2568,6 +2738,7 @@ are very large. We have neither carried out the general rank test
 nor proved that the first roots always separate. Either a proof of
 separation or full column rank for every prime count would suffice.
 A shared root alone would give no equality of counting polynomials.
+\renewcommand{\bibfont}{\small}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
