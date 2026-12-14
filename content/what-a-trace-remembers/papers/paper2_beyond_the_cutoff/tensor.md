@@ -16,7 +16,7 @@ For a matrix \(M\) with nonzero Smith factors \(\ell^{a_1},\ldots,\ell^{a_m}\) u
 \[
  P_\ell(M)=\log\left(\sum_{i=1}^m\ell^{-a_i}\right),\qquad H(M)=\log m.
 \]
-This is the unit-distance, unit-scale local matrix formula in [Eto, §5.1, Theorem 5.2](https://hexagonmath.org/pdf/2612.01637v1#page=11). Integral invertible row and column changes preserve it. The tensor product producing the matrix and its subsequent evaluation as a two-leg matrix are separate operations. The full theory of higher tensors is unnecessary here.
+This is the unit-distance, unit-scale local matrix formula in [Eto, §5.1, Example 5.2](https://hexagonmath.org/pdf/2612.01637v1#page=11). Integral invertible row and column changes preserve it. The tensor product producing the matrix and its subsequent evaluation as a two-leg matrix are separate operations. The full theory of higher tensors is unnecessary here.
 
 ## A local formula
 

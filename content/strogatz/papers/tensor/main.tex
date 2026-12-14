@@ -1,0 +1,57 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={A common partner distinguishes two curves},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 07\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/tensor.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=9}{PAPER II, P.\ 9}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}\color{ink}
+{\sffamily\small\color{accent}\textbf{ARITHMETIC TENSOR GEOMETRY}}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont A common partner distinguishes two curves\par}
+\vspace{2pt}\hrule height .5pt\vspace{4pt}
+Over $\mathbb F_{1237}$ take the curves $E_1,E_3,E_*$ with equations $y^2=x^3+ax+b$ and coefficient pairs $(2,0),(908,193),(314,1034)$ respectively. Counting points including infinity gives $1170,1170,1251$, hence Frobenius traces $68,68,-13$.
+
+\sub{Why counting over larger fields misses the distinction}
+The first two curves have Frobenius $\pi=34+9i$ in the orders $\mathbb Z+c\mathbb Z i$ for $c=1,3$. Their groups over the extension of degree $n$ have the same size, and for $\pi^n=A_n+B_ni$ the
+\href{https://arxiv.org/pdf/1605.03474\#page=2}{smaller cyclic factor}
+has order $\gcd(A_n-1,B_n/c)$. Only divisibility by $3$ can differ. The binomial expansion gives
+\[
+ v_3(A_n-1)=1+v_3(n),\qquad v_3(B_n)=2+v_3(n).
+\]
+Indeed $34^n-1$ has the first valuation by lifting the exponent. Terms with $k\ge2$ copies of $9i$ have valuation at least $v_3(n)+2k-v_3(k)\ge v_3(n)+3$. Both gcds therefore agree for every $n$. At $n=1$ both groups are $\mathbb Z/3\oplus\mathbb Z/390$.
+
+\sub{How many maps commute with the two actions?}
+Use the
+\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/examples.md}{certified order data}
+to represent Frobenius at $3$ by
+\[
+ F_c=\begin{pmatrix}34&-9c\\9/c&34\end{pmatrix},
+ \qquad G=\begin{pmatrix}-11&-135\\9&-2\end{pmatrix}
+ \quad\text{for } E_c,\ E_* .
+\]
+Count matrices $X$ modulo $9$ satisfying $F_cX=XG$. Both $F_1$ and $G$ reduce to $7I$, so all $9^4=6561$ matrices work. For $F_3-7I$ only the lower-left entry survives, equal to $3$. The first row of $X$ must consist of multiples of $3$. This leaves $3^2\,9^2=729$ maps.
+
+Listing entries row by row represents $X\mapsto F_cX-XG$ by $D_c=F_c\otimes I-I\otimes G^{\mathsf T}$. The alternating pairing gives the same local Smith factors as $F_c\otimes G-1237I$. For $D_1$ and $D_3$ the gcds of all minors of sizes one through four are respectively
+\[
+ (9,81,729,8115957),\qquad (3,9,243,8115957).
+\]
+Divide each entry by its predecessor, starting with $1$, and retain the powers of $3$. The local Smith forms have diagonals $(9,9,9,9)$ and $(3,3,27,27)$. Summing reciprocals gives $4/9$ and $20/27$ before taking the logarithm in
+\href{https://hexagonmath.org/pdf/2612.01637v1\#page=11}{Eto's Example 5.2}.
+
+By the
+\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/tensor.md}{Kummer calculation},
+these entries give the cyclic factors at $3$ of $\operatorname{Br}(E_c\times E_*)$. They exhaust the total order $(68+13)^2$ by \href{https://jmilne.org/math/articles/1968b.pdf\#page=12}{Milne's formula}. The products have identical zeta functions. Only the second Brauer group contains an element of order $27$.
+\end{document}

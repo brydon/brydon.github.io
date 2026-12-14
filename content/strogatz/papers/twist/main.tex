@@ -1,0 +1,57 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={Separating two local profiles by a twist},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 01\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/twist.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=4}{PAPER II, P.\ 4}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}\color{ink}
+{\sffamily\small\color{accent}\textbf{WEIL AND GROTHENDIECK}}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont Separating two local profiles by a twist\par}
+\vspace{2pt}\hrule height .5pt\vspace{4pt}
+Sample a monic squarefree $f$ of degree $2g+1$ uniformly over $\mathbb F_3$. On the smooth projective curve $C_f$ given by $y^2=f(x)$, the normalized Frobenius trace is
+\[
+ T_n(C_f)=\frac{3^n+1-\#C_f(\mathbb F_{3^n})}{3^{n/2}} .
+\]
+At each place $R$ in the ordered list $(x,x-1,x^2+1)$ record the sign $\sigma_R$ of $f$ modulo $R$. A nonzero square gets $+$, a nonsquare gets $-$ and zero gets $0$.
+
+\sub{One product, two sign patterns}
+Consider $A=(+,-,0)$ and $B=(0,0,+)$. The
+\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper1_trace_recovery/main.pdf\#page=3}{conditional trace formula}
+expresses the large-genus limit of $3^{j/2}\mathbb E[T_{2g+j}\mid\sigma]$ at each fixed offset $j$ using the signs only through $H_\sigma(z)=\prod_R(1-\sigma_R z^{\deg R})$. Here $H_A=(1-z)(1+z)=1-z^2=H_B$. Even the entire sequence of these limiting means cannot distinguish the patterns.
+
+Multiply by $Q=x^2+x+2$ and use the smooth model with equation $y^2=Qf/\gcd(Q,f)^2$. Its genus is $g+1$ unless $Q\mid f$, when it is $g-1$. Keep both cases. The signs of $Q$ are $(-,+,-)$. Indeed $Q(0)=2$, $Q(1)=1$ and $1+x$ in the quadratic residue field has norm $2$. Thus the two new polynomials $H$ are $(1+z)^2$ and $1+z^2$.
+
+Write $T_n^Q$ for the new trace. The
+\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/Twists.md}{twist formula}
+gives the following limit for $H=1+hz+z^2$. The common kernel is even with constant term $80/27$.
+\[
+ \lim_{g\to\infty}\sqrt3\,\mathbb E[T_{2g+3}^Q\mid\sigma]
+ =-\frac{80}{27}[z^{-1}]\frac{H(1/z)}{H(z/3)}
+ =-\frac{160h}{81}.
+\]
+The answers are $-320/81$ for $A$ and zero for $B$.
+
+\sub{A check small enough to repeat}
+At $g=2$ try all $3^5$ monic quintics and discard those sharing a factor with their derivative. Write the coefficients below the leading term in ascending order. The surviving strings in each group and the corresponding twisted point counts over $\mathbb F_{3^7}$ are
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l}
+ A&10012,\ 12100&2297,\ 2383\\
+ B&01022,\ 01220,\ 02111,\ 02222&2271,\ 2243,\ 2243,\ 2105 .
+\end{array}
+\]
+Use the field modulo $u^7-u^2+1$. For each input $x$ count zero, one or two square roots and add one point at infinity per curve. Subtract the mean count in each row from $2188$ and divide by $27$. This gives $-152/27$ and $-55/54$, already on opposite sides of the limiting midpoint $-160/81$.
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={Orientation and weights in a prime orbit},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 04\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/orbits.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=8}{PAPER II, P.\ 8}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}\color{ink}
+{\sffamily\small\color{accent}\textbf{DENINGER}}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont Orientation and weights in a prime orbit\par}
+\vspace{2pt}\hrule height .5pt\vspace{4pt}
+\sub{An oriented return at the prime two}
+Set \(L=\log 2\). In the cyclotomic field \(\mathbb Q(\zeta_{15})\), the prime two is unramified. Arithmetic Frobenius squares the fifteenth roots of unity. On the exponents of primitive roots this is multiplication by \(2\) in \(G=(\mathbb Z/15\mathbb Z)^\times\). The corresponding monodromy in the finite adelic cover is given by \href{https://arxiv.org/pdf/2501.06560\#page=14}{Connes and Consani, Theorem 3.9}. Its cycles are
+\[
+(1,2,4,8),\qquad (7,14,13,11).
+\]
+Identify \((g,t+L)\) with \((2g,t)\) in \(G\times\mathbb R\). The resulting suspension has two circles of length \(4L\). Reversing time leaves both lengths unchanged. In either direction every sheet returns after four steps and none returns sooner.
+
+\sub{A character detects the reversal}
+Use the character \(\chi\) induced from the character modulo five sending \(2\) to \(i\). Functions \(\chi(g)h(t)\) on the suspension satisfy \(h(t+L)=i h(t)\). For translation \(U(s)h(t)=h(t+s)\) and a smooth compactly supported test function \(b\), the trace in this sector is
+\[
+\operatorname{Tr}_{\chi}\left(\int_{\mathbb R}b(s)U(s)\,ds\right)
+=L\sum_{k\in\mathbb Z}i^k b(kL).
+\]
+Indeed, the frequencies are \((\pi/2+2\pi n)/L\) for integral \(n\). Smoothness gives rapid decay of the integrated eigenvalues, and Poisson summation gives the formula. Reversing time replaces \(i\) by \(-i\), changing the first positive coefficient from \(iL\) to \(-iL\). A quadratic character would miss the reversal because each of its values is its own inverse. At \(4L\) all eight characters contribute \(L\) each, agreeing with the total length of the two circles.
+
+\sub{Counting a family of orbits}
+In \href{https://arxiv.org/pdf/2301.11643\#page=11}{Deninger's Theorem 4.2}, a prime gives a compact family of periodic orbits. At two each orbit has length \(L\). Reducing the \href{https://arxiv.org/pdf/1807.06400\#page=2}{parameter group} modulo fifteen gives \(G/\langle 2\rangle\). The same cycles now index two classes of orbits. In a finite model keeping one length-\(L\) circle per class, summing gives first weight \(2L\). Averaging gives \(L\), as required by the negative logarithmic derivative of \((1-2^{-s})^{-1}\). Uniform averaging respects refinement because surjections of finite groups have equal-sized fibres. This local normalization leaves open how to obtain a trace on the ambient geometry.
+\end{document}

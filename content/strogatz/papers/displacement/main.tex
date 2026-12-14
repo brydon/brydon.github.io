@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={A conditional scale for Weil root displacement},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 05\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/displacement.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=10}{PAPER II, P.\ 10}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}\color{ink}
+{\sffamily\small\color{accent}\textbf{CONNES}}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont A conditional scale for Weil root displacement\par}
+\vspace{2pt}\hrule height .5pt\vspace{4pt}
+\sub{The convergence hypothesis}
+Write \(\Xi(t)=\xi(\tfrac12+it)\) and \(d\nu=dt/(2\pi)\). On \([-L_m/2,L_m/2]\) take the cosine modes of frequencies \(2\pi k/L_m\), \(0\le k\le N_m\), extended by zero. Let \(F_m(t)=\int f_m(x)e^{itx}\,dx\) for a real unit Weil eigenvector in this space. Assume RH and the \href{https://arxiv.org/pdf/2607.02828}{exact zero-side identity} for every transform \(G\) in the same space,
+\[
+ \sum_u F_m(u)G(u)=\epsilon_m\int_{\mathbb R} F_mG\,d\nu,
+ \qquad \epsilon_m=\sum_u F_m(u)^2>0 .
+\]
+Both signs of the ordinates occur with multiplicity. Assume \(2\pi N_m/L_m\to\infty\) and, crucially, \(F_m\to a\Xi\) locally uniformly on a complex neighbourhood of the real axis, with real \(a\ne0\).
+
+\sub{What division by a root gives}
+Fix a positive ordinate \(\gamma\). Choose a root \(b_m\to\gamma\) by holomorphic convergence. Inside the growing band the transforms share a nonvanishing analytic factor times polynomials in \(t^2\). Hence \(G=F_m/(t^2-b_m^2)\) is admissible. With probability masses \(d\omega_m=\epsilon_m^{-1}\sum_u F_m(u)^2\delta_u\), this gives
+\[
+ \int\frac{d\omega_m(u)}{u^2-b_m^2}
+   =\int_{\mathbb R}\frac{F_m(t)^2}{t^2-b_m^2}\,d\nu
+   \longrightarrow a^2 I_\gamma,\qquad
+ I_\gamma=\int_{\mathbb R}\frac{\Xi(t)^2}{t^2-\gamma^2}\,d\nu .
+\]
+At a coincident atom use the undivided product \(F_mG\). Analytic division controls compact intervals and unit norm bounds the tails by \(O(T^{-2})\) beyond \(T\).
+
+The other atoms contribute a bounded amount, forcing the mass at \(\pm\gamma\) to vanish. This holds at every fixed ordinate, so the mass escapes every compact set. The other atoms now contribute \(o(1)\). The \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/semilocal.md}{full argument} gives \(I_\gamma<0\) by pairing half periods against the decreasing theta autocorrelation. A second nearby root would permit another division, making the contribution at \(\pm\gamma\) unbounded. Thus \(\gamma\) is simple and its nearby root eventually unique and real. Taking a difference quotient at this fixed ordinate gives
+\[
+ R_m(\gamma)=\frac{b_m-\gamma}{\epsilon_m}\longrightarrow
+ T_\gamma=-\frac{\gamma I_\gamma}{\Xi'(\gamma)^2}>0 .
+\]
+
+\sub{Three finite comparisons}
+At indices \(1,2,10\), subtracting the rounded entries of \href{https://arxiv.org/pdf/2611.13129\#page=34}{Andrews, Connes and La Gatta, (51)} from \(1345.94\) gives \(\log_{10}R_m\) near \(4.08,7.66,25.25\) for \(e^L=250,\ N=4000\). Trapezoidal quadrature on \([-100,100]\) at steps \(1/2,1/4\) gives \(\log_{10}T_\gamma\) near \(4.09890,7.69440,25.42315\). In a \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper4_one_high_trace/weil/measurements.md}{separate run} at \(e^L=67,\ N=335\), the first three ratios reached \(91.2\%,81.0\%,74.1\%\) of their predicted limits. These numerical comparisons establish neither convergence nor a rate.
+\end{document}

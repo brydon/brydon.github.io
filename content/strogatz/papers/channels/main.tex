@@ -1,0 +1,49 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.91in,bottom=0.94in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{007569}
+\definecolor{slate}{HTML}{486478}
+\definecolor{light}{HTML}{EDF6F4}
+\hypersetup{pdftitle={The minimum number of equal channels},pdfauthor={Brydon Eastman},colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\renewcommand{\baselinestretch}{1.04}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\def\ps@note{\def\@oddhead{\sffamily\footnotesize\color{slate}\textbf{SEVEN VIEWS OF ARITHMETIC}\hfill NOTE 03\quad / \quad 14 DEC 2026}\let\@evenhead\@oddhead
+\def\@oddfoot{\sffamily\footnotesize\color{slate}\href{https://brydon.ai/content/strogatz/channels.html}{READ THE WALKTHROUGH}\qquad\href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/main.pdf\#page=6}{PAPER II, P.\ 6}\hfill RESEARCH DRAFT \quad / \quad BRYDON EASTMAN}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{accent}#1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}\color{ink}
+{\sffamily\small\color{accent}\textbf{BERRY AND KEATING}}\par
+{\sffamily\bfseries\fontsize{21}{24}\selectfont The minimum number of equal channels\par}
+\vspace{2pt}\hrule height .5pt\vspace{4pt}
+\sub{An equal-length model}
+Fix a prime $p$, write $r=p^{-1/2}$, and take $d$ directed channels of length $\log p$ with energy-independent unitary scattering $U$. Matching the first $R\ge1$ complex coefficients of the prime in the oscillatory trace formula means
+\[
+   \operatorname{tr}(U^m)=-r^m,\qquad 1\le m\le R.
+\]
+Here the coefficient in $-\log\det(I-zU)$ is $\operatorname{tr}(U^m)/m$. The target follows the convention of \href{https://michaelberryphysics.wordpress.com/wp-content/uploads/2013/06/berry307.pdf}{Berry and Keating}. See \href{https://arxiv.org/pdf/1307.6055\#page=7}{Kuipers, Hummel and Richter, Appendix C} for the phase problem. Only finitely many coefficients enter.
+
+\boxnote{\textbf{Minimum.} Exactly $2R$ channels suffice. At this minimum the eigenvalue multiset is forced, and the signed error on the next trace is
+$\operatorname{tr}(U^{R+1})+r^{R+1}=-(R+1)r^{R-1}(1-r^2)$.}
+
+\sub{Why fewer channels fail}
+Set $D(z)=\det(I-zU)=\sum_{j=0}^d D_jz^j$. Exponentiating the logarithmic identity gives $D(z)\equiv(1-rz)^{-1}$ modulo $z^{R+1}$, so $d\ge R$. Unitarity implies $D_{d-j}=D_d\overline{D_j}$ and $|D_d|=1$. For $R\le d<2R$ this forces $r^{d-R}=r^R$, impossible. At $d=2R$ the positive middle coefficient forces $D_d=1$, hence
+\[
+ D(z)=\sum_{j=0}^{2R}r^{\min(j,2R-j)}z^j.
+\]
+At order $R+1$ this differs from the geometric series by $r^{R-1}-r^{R+1}$. Taking the negative logarithm gives the stated error.
+
+\sub{Why the phases exist}
+For $z=e^{i\theta}$, summing the two geometric progressions gives
+\[
+ |1-rz|^2z^{-R}D(z)=
+ 2\cos(R\theta)-2r\cos((R+1)\theta)-(1-r^2)r^R .
+\]
+At $\theta=j\pi/R$ the sign is $(-1)^j$ since $2(1-r)>(1-r^2)r^R$. There is a root between each successive pair in $[0,\pi]$. Their conjugates supply the other $R$ roots, exhausting the degree. All are simple. Take one planar rotation for each upper-half-plane angle. Their product of characteristic factors is $D$, completing the construction. The dimension bound concerns this directed equal-length model only.
+\end{document}
