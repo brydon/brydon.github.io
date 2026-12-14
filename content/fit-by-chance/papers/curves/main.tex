@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Six phases, one curve and the sixth power of a random matrix}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={Six phases, one curve and the sixth power of a random matrix}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For three conjugate pairs of phases we express the distance to a $2\times3$ product as the minimum of twelve circular discrepancies. We use this reduction to compute the first two small-radius coefficients for powers of a Haar symplectic matrix in dimension six. The full law agrees with that of three independent conjugate pairs from power six onwards. For an explicit genus-three curve over $\mathbb F_3$ we prove that no extension gives an exact product, although the limiting frequency of approximate products over the extension degrees agrees at every fixed tolerance with the sixth-power law.
+\end{abstract}
+
+\section{Introduction}
+A single curve over the field of three elements gives a sequence of six-level spectra, one for each finite extension. None of these spectra splits into a two-level system and a three-level system. Even so, the frequency with which they come within a given tolerance of splitting has a precise random-matrix interpretation. At \emph{every} tolerance it equals the probability of a fit for the \textbf{sixth power of a Haar symplectic matrix of size six}.
+
+The exponent six is sharp for this statistic. At powers four and five the probabilities agree with one another, but differ from the sixth-power answer. We can see the difference only at second order in a small tolerance.
+
+\section{A distance to a tensor product}
+
+Use turns on $\mathbb T=\mathbb R/\mathbb Z$. Write $\|v\|$ for distance to zero on that circle. For six phases let $\Delta$ be the minimum, over all matchings to a multiset $\{a_i+b_j:1\le i\le2,\ 1\le j\le3\}$ and all choices of $a,b$, of the largest individual distance moved. This compares unitary spectra under arbitrary changes of basis. An exact split need not provide a physical choice of subsystems or an arithmetic factorisation of a Jacobian.
+
+For a spectrum in conjugate pairs, put
+\[
+X(x)=\{x_1,-x_1,x_2,-x_2,x_3,-x_3\},\qquad
+D(x)=\Delta(X(x)).
+\]
+Let $V$ be the twelve vectors obtained from $(2,\pm1,\pm1)$ by permuting coordinates. The entry of magnitude two is always positive.
+
+\begin{lemma}\label{lem:pair} For all triples, including repetitions,
+\[
+4D(x)=\min_{v\in V}\|v\cdot x\|. \tag{1}
+\]
+
+\end{lemma}
+\begin{proof}
+For a matching into three pairs let $d_1,d_2,d_3$ be their circular distances. In a product all three target pairs have a common separation $d$. Each pair requires a maximum motion of at least $|d_i-d|/2$, attained by keeping a shortest-arc midpoint fixed. Taking the midrange for $d$ shows that $4\Delta$ is the least spread $\max d_i-\min d_i$ over the fifteen matchings.
+
+Match one conjugate pair to itself and pair the remaining four points across the two other indices. The distances are $\|2x_i\|$ and two copies of $\|x_j\pm x_k\|$. The identity
+\[
+\big|\|a\|-\|b\|\big|=\min(\|a-b\|,\|a+b\|)
+\]
+gives the right side of (1) after minimising over such matchings. We need to show no other matching does better.
+
+\begin{itemize}
+\item For three self-pairs choose two indices whose doubled coordinates have nearest integers of the same parity, using any real lifts and breaking ties arbitrarily. Change signs if necessary to make both residuals nonnegative. The distance of the sum of those two coordinates to zero is then the average of their self-pair distances. Cross-match these two indices and leave the third alone. The spread cannot increase.
+\item Without self-pairs, the matching forms a triangle on the three indices. Orient it cyclically and change the sign of each $x_i$ so that its outgoing endpoint is $+x_i$. The three distances are the absolute values of principal representatives of $x_1+x_2,x_2+x_3,x_3+x_1$. If two representatives have opposite signs, their sum has magnitude at most the spread. Their sum modulo one is a signed form from (1). Otherwise order the representatives as $a\le b\le c$. Then $|a+c-2b|\le c-a$, exactly the required bound since the three representatives have a common weak sign. The coefficients of the corresponding form are a permutation of $(2,-1,-1)$, up to overall sign.
+\end{itemize}
+\end{proof}
+
+\section{The small-tolerance law}
+
+Let $U$ be Haar distributed on $\mathrm{USp}(6)$ and write $x$ for its three phases up to signs. Set $F_n(r)=\Pr(D(nx)\le r)$ for integers $n\ge1$. Let $F_\star$ denote the same distribution with three independent uniform phases together with their negatives.
+
+\begin{theorem}\label{thm:six} The following expansions hold as $r\downarrow0$ in turns.
+
+\begin{center}
+\small\begin{tabular}{@{}ccc@{}}\toprule
+Power $n$ & Coefficient of $r$ & Coefficient of $r^2$ \\
+\midrule
+1 & 136 & $-$5584 \\
+2 & 104 & $-$4304 \\
+3 & 104 & $-$4368 \\
+4, 5 & 96 & $-$3904 \\
+6 and above, or independent pairs & 96 & $-$4032 \\
+\bottomrule\end{tabular}
+\end{center}
+
+The remainder is $O(r^3)$, uniformly in $n$. At all tolerances $F_4=F_5$ and $F_n=F_\star$ for $n\ge6$. Thus for all sufficiently small positive tolerances
+\[
+F_1>F_2>F_3>F_4=F_5>F_6=F_7=\cdots .
+\]
+\end{theorem}
+This statement about ordering is local in $r$. The identities between whole distributions have no small-tolerance restriction.
+
+\subsection{The allowed frequencies}
+
+Randomise signs and ordering for the three phases. By the symplectic Weyl formula~\cite[Chapter~3]{Meckes2019}, the density on $\mathbb T^3$ is
+\[
+w(x)=\frac1{48}\left|\sum_{a\in\mathcal W}\chi(a)e^{2\pi i a\cdot x}\right|^2,
+\qquad
+c(h)=\frac1{48}\sum_{a-b=h}\chi(a)\chi(b),
+\]
+where $\mathcal W$ consists of the 48 signed permutations of $(1,2,3)$ and $\chi$ is the permutation sign times the product of the three signs. Indeed the alternating sum is the determinant of the three sine modes up to a scalar. Factoring the first sine out of each row leaves the Vandermonde in the cosines. Orthogonality of the 48 exponentials fixes the normalisation. The $c(h)$ are its Fourier coefficients.
+
+Under multiplication by $n$ the frequency $m$ has coefficient $c(nm)$. By (1) the observable is unchanged by adding $(1/2,1/2,1/2)$. For all its probabilities we can therefore use the averaged density with coefficients
+\[
+c_n(m)=\mathbf1_{\sum m_i\ \text{even}} c(nm).
+\]
+Every original coordinate frequency has magnitude at most six. For $n=6$ the only possible nonzero frequencies before averaging are the signed coordinate vectors, since a difference of six requires the two entries of magnitude three. The averaging kills them. In fact $c(6,0,0)=-8/48$, so the full angle density at power six still differs from the independent law. At $n=4,5$ only the signed permutations of $(0,1,1)$ survive besides zero, each with coefficient $-4/48$ at both powers by the signed sum. This proves the whole-law identities. For the broader distribution theory of power maps see Rains~\cite{Rains2003}.
+
+\subsection{Why the quadratic term detects the last difference}
+
+Put $h=4r$. The event is the union of the twelve bands $\|v\cdot x\|\le h$. Each has probability $2h S_n+O(h^3)$, where
+\[
+S_n=\sum_{j\in\mathbb Z}c_n(jv).
+\]
+Indeed the phase $v\cdot x$ has this density at zero and a smooth trigonometric density near zero. For any two different vectors $v,w$, the joint law of $(v\cdot x,w\cdot x)$ has density at zero
+\[
+H_n(v,w)=\sum_{a,b\in\mathbb Z} c_n(av+bw).
+\]
+The row vectors are independent, so each frequency in this sum occurs just once. These are integer combinations. Using every lattice point of the real span instead can give the wrong answer.
+
+Every pair contributes a square of area $4h^2$ times this density, up to $O(h^3)$. There are just four dependent triples. They are obtained by sign changes of the coordinates of
+\[
+(2,-1,-1),\quad(-1,2,-1),\quad(-1,-1,2)
+\]
+with overall signs restored to put each vector in $V$. To check exhaustiveness, fix $(2,1,1)$ by symmetry and inspect the other eleven possible partners. Grouping by absolute inner product $a=1,2,3,4,5$ gives respectively $4,1,2,2,2$ partners. Only the two with $a=3$ lie with the fixed vector in a dependent triple, and each is the other's third vector. Equivalently one can test all 220 determinants as in the script. No four distinct vectors are coplanar. The two first bands of a dependent triple have coordinates $s,t$ in $[-h,h]$. The third imposes $|s\pm t|\le h$ for $h<1/3$, leaving area $3h^2$. Each independent triple or larger intersection contributes $O(h^3)$, since three independent integer forms give a surjection to the three-torus with bounded pushed-forward density.
+
+Here is the full finite computation. Put $H_a=H_n(v,w)$ for $|v\cdot w|=a$. The signed sum gives the following values.
+
+\begin{table}[htbp]
+\centering
+\caption{Single-band and two-band densities at zero.}
+\small\begin{tabular}{@{}ccccccc@{}}\toprule
+$n$ & $S_n$ & $H_1$ & $H_2$ & $H_3$ & $H_4$ & $H_5$ \\
+\midrule
+1 & $17/12$ & $55/24$ & $2$ & $9/4$ & $0$ & $0$ \\
+2 & $13/12$ & $29/24$ & $1$ & $5/4$ & $3/4$ & $1$ \\
+3 & $13/12$ & $7/6$ & $7/6$ & $5/4$ & $5/6$ & $1$ \\
+4, 5 & $1$ & $1$ & $1$ & $1$ & $1$ & $5/6$ \\
+6 and above & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ \\
+\bottomrule\end{tabular}
+\end{table}
+
+For a hand calculation use $v=(2,1,1)$ and respectively $w=(1,-2,1)$, $(2,-1,-1)$, $(1,2,-1)$, $(2,1,-1)$, $(1,2,1)$, allowing an overall sign. These represent the five cases under signed coordinate permutations and changes of row signs. In the single-band column $48c(jv)$ for positive $j=1,2,3$ is $6,2,2$, with all later coefficients zero. For the two-band columns, for each of the $48^2$ signed differences divide its coordinates by $n$ if possible. Keep the resulting frequency if it belongs to $\mathbb Zv+\mathbb Zw$, by solving any nonsingular two-row minor and checking the remaining row. Add the corresponding signed weights divided by 48.
+
+The 66 unordered pairs have counts $(24,6,12,12,12)$ by absolute inner product. Inclusion-exclusion gives
+\[
+F_n(r)=96S_n r-64(24H_1+6H_2+9H_3+12H_4+12H_5)r^2+O(r^3).
+\]
+The coefficient nine reflects the four triangle-shaped corrections at $a=3$. Uniformity in $n$ follows because only finitely many averaged densities occur.
+
+\section{Two ways arithmetic gives the law}
+
+\subsection{Vary the curve over larger fields}
+
+For each odd prime power $q$, choose a monic squarefree polynomial $f$ of degree seven uniformly and form the smooth projective hyperelliptic curve $y^2=f(x)$ over $\mathbb F_q$. Use the eigenphases of Frobenius divided by $\sqrt q$. For each fixed extension degree $n$, the fraction of these models whose normalised spectrum over $\mathbb F_{q^n}$ has error at most $r$ tends to $F_n(r)$ as $q\to\infty$.
+
+This is the Katz--Sarnak equidistribution theorem as recalled in \cite[Section~3.4]{Andrade2012} applied to the powered spectrum. The boundary has Haar measure zero because by (1) it lies in a finite union of level sets of nonconstant torus characters. The expansion above applies after taking this large-field limit. No estimate uniform in a shrinking tolerance or growing degree is asserted.
+
+\subsection{Fix a curve and vary the extension}
+
+Consider the smooth projective model over $\mathbb F_3$ of
+\[
+C:\quad y^2=x^7-x^5+1 .
+\]
+Its derivative on the right is $x^4(x^2+1)$. At zero the right side is one. At any root of $x^2+1$ it equals $x+1\ne0$. Thus the polynomial is squarefree. The counts over degrees one, two and three are $7,7,31$, including the unique point at infinity. The Frobenius power sums are $-3,3,-3$. By Newton's identities and reciprocity the characteristic polynomial is
+\[
+X^3P(X+3/X),\qquad P(t)=t^3+3t^2-6t-17 .
+\]
+
+The polynomial $P$ has no rational root and discriminant $729$. Its splitting field $K$ is cyclic of degree three. Let $t_i$ be the roots and $d_i=t_i^2-12$. Each $d_i$ has norm $-71$, hence generates a prime ideal of norm 71. These three primes are distinct. If two coincided, reducing the corresponding roots modulo that prime would give $t_i^2=12$ and $6t_i+19=0$ for both. Then two roots would coincide, contradicting $71\nmid729$. Valuations at these primes prove that the three square classes are independent.
+
+Consequently $K(\sqrt{d_1},\sqrt{d_2},\sqrt{d_3})$ permits flipping each square root independently. With $\alpha_i=(t_i+\sqrt{d_i})/2$, such a flip exchanges $\alpha_i$ with $3/\alpha_i$. Suppose an integer product of the normalised roots $\alpha_i/\sqrt3$ equals one. Square the relation first, so that every term lies in the indicated field. Dividing the flipped relation by the original shows that $(\alpha_i^2/3)^{2m_i}=1$ for each exponent $m_i$. Yet $\alpha_i^2/3$ cannot be a root of unity, since otherwise
+\[
+t_i^2/3=2+\alpha_i^2/3+3/\alpha_i^2
+\]
+would be an algebraic integer. Its norm in $K$ is $17^2/27$.
+
+Thus the three normalised angles $x_i$ have no nontrivial integral relation modulo one. For background on angle rank see Dupuy, Kedlaya and Zureick-Brown~\cite{Dupuy2024}. Here the calculation for the curve is direct. For every nonzero integer character, the average along $x,2x,\ldots,Mx$ tends to zero by summing a geometric progression. Equidistribution and the same boundary argument give
+\[
+\lim_{M\to\infty}\frac1M\#\{1\le n\le M:D(nx)\le r\}
+=F_\star(r)=F_6(r).
+\]
+Equation (1) also shows $D(nx)>0$ at every positive integer $n$. The exact-split event never happens, although for any small positive tolerance the asymptotic frequency is $96r-4032r^2+O(r^3)$.
+
+\section{Reproduction and scope}
+
+Run \texttt{python -B orders.py} from this directory using Python 3.10 or later with assertions enabled. The two files use only the standard library. The script enumerates the 48 signed permutations, checks the density coefficients, finds the four dependent triples, checks every pair lattice and reproduces both columns of the small-tolerance expansion exactly. It separately checks (1) on all triples with denominators 12 and 17 by testing all fifteen matchings. The imported \textbf{curve.py} computes the three point counts in the fields defined using $v^2=-1$ and $v^3=v+1$, then checks the cubic, discriminant and norm. These finite checks supplement the proofs.
+
+This note combines the pairing argument of \cite{EastmanInteraction} and the finite power-law question of \cite{EastmanRandom}. The work of Loizeau and Sels~\cite{Loizeau2025} provides context for factorisation from spectra. The Weyl law, power-map theory, equidistribution and angle-rank machinery are established results. The computations here concern this particular error statistic. No priority claim is made.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

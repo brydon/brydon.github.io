@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="Slide one mark around a clock. Could a single pattern, stamped twice, have left all six marks?">
+<title>How easily can random dots fool you? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note I</p>
+<h1>How easily can random dots fool you?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/products/main.pdf" rel="nofollow">Paper (PDF, 14 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>Mark minutes 0, 7 and 23 on a transparent clock face. Put a sheet of paper underneath and trace the three dots. Turn the clock forward twenty minutes and trace them again.</p>
+<p>Now hide the clock. I see six marks on the paper at minutes 0, 7, 20, 23, 27 and 43. Can I tell that you made them with two impressions of the same three dots?</p>
+<p>I can show that your story fits. Pair 0 with 20, 7 with 27 and 23 with 43. Each pair spans twenty minutes. The interesting question is how often I could tell a story just as convincing about dots you put down at random.</p>
+<h2>A little room for error</h2>
+<p>Suppose the last mark slips to 45. The three separations are now 20, 20 and 22. Aim for 21. Widen each short pair by moving each end outward half a minute. Move each end of the long pair inward by the same amount. That’s enough.</p>
+<section class="widget" id="two-impressions" aria-labelledby="impressions-title">
+<h3 id="impressions-title">Move the last dot</h3>
+<p class="minor">Start at 43 for an exact copy. Try 51 and then 55. The lines show a best pairing of the observed dots. Hollow rings mark their repaired positions.</p>
+<svg viewBox="0 0 252 252" style="max-width:16rem" role="img" aria-label="Six clock marks with three pairs"></svg>
+<label for="impressions-time"><span>Minute</span><input type="range" id="impressions-time" min="34" max="56" step="1" value="45"><output for="impressions-time">45</output></label>
+<div role="status" aria-atomic="true">
+<p class="readout">The best fit needs a move of 0.5 minutes per dot at most.</p>
+<p class="minor">Pair 0 with 20, 7 with 27 and 23 with 45. The repaired gap is 21 minutes.</p>
+</div>
+</section>
+<script>
+(()=>{
+  const box=document.getElementById('two-impressions'), get=s=>box.querySelector(s);
+  const slider=get('input'), svg=get('svg');
+  const xy=(m,r)=>[126+r*Math.sin(m*Math.PI/30),126-r*Math.cos(m*Math.PI/30)];
+  const line=(a,b,c,w)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+  const dot=(a,r,c,s)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.6"/>';
+  function match(xs){
+    if(!xs.length)return [[]];
+    const [a,...rest]=xs;
+    return rest.flatMap((b,i)=>match(rest.filter((v,j)=>j!==i)).map(group=>[[a,b],...group]));
+  }
+  const gap=(a,b)=>(b-a+90)%60-30;
+  const mins=t=>t+(t===1?' minute':' minutes');
+  function draw(){
+    const t=Number(slider.value), xs=[0,7,20,23,27,t];
+    let score=Infinity, pairs, turn;
+    for(const group of match(xs)){
+      const d=group.map(([a,b])=>Math.abs(gap(a,b))), hi=Math.max(...d), lo=Math.min(...d);
+      if((hi-lo)/4<score){score=(hi-lo)/4;turn=(hi+lo)/2;pairs=group}
+    }
+    let scene=dot([126,126],96,'none','#b9c8dc'),dots='',targets='';
+    for(let i=0;i<60;i++)scene+=line(xy(i,i%5?93:90),xy(i,99),'#95a7bf',i%5?0.8:1.6);
+    for(const [a,b] of pairs){
+      const d=gap(a,b), movement=(Math.abs(d)-turn)*Math.sign(d)/2;
+      scene+=line(xy(a,96),xy(b,96),'#859bb4',1.8);
+      for(const [m,z] of [[a,movement],[b,-movement]]){
+        const [x,y]=xy(m,114), c=m===t?'#9c285c':'#2459aa';
+        targets+=dot(xy(m+z,96),7.6,'none','#06715d');
+        dots+=dot(xy(m,96),5,c,'white')+'<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="14" fill="'+c+'">'+m+'</text>';
+      }
+    }
+    svg.innerHTML=scene+targets+dots;
+    get('output').textContent=t;
+    get('.readout').textContent=score?'The smallest allowance is '+mins(score)+' per dot.':'An exact match. No dot needs to move.';
+    const names=pairs.map(([a,b])=>a+' with '+b);
+    const msg='Pair '+names[0]+', '+names[1]+' and '+names[2]+'. The repaired gap is '+mins(turn)+'.';
+    get('[role="status"] .minor').textContent=msg;
+    svg.setAttribute('aria-label',msg);
+  }
+  slider.addEventListener('input',draw);
+  draw();
+})();
+</script>
+<p>Moving farther from 43 can actually make the repair easier. At 55, try joining 0 to 23, 7 to 27 and 20 to 55. That last gap is 25 by the shorter route around the clock. The three gaps now range from 20 to 25. The best common gap is midway between the extremes. Splitting the correction between both ends gives a cost of 1.25 minutes per dot.</p>
+<p>That’s the calculation behind the display. Take a quarter of the spread between the shortest and longest gaps, then choose the cheapest of all fifteen ways to pair six dots.</p>
+<h2>How the dots got there</h2>
+<p>Repeat with more dots, always an even number <i>N</i>. Try two experiments. In one, choose every angle independently and uniformly. In the other, draw a uniformly random unitary matrix of size <i>N</i> and use the angles of its eigenvalues. This second distribution is called Haar measure.</p>
+<p>Allow each dot to move up to the average gap times √(log <i>N</i>). As the clock fills up, independent dots almost always fail. The matrix dots almost always pass. In both experiments we’re free to choose the turn after seeing the dots.</p>
+<p>Why such a difference? The matrix dots tend to repel one another. Even a simple plan works well. Pair consecutive dots, then adjust all their separations to agree. With independent dots, a proposed turn can leave a dot stranded with nobody near either of its possible destinations. The proof finds enough such opportunities to rule out every turn at once.</p>
+<p>In quantum mechanics a close fit like this can suggest two independent subsystems. The matrix experiment planted no such split. Before trusting a fit, ask how often your search would find one by chance. Then ask a subtler question. <a href="second.html">What if several different turns fit the same set of dots?</a></p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/products/main.pdf" rel="nofollow"><cite>When random spectra look like products</cite></a></p>
+<div class="versions"><a href="papers/products/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/products/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/products/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/products/check.py" rel="nofollow" download>Python checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a href="../spectral-measurements/">← What the measurements miss</a><a href="index.html">All seven notes</a><a rel="next" href="second.html">Counting overlaps →</a></nav></footer>
+
+</div></body></html>

@@ -35,6 +35,145 @@
 <h2>How much redundancy do we need?</h2>
 <p>Over any finite field, measuring at degree five is enough to get the original count back. That statement extends the <a href="../strogatz/matrix.html">18-card experiment</a> to every elliptic curve over every finite field. Degrees two and three together also work, with precisely one family of exceptions. Those fields have size three raised to an odd power.</p>
 <p>The paper counts how many readings must differ between two different original traces. If the minimum is three, you can correct one wrong count. A false answer would have to disagree with the truth in at least three places, and changing one entry can’t make the two explanations equally good.</p>
+<style>
+#probe-lab{margin:1.7rem 0 1.9rem;padding:1.05rem 1.25rem;border:1px solid #d5dce5;border-radius:7px;background:white;color:#1b2532;font:1rem/1.44 "Archivo",system-ui,sans-serif;font-stretch:87%;font-variant-numeric:tabular-nums;break-inside:avoid}
+#probe-lab h3{margin:0 0 .52rem;font-size:1.12rem}
+#probe-lab p{margin:0 0 .75rem}
+#probe-lab .probe-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;font-size:.91rem}
+#probe-lab label{cursor:pointer;display:flex;align-items:center;gap:.46rem;min-height:44px}
+#probe-lab input{margin:0;width:1rem;height:1rem;accent-color:#275fbb}
+#probe-lab button{margin:0;padding:.25rem .44rem;min-height:44px;color:#2359ab;cursor:pointer;font:inherit;font-weight:590;border:1px solid #a6b6cd;border-radius:5px;background:white}
+#probe-lab button:focus-visible,#probe-lab input:focus-visible{outline:3px solid #285fbf;outline-offset:3px}
+#probe-lab .probe-actions button{border:none;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
+#probe-lab fieldset{min-width:0;border:0;padding:0;margin:.5rem 0 .96rem}
+#probe-lab legend,#probe-lab .probe-tip{font-size:.88rem;color:#4a5768;padding:0;margin:0 0 .44rem}
+#probe-lab .probe-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem}
+#probe-lab button[aria-pressed=true]{color:white;background:#275fbb;border-color:#275fbb}
+#probe-lab table{width:100%;min-width:0;margin:0 0 .7rem;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:.9rem}
+#probe-lab caption{text-align:left;color:#4a5768;font-size:.85rem;margin-bottom:.42rem}
+#probe-lab th,#probe-lab td{background:none;vertical-align:middle;text-align:center;border:0;border-bottom:1px solid #dde4ed;padding:.4rem 0;white-space:normal;font-weight:620;line-height:1.2}
+#probe-lab th:first-child{text-align:left;width:5.3rem;font-size:.85rem}
+#probe-lab th small{display:block;font-weight:440;font-size:.79rem;color:#4a5768}
+#probe-lab .probe-live{color:#066551;background:#e3f5ed}
+#probe-lab .probe-out{color:#5b6979;text-decoration:line-through;text-decoration-thickness:2px;background:#f2f4f7}
+#probe-lab td{color:#067361;font-size:1rem}
+#probe-lab td.probe-miss{color:#a02b61;background:#fcf0f5}
+#probe-lab .probe-result{font-weight:620;margin-bottom:.27rem}
+#probe-lab .probe-tip{margin-bottom:.05rem}
+@media(max-width:560px){
+ #probe-lab{padding:.9rem .75rem;margin-inline:-.36rem}
+ #probe-lab th:first-child{width:4.45rem}
+ #probe-lab .probe-picks{gap:.32rem}
+}
+</style>
+<section id="probe-lab" aria-labelledby="probe-question" hidden>
+  <h3 id="probe-question">Can you recover the hidden count?</h3>
+  <p>I’ve picked a curve over the field with three elements. You can count its points over larger fields. How few readings do you need?</p>
+  <div class="probe-actions">
+    <label><input type="checkbox" id="probe-error" autocomplete="off">Allow one wrong reading</label>
+    <button type="button" id="probe-new">New hidden count</button>
+  </div>
+  <fieldset>
+    <legend>Choose a degree to add or remove its reading.</legend>
+    <div class="probe-picks">
+      <button type="button" data-degree="2" aria-pressed="true">2</button>
+      <button type="button" data-degree="3" aria-pressed="false">3</button>
+      <button type="button" data-degree="5" aria-pressed="false">5</button>
+      <button type="button" data-degree="7" aria-pressed="false">7</button>
+      <button type="button" data-degree="11" aria-pressed="false">11</button>
+    </div>
+  </fieldset>
+  <table>
+    <caption>Possible original counts from 1 to 7. A ✓ means agreement and a × means a mismatch.</caption>
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+  <div role="status" aria-atomic="true">
+    <p class="probe-result"></p>
+    <p class="probe-tip"></p>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('probe-lab');
+  const get = s => root.querySelector(s);
+  const picks = [...root.querySelectorAll('[data-degree]')];
+  const error = get('#probe-error');
+  const counts = [1,2,3,4,5,6,7];
+  const format = n => n.toLocaleString('en-US');
+  const points = (k,n) => {
+    const t = 4-k;
+    let a = 2, b = t;
+    for (let i=1; i<n; i++) [a,b] = [b,t*b-3*a];
+    return 3**n+1-b;
+  };
+  let target = 1, other = 7, badDegree = 7, selected;
+  function draw() {
+    const allowance = error.checked ? 1 : 0;
+    const ns = [...selected].sort((a,b) => a-b);
+    const missed = counts.map(() => []);
+    picks.forEach(b => b.setAttribute('aria-pressed', String(selected.has(+b.dataset.degree))));
+    get('tbody').innerHTML = ns.map(n => {
+      const got = points(allowance && n===badDegree ? other : target,n);
+      const cells = counts.map((k,i) => {
+        const ok = points(k,n)===got;
+        if (!ok) missed[i].push(n);
+        return ok ? '<td aria-label="agrees">✓</td>' : '<td class="probe-miss" aria-label="disagrees">×</td>';
+      });
+      return '<tr><th scope="row"><small>Degree '+n+'</small>'+format(got)+'</th>'+cells.join('')+'</tr>';
+    }).join('');
+    const left = counts.filter(k => missed[k-1].length<=allowance);
+    get('thead').innerHTML = '<tr><th scope="col">Reading</th>'+counts.map(k => {
+      const live = left.includes(k);
+      return '<th scope="col" class="'+(live?'probe-live':'probe-out')+'" aria-label="'+k+(live?', possible':', excluded')+'">'+k+'</th>';
+    }).join('')+'</tr>';
+    let result, tip;
+    if (left.length===1) {
+      const k = left[0], wrong = missed[k-1][0];
+      result = 'The original curve has '+k+(k===1?' point.':' points.');
+      if (wrong) tip = 'Degree '+wrong+' gave the wrong reading. With '+k+' as the original count, it should give '+format(points(k,wrong))+'.';
+      else if (allowance) tip = 'Every reading shown fits. Any other count would need at least two mistakes.';
+      else if (ns.length===1) tip = 'One reading did it. Try allowing a mistake and see how many readings you need then.';
+      else tip = 'Try taking away a reading. Can you still pin down the count?';
+    } else {
+      result = left.length===2 ? 'Both '+left[0]+' and '+left[1]+' still fit.' : left.length+' possible counts remain.';
+      if (!ns.length) tip = 'Try degree 2. That counts points over a field with nine elements.';
+      else if (allowance && left.length===2 && left.every(k=>missed[k-1].length===1)) {
+        tip = 'If it’s '+left[0]+', degree '+missed[left[0]-1][0]+' is wrong. If it’s '+left[1]+', degree '+missed[left[1]-1][0]+' is wrong. Which reading could break the tie?';
+      } else if (allowance) tip = 'Each count gets to disagree once. A second mismatch rules it out.';
+      else if (selected.has(2) && selected.has(3)) tip = 'The same pair survives both tests. Can a single different degree separate them?';
+      else if (selected.has(2)) tip = 'Would counting over 27 elements help? Try degree 3.';
+      else tip = 'Look down each column. A single mismatch rules out that count.';
+    }
+    get('.probe-result').textContent = result;
+    get('.probe-tip').textContent = tip;
+  }
+  function start() {
+    selected = new Set(error.checked ? [5,7] : [2]);
+    draw();
+  }
+  picks.forEach(b => b.addEventListener('click', () => {
+    const n = +b.dataset.degree;
+    if (selected.has(n)) selected.delete(n);
+    else selected.add(n);
+    draw();
+  }));
+  error.addEventListener('change', () => {
+    target = 1; other = 7; badDegree = 7;
+    start();
+  });
+  get('#probe-new').addEventListener('click', () => {
+    const pickOther = k => counts.filter(v => v!==k)[Math.floor(Math.random()*6)];
+    target = pickOther(target);
+    other = pickOther(target);
+    badDegree = Math.random()<.5 ? 5 : 7;
+    start();
+  });
+  start();
+  root.hidden = false;
+})();
+</script>
+
 <p>Knowing the original count identifies an isogeny class over that field. Curves in the same class can still differ. In <a href="../strogatz/tensor.html">the experiment with a third curve</a>, even all the point groups taken separately missed information that a joint test detected.</p>
  <aside class="note"><p>Companion paper · <a href="papers/counts/main.pdf" rel="nofollow"><cite>Recovering an elliptic trace</cite></a> (PDF, 4 pages)</p>
  <p>Earlier work · <a href="../strogatz/matrix.html">A perfect clue with an average of zero</a></p>

@@ -122,6 +122,183 @@
 <p>The uniform estimate in the draft takes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> to infinity with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">1\le j\le(2/3-\varepsilon)g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2/3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ε</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> for any fixed positive <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">ε</span></span></span></span>. It bounds the error after summing the terms in the low traces. A formula proved for each fixed partition alone wouldn’t justify letting the number of draws grow.</p>
 </details>
 
+<style>
+#six-splits{--keep:#0b735f;--now:var(--x,#245fbe);font-variant-numeric:lining-nums tabular-nums;line-height:1.45}
+#six-splits[hidden]{display:none}
+#six-splits p{hyphens:none}
+#six-splits h3{margin-bottom:.45rem}
+#six-splits .ss-intro{font-size:.94rem;margin-bottom:.7rem}
+#six-splits .ss-math{font-family:"Literata",Georgia,serif;white-space:nowrap}
+#six-splits .ss-controls{margin:.5rem 0 1rem}
+#six-splits .ss-chain{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 8.333333%}
+#six-splits .ss-gap{display:grid;place-items:center;position:relative;min-width:0;height:3rem;border:0;background:transparent;padding:0;color:var(--now);font:inherit}
+#six-splits .ss-gap::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px}
+#six-splits .ss-gap[aria-pressed=true]::before{background:var(--now)}
+#six-splits .ss-gap::after,#six-splits .ss-last{content:"";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:clamp(10px,3.4vw,16px);height:clamp(10px,3.4vw,16px);background:var(--now);border-radius:50%;pointer-events:none}
+#six-splits .ss-last{left:100%}
+#six-splits .ss-gap span{display:grid;place-items:center;position:relative;width:clamp(23px,7vw,31px);aspect-ratio:1;border:1.5px solid currentColor;border-radius:50%;background:var(--panel,#fff);font:500 1.15rem/1 "Archivo",system-ui,sans-serif}
+#six-splits .ss-gap[aria-pressed=true] span{background:var(--now);border-color:var(--now);color:white}
+#six-splits .ss-gap:focus-visible{outline:0}
+#six-splits .ss-gap:focus-visible span{outline:3px solid var(--ink,#1b2532);outline-offset:3px}
+#six-splits .ss-groups{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;margin-bottom:.55rem}
+#six-splits .ss-groups span{border-top:2px solid var(--now);margin:0 .18rem;padding-top:.12rem;color:var(--now)}
+#six-splits .ss-data{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:.75rem}
+#six-splits .ss-head{font-size:.8rem;color:var(--soft,#4a5768);border-bottom:1px solid var(--rule,#d5dce5);padding-bottom:.28rem}
+#six-splits .ss-row{--tone:var(--now);margin:.52rem 0}
+#six-splits .ss-row[data-split=kept]{--tone:var(--keep)}
+#six-splits .ss-label{font-size:.95rem;color:var(--tone);font-weight:600}
+#six-splits .ss-label b{display:inline-block;min-width:2.85em;font-weight:650}
+#six-splits .ss-limit{font-size:1.1rem;color:var(--tone);font-weight:650;text-align:right}
+#six-splits .ss-track{grid-column:1/-1;height:.57rem;border-radius:3px;background:var(--i,#dce2ea);position:relative;overflow:hidden;margin:.25rem 0 .18rem}
+#six-splits .ss-track::after{content:"";position:absolute;left:66.666667%;top:0;height:100%;border-left:2px solid var(--ink,#1b2532)}
+#six-splits .ss-track span{display:block;background:var(--tone);height:100%}
+#six-splits .ss-count{grid-column:1/-1;color:var(--soft,#4a5768);font-size:.88rem}
+#six-splits .ss-feedback{font-size:.94rem;margin:.8rem 0 .65rem;padding-top:.72rem;border-top:1px solid var(--rule,#d5dce5)}
+#six-splits .ss-actions{display:flex;flex-wrap:wrap;gap:.4rem .65rem}
+#six-splits .ss-actions button{font:inherit;font-size:.9rem;font-weight:550;min-height:44px;padding:.35rem .8rem;color:var(--now);border:1px solid var(--now);border-radius:4px;background:var(--panel,#fff)}
+#six-splits .ss-actions button:first-child{background:var(--now);color:white}
+#six-splits .ss-actions button:disabled{background:var(--paper,#f5f7fa);color:var(--soft,#4a5768);border-color:var(--rule,#d5dce5)}
+#six-splits details{margin:.85rem 0 0;border:0;border-top:1px solid var(--rule,#d5dce5);padding:0;border-radius:0;font-size:.9rem}
+#six-splits summary{padding:.7rem 0 .15rem}
+#six-splits details p{margin:.6rem 0 .15rem}
+#six-splits .ss-desc{font-size:.86rem;line-height:1.46;color:var(--soft,#4a5768);margin:.45rem 0}
+@media(max-width:390px){
+  #six-splits .ss-label{font-size:.87rem}
+  #six-splits .ss-data{column-gap:.35rem}
+  #six-splits .ss-actions button{padding-inline:.6rem}
+}
+@media(forced-colors:active){
+  #six-splits .ss-gap span,#six-splits .ss-gap[aria-pressed=true] span{border-color:ButtonText}
+  #six-splits .ss-gap::after,#six-splits .ss-last,#six-splits .ss-gap[aria-pressed=true]::before,#six-splits .ss-track span{background:CanvasText}
+}
+@media print{#six-splits .ss-actions,#six-splits .ss-controls{display:none}}
+</style>
+<section class="widget" id="six-splits" aria-labelledby="ss-title" hidden>
+  <h3 id="ss-title">Can two different splits give the same answer?</h3>
+  <p class="ss-intro">Keep the field of size three and the high trace <span class="ss-math"><i>T</i><sub>2g+6</sub></span>. Spend the remaining six on any combination of low traces. A pair of dots gives <span class="ss-math"><i>T</i><sub>2</sub></span>, a triple gives <span class="ss-math"><i>T</i><sub>3</sub></span>, and so on.</p>
+  <div class="ss-controls">
+    <p class="ss-desc" id="ss-help">Use <strong>+</strong> to join neighbours and <strong>−</strong> to split them.</p>
+    <div class="ss-chain" role="group" aria-label="Links between the six dots" aria-describedby="ss-help"></div>
+    <div class="ss-groups ss-math" aria-hidden="true"></div>
+  </div>
+  <div class="ss-data ss-head" aria-hidden="true"><span>Split and surviving choices</span><span>Limiting mean</span></div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="ss-data ss-row" data-split="now"></div>
+    <div class="ss-data ss-row" data-split="kept"></div>
+    <p class="ss-feedback"></p>
+  </div>
+  <div class="ss-actions">
+    <button type="button" data-save>Keep this split</button>
+    <button type="button" data-reset>Start over</button>
+  </div>
+  <p class="ss-desc">Each bar shows the fraction of choices that survive. Multiply by −3/2 to get the mean as the genus grows. The tick marks the Haar answer of −1 for every split.</p>
+  <details>
+    <summary>Why do three pairs give 6 × 4 × 2?</summary>
+    <p>Each pair draws from nine elements. Three already live in the smaller field, so only six have degree two. Choose one and both it and its conjugate are taken. The next pair has four choices left, and the last has two.</p>
+    <p>For groups of size 1 through 6, the numbers of full-degree choices start at 3, 6, 24, 72, 240 and 696. Each earlier group of the same size has used up a whole orbit of that size. Groups of different sizes draw from separate pools.</p>
+    <p>Before those exclusions, a group of size <i>r</i> has 3<sup><i>r</i></sup> choices. The sizes always add to six, so every split starts with 3<sup>6</sup> = 729 choices. This count gives the leading term in the <a href="papers/paper4_one_high_trace/main.pdf#page=7" rel="nofollow">collision formula in Paper IV</a>. At any one finite genus, the average can still differ from the limit.</p>
+  </details>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('six-splits');
+  const find = selector => root.querySelector(selector);
+  const chain = find('.ss-chain');
+  const save = find('[data-save]');
+  const total = 3 ** 6;
+  // Count elements of exact degree r by removing all proper divisor degrees.
+  const full = [0];
+  for (let r = 1; r <= 6; ++r) {
+    let n = 3 ** r;
+    for (let d = 1; d < r; ++d) if (r % d === 0) n -= full[d];
+    full.push(n);
+  }
+  function split(mask) {
+    const sizes = [1];
+    for (let i = 0; i < 5; ++i) {
+      if (mask & (1 << i)) ++sizes[sizes.length - 1];
+      else sizes.push(1);
+    }
+    const pool = full.slice();
+    const choices = sizes.map(r => {
+      const n = pool[r];
+      pool[r] = Math.max(0, n - r);
+      return n;
+    });
+    const count = choices.reduce((a,b) => a*b, 1);
+    return {sizes, choices, count, key: sizes.slice().sort().join('+')};
+  }
+  const cases = Array.from({length: 32}, (_, mask) => split(mask));
+  function limit(count) {
+    if (!count) return '0';
+    const n = 3 * count, d = 2 * total;
+    let a = n, b = d;
+    while (b) [a,b] = [b,a % b];
+    return '−' + (n/a) + (d === a ? '' : '/' + (d/a));
+  }
+  let mask, kept;
+  const gaps = Array.from({length: 5}, (_, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ss-gap';
+    button.setAttribute('aria-label', 'Link dots ' + (i+1) + ' and ' + (i+2));
+    button.append(document.createElement('span'));
+    button.addEventListener('click', () => { mask ^= 1 << i; draw(); });
+    chain.append(button);
+    return button;
+  });
+  chain.insertAdjacentHTML('beforeend', '<span class="ss-last" aria-hidden="true"></span>');
+  function row(id, label, item) {
+    const product = item.choices.length > 1 ? item.choices.join(' × ') + ' = ' : '';
+    const value = limit(item.count);
+    find('[data-split="' + id + '"]').innerHTML =
+      '<span class="ss-label"><b>' + label + '</b> ' + item.sizes.join(' + ') + '</span>' +
+      '<span class="ss-limit" role="math" aria-label="Limiting mean ' + value + '">' + value + '</span>' +
+      '<span class="ss-track" aria-hidden="true"><span style="width:' + (100*item.count/total) + '%"></span></span>' +
+      '<span class="ss-count">' + product + item.count + ' of ' + total + ' survive</span>';
+  }
+  function draw() {
+    const current = cases[mask];
+    gaps.forEach((button, i) => {
+      const linked = Boolean(mask & (1 << i));
+      button.setAttribute('aria-pressed', String(linked));
+      button.firstChild.textContent = linked ? '−' : '+';
+      button.title = (linked ? 'Split' : 'Join') + ' dots ' + (i+1) + ' and ' + (i+2);
+    });
+    find('.ss-groups').innerHTML = current.sizes.map(r =>
+      '<span style="grid-column:span ' + r + '"><i>T</i><sub>' + r + '</sub></span>'
+    ).join('');
+    row('now', 'Now', current);
+    row('kept', 'Kept', kept);
+    const same = current.key === kept.key;
+    const canMatch = cases.some(other => other.count === kept.count && other.key !== kept.key);
+    save.disabled = same;
+    let message;
+    if (!canMatch) {
+      message = 'This split stands alone. None of the other ten ways to split six gives this limit. Keep a different split or start over to try for a match.';
+    } else if (same) {
+      message = 'Try a different set of group sizes. Rearranging the same factors always gives the same product.';
+    } else if (current.count === kept.count) {
+      message = current.count === 0
+        ? 'A match. Both splits need more than three singles, so a repeated birthday is certain.'
+        : 'A match. Different groups leave exactly ' + kept.count + ' choices in both rows, so the two limiting means agree.';
+    } else {
+      message = 'Can you leave ' + kept.count + ' choices in the top row using different group sizes from the ones below?';
+    }
+    find('.ss-feedback').textContent = message;
+  }
+  function reset() {
+    mask = 0b10101;        // 2 + 2 + 2
+    kept = cases[0b11000]; // 1 + 1 + 1 + 3
+    draw();
+  }
+  save.addEventListener('click', () => { kept = cases[mask]; draw(); });
+  find('[data-reset]').addEventListener('click', reset);
+  reset();
+  root.hidden = false;
+})();
+</script>
+
 <h2>A discrepancy that stays put</h2>
 <p>Hold the number of draws fixed while the field grows and the probability of a repeat goes to zero. Now let <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span> grow with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><msqrt><mi>q</mi></msqrt><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j/\sqrt q\to 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0869em;vertical-align:-0.3369em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7031em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;padding-left:0.833em;">q</span></span><span style="top:-2.6631em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
@@ -139,6 +316,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>The Haar answer is still <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>. Even in a very large field you can choose a question that makes the finite supply of primes visible.</p>
 <p>For the background I’d start with <a href="https://arxiv.org/abs/0811.3649">Rudnick on high powers</a> and <a href="https://arxiv.org/abs/2409.04844">Entin and Pirani on moments of symplectic matrices</a>. In the <a href="labels.html">next post</a> I’ll keep just one high trace and change which curves get averaged together.</p>
 <details id="six"><summary>What the six dots mean</summary><p>For a matrix <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span></span></span></span> of size <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>g</mi></mrow><annotation encoding="application/x-tex">2g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span>, write <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>r</mi></msub><mo>=</mo><mi mathvariant="normal">tr</mi><mo>⁡</mo><mo stretchy="false">(</mo><msup><mi>U</mi><mi>r</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T_r=\operatorname{tr}(U^r)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop"><span class="mord mathrm">tr</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">r</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. A single dot gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, a pair gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T_2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, and so on. The drawing at the top of this post asks for the average of</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mn>2</mn><mi>g</mi><mo>+</mo><mn>6</mn></mrow></msub><mtext> </mtext><msubsup><mi>T</mi><mn>1</mn><mn>6</mn></msubsup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">T_{2g+6}\,T_1^6.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1502em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mbin mtight">+</span><span class="mord mtight">6</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span><p>For Haar measure on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">p</mi></mrow><mo stretchy="false">(</mo><mn>2</mn><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{USp}(2g)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">USp</span></span><span class="mopen">(</span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mclose">)</span></span></span></span> the answer is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>. For normalised Frobenius on <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y^2=f(x)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span></span></span></span> with <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> uniform among monic squarefree polynomials of degree <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>g</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2g+1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">F</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">\mathbb F_3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbb">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, the genus-seven average is −0.011018 to six decimal places. The limit as the genus grows is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>. Six distinct birthdays cannot fit into a three-day year.</p></details><p class="endnote">Companion paper · <a href="papers/paper4_one_high_trace/main.pdf#page=7" rel="nofollow"><cite>One high trace and the finite Weil spectrum</cite></a> (PDF), sections 9–11 · <a href="papers/paper4_one_high_trace/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a></p>
+<p class="note">The six-dot experiment continues in <a href="../fit-by-chance/collisions.html">How did I split the six dots?</a> Try adding one more group to tell two identical counts apart.</p>
 </main>
 <footer><nav aria-label="Series"><a href="index.html">Series overview</a><a rel="next" href="labels.html">Can one trace put the labels back? →</a></nav></footer>
 <script>(()=>{const six=document.getElementById("six");function openDiagram(){if(location.hash!=="#six")return;six.open=true;six.scrollIntoView({block:"start"});}document.querySelector(".stripnote a").addEventListener("click",()=>{six.open=true});window.addEventListener("hashchange",openDiagram);openDiagram();})();</script>

@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\title{Which phase gap is hardest to fit?}
+\author{Brydon Eastman}
+\date{Working draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={Which phase gap is hardest to fit?}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given an even number of phases, we seek two copies of the same half-sized spectrum separated by a prescribed rotation. We study the least maximum displacement as a function of the rotation. For independent uniform input, the entire function on the root-sample-size scale is approximated by triangular peaks at rationals of even denominator. The maximum converges to a supremum of independent, explicitly distributed variables indexed by powers of two. The total length above a threshold retains every even denominator and has a small-threshold law with constant $7\zeta(3)/(2\pi^2)$. For eigenphases of high powers of Haar unitary matrices, we find a strictly ordered family of limiting maximum laws up to the independence threshold.
+\end{abstract}
+
+\section{One spectrum, every gap}
+Imagine two copies of the same dial. We turn one through $\theta$ and erase the labels telling the copies apart. Given a list of points, how far must we move them to recover a pair of dials? How does the answer change if we can choose the most demanding angle after seeing the list?
+
+Measure angles in turns on $\T=\R/\mathbb Z$, with shortest distance $d$.
+For even $N=2b$ let $x_1,\ldots,x_N$ be the observed phases. Define
+\[
+ D_N(\theta)=\min_{\beta\in\T^b,\ \pi}
+ \max_{1\le j\le b,\ i=0,1}d(x_{\pi(i,j)},\beta_j+i\theta),
+ \qquad M_N=\sqrt N\max_{\theta\in\T}D_N(\theta).
+\]
+The assignment $\pi$ is bijective. Repetitions are allowed. An exact fit gives the spectrum of a tensor product with a prescribed two-level factor. This is a spectral question motivated by the inverse problem of identifying subsystems~\cite{Loizeau2025}. It leaves eigenvectors unspecified.
+
+The earlier fixed-factor limit~\cite{products} identifies the obstruction at a fixed angle by the vanishing Fourier coefficients of the two-point factor. Here the angle can depend on the data. A pointwise limit alone gives no control over this choice. Our deterministic approximation below describes even angles that move with $N$.
+
+\begin{theorem}[The worst prescribed angle]\label{thm:worst}
+For independent uniform phases let $W$ be standard Brownian motion on $[0,1]$, put $Z=\sup_t|W(t)-W(1)/2|$, and let $Z_j$ be independent copies of $Z$. Then
+\[
+ M_N\ \Longrightarrow\ M=\max_{j\ge1}2^{-j}Z_j,\qquad
+ \Prb(M\le x)=\prod_{j\ge1} F(2^j x),\quad x>0,
+\]
+where
+\[
+ F(y)=2\sum_{m\ge1}(-1)^{m+1}\exp\{-m^2\pi^2/(8y^2)\},\quad y>0.
+\]
+Replacing the maximum by the supremum over $\theta=2^{-j}$, $j\ge1$, changes $M_N$ by $o_{\Prb}(1)$.
+\end{theorem}
+
+Numerically the limiting median is $0.47532$ and the 95th percentile is $0.75576$. Thus the limiting probability that \emph{every} gap can be fitted within half a root-sample-size unit, $1/(2\sqrt N)$ turns, is about $0.56686$. Each gap may use a different pairing. The experiment of choosing the easiest gap asks for a minimum instead.
+
+\section{A deterministic approximation}\label{sec:det}
+Write $\mu_N=N^{-1}\sum_i\delta_{x_i}$ and put
+\[
+ H_N(t)=\sqrt N\big(\mu_N([0,t))-t\big)\quad (0\le t\le1),
+\]
+extended periodically. For even $q\ge2$ let
+\[
+ P_q h(t)=\frac1q\sum_{j=0}^{q-1}(-1)^j h(t+j/q),\qquad
+ A_q(h)=\norm{P_q h}.
+\]
+This contraction selects precisely the frequencies $k\equiv q/2\bmod q$. Its values change sign on shifting by $1/q$. In particular it kills constants and $A_q(h)\le\osc(h)/2$, where $\osc h=\sup h-\inf h$. Pairing adjacent summands gives $2A_q(h)\le\omega_h(1/q)$, with $\omega_h$ the modulus of continuity.
+
+Define the following continuous function of the angle for every bounded $h$,
+\[
+ L_N(h,\theta)=\sup_{\substack{q\ge2\ \mathrm{even}\\0\le p<q,\ (p,q)=1}}
+ \left(A_q(h)-\tfrac12\sqrt N\,d(\theta,p/q)\right)_+ .
+\]
+It is $1$-Lipschitz in $h$ for the uniform norm.
+
+\begin{theorem}[Uniform approximation]\label{thm:det}
+For any deterministic sequence with $H_N\to h$ uniformly and $h$ continuous,
+\[
+ \sup_{\theta\in\T}\left|\sqrt N D_N(\theta)-L_N(h,\theta)\right|\longrightarrow0.
+\]
+In particular at a reduced $p/q$ with $q$ even and detuning $s/\sqrt N$, the limit is $(A_q(h)-|s|/2)_+$, locally uniformly in $s$.
+\end{theorem}
+
+\subsection{From point counts to transportation}
+We record two elementary comparisons. For a target probability $\lambda$ write $H_\lambda$ for its centered cumulative function with the same $\sqrt N$ scaling.
+
+\begin{lemma}\label{lem:match}
+Under the hypotheses of Theorem~\ref{thm:det} the following assertions hold.
+\begin{enumerate}[label=(\roman*)]
+\item If an empirical target $\lambda$ can be matched within $r=O(N^{-1/2})$, then
+$\osc(H_N-H_\lambda)\le 2\sqrt N r+o(1)$, uniformly for each fixed bound on $\sqrt N r$.
+\item Suppose $\nu_N$ is the average of a positive continuous column density and its translate by $\theta_N$, and its density is uniformly $1+o(1)$. If $\osc(H_N-H_{\nu_N})$ is bounded, then
+\[
+ \sqrt N D_N(\theta_N)\le \tfrac12\osc(H_N-H_{\nu_N})+o(1).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) the target mass of any arc is bounded by the sample mass in its $r$-enlargement. The two end pieces have total length at most $2r$ and centered error $o(1/\sqrt N)$ by the uniform convergence to a continuous function. This also bounds the mass at any endpoint by $o(1/\sqrt N)$. Take all arcs, including those passing through zero.
+
+For (ii) replace the column density by its $b$ midpoint quantiles. Every arc then incurs mass error at most $2/b$, also after averaging with the rotated copy. Write $F,G$ for the empirical cumulative functions of sample and discretized target, lifted by $F(t+1)=F(t)+1$ and likewise for $G$. Extend their sorted lists by $x_{i+N}=x_i+1$, $y_{i+N}=y_i+1$. Let $k$ be the closest integer to $N$ times the midpoint of the range of $F-G$. The largest observed atom is $o(1/\sqrt N)$ and the target multiplicity is at most two. Thus $F(x_i)=(i-1)/N+o(1/\sqrt N)$, $G(y_{i-k})=(i-k-1)/N+O(1/N)$, and
+\[
+ |G(x_i)-G(y_{i-k})|\le\tfrac12\osc(F-G)+o(1/\sqrt N).
+\]
+The lift of the cumulative function of $\nu_N$ is within $2/b$ of $G$ and has slope $1+o(1)$ uniformly. This bounds the displacement of the cyclic matching and proves (ii).
+\end{proof}
+
+Taking uniform columns gives a uniform $O(N^{-1/2})$ bound on $D_N$. A further elementary bound,
+\begin{equation}\label{eq:lip}
+ |D_N(\theta)-D_N(\theta')|\le d(\theta,\theta')/2,
+\end{equation}
+follows by splitting the change of gap equally between the endpoints of every pair.
+
+\subsection{Lower bound}
+Fix $\theta_*=p/q$ reduced with $q$ even. Every exact target at this angle is a convolution by $(\delta_0+\delta_{\theta_*})/2$. Thus $P_qH_\lambda=0$. Indeed its distributional derivative vanishes by alternating cancellation, and the constant is zero by the sign change. The half-open convention makes this identity pointwise by left continuity. Applying the contraction after subtracting the midpoint of the range in Lemma~\ref{lem:match}(i) gives
+\[
+ A_q(h)\le\sqrt N D_N(\theta_*)+o(1).
+\]
+Equation~\eqref{eq:lip} gives the lower bound simultaneously for all angles after restricting to finitely many denominators. The remaining heights tend to zero uniformly as the cutoff grows.
+
+\subsection{Upper bound away from a peak}
+For a proposed sequence of angles pass to a subsequence with $\theta_N\to\theta_*$. Write $d_N$ for the signed small displacement $\theta_N-\theta_*$. When $\theta_*$ is an even-denominator rational, also take a subsequence on which $\sqrt N d_N$ has an extended real limit. Define $S_\theta f(t)=(f(t)+f(t-\theta))/2$. Its multiplier on frequency $k$ is
+\[
+ m_k(\theta)=\tfrac12(1+\exp(-2\pi\ii k\theta)).
+\]
+If no multiplier vanishes at $\theta_*$, or if $\sqrt N|d_N|\to\infty$, then $\sqrt N|m_k(\theta_N)|\to\infty$ for every fixed $k$. This uses the simple zeros of the multiplier.
+
+Approximate $h$ uniformly by a real trigonometric polynomial $v$. Solve $S_{\theta_N}g_N=v'$ on its finitely many nonzero frequencies, setting the other coefficients to zero. Then $\norm{g_N}=o(\sqrt N)$, so $1+g_N/\sqrt N$ is a positive column density for large $N$. The target density is $1+v'/\sqrt N$. Lemma~\ref{lem:match}(ii) gives a limiting upper bound $\norm{h-v}$. It can be made arbitrarily small.
+
+\subsection{Upper bound in the critical window}
+Let $\theta_*=p/q$ as above and $\sqrt N d_N\to s\in\R$. Decompose $h=h_0+h_1$ with $h_1=P_qh$. The function $h_1$ changes sign under translation by $\theta_*$ because $p$ is odd. Approximate $h_0$ within $\eps$ by a trigonometric polynomial $v$ with $P_qv=0$, using Fej\'er means. Solve $S_{\theta_*}g=v'$ with a fixed real mean-zero polynomial $g$.
+
+Here the column density can exploit a perturbation of order one. For $s\ne0$ choose
+\[
+ u(t)=(1-\eps)\max\{-1,\min\{1,2h_1(t)/s\}\},\qquad 0<\eps<1,
+\]
+and take $u=0$ if $s=0$. Then $u$ is continuous, changes sign under translation by $\theta_*$ and has mean zero. Use the column density $1+u+g/\sqrt N$, positive eventually. The target density tends uniformly to one since
+\[
+ S_{\theta_N}u(t)=\tfrac12\{u(t)-u(t-d_N)\}.
+\]
+Integrating this last expression from $0$ to $t$ and multiplying by $\sqrt N$ gives $(s/2)(u(t)-u(0))+o(1)$ uniformly by continuity. The contribution from $g$ tends to $v(t)-v(0)$. The matching lemma now gives
+\[
+ \limsup_N\sqrt N D_N(\theta_N)
+ \le \eps+\norm{h_1-su/2}
+ \le \eps+(A_q(h)-|s|/2)_++\eps |s|/2.
+\]
+Let $\eps$ decrease to zero. Only the peak at $\theta_*$ can persist on this subsequence, since all but finitely many heights are uniformly small. Every sequence has one of the subsequences just treated. This proves Theorem~\ref{thm:det}.
+
+
+\section{Folding a circle and scanning a semicircle}
+For $\theta\in[0,1/2]$ the exact finite-sample cost has a useful form,
+\begin{equation}\label{eq:pair}
+ 2D_N(\theta)=\min_{\mathcal P}\max_{\{i,j\}\in\mathcal P}
+ |d(x_i,x_j)-\theta|,
+\end{equation}
+where $\mathcal P$ ranges over perfect pairings. Each discrepancy is necessary by the triangle inequality and sufficient by moving the two endpoints equally along the appropriate lift. At the half turn this gives, in cyclic order,
+\[
+ 2D_N(1/2)=\max_i|x_{i+b}-x_i-1/2|.
+\]
+Indeed the opposite-order pairing achieves the right side. Any $b+1$ consecutive points contain a matched pair in every pairing. Their span must therefore be at least $1/2-2D_N(1/2)$. The complementary span gives the other inequality.
+
+For every even $q=2l$, fold the original sample by the map $t\mapsto lt\bmod1$ and let $C_l(u)$ count the folded points in the half-open semicircle $[u,u+1/2)$. Alternating increments on the original circle give
+\begin{equation}\label{eq:fold}
+ q A_q(H_N)=\frac{1}{\sqrt N}\max_u |C_l(u)-N/2|.
+\end{equation}
+Indeed the preimage is the union of the even-numbered intervals of length $1/q$ starting at a lift of $u/l$. This connects each height to the classical semicircle statistic~\cite{ajne}. The joint dependence between folds matters for the maximum.
+
+\subsection{Transfer to random samples}
+If continuous approximants to $H_N$ at uniform distance $o_{\Prb}(1)$ converge weakly in $C(\T)$ to $H$, then
+\begin{equation}\label{eq:stoch}
+ \sup_\theta\big|\sqrt N D_N(\theta)-L_N(H_N,\theta)\big|=o_{\Prb}(1).
+\end{equation}
+Indeed on any compact set of approximants and with errors bounded by a deterministic sequence tending to zero, failure would give a subsequence contradicting Theorem~\ref{thm:det}. Tightness and a choice of error bounds tending slowly to zero suffice. Independent uniforms have this property by Donsker's theorem~\cite{Donsker1952}, with limit the standard Brownian bridge $B$. One can interpolate at order statistics with error at most $1/\sqrt N$ almost surely.
+
+For $q=2^j m$ with $m$ odd, $P_q=P_qP_{2^j}$ by its frequencies, or by averaging shifts directly. Hence $A_q\le A_{2^j}$. The maximum height equals $\sup_{j\ge1}A_{2^j}$, a Lipschitz functional attained among the indicated angles whenever positive. This proves the reduction to powers of two, also for the empirical approximation with a supremum in place of a finite maximum, up to the error in~\eqref{eq:stoch}.
+
+\subsection{Independent heights}
+For $k\ne0$ the Fourier coefficient of $B$ is
+\[
+ \widehat B(k)=\frac1{2\pi\ii k}\int_0^1 \e^{-2\pi\ii kt}\,dW(t).
+\]
+This follows by integration by parts with $B(t)=W(t)-tW(1)$. The positive-frequency integrals are independent circular complex Gaussians of second moment one. The dyadic projections use disjoint frequencies and are independent, since Fej\'er means recover continuous functions from their coefficients.
+
+For any even $q$, the process $Y(v)=qP_qB(v/q)$ on $[0,1]$ has $Y(1)=-Y(0)$. Its increments from $0$ are the alternating sum of Brownian increments on $q$ disjoint intervals, with the bridge correction canceling. Thus $Y(v)-Y(0)$ is standard Brownian motion in $v$, and the endpoint condition determines $Y(0)$. The remaining periods only change the sign. Consequently $qA_q(B)$ has law $Z$.
+
+For completeness write $p_t^{(y)}$ for the Brownian transition density killed at $\pm y$. Conditioning on $W(1)$ and translating the path gives
+\[
+ \Prb(Z<y)=\int_{-2y}^{2y}p_1^{(y)}(-w/2,w/2)\,dw
+ =2\int_{-y}^y p_1^{(y)}(z,-z)\,dz.
+\]
+The normalized Dirichlet sine eigenfunctions on $(-y,y)$ have alternating parity, starting even, and decay factors $\exp(-m^2\pi^2/(8y^2))$ at time one. Integrating their absolutely convergent expansion proves the series for $F$ and continuity for $y>0$. Poisson summation for the alternating Gaussian gives the dual expression
+\begin{equation}\label{eq:tail}
+ 1-F(y)=4\sqrt{2/\pi}\,y\sum_{\substack{m\ge1\\m\ {\rm odd}}}
+       \exp(-2m^2 y^2).
+\end{equation}
+It guarantees convergence and positivity of the product at every $x>0$. This completes the proof of Theorem~\ref{thm:worst}.
+
+\section{How many angles are difficult?}
+The maximum forgets most denominators. The width of the exceptional set does not. Let $|\cdot|$ denote normalized length on the full circle. Euler's totient is denoted by $\varphi$.
+
+\begin{theorem}[Widths]\label{thm:widths}
+For independent uniforms and each fixed $x>0$,
+\[
+ \sqrt N\,|\{\theta:\sqrt N D_N(\theta)>x\}|
+ \ \Longrightarrow\ T_B(x)=4\sum_{q\ge2\ {\rm even}}
+      \varphi(q)(A_q(B)-x)_+ .
+\]
+Joint convergence holds for finitely many positive thresholds. Almost surely and in $L^2$,
+\[
+ \lim_{x\downarrow0}xT_B(x)=\frac{7\zeta(3)}{2\pi^2}.
+\]
+The limit in $N$ precedes the limit in $x$.
+\end{theorem}
+
+\begin{proof}
+For a fixed continuous $h$, only finitely many denominators have $A_q(h)>x/2$. The corresponding rational centers are distinct. Above $x$ each contributing peak has width $4(A_q(h)-x)/\sqrt N$ and the intervals are disjoint for large $N$. Sandwiching at $x\pm\eps$ proves the assertion along every sequence $H_N\to h$, even at a tied height. The functional $T_h(x)$ is continuous in $h$ because the same finite cutoff works in a neighborhood. The compactness argument of~\eqref{eq:stoch} gives the claimed convergence.
+
+For the mean, set $S(y)=\sum_{2\mid q,\ q\le y}\varphi(q)$. Then $S(y)\sim y^2/\pi^2$. Indeed summing $\varphi(n)=\sum_{d\mid n}\mu(d)n/d$ gives the total $3y^2/\pi^2+O(y\log(2y))$. For the odd sum both indices must be odd, giving leading coefficient $\tfrac14\prod_{p>2}(1-p^{-2})=2/\pi^2$. Partial summation now yields $\sum_{2\mid q,\ q\le y}\varphi(q)/q\sim 2y/\pi^2$. Using only the common marginal law, with a single copy of $Z$ inside the expectation,
+\[
+ x\E T_B(x)
+ =4\E\left[x Z\sum_{2\mid q,\ q\le Z/x}\frac{\varphi(q)}q
+             -x^2 S(Z/x)\right]\longrightarrow\frac{4}{\pi^2}\E Z^2 .
+\]
+The integrand is bounded in magnitude by a constant times $Z^2$. Integrating $2y(1-F(y))$ using~\eqref{eq:tail} gives $\E Z^2=\sum_{m\ {\rm odd},\,m>0}m^{-3}=7\zeta(3)/8$.
+
+For the variance, write $U_q=(A_q(B)-x)_+$. Different powers of two dividing $q,r$ exactly give disjoint Fourier supports. With the same power of two, the shared frequencies are precisely those of $P_l$, $l=\operatorname{lcm}(q,r)$. Conditional on this shared process, the two remaining projections are independent. Each conditional expectation is $1$-Lipschitz in the shared process for the sup norm. Bounding its variance by the squared distance to its value at the zero process, then using Cauchy--Schwarz, gives
+\[
+ |\operatorname{Cov}(U_q,U_r)|\le \E A_l(B)^2=\E Z^2/l^2 .
+\]
+This argument includes $q=r$. Truncating $xT_B(x)$ to $q\le Q$ therefore gives variance at most
+\[
+ C x^2\sum_{q,r\le Q}\frac{\gcd(q,r)^2}{qr}
+ \le C x^2 Q\sum_{a,b\ge1}\frac{1}{ab\max(a,b)}
+ = O(x^2 Q).
+\]
+Here $q=da,r=db$ with $d$ their gcd, and the last sum converges by grouping by the larger index.
+By Minkowski's inequality and~\eqref{eq:tail}, the omitted part has $L^2$ norm bounded by
+$4x\sum_{q>Q}\| (Z-qx)_+\|_{L^2}\le C\e^{-c(Qx)^2}$ for $0<x<1$, $Qx\ge1$.
+Take $Q=\lceil x^{-1}\log(1/x)\rceil$ for small $x$. This proves $L^2$ convergence. Along $x_n=n^{-2}$ the variances are summable, giving almost sure convergence by Chebyshev and Borel--Cantelli. Monotonicity of $T_B$ and $x_{n+1}/x_n\to1$ fill the gaps.
+\end{proof}
+
+
+\section{Powers of a Haar unitary}\label{sec:power}
+Take the input from the eigenphases of $U_N^{m_N}$ with $U_N$ Haar on $U(N)$, and positive integers $m_N$. Let $\alpha=\lim\min(m_N/N,1)$ exist. For $0\le\alpha\le1$ let $H_\alpha$ be the continuous centered Gaussian process pinned to zero at the origin with independent positive Fourier coefficients
+\[
+ \widehat H_\alpha(k)=\frac{\sqrt{\min(\alpha k,1)}}{2\pi\ii k}\,G_k,
+ \qquad k=1,2,\ldots ,
+\]
+where $G_k$ are standard circular complex Gaussians, $\E|G_k|^2=1$, and the negative coefficients are conjugates. The notation $H_\alpha$ in this section indexes the limit by the power ratio. It is the zero process at $\alpha=0$, and for $\alpha>0$ it differs from a Brownian bridge under a common coupling by a finite trigonometric polynomial and a pinning constant.
+
+\begin{theorem}[Power dependence]\label{thm:power}
+For the powered Haar sample, $M_N\Rightarrow M_\alpha^*=\sup_{j\ge1} A_{2^j}(H_\alpha)$, with independent terms. Each term with $2^j\alpha\ge2$ has the independent-sample law $2^{-j}Z$. For every $x>0$ the function $\Prb(M_\alpha^*\le x)$ is strictly decreasing on $[0,1]$. The width conclusion of Theorem~\ref{thm:widths} holds with $H_\alpha$ replacing $B$ for every fixed $\alpha>0$, with the same small-threshold constant.
+\end{theorem}
+
+\begin{proof}
+We give the empirical process argument, drawing on the power decomposition of Rains~\cite[Theorem~1.3]{Rains2003} and the counting method of Meckes and Meckes~\cite{mm}. There are $\min(m_N,N)$ independent Haar blocks whose dimensions sum to $N$ and differ by at most one. Within a block of size $d$, the phases form the projection process on the first $d$ Fourier modes by the unitary Weyl formula~\cite{Meckes2019}. A count in an arc is distributed as a sum of independent Bernoulli variables. Indeed its generating polynomial is $\det(I+(z-1)K)$ with $K$ the Gram matrix of those modes restricted to the arc, by integrating the two Vandermonde determinants with weight $1+(z-1)\ind_{\rm arc}$. The eigenvalues of $K$ lie in $[0,1]$.
+
+Thus for a centered count on any interval of length $t$ the fourth moment is at most $Nt+3(Nt)^2$ by independence and the variance bound. Interpolate $H_N$ at the grid $j/N$. At grid points the fourth moment of an increment is bounded by $4t^2$ when $t\ge1/N$. Linear interpolation preserves a constant times $t^2$ by splitting into at most two fractional end intervals and a grid interval. This gives tightness by the Kolmogorov criterion. The uniform interpolation error tends to zero in probability by the fourth moment bound and a union bound over $N$ grid cells.
+
+For a block of size $d$, the variance of the sum of the $k$th Fourier mode is $\min(|k|,d)$ for $k\ne0$. Indeed the two-point projection determinant subtracts the overlap of the first $d$ modes with their $k$-shift from $d$. Rotation invariance makes distinct positive frequencies uncorrelated and all their nonconjugated second moments zero. Summing over blocks gives $\min(m_N |k|,N)$. For $\alpha>0$ the dimensions are bounded eventually, so the triangular-array central limit theorem applies to each finite list of frequencies after division by $\sqrt N$. For $\alpha=0$ the same list goes to zero in mean square. Passing from counts to their pinned primitive divides the nonzero Fourier modes by $2\pi\ii k$. Tightness and uniqueness from those coefficients and the pinning give convergence to $H_\alpha$ in the interpolation sense used above.
+
+Apply~\eqref{eq:stoch}. The frequency sets give independence and the stated threshold. For $\alpha>0$ only finitely many projections differ from those of a coupled bridge, so after multiplication by $x$ their contribution to the width difference tends to zero almost surely and in $L^2$.
+
+Finally take $0<\alpha<\beta\le1$. Realize $H_\beta$ as $H_\alpha$ plus an independent Gaussian trigonometric polynomial pinned at zero, using the differences of the variances. Anderson's inequality~\cite{anderson} on finite sets of evaluations, then a dense sequence and continuity, show that a deterministic translate cannot increase the probability of a centered sup-norm ball for each projected process. The centered probability is positive, since comparison to the bridge by the same argument gives a lower bound $F(qx)>0$. At $q=2$ the added first harmonic has positive variance. With positive probability the translation at a fixed point is so large that the one-point bound alone is below half the centered ball probability. Thus the inequality is strict after averaging. Only finitely many dyadic factors differ and their common infinite tail product is positive. When $\alpha=0$ strictness follows from the unbounded first harmonic at every $\beta>0$.
+\end{proof}
+
+\section{What the scale leaves open}
+For $m_N=o(N)$ the theorem gives $M_N\to0$ in probability. It does not determine the correct finer scale for the most difficult angle of an unpowered Haar unitary. The width result also leaves a joint-limit question. How quickly may $x=x_N$ decrease before neighboring rational peaks interact? Answering this requires quantitative control beyond the compactness argument.
+
+The accompanying \texttt{check.py} compares exact finite pairing scans, opposite-order matchings and folded counts. It evaluates both series for the distribution. The calculations check examples and constants independently of the asymptotic proofs.
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{How many moments reveal a small cycle?}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={How many moments reveal a small cycle?}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the size of a polynomial compression needed to distinguish a predator--prey response admitting a small periodic orbit from a fixed Monod baseline. Under a $C^2$ perturbation bound of order $\delta$, the threshold matrix size for cycles in a specified amplitude window of order $\delta$ is of order $\delta^{-1}$. When the response is known on the lower side of equilibrium, the exact threshold has order $\delta^{-1/2}$. We give matching constructions preserving prescribed cycles, and derive the two-sided noise scales for operator-norm and scalar moment measurements.
+\end{abstract}
+
+\section{Introduction}
+Structural sensitivity in predator--prey models motivates the study of how finite observations constrain dynamics~\cite{Adamson2014,Seo2018}. For any fixed polynomial compression one can preserve that compression while prescribing cycles near coexistence~\cite{EastmanCycles}. We ask how quickly the dimension must grow with the inverse amplitude to exclude such an ambiguity relative to the Monod baseline. The result concerns detection against a specified law. It does not recover the number or positions of cycles of an unknown law.
+
+The distinction is familiar in polynomial approximation. In angular coordinates \(x=\cos\theta\), a step of order \(1/n\) moves an interior point by order \(1/n\), but moves an endpoint by order \(1/n^2\). Compare the classical scale in Kopotun, Leviatan and Shevchuk~\cite[equation~(1.1)]{Kopotun2018}. Here the question is whether a perturbation which changes the dynamics can have \textbf{exactly zero} polynomial moments, with a derivative budget uniform in the number of moments. No priority claim is intended.
+
+\section{Two resolution laws}
+
+Use the same system
+\[
+\dot x=x(7-x)-(x+q(x))y,\qquad \dot y=y(q(x)-1/2).
+\]
+Write \(q=q_0+h\), \(q_0=x/(1+x)\). Assume \(q\) is smooth on \([0,\infty)\), with \(q(0)=0,\ \lim_{x\to\infty}q(x)=1,\ q'>0,\ q''<0\) on \(x>0\), \(q(1)=1/2\), and
+\[
+\|h\|_{C^2[0,2]}\le L\delta .
+\]
+Use Lebesgue measure on \([0,2]\). Let \(M_n(h)\) be the compression of multiplication by \(h\) to polynomials of degree less than \(n\), in an orthonormal basis. The matrix is zero exactly when all polynomial moments of \(h\) through degree \(2n-2\) vanish. Indeed, monomials through that degree are products of two polynomials of degree less than \(n\).
+
+Fix \(0<A<B\). A cycle in the window means a periodic orbit meeting \(y=4\) at \(x=1+\delta R\), \(\sqrt A\le R\le\sqrt B\). \begin{theorem}\label{thm:resolution}
+For sufficiently small \(\delta>0\) the following claims hold.
+\begin{enumerate}
+
+\item If such a cycle exists and \(n\ge C/\delta\), then
+\[
+\|M_n(h)\|_{\rm op}\ge c_0\delta^3.
+\]
+Moreover some unweighted Chebyshev moment \(\left|\int_0^2 T_j(x-1)h(x)\,dx\right|\), \(0\le j\le C'/\delta\), is at least \(c_1\delta^4\). Here \(T_j(\cos\theta)=\cos(j\theta)\). Constants may depend on \(A,B,L\).
+\item If such a cycle exists and \(h=0\) on \([0,1]\), exact matrix equality \(M_n(h)=0\) is already impossible at \(n\ge C/\sqrt\delta\).
+\item Conversely fix any finite list \(\sqrt A<R_1<\cdots<R_N<\sqrt B\) and either choice of alternating stability. For some \(L_0,c>0\), for every sufficiently small \(\delta\), there are laws with the prescribed crossings as their only cycles in the window, the exact equilibrium germ, a unique prey-nullcline maximum, \(\|h\|_{C^2}\le L_0\delta\) and \(M_n(h)=0\) for all \(n\le c/\delta\). If changes are required to lie entirely to the right of \(1\), the corresponding hiding construction works for \(n\le c/\sqrt\delta\).
+
+\end{enumerate}
+\end{theorem}
+Thus the exponents are sharp for fixed budgets large enough to allow these constructions. We do not give optimal constants. The two-sided construction may need changes to the left of coexistence, even though the original core lies entirely to its right. The right-sided bound makes no uniform noise claim for the matrix measured on the full interval.
+
+\section{Local input from the return map}
+The proof of Theorem~\ref{thm:resolution} occupies the remaining sections. We first derive the local return estimates, then construct a core perturbation, prove the detection bounds and correct the moments away from the relevant trajectories.
+
+Here are the details of the local calculation, following \cite{EastmanFold}. Put \(F=x(7-x)/(x+q),\ g=(q-1/2)/(x+q)\), and \(\eta_y=\log(y/4)\). Dividing by \(x+q\) gives \(x'=F-4e^{\eta_y}\), \(\eta_y'=g\). At the baseline \(F_0=(7-x)(1+x)/(x+2)\) and \(g_0=(x-1)/(2x(x+2))\). At \(1\),
+\[
+F_0=4,\quad F_0'=0,\quad F_0''=-2/3,\quad F_0'''=2/3,\quad
+b=g_0'=1/6,\quad g_0''=-4/9.
+\]
+Introduce a signed local coordinate \(s\) by \(bs^2/2=\int_1^x g_0(v)\,dv,\ s'(1)=1\). Multiplication of the field by \(dx/ds\) gives \(s'=F_0(x(s))-4e^{\eta_y}\), \(\eta_y'=bs\). Keeping only the even part of \(F_0(x(s))\) gives a center by reflection across \(s=0\). Indeed each sufficiently small trajectory crosses that line twice and closes by time reversal. The first omitted term is
+\[
+(F_0'''-F_0''g_0''/b)s^3/6,
+\]
+since \(x(s)=1+s-g_0''s^2/(6b)+O(s^3)\). The linearized motion in \((s,\sqrt{4/b}\eta_y)\) is rotation at speed \(\omega=\sqrt{4b}\). To cubic order the omitted term contributes its radial projection around this circle. For example, divide both coordinates by the initial radius. The perturbation then starts at order radius squared, so its leading contribution is evaluated on the limiting rotation, with zero limiting radial velocity. The angular mean of \(\cos^4\theta\) is \(3/8\). The cubic displacement coefficient is therefore \((2\pi/\omega)\beta\), with \(\beta=(F_0'''-F_0''g_0''/b)/16=-5/72\). Returning from \(s\) to \(x-1\) preserves this coefficient by conjugation tangent to the identity.
+
+There are constants \(a,H>0\), depending on the window, such that any cycle in it requires
+\[
+\sup_{|x-1|\le H\delta}|h(x)|\ \ge a\delta^3. \tag{1}
+\]
+Indeed use the coordinates of~\cite{EastmanCycles} \(X=(x-1)/\delta\), \(V=\sqrt{24}\log(y/4)/\delta\), after dividing the field by \(x+q\). The limiting baseline field is a rotation at speed \(\omega=\sqrt{2/3}\). On a fixed larger annulus enclosing all the initial radii, the baseline field is uniformly Lipschitz and the baseline trajectories remain uniformly inside it through one turn. Its first return satisfies
+\[
+p_\delta^{\rm base}(R)-R
+=-\frac{2\pi}{\omega}\frac5{72}\delta^2R^3+O(\delta^3).
+\]
+Choose \(H\) larger than the outer radius. If the supremum in (1) were at most \(a\delta^3\), the scaled fields would differ by \(O(a\delta^2)\) on this annulus. This follows by substitution since the denominators are bounded away from zero. Both angular speeds are uniformly positive there. Their radial equations with angle as time differ by \(O(a\delta^2)\). Gronwall with the baseline Lipschitz constant first keeps trajectories in the annulus and then bounds the return difference by \(O(a\delta^2)\). Choose \(a\) sufficiently small. The return is strictly inward on the window. Every periodic orbit meeting the indicated ray would be fixed by this return, since a simple closed orbit cannot cross the ray twice in the same direction. Every crossing is upward because \(\dot y=4(q(x)-1/2)>0\) on \(y=4,x>1\). This proves (1).
+
+\section{Producing the cycles before hiding them}
+
+For the converse take \(h_*(x)=\delta^3 W((x-1)/\delta)\) with \(W\) smooth and compactly supported in \((0,\infty)\), extended by zero. For \(u=R^2\in[A,B]\) the first return satisfies
+\[
+\frac{\omega}{2\pi\delta^2}\left(\frac{p_\delta(R)}{R}-1\right)
+=\beta u-\gamma L_W(u)+O(\delta),\qquad
+L_W(u)=\frac1{2\pi u}\int_0^u\frac{W(\sqrt t)}{\sqrt{u-t}}\,dt,\qquad
+\gamma=8/3.
+\]
+Indeed the scaled fields relative to baseline differ first at order \(\delta^2\), by \(-\gamma W(X)\) in the first component since \(\partial F/\partial q=-8/3\) at coexistence, and by a function of \(X\) in the second. The latter has zero average radial projection by reflection. The former uses the mean of \(\cos\theta\, W(R\cos\theta)/R\), giving the integral by substitution. Smooth dependence of the angular equation gives the expansion with derivatives on the window, jointly for smooth finite families of \(W\), since the scaled field extends smoothly to zero width and the limiting angular speed is positive.
+
+Let \(f(u)=\pm\prod_i(u-R_i^2)\). Extend \(\mathcal L=(\beta u+f(u))/\gamma\) from a neighborhood of \([A,B]\) by a smooth compact cutoff in \((0,\infty)\). Use
+\[
+W(\sqrt t)=2\frac{d}{dt}\int_0^t\frac{v\mathcal L(v)}{\sqrt{t-v}}\,dv,
+\]
+cutting off smoothly above the window. This is smooth, vanishes near zero, and gives \(L_W=\mathcal L\) on the window. Applying the Abel integral twice gives \(\pi\) times ordinary integration by the beta integral, and differentiation commutes with convolution since the input vanishes near zero.
+
+The normalized displacement thus tends to \(-f\). To prescribe exact roots, vary \(f\) by adding the Lagrange polynomials at \(R_i^2\) with independent coefficients. At zero width the Jacobian of the nodal displacements in these coefficients is \(-I\). The implicit function theorem gives coefficients \(O(\delta)\) making every node exact. Uniform \(C^1\) convergence excludes any other roots on the window. At a node the multiplier equals \(1-(4\pi/\omega)\delta^2 R_i^2(f'(R_i^2)+O(\delta))\), so the two choices of sign give the two alternating patterns. The same ray argument as above counts periodic orbits.
+
+The core's support lies in \((1,1+C_*\delta)\), it vanishes on a neighborhood of \(1\), and
+\[
+\|h_*^{(j)}\|_\infty=O(\delta^{3-j}),\qquad 0\le j\le2.
+\]
+All the first turns from the window stay within \(|x-1|<H_*\delta\) for some fixed \(H_*\), by smooth convergence in the scaled coordinates. Any correction vanishing there leaves the first return exactly unchanged. This argument is independent of the number of measurements.
+
+\section{An interior polynomial test}
+
+Let
+\[
+F_m(t)=\frac1m\left(\frac{\sin(mt/2)}{\sin(t/2)}\right)^2
+\]
+be the Fejér kernel on the circle. Up to absolute constants it is at most \(m/(1+m|t|)^2\) on \([-\pi,\pi]\), and at least a constant times \(m\) when \(|t|\le1/m\). These follow from the elementary bounds on the sine. Set \(x=1+\cos\theta\) and choose \(x_0=1+\cos\theta_0\) as in (1), so \(\theta_0\in[\pi/3,2\pi/3]\). Define
+\[
+p(x)=F_m(\theta-\theta_0)+F_m(\theta+\theta_0),\qquad
+Z=\int_0^2 p^2\,dx .
+\]
+Evenness in \(\theta\) gives a polynomial of degree at most \(m-1\), and \(Z\asymp m\). The second summand is \(O(m^{-1})\) for \(0\le\theta\le\pi\), so its square and the cross term have total integral \(O(1/m)\). For the first square the function
+\[
+[h(1+\cos\theta)-h(x_0)]\sin\theta
+\]
+vanishes at \(\theta_0\) and has second derivative bounded by \(O(L\delta)\). In a fixed symmetric neighborhood of \(\theta_0\) its linear Taylor term integrates to zero against the even kernel. The integral of \(t^2 F_m(t)^2\) is \(O(1/m)\). The tail outside that neighborhood contributes \(O(L\delta/m^2)\) before division by \(Z\). Consequently
+\[
+\left|Z^{-1}\int_0^2 h p^2\,dx - h(x_0)\right|
+\le C_2 L\delta/m^2.
+\]
+Taking \(m=\lceil C_3/\delta\rceil\) for \(C_3\) large gives the operator norm bound by the Rayleigh quotient for every \(n\ge m\). The Chebyshev coefficients of \(p^2/Z\) are bounded uniformly since \(\int_0^\pi p(1+\cos\theta)^2d\theta=O(m)\). There are at most \(2m-1\) coefficients, giving the scalar bound.
+
+These noise scales cannot improve in order. For the uncorrected core \(\|M_n(h_*)\|_{\rm op}\le\|h_*\|_\infty=O(\delta^3)\) at every \(n\) and every Chebyshev moment has magnitude at most \(\|h_*\|_1=O(\delta^4)\). This compares a prescribed baseline to alternatives with a cycle. If either measurement has adversarial error, separation requires a margin relative to the appropriate error norm.
+
+\section{The endpoint test with known one-sided support}
+
+Set \(x=1+(1-\cos\theta)/2\) on \(0<\theta<\pi\) and extend \(V(\theta)=h(x)\) oddly and periodically. The first \(2n-1\) sine coefficients vanish if \(M_n(h)=0\), since
+\(\sin k\theta=\sin\theta\,U_{k-1}(\cos\theta)\) with \(U_{k-1}\) a polynomial of degree \(k-1\) and the left half of the interval contributes nothing. The value at the far endpoint does not matter.
+
+Near zero, \(h(1)=h'(1)=0\) and the chain rule give \(|V''(\theta)|\le C L\delta\,\theta^2\), including across the odd extension. Normalize \(J_m=F_m^3/\int F_m^3\) using circle probability measure. Its degree is \(3m-3\). Its absolute moments of order \(j=2,4\) are \(O(m^{-j})\) by the sine bounds above, since \(\int F_m^3\asymp m^2\). Its mass a fixed distance from zero is \(O(m^{-5})\).
+
+Choose \(m=\lfloor n/2\rfloor\), so \(J_m*V=0\). For the point in (1) we have \(\theta_0=O(\sqrt\delta)\). Average the centered second difference of \(V\) at \(\theta_0\) against \(J_m\). Near zero that difference is bounded by \(C L\delta(\theta_0^2t^2+t^4)\), and away from zero it is bounded by \(4L\delta\). Hence
+\[
+|V(\theta_0)|\le C_4 L\delta(\delta/m^2+1/m^4).
+\]
+For \(n\ge C/\sqrt\delta\) with \(C\) sufficiently large this contradicts (1).
+
+\section{Exact hiding by cancellation outside the observed turns}
+
+Fix a small \(\eta>0\) so the baseline nullcline is strictly concave on \([1-\eta,1+\eta]\). Work on this interval for two-sided changes and on \([1,1+\eta]\) for one-sided changes. Parametrize them respectively by
+\[
+x=1+\eta\cos\theta,\qquad
+x=1+\eta(1-\cos\theta)/2,\qquad 0<\theta<\pi .
+\]
+The core in these coordinates has angular width \(O(s)\), where \(s=\delta\) in the first case and \(s=\sqrt\delta\) in the second. Let \(V(\theta)=h_*(x)\), extended oddly on the circle. Then \(\|V\|_1=O(\delta^3 s)\). Its support is near \(\pm\pi/2\) in the first case and near zero in the second.
+
+Choose a smooth even mask \(0\le\chi\le1\) on the circle. It is one throughout the preimage of \(|x-1|\le H_*\delta\), on the support of \(V\), and within angular distance \(s\) of both endpoints \(0,\pi\). Take it supported within fixed multiples of \(s\) of these centers with derivatives of order \(j\) bounded by \(O(s^{-j})\). This follows by rescaling fixed cutoffs. In particular \(\|\chi\|_1=O(s)\).
+
+Set \(d=\lfloor b_0/s\rfloor\) for a sufficiently small fixed \(b_0>0\), and put \(K_d=2F_{2d}-F_d\), the de la Vallée Poussin kernel. Its Fourier multipliers equal one on \(|k|\le d\). Indeed \(F_m=m^{-1}|\sum_{j=0}^{m-1}e^{ijt}|^2\) has coefficients \(\max(1-|k|/m,0)\). With circle probability measure solve
+\[
+U=K_d*(V+\chi U).
+\]
+This is a contraction in the sup norm since \(\|K_d\|_\infty\|\chi\|_1=O(b_0)<1/2\). The solution is odd and a trigonometric polynomial. The corrected function
+\[
+V_{\rm new}=V-(1-\chi)U
+\]
+has every Fourier coefficient through \(d\) equal to zero. Pull it back to the indicated \(x\)-interval and extend by zero. The correction vanishes near both endpoints and on the entire cycle window of trajectories. Integrating against any polynomial of degree at most \(d-1\) gives zero, since the Jacobian contributes \(\sin\theta\) and the integrand after removing \(V_{\rm new}\) is a combination of sines of orders at most \(d\). Thus \(M_n(h)=0\) for \(2n-1\le d\).
+
+It remains to check the uniform derivative budget. The contraction gives \(\|U\|_\infty=O(\delta^3)\). From \(\|K_d^{(j)}\|_\infty=O(d^{j+1})\), by summing Fourier coefficients, we get
+\[
+\|U^{(j)}\|_\infty=O(\delta^3 s^{-j}),\qquad j=0,1,2 .
+\]
+The same estimates hold after multiplying by \(1-\chi\). In the one-sided case \(|\sin\theta|\gtrsim s\) where the correction can be nonzero. Changing to \(x\) costs at most \(O(s^{-1})\) for the first derivative, and the second derivative is bounded by a constant times \(|U_{\rm corr}''|/s^2+|U_{\rm corr}'|/s^3\) with \(U_{\rm corr}=(1-\chi)U\). This gives \(O(\delta^3/s^4)=O(\delta)\).
+
+In the two-sided case the estimates already suffice away from the endpoints. Near them one needs the off-diagonal bound \(K_d^{(j)}(t)=O(d^{j-1})\) at any fixed positive distance from zero, obtained by differentiating the sine formula. Split the mask into endpoint and central pieces. Let \(E\) be fixed small neighborhoods of the endpoints, separated from the central supports of \(V\) and the central mask. On \(E\) the central contribution to \(U\) is \(O(d^{-1}\delta^3 s)=O(\delta^5)\). The endpoint term is bounded by \(\frac12\|U\|_{\infty,E}\), giving \(\|U\|_{\infty,E}=O(\delta^5)\). Differentiating the convolution then gives
+\[
+\|U^{(j)}\|_{\infty,E}
+=O(d^{j-1}\delta^3 s+d^{j+1}s\delta^5)=O(\delta^{5-j}).
+\]
+After multiplication by the mask complement and division by the coordinate factors, the second derivative is \(O(\delta^5/s^4)=O(\delta)\) also here.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:resolution}]
+All changes are smooth, supported on a fixed compact interval and small in \(C^2\). On the interval the strict signs of \(q_0',q_0''\) and \(F_0''\) have uniform margins and persist. The critical point \(x=1\) is unchanged. Outside the interval \(F_0'=-(x-1)(x+5)/(x+2)^2\) never vanishes. Thus the nullcline maximum remains unique. The prescribed cycles, first turns and stability signs are unchanged. No analytic class, bounded-degree parametrization, optimal constant or common perturbation working for every \(n\) is asserted.
+
+\end{proof}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

@@ -125,6 +125,128 @@ footer{border-top:1px solid var(--line);margin-top:2.25rem;padding-top:1.15rem;d
 <span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>κ</mi><mo>=</mo><mi>u</mi><mrow><mo fence="true">(</mo><mfrac><mn>5</mn><mn>4</mn></mfrac><mo>−</mo><mfrac><mn>3</mn><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>u</mi><msup><mo stretchy="false">)</mo><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\kappa=u\left(\frac54-\frac{3}{2(1+u)^{5/2}}\right).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">κ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.404em;vertical-align:-0.954em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.296em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">u</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.814em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">5/2</span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.954em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span>
 <p>Halfway down the pocket the same nutrient setting works for two different helpings, about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1024</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">0.1024\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0.1024</span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span> and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2529</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">0.2529\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0.2529</span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span>. The smaller one is the boundary. Go a little below it and the swings die away. Go a little above it and they grow towards the larger cycle.</p>
 
+<figure id="cycle-lab" hidden aria-labelledby="cycle-title">
+  <h3 id="cycle-title">How much extra algae is enough?</h3>
+  <p>Start just below and just above the open circle. Then lower the nutrient supply until the circles meet. Can a bigger helping still save the oscillation?</p>
+  <label for="cy-depth">Nutrient drop <b id="cy-d"></b></label>
+  <input type="range" id="cy-depth" min="1" max="125" step="1" value="50">
+  <svg role="img" aria-label="Oscillation sizes at the chosen nutrient setting"></svg>
+  <label for="cy-size">Initial helping, in units of δ <b id="cy-s"></b></label>
+  <input type="range" id="cy-size" min="0" max="3200" step="1" value="1100">
+  <div class="cy-actions">
+    <button type="button" data-start="950">Try 0.095</button>
+    <button type="button" data-start="1100">Try 0.110</button>
+    <button type="button" id="cy-fold">At the fold</button>
+    <button type="button" id="cy-back">Halfway down</button>
+  </div>
+  <p class="cy-legend"></p>
+  <p aria-live="polite" class="cy-out"></p>
+  <figcaption>The small-width limit at the middle dilution. The curve gives the nutrient setting for each repeating swing. The arrows show which way the amplitude drifts, without a time scale.</figcaption>
+</figure>
+<style>
+#cycle-lab{font:1rem/1.46 var(--sans);font-variant-numeric:tabular-nums}
+#cycle-lab h3{margin:0;font:620 1.16rem/1.28 var(--sans)}
+#cycle-lab p{margin:.55rem 0 1rem}
+#cycle-lab svg{display:block;width:100%;height:auto;margin:.25rem auto .85rem;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#cycle-lab label{display:flex;align-items:center;justify-content:space-between;font-size:.96rem;flex-wrap:wrap;gap:.3rem}
+#cycle-lab input{display:block;width:100%;min-height:36px;margin:0;accent-color:var(--green);cursor:pointer}
+#cycle-lab #cy-size{accent-color:var(--rust)}
+#cycle-lab .cy-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+#cycle-lab button{min-height:44px;border:1px solid #92a39a;border-radius:.35rem;background:var(--paper);color:var(--green);font:600 .91rem var(--sans);padding:.38rem .7rem;cursor:pointer}
+#cycle-lab :is(button,input):focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+#cycle-lab .cy-legend{margin-bottom:.4rem;font-size:.95rem;display:flex;gap:.2rem 1.1rem;flex-wrap:wrap}
+#cycle-lab .cy-out{font-size:1.04rem;font-weight:600;color:var(--ink);min-height:3em}
+#cycle-lab figcaption{padding-top:.8rem;border-top:1px solid var(--line)}
+@media print{#cycle-lab{display:none}}
+</style>
+<script>
+(()=>{
+ const node=document.getElementById('cycle-lab'), q=s=>node.querySelector(s);
+ const depth=q('#cy-depth'), size=q('#cy-size'), svg=q('svg');
+ const bottom=Math.sqrt(.036609182151), k=r=>r*r*(1.25-1.5/(1+r*r)**2.5);
+ const bisect=(a,b,v,up)=>{
+   for(let i=0;i<55;i++){
+     const m=(a+b)/2;
+     if((k(m)<v)===up)a=m;else b=m;
+   }
+   return (a+b)/2;
+ };
+ const fmt=x=>x.toFixed(4);
+ const L=18;
+ let width=0;
+ function draw(){
+   width=Math.max(225,Math.round(svg.getBoundingClientRect().width));
+   const w=width,h=w<400?229:261, base=h-58, r=+size.value/10000, v=k(bottom)*(+depth.value/100);
+   const pair=+depth.value<100, fold=+depth.value===100;
+   const a=pair?bisect(0,bottom,v,false):bottom,b=pair?bisect(bottom,.32,v,true):bottom;
+   const x=z=>L+z/.32*(w-2*L), y=t=>33+(base-48)*(.0025-t)/.0085;
+   const text=(u,v,s,anchor='middle')=>'<text x="'+u+'" y="'+v+'" fill="var(--weak)" font-size="13" text-anchor="'+anchor+'">'+s+'</text>';
+   const line=(u,v,z,t,c,d='')=>'<line x1="'+u+'" y1="'+v+'" x2="'+z+'" y2="'+t+'" stroke="'+c+'" '+d+'/>';
+   const dot=(z,fill)=>'<circle cx="'+x(z)+'" cy="'+y(v)+'" r="5.5" fill="'+fill+'" stroke="var(--green)" stroke-width="2.2"/>';
+   const top='1000κ = '+(1000*v).toFixed(3).replace('-','−');
+   let html=text(L,17,top,'start')+text(w-L,17,pair?'Two cycles':fold?'One double cycle':'No cycles here','end');
+   html+=line(L,y(0),w-L,y(0),'#a4b4a7','stroke-dasharray="4 4"');
+   let path='M';
+   for(let s=0;s<=320;s++){
+     const z=s/1000;
+     if(y(k(z))<30)break;
+     path+=x(z).toFixed(2)+' '+y(k(z)).toFixed(2)+' ';
+   }
+   html+='<path fill="none" stroke="var(--green)" stroke-width="2.7" d="'+path+'"/>';
+   html+=line(L,y(v),w-L,y(v),'var(--ink)','stroke-width="1.4"');
+   html+=line(L,base,w-L,base,'#b8bfb7');
+   const cuts=pair?[0,a,b,.32]:fold?[0,a,.32]:[0,.32];
+   for(let i=1;i<cuts.length;i++){
+     const lo=x(cuts[i-1]), hi=x(cuts[i]), dir=pair&&i===2?1:-1;
+     const n=Math.floor((hi-lo)/23);
+     for(let j=0;j<n;j++){
+       const m=lo+(j+.5)*(hi-lo)/n;
+       html+='<path d="M'+(m-4*dir)+' '+(base-4)+' l'+8*dir+' 4 l'+(-8*dir)+' 4" stroke="var(--weak)" stroke-width="1.8" fill="none"/>';
+     }
+   }
+   if(pair||fold){
+     for(const z of pair?[a,b]:[a])html+=line(x(z),y(v),x(z),base+6,'var(--green)','stroke-dasharray="3 3"');
+     html+=dot(a,'var(--paper)');
+     if(pair)html+=dot(b,'var(--green)');
+     if(fold)html+='<circle cx="'+x(a)+'" cy="'+y(v)+'" r="2.4" fill="var(--green)"/>';
+   }
+   for(let j=0;j<=4;j++)html+=text(x(.08*j),base+26,j===0?'0':(.08*j).toFixed(2));
+   html+=text(w/2,h-4,'Helping in units of δ');
+   html+='<path d="M'+x(r)+' '+(base-9)+' l7 9 -7 9 -7 -9 Z" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.4"/>';
+   svg.setAttribute('viewBox','0 0 '+w+' '+h);
+   svg.innerHTML=html;
+   const rootText=z=>z.toFixed(6);
+   const legend=pair?'○ Threshold '+rootText(a)+'     ● Stable swing '+rootText(b):fold?'The cycles meet at '+rootText(a)+'.':'The nutrient line misses the curve.';
+   const result=r===0?'No extra algae. The populations stay at equilibrium.':
+    !pair&&!fold?'Every helping shown here leads back to equilibrium.':
+    r<a?(a-r<.0001?'Just below the threshold. ':'Below the threshold. ')+'The swings shrink away.':
+    r===a?'The swing repeats at the threshold.':
+    (r-a<.0001?'Just above the threshold. ':'')+(r<b?'The swings grow':'The swings shrink')+' toward '+rootText(b)+(fold?' from above.':'.');
+   q('#cy-s').textContent=fmt(r);
+   q('#cy-d').textContent=depth.value+'% of fold depth';
+   if(pair)q('.cy-legend').innerHTML='<span>○ Threshold '+rootText(a)+'</span><span>● Stable swing '+rootText(b)+'</span>';
+   else q('.cy-legend').textContent=legend;
+   q('.cy-out').textContent=result;
+   svg.setAttribute('aria-label',top+'. '+legend+' Initial helping '+fmt(r)+'. '+result);
+   depth.setAttribute('aria-valuetext',q('#cy-d').textContent);
+   size.setAttribute('aria-valuetext',fmt(r)+' in units of delta');
+ }
+ node.addEventListener('input',draw);
+ node.querySelectorAll('button[data-start]').forEach(b=>b.addEventListener('click',()=>{size.value=b.dataset.start;draw()}));
+ q('#cy-fold').addEventListener('click',()=>{depth.value=100;draw()});
+ q('#cy-back').addEventListener('click',()=>{depth.value=50;draw()});
+ function pick(e){
+   if(!e.isPrimary)return;
+   const box=svg.getBoundingClientRect();
+   size.value=Math.round(3200*((e.clientX-box.left)*width/box.width-L)/(width-2*L));draw();
+ }
+ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);pick(e)});
+ svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))pick(e)});
+ node.hidden=false;draw();
+ new ResizeObserver(()=>{if(Math.round(svg.getBoundingClientRect().width)!==width)draw()}).observe(svg);
+})();
+</script>
+
 <p>Keep lowering the nutrient supply and the two helpings get closer together. At the bottom they’re both about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1913</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">0.1913\delta</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0.1913</span><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span></span></span></span>. The depth of the pocket in the original units is about <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.00443158</mn><msup><mi>δ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0.00443158\delta^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">0.00443158</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03785em;">δ</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>. Put the original width back in and you get those 4.43 billionths again.</p>
 
 <details>

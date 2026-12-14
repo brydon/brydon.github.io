@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="A single equation generates a sequence of clocks. Test the first 120 for an almost perfect fit.">
+<title>Can one curve imitate a random matrix? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+<style>
+#curve-run{background:#fff;border:1px solid #d5dce5;border-radius:7px;padding:1rem 1.1rem;margin:1.5rem 0;font: .94rem/1.45 "Archivo",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#curve-run h3{margin:0 0 .4rem}
+#curve-run p{margin:.55rem 0}
+#curve-run label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-weight:600}
+#curve-run output{color:#1b58af}
+#curve-run input{width:100%;min-height:38px;accent-color:#1b58af;margin:0;cursor:pointer}
+#curve-run .curve-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+#curve-run button{flex:1;cursor:pointer;color:#1b58af;background:#fff;border:1px solid #96aac7;border-radius:5px;min-height:44px;font:inherit;font-weight:600;padding:.32rem .5rem}
+#curve-run button:hover,#curve-run button[aria-pressed=true]{background:#1b58af;color:#fff}
+#curve-run :focus-visible{outline:3px solid #1b58af;outline-offset:3px}
+#curve-run svg{display:block;width:100%;max-width:26rem;margin:1rem auto .8rem}
+#curve-result{color:#096653;font-weight:620}
+#curve-run .curve-note{font-size:.86rem;color:#4a5768;margin-bottom:0}
+@media(max-width:450px){#curve-run{padding:.8rem;margin-inline:-.32rem}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note V</p>
+<h1>Can one curve imitate a random matrix?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/curves/main.pdf" rel="nofollow">Paper (PDF, 6 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>Draw six dots on a clock. Could you have made them by stamping three dots, turning the stamp, and pressing it down again? Now imagine you get a fresh clock every morning. You never see a perfect double stamp. Yet if you allow even a tiny error, you’ll eventually see one that passes.</p>
+<p>Here’s one way to make such clocks. Start with the equation <i>y</i>² = <i>x</i>⁷ − <i>x</i>⁵ + 1 and do arithmetic with remainders after division by three. Count solutions, including the point at infinity. There are seven. Repeat the count in the larger number systems called finite fields with nine and twenty-seven elements. You get seven and thirty-one.</p>
+<p>Those three counts determine six angles. They come in mirror pairs, like the hands pointing to one and eleven on a clock. To move to extension degree <i>n</i>, multiply every angle by <i>n</i> and wrap it back around the dial. The dots follow the same rule forever.</p>
+<h2>How far must the dots move?</h2>
+<p>Try pairing the six dots so the three separations agree. On the first clock a best pairing has gaps of about 101.8°, 112.8° and 112.8°. Aim halfway between the extremes, at 107.3°. Each pair has to change its gap by 5.5°. Sharing the change equally between the two ends moves each dot about 2.75°.</p>
+<p>The difference between the widest and narrowest gaps gets halved twice. First you aim halfway between them. Then you split the work. The paper shows how mirror symmetry reduces the search over pairings to twelve simple angle comparisons.</p>
+<section id="curve-run" aria-labelledby="curve-title">
+
+<h3 id="curve-title">When does the first fit appear?</h3>
+<p>Each row shows twenty successive extension degrees, read from left to right. A filled square means every dot can reach its target within your limit.</p>
+<div id="curve-controls" hidden>
+<label for="curve-tol">Movement per dot <output for="curve-tol" id="curve-value">1.00°</output></label>
+<input type="range" id="curve-tol" min="1" max="300" step="1" value="100">
+<div class="curve-actions" role="group" aria-label="Set movement per dot">
+<button type="button" value="100">1°</button>
+<button type="button" value="25">0.25°</button>
+<button type="button" value="2">0.02°</button>
+<button type="button" value="1">0.01°</button>
+</div>
+<svg id="curve-grid" viewBox="0 0 336 94" role="img" aria-label="Fits among 120 extensions"></svg>
+<p id="curve-result" role="status" aria-atomic="true"></p>
+</div>
+<noscript><p>At one degree, 31 of the first 120 clocks pass. At 0.02°, only the ninetieth does.</p></noscript>
+<p class="curve-note">The closest fit among these 120 occurs at degree 90. It costs about 0.0115° per dot. The display uses numerical angles calculated from the curve.</p>
+<script>
+(()=>{
+  const root=document.getElementById('curve-run'), get=id=>root.querySelector('#curve-'+id);
+  const poly=t=>t*t*t+3*t*t-6*t-17;
+  const angles=[-4,-3,2].map(a=>{
+    let b=a+1;
+    for(let k=0;k<55;k++){
+      const t=(a+b)/2;
+      if(poly(t)*poly(a)>0)a=t;else b=t;
+    }
+    return Math.acos((a+b)/(4*Math.sqrt(3)))/(2*Math.PI);
+  });
+  const distance=t=>Math.abs(t-Math.round(t));
+  const costs=Array.from({length:120},(_,j)=>{
+    let cost=Infinity;
+    for(let i=0;i<3;i++)for(const u of [-1,1])for(const v of [-1,1]){
+      const t=2*angles[i]+u*angles[(i+1)%3]+v*angles[(i+2)%3];
+      cost=Math.min(cost,90*distance((j+1)*t));
+    }
+    return cost;
+  });
+  const slider=get('tol'), buttons=[...root.querySelectorAll('button')];
+  function draw(){
+    const r=Number(slider.value)/100, value=r.toFixed(2)+'°', hits=[];
+    get('value').textContent=value;
+    slider.setAttribute('aria-valuetext',value);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===slider.value)));
+    let svg='';
+    costs.forEach((cost,i)=>{
+      const x=35+15*(i%20), y=2+15*Math.floor(i/20);
+      if(i%20===0)svg+='<text x="28" y="'+(y+10)+'" text-anchor="end" fill="#4a5768" font-size="12">'+(i+1)+'</text>';
+      if(cost<=r)hits.push(i+1);
+      svg+='<rect x="'+x+'" y="'+y+'" width="11" height="11" rx="2" fill="'+(cost<=r?'#096653':'#fff')+'" stroke="'+(cost<=r?'#096653':'#a8b5c7')+'"/>';
+    });
+    get('grid').innerHTML=svg;
+    get('grid').setAttribute('aria-label',hits.length?'Passing degrees include '+hits.slice(0,10).join(', ')+'.':'No passing degrees through 120.');
+    get('result').textContent=hits.length?hits.length+' of 120 '+(hits.length===1?'passes':'pass')+'. The first fit is at degree '+hits[0]+'.':'No fit in the first 120 degrees.';
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{slider.value=b.value;draw()}));
+  slider.addEventListener('input',draw);draw();get('controls').hidden=false;
+})();
+</script>
+</section>
+<h2>What happens if you keep going?</h2>
+<p>An exact fit would force a particular sum of the angles to land on a whole turn. The arithmetic of this curve rules that out at every positive degree. The same arithmetic ensures that the three angles, taken together, eventually visit every region of their possible positions in proportion to its volume.</p>
+<p>So with any fixed positive tolerance, the long-run fraction of clocks that pass is the chance of a fit if you pick three angles independently and uniformly, then add their mirror images.</p>
+<p>There’s a second way to get exactly that probability. Draw a random six-dimensional symplectic unitary matrix using Haar measure and raise it to the sixth power. The angles still carry some dependence. But turning the entire dial halfway leaves the fitting cost unchanged, and that symmetry hides the last difference the measurement could see.</p>
+<p>Why six? At the fifth power the leading small-tolerance prediction already agrees. It takes a closer look at cases where <em>two</em> pairings both work to see the remaining discrepancy. By the sixth power the probabilities agree at every tolerance. Predicting the first time a particular clock passes is a separate question.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/curves/main.pdf" rel="nofollow"><cite>Six phases, one curve and the sixth power of a random matrix</cite></a></p>
+<div class="versions"><a href="papers/curves/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/curves/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/curves/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/curves/curve.py" rel="nofollow" download>Curve counts</a><a href="papers/curves/orders.py" rel="nofollow" download>Phase calculations</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="hardest-angle.html">← The half turn</a><a href="index.html">All seven notes</a><a rel="next" href="collisions.html">Splitting six dots →</a></nav></footer>
+
+</div></body></html>

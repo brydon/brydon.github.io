@@ -1,0 +1,450 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\D}{\mathcal D}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\E}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\iid}{\mathrm I}
+\newcommand{\hh}{\mathrm H}
+
+\title{When random spectra look like products}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={When random spectra look like products}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the bottleneck distance between a unitary spectrum and the family of $a\times b$ product spectra. For fixed $a,b\ge2$ we compute the leading small-radius probability and prove a strict enhancement under Haar measure relative to independent phases. When both factors grow, we derive exponential rates at the scale of one mean spacing by comparison with a regular polygon. With a two-level factor fixed in size, a larger tolerance separates the two ensembles with probability tending to one. For independent uniform input and an arbitrary prescribed factor, the scaled distance converges to the distance of a Brownian bridge from a space determined by the vanishing power traces of that factor.
+\end{abstract}
+
+\section{Introduction}
+The decomposition of a spectrum into subsystems is an inverse problem in quantum mechanics~\cite{Loizeau2025}. We study its null distribution under two ensembles. In one, the phases are independent and uniform on the circle. In the other, they are the eigenphases of a Haar-distributed unitary matrix. A product fit requires the spectrum to be close to a multiset of pairwise sums. For $a=2$ this means that the points can be partitioned into two copies of the same configuration related by a rotation, up to the allowed error.
+
+\subsection{Distance and ensembles}
+Let $N=ab$ with $2\le a\le b$. Use turns on $\mathbb T=\T$, writing $\|t\|$ for distance to the nearest integer. For a list $x$ of $N$ phases set
+\[
+ D_{a,b}(x)=\min_{\pi,\alpha,\beta}\ \max_{i,j}
+ \|x_{\pi(i,j)}-\alpha_i-\beta_j\|.
+\]
+Here $\pi$ assigns the labels bijectively to an $a\times b$ array. The two factor spectra $\alpha,\beta$ are free. Write $P_{\iid}(r)$ and $P_{\hh}(r)$ for the probabilities of $D_{a,b}\le r$ under independent uniform phases and the eigenphases of a Haar $U(N)$ matrix, respectively.
+
+\begin{theorem}[Comparison of ensembles]\label{thm:regimes}
+For every fixed $a,b$, both probabilities vanish to order $(a-1)(b-1)$ as $r\downarrow0$. Their ratio tends to a constant $C_{a,b}>1$. As both factors grow, $\log C_{a,b}/N\to1$.
+
+At a tolerance of \emph{one mean spacing} we obtain a separate bound, with no exchange of limits,
+\[
+ \lim_{\min(a,b)\to\infty}\frac1N\log
+ \frac{P_{\hh}(1/N)}{P_{\iid}(1/N)}
+ \ \ge\ 3-2\log\pi-\log(1+1/\sqrt2)>0.1757 .
+\]
+In this regime both fit probabilities decay exponentially. Their decay rates differ.
+\end{theorem}
+
+\subsection{Some finite answers}
+The entries are coefficients of $r^{(a-1)(b-1)}$. The last column is the limit of the probability ratio at fixed dimension.
+\begin{table}[htbp]
+\centering
+\caption{Leading coefficients of the small-radius probability.}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+Shape & Power of $r$ & Independent & Haar & Ratio \\ \midrule
+$2\times2$ & 1 & 24 & 40 & $5/3$\\
+$2\times3$ & 2 & 2,880 & 6,336 & $11/5$\\
+$2\times4$ & 3 & 215,040 & 698,624 & $2729/840$\\
+$3\times3$ & 4 & 6,531,840 & 19,995,984 & $5143/1680$\\
+\bottomrule
+\end{tabular}
+\end{table}
+A fit concerns spectra up to an arbitrary change of basis. Inferring physically meaningful subsystems requires additional evidence.
+
+\section{The product tori and their tubular neighborhoods}\label{sec:01}
+Put $d=(a-1)(b-1)$ and $L=N!/[a!b!(1+\mathbf1_{a=b})]$. For a symmetric Lipschitz probability density $f$ of labelled phases on $\mathbb T^N$ define
+\[
+ I(f)=\int_{\mathbb T^{a+b}} f\big((\alpha_i+\beta_j)_{ij}\big)\,d\alpha\,d\beta .
+\]
+All torus integrals use Haar probability. Let $\tau=a^{b-1}b^{a-1}$.
+
+\begin{theorem}[Tube formula]\label{thm:tube}
+At fixed dimensions,
+\[
+ P_f(r)= L\,\tau (2r)^d\, I(f)+ O_{a,b,f}(r^{d+1}).
+\]
+For the constant density, $P_{\iid}(r)\le L\,\tau(2r)^d$ for every $r>0$.
+\end{theorem}
+
+\subsection{One assignment}
+With labels in array order take the $d$ rectangular differences
+\[
+ (Qx)_{ij}=x_{ij}-x_{i1}-x_{1j}+x_{11},\qquad i,j>1.
+\]
+Their common kernel $H$ is the connected torus of products. The interior entries give identity columns in $Q$. Thus $Q$ sends uniform probability to uniform probability. A fit with these labels is equivalent to $Qx$ lying in the image modulo one of $Q[-r,r]^N$. For $r<1/8$ the entire image lies within one coordinate chart. Each fiber over this image is a translate of $H$ by a vector of norm at most $r$. The mean of $f$ on it is $I(f)+O_f(r)$ by translation and Lipschitz continuity.
+
+The volume of this zonotope is $(2r)^d$ times the sum of absolute maximal minors of $Q$. Indeed adding a segment increases volume by its length times the volume of the orthogonal projection onto its perpendicular space. Induction gives the determinant sum. To identify a minor, view cells as edges of the complete bipartite graph $K_{a,b}$. Its complementary $a+b-1$ edges must be a spanning tree. Otherwise the complement is disconnected, and a difference of vertex potentials constant on each component gives a nonzero kernel vector supported on the chosen columns. For a tree, integer potentials fit arbitrary integer edge data on the tree by propagation. Subtracting these potentials from an integer solution of $Qx=y$ makes it zero on the tree. Thus the chosen square matrix is unimodular. The matrix-tree theorem gives $\tau$ trees, since the nonzero Laplacian eigenvalues are $b$ repeated $a-1$ times, $a$ repeated $b-1$ times and $a+b$ once.
+
+\subsection{Removing duplicate assignments}
+On $H$, an ordered difference between distinct cells occurs more than once as a linear form precisely when the cells share a row or column. The maximal cliques of this adjacency graph are the rows and columns. Their disjointness recovers the two families up to interchange, possible only for a square. This gives $L$ distinct tori. Two distinct tori have stacked constraints of rank at least $d+1$, since their tangent spaces determine the connected tori. Any $d+1$ independent integer rows give uniform outputs on the corresponding torus under uniform input. Their simultaneous $4r$ bounds cost $O(r^{d+1})$, also for bounded $f$. Summing proves the formula. The upper bound uses just the union bound and the volume before reduction modulo one.
+
+\section{Estimates for the Haar density on products}\label{sec:02}
+Write $z(t)=\exp(2\pi\ii t)$ and $\Delta(w)=\det[w_i^k]_{i=1,\ldots,N;\,k=0,\ldots,N-1}$. By the unitary Weyl formula~\cite[Chapter~3]{Meckes2019}, the labelled density is $f_{\hh}(x)=|\Delta(z(x))|^2/N!$. Thus $C_{a,b}=I(f_{\hh})$. The problem has become one integral over exact products.
+
+\subsection{A large value at evenly spaced rows}
+For fixed column phases $\beta$, put $F(\alpha)=\Delta((z(\alpha_i+\beta_j))_{ij})$. At the regular row configuration $\omega_i=(i-1)/a$, the points in column $j$ are the roots of $X^a-z(a\beta_j)$. The squared Vandermonde within each column is $a^a$ by Fourier orthogonality. Between two columns the product of squared distances is $|z(a\beta_j)-z(a\beta_k)|^{2a}$, by evaluating one polynomial on the roots of the other. With $D_a=a^a/a!$ this gives
+\[
+ \int \frac{|F(\omega)|^2}{N!}\,d\beta
+ =\frac{a^{ab}}{N!}\int|\Delta_b(z(a\beta))|^{2a}d\beta
+ =D_a^b .
+\]
+Here $\Delta_b$ has size $b$. The last step is the Dyson constant term identity~\cite{Sills2006} with all parameters $a$, giving $(ab)!/(a!)^b$.
+
+\subsection{Turning a point value into an average}
+In every determinant term a row frequency is a sum of $b$ distinct integers from $0,\ldots,N-1$. Its range has width $M=b^2(a-1)$. Fix $\alpha_1=0$ using translation invariance of the modulus. Average $|F|^2$ over all $a^{a-1}$ choices of the other coordinates on the grid of $a$th roots. Exactly $(a-1)!$ choices have distinct rows. Others vanish. Discrete orthogonality groups Fourier coefficients by their residues modulo $a$. Each group contains at most $\lceil(M+1)/a\rceil^{a-1}$ terms. Cauchy--Schwarz in each group, then Parseval in the continuous variables, bounds the grid average by this factor times the continuous average.
+
+\begin{proposition}[Bounds on the density ratio]\label{prop:bounds}
+Integrating in $\beta$ and using Hadamard's inequality for the upper bound gives
+\[
+ \frac{(a-1)!\,D_a^b}{(b^2(a-1)+a)^{a-1}}
+ \ \le\ C_{a,b}\ \le\ \frac{N^N}{N!}.
+\]
+\end{proposition}
+
+For fixed $a$ this proves at least exponential growth in $b$. For $a\le b$ tending to infinity, Stirling's formula gives $\log D_a=a-O(\log a)$, and the denominator costs $O(a\log b)=o(ab)$ on the log scale. The two bounds then give $\log C_{a,b}/N\to1$. This argument takes the small-tolerance limit first.
+
+\section{Strict inequality in every shape}\label{sec:03}
+\subsection{Reducing to six shapes}
+For $a=2,3,4$ the lower bound in Proposition~\ref{prop:bounds} exceeds one at $b=5$. Increasing $b$ multiplies that bound by at least $D_a(b/(b+1))^{2(a-1)}>1$ for $b\ge5$. For $a\ge5$ we may replace $b^2(a-1)+a$ by $ab^2$. The weaker bound also increases with $b$ since $D_a\ge D_5>\e^2$ and $(1+1/b)^{2(a-1)}<\e^2$. At $b=a$ it is
+\[
+ R_a=(a-1)!\,D_a^a/a^{3a-3},\qquad
+ \frac{R_{a+1}}{R_a}=\frac{D_a}{a^2}(1+1/a)^{a(a-2)} .
+\]
+Now $R_5>1$, $D_5>25$, and $D_{a+1}/D_a=(1+1/a)^a\ge2$, so $D_a>a^2$ for $a\ge5$.
+
+\subsection{Four small determinants}
+Fill the cells with a permutation $p$ of $0,\ldots,N-1$ in array order. Let $m(p)$ list its row and column sums, omitting the first of each since totals are fixed. Orthogonality in the determinant expansion gives
+\[
+ C_{a,b}=\frac{1}{N!}\sum_v\left(\sum_{p:\,m(p)=v}\operatorname{sgn}p\right)^2 .
+\]
+For $2\times2,2\times3,2\times4,3\times3$ the sums of squares are $40$, $1584$, $130992$ and $1110888$, respectively, all strictly larger than $N!$. The script \texttt{check.py} evaluates this finite formula directly.
+
+\subsection{A symmetry bound for the two remaining cases}
+Both remaining shapes have $b=4$, so $F$ is symmetric in the rows. Subtract $b(b-1)/2$ from each row frequency, a common monomial shift. The resulting vectors lie in the finite set $\mathcal R$ of integer vectors satisfying
+\[
+ \sum_i R_i=b^2\binom a2,\qquad
+ \sum_{i\in S}R_i\ge b^2\binom{|S|}2\quad(S\subseteq\{1,\ldots,a\}).
+\]
+Indeed the selected rows use $b|S|$ distinct exponents. In particular $0\le R_i\le M$. Average the evaluation at $\omega$ over all permutations of the rows. Cauchy--Schwarz against this averaged evaluation vector gives $|F(\omega)|^2\le K\int|F(\alpha)|^2d\alpha$ with
+\[
+ K=\sum_{R\in\mathcal R}\left|\frac1{a!}\sum_\pi z(R\cdot\pi\omega)\right|^2
+ =\frac1{a!}\sum_\pi\sum_{R\in\mathcal R}z\big(R\cdot(\pi\omega-\omega)\big).
+\]
+The second equality uses permutation symmetry of $\mathcal R$. Enumerating the first $a-1$ entries from $0$ to $M$, fixing the last by the total and checking the smallest $k$ entries for each $k$ gives the inner sums. For $3\times4$ they are $817,-2$ with counts $3,3$. For $4\times4$ they are $69473,17,289$ with counts $4,16,4$. Thus $K=815/2,34915/3$, respectively. In each case $K<D_a^4$, giving $C_{a,4}>1$. All six checks use exact integers or fractions.
+
+\section{One polygon versus all products}\label{sec:04}
+At resolution $c/N$ turns, with $c>0$ fixed, the dimension now changes with the tolerance. Denote by $G_E(c)$ the probability of a fit to the single regular $N$-gon $\{j/N:0\le j<N\}$ in ensemble $E=\iid,\hh$, allowing arbitrary assignments. This polygon is a product, with factors $i/a$ and $j/N$ for $0\le i<a$, $0\le j<b$.
+
+\begin{theorem}[Reduction to a fixed target]\label{thm:target}
+As $\min(a,b)\to\infty$,
+\[
+ 0\le \log P_E(c/N)-\log G_E(c)=o(N).
+\]
+The same conclusion holds for any target family containing the regular polygon with $\exp(o(N))$ covering number at every fixed resolution $\varepsilon/N$ in bottleneck distance.
+\end{theorem}
+
+\subsection{Ordering matched points on a circle}
+Work on a circle of length $N$. Take ordered targets $0\le y_1\le\cdots\le y_N<N$ and cyclic gaps $g_i=y_{i+1}-y_i$, with $y_{N+1}=y_1+N$. Choose feasible matched real lifts $z_i=y_i+u_i$, $|u_i|\le c$, minimizing $\sum u_i^2$. Sorting the lifts preserves feasibility by the order of the interval endpoints and cannot increase cost. If $z_N-z_1> N$, replace the two extremes by $z_N-N,z_1+N$, respectively. They remain feasible and cost decreases by $2(z_N-z_1-N)(N-y_N+y_1)>0$. Thus one can impose
+\[
+ |u_i|\le c,\qquad u_i-u_{i+1}\le g_i\quad\text{cyclically}.
+\]
+
+Let $B_E(g,c)$ be the integral over these jitters of $N!N^{-N} f_E((y+u)/N)$. It counts all ordered assignments with multiplicity. For $N>2c$ and distinct observed points a fixed assignment has unique lifts and only cyclic shifts of the observed order are possible. The true probability lies between $B_E/N$ and $B_E$.
+
+\subsection{Why equal gaps are optimal for the integral}
+The domain is convex jointly in $g,u$. The Haar log density on it is a constant plus a sum of $2\log\sin(\pi(z_j-z_i)/N)$ for $i<j$, concave since the differences lie in $[0,N]$. The independent log density is constant. By Pr\'ekopa's theorem~\cite[Theorem~3.3]{Saumard2014} the integral is log-concave in $g$. It is invariant under cyclic shifts, so averaging all shifts proves maximality at $g=\mathbf1$. There, shrinking jitters toward zero preserves order and increases the density weakly by log-concavity and the Fourier determinant maximum. Hence
+$B_E(\mathbf1,c+\varepsilon)\le(1+\varepsilon/c)^N B_E(\mathbf1,c)$.
+
+\subsection{The cost of searching}
+Round each factor to a grid of $M=\lceil 2N/\varepsilon\rceil$ points on the unit circle. Unordered factors give at most $\binom{M+a}{a}\binom{M+b}{b}$ targets. Its logarithm is $O_\varepsilon(a\log(1+b)+b\log(1+a))=o(N)$. Apply the union bound with tolerance $(c+\varepsilon)/N$, divide logarithms by $N$ and let $\varepsilon\downarrow0$. For $N=2^k$ the same argument works for $k$ two-level factors using grid size $\lceil kN/\varepsilon\rceil$ and binary place values for the regular polygon.
+
+\section{Existence of the exponential rates}\label{sec:05}
+For $E=\iid,\hh$ and $d\ge1$ define, with both weights zero when $s\le-d$,
+\[
+ w_{\iid,d}(s)=1,\qquad
+ w_{\hh,d}(s)=(1+s/d)^2\exp(-2s/d)\qquad(s>-d).
+\]
+Define the open-chain integral and its rate by
+\[
+ Z_{E,m}(c)=\int_{[-c,c]^m}\prod_{i<j}w_{E,j-i}(u_j-u_i)\,du,\qquad
+ p_E(c)=\inf_{m\ge1}\frac{\log Z_{E,m}(c)}m .
+\]
+
+\begin{theorem}[Exponential rates]\label{thm:rate}
+For every fixed $c>0$, as both factors grow,
+\[
+ \frac{\log P_{\iid}(c/N)}{N}\longrightarrow p_{\iid}(c)-1,\qquad
+ \frac{\log P_{\hh}(c/N)}{N}\longrightarrow p_{\hh}(c).
+\]
+The limits are finite and strictly negative.
+\end{theorem}
+
+\begin{proof}[Proof of the rate limits]
+All weights are at most one. Dropping interactions across a cut gives submultiplicativity, so the normalized logarithms converge to their infimum. Restricting every jitter to $[-\min(c,1/4),\min(c,1/4)]$ gives an exponential lower bound since log weights then cost $O(d^{-2})$ per pair.
+
+\par\medskip\noindent\emph{From a circle to an interval.}
+For the regular target the independent integral $B_{\iid}$ carries the prefactor $N!/N^N$. The Haar prefactor is one after dividing its squared determinant by the regular value $N^N$. For each forward cyclic distance $d\le N/2$ sum over starting sites, using half weight at $N/2$ when $N$ is even. Put $s=u_{i+d}-u_i$ cyclically. On the ordered region the Haar log contribution per pair can be written
+\[
+ 2\log\frac{\sin(\pi(d+s)/N)}{\sin(\pi d/N)}
+ -\frac{2\pi s}{N}\cot(\pi d/N)
+ =\log w_{\hh,d}(s)+O_c(N^{-2}).
+\]
+The subtracted terms sum to zero. Taylor's theorem for $\log(\sin x/x)$ on $[0,3\pi/4]$ gives the uniform error for large $N$, with total $O_c(1)$. In either ensemble the zero weights enforce cyclic order. Dropping wrapping interactions and restoring the missing open pairs with $d\ge N/2$ costs at most a bounded factor, giving an upper bound by $\exp(O_c(1))Z_{E,N}$ after removing the prefactor.
+
+Conversely close an ordered open chain of $N-K$ sites with $K>8c+2$ additional jitters, $K$ fixed. Interpolate linearly from last to first, allowing each new value an interval of radius $1/10$ clipped to the box. All new adjacent spacings are at least $1/2$. Every new forward path crosses such a spacing. Its log weight is bounded below for bounded $d$, and costs $O_c(d^{-2})$ for $d>4c+1$. At most $K+d$ paths per distance are new. The added volume is bounded below by a positive constant and the total cost is $O_c(\log N)$. Dropping unneeded old weights only increases the integrand. This gives a lower bound $\exp(-O_c(\log N)) Z_{E,N-K}$. Stirling's formula and the polygon reduction give the limits. Strict negativity is proved below.
+\end{proof}
+
+\section{A gap at one mean spacing}\label{sec:06}
+\subsection{Independent phases up to one spacing}
+In the cyclic integral a violation $u_i-u_{i+1}>1$ occupies area $A=(2c-1)_+^2/2$ in its two coordinates. Adjacent violations are impossible. Inclusion-exclusion therefore sums matchings of a cycle, with weight $-A$ for each edge and $2c$ for each unused vertex. For $N\ge3$ this is the trace of the $N$th power of $\left(\begin{smallmatrix}2c&-A\\1&0\end{smallmatrix}\right)$, since a visit to the second state consumes two steps. Its eigenvalues are $c\pm\sqrt{c^2-A}$, so
+\[
+ p_{\iid}(c)=\log\big(c+\sqrt{c^2-A}\big).
+\]
+This is a circular ordering calculation related to the classical empirical distribution problem~\cite{Marsaglia2003}.
+
+\subsection{A lower bound from one point per arc}
+Let $s=\min(c,1/2)$. Ask for a point within $s/N$ of each regular target in turns. The arcs are disjoint up to endpoints. The $N!$ assignments cancel the Weyl denominator. Use independent uniform jitters in these arcs and center the determinant frequencies at $k-(N-1)/2$, $0\le k<N$, preserving the modulus by row phases. Use real lifts even through zero. Taking the expectation row by row multiplies each column of the regular determinant by $\sinc(2\pi s(k-(N-1)/2)/N)$, where $\sinc v=\sin(v)/v$ with value one at zero. By $\E|\Delta|^2\ge|\E\Delta|^2$ and a Riemann sum,
+\[
+ p_{\hh}(c)\ \ge\ \log(2s)+2\int_{-1/2}^{1/2}\log\sinc(2\pi s x)\,dx .
+\]
+The integral decreases with $s$ and at $1/2$ equals $1-\log\pi$ by the classical log-sine integral (double the angle and use symmetry). For $c\le1/2$ the independent expression is $\log(2c)$. For $1/2\le c\le1$ it is increasing. Thus throughout $0<c\le1$,
+
+\begin{corollary}[Separation at one spacing]\label{cor:one}
+\[
+ \lim\frac1N\log\frac{P_{\hh}(c/N)}{P_{\iid}(c/N)}
+ \ \ge\ 3-2\log\pi-\log(1+1/\sqrt2)\ >\ 0.1757 .
+\]
+At $c=1$ the independent rate is about $-0.4652$. The Haar rate is at least $-0.2895$. These are natural logarithms per level.
+\end{corollary}
+
+\subsection{Exponential rarity at fixed resolution}
+For a regular fit, all $\lfloor N/L\rfloor$ disjoint arcs of length $L/N$, $L>2c+1$ fixed, must be occupied. For independent points, take a Poisson process of mean $N$ and condition on exactly $N$ points. The probability is at most $(1-\e^{-L})^{\lfloor N/L\rfloor}$ divided by a factor of order $N^{-1/2}$. For Haar the projection process has negative association~\cite[Theorem~3.7]{Lyons2014}, so the occupancy bound again multiplies. A positive lower bound for an empty arc is given in Section~\ref{sec:07}.
+
+\section{Empty arcs and matrix powers}\label{sec:07}
+\subsection{The empty-arc estimate}
+The Weyl density is that of the projection onto the first $N$ Fourier modes. For an arc $J$ its empty probability is $\det(I-K_J)$ with $K_J$ the restricted projection. To see this, expand the two determinants and integrate over the complement. The result is the determinant of the Gram matrix there, equal to identity minus the Gram matrix on $J$. The latter has the same nonzero eigenvalues as $K_J$.
+
+On $[0,L]$ in spacing units the centered restricted kernel is
+\[
+ \frac{\sin(\pi(x-y))}{N\sin(\pi(x-y)/N)}\ \longrightarrow\
+ \frac{\sin(\pi(x-y))}{\pi(x-y)}
+\]
+uniformly, hence in operator norm. The limiting compact positive contraction has norm strictly below one. It compresses the Fourier projection onto frequencies $[-1/2,1/2]$. An eigenvector of eigenvalue one extended by zero would have compact support and be bandlimited, impossible for a nonzero function by analyticity. Thus for large $N$ all eigenvalues are at most some $q_L<1$. Their sum is $L$ from the diagonal. Using $\log(1-x)\ge-x/(1-q_L)$ gives the required uniform lower bound $\exp(-L/(1-q_L))$. Together with the polygon reduction this proves strict negativity.
+
+\subsection{A reversal at eight levels}
+Return to fixed dimensions. Replace the Haar matrix by its $n$th power and let $C_{a,b}(n)$ denote the small-tolerance ratio to independent phases. In the signed sum of Section~\ref{sec:03} refine $m(p)$ by appending the cellwise residues of $p$ modulo $n$. Indeed, powering retains exactly the Fourier differences divisible by $n$ in every cell, then divides them by $n$. Zero row and column sums are unchanged by division. The smooth pushed-forward density therefore gives the following exact ratios.
+\begin{table}[htbp]
+\centering
+\caption{Small-radius ratios for selected shapes and powers.}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Shape / $n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\ \midrule
+$2\times2$ & $5/3$ & $4/3$ & 1 & 1 & 1 & 1 & 1 & 1\\
+$2\times3$ & $11/5$ & $7/5$ & $6/5$ & $16/15$ & 1 & 1 & 1 & 1\\
+$2\times4$ & $2729/840$ & $66/35$ & $131/105$ & $44/35$ & $38/35$ & $36/35$ & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+The third and fourth entries in the last row are $131/105$ and $132/105$. For all sufficiently small positive tolerances a fourth power fits more often than a cube. This counters a possible generalization of the monotone four-level law~\cite{EastmanRandom}. The table concerns the leading term. Equality in that term need not imply equality of distributions.
+
+\begin{remark}
+Equally spaced targets capture a large-dimensional exponential rate while discarding finer effects of optimizing the factors. The leading small-tolerance term can likewise discard the final trace of correlations under powering. The second-order calculation in \cite{EastmanOverlaps} detects that difference for $2\times b$ with $b\ge3$.
+\end{remark}
+
+\section{When the powers become large}\label{sec:08}
+For $a=2$ put $k=\max(2b-n,0)$. At $n\ge b$ the power decomposition of Rains~\cite[Theorem~1.3]{Rains2003}, gives $k$ independent Haar $U(2)$ blocks with the remaining phases independent uniform singles. Randomly permute the cells. Each block contributes $1-\cos(2\pi(x_i-x_j))$ to the density. On selecting $j$ cosine factors, their expansion places $j$ plus and $j$ minus signs uniformly in disjoint cells. To integrate to a nonzero value on a product, each active column must contain both signs and half the plus signs must be in each row. Thus $j$ is even and
+\[
+ C_{2,b}(n)=\sum_{\substack{0\le j\le k\\ j\ \rm even}}
+ \binom{k}{j}\frac{\binom b j\binom j{j/2}}{\binom{2b}j\binom{2b-j}j}.
+\]
+This decreases strictly from $n=b$ to $2b-1$ by the $j=2$ term, then equals one.
+
+\subsection{A limit and a check}
+For $n\ge b$, if $k/b\to\rho\in[0,1]$ as $b\to\infty$, the sum tends to $(1-\rho^2/4)^{-1/2}$. Indeed a fixed even summand tends to $\binom j{j/2}(\rho/4)^j$. After removing $\binom j{j/2}$ the summand is bounded by
+\[
+ \prod_{h=b-j+1}^{b}\frac{h}{2(2h-1)}
+ \ \le\ \prod_{h=1}^j\frac{h}{2(2h-1)}=\binom{2j}{j}^{-1}.
+\]
+Hence $(2j+1)/2^j$ dominates, and the central binomial series sums the limit.
+
+Here is a second check of the reversal. In dimension eight, power three gives blocks of sizes $3,3,2$. Write $X,Y$ for frequency multisets $(1,-1),(2,-2)$ and $Z,\bar Z$ for $(1,1,-2)$ and its negative. Products concatenate frequencies before a uniform placement, filling unused sites with zeros. Expanding the six terms of the size-three determinant against its conjugate gives aggregate weights $1-2X-Y+Z+\bar Z$. The size-two weight is $1-X$. Column balance forces the two $Z$ types to occur together or both be absent. Their product is $X^2Y$. Row balance requires an even number of $X$ factors and excludes a lone $Y$. In the product of all three blocks this leaves
+\[
+ 1+8X^2+Y^2-2X^2Y .
+\]
+The first two nonconstant types each pass with probability $1/35$. For the last, $12$ choices of column types and two valid orientations out of $8!/(2!)^3$ placements give $1/210$. Thus the ratio is $1+9/35-2/210=131/105$, versus $44/35$ from the formula at power four.
+
+\subsection{Further questions}
+Can one evaluate $p_{\hh}(c)$ explicitly, locate the sharp typical fit scale, or get a sharp large-$b$ rate for a fixed two-level factor? The latter regime is outside the polygon reduction. For context see Loizeau and Sels~\cite{Loizeau2025} and the study of tensor-product spacings by Smaczy\'nski et al.~\cite{Smaczynski2013}. The integral formulas and checks above carry no claim of priority. The accompanying \texttt{check.py} uses Python 3.10 or later with no dependencies.
+
+\section{A fixed factor changes the answer}\label{sec:09}
+Keep $a\ge2$ fixed as $N=ab\to\infty$. Put $k=\lceil a/2\rceil$. For any fixed $0<\eta<1$, with probability tending to one in the respective ensembles,
+\[
+ \begin{aligned}
+ \text{independent}\qquad
+ \frac{(1-\eta)\log N}{8kN}
+ &< D_{a,b}\le \frac{(a-1)(1+\eta)\log N}{2N},\\
+ \text{Haar}\qquad
+ D_{a,b}&\le \frac{(a-1)(1+\eta)\sqrt{2\log N}}{\pi N}.
+ \end{aligned}
+\]
+For $a=2$ the upper bounds can each be halved.
+
+\begin{corollary}[A separating tolerance]\label{cor:separation}
+For $a=2$ and $r_N=\sqrt{\log N}/N$ turns,
+\[
+ \lim_{b\to\infty}P_{\hh}(r_N)=1,\qquad
+ \lim_{b\to\infty}P_{\iid}(r_N)=0.
+\]
+This concerns optimizing over all allowed products. In particular the small factor may have almost coincident levels.
+\end{corollary}
+
+\subsection{Consecutive groups suffice for the upper bounds}
+Let $G$ be the largest cyclic spacing in turns. Group the ordered points into consecutive groups of $a$, take the midpoint of each group as a column phase and set all row phases equal to zero. This costs at most $(a-1)G/2$. At $a=2$ take a common pair distance halfway between the smallest and largest pair distances and move endpoints symmetrically, giving $G/4$. For independent phases the probability of a gap above $t$ is at most $N(1-t)^{N-1}$ by starting at each point. For Haar use Ben Arous and Bourgade~\cite[Theorem~1.3]{BenArous2013}, which after division by $2\pi$ gives $G/(\sqrt{8\log N}/(\pi N))\to1$ in probability.
+
+\subsection{An isolated point obstructs every choice of rows}
+Cover the $a$ rows by $k$ pairs of distinct rows, allowing reuse when $a$ is odd. In any fit of error $r$, every point has a different label within $2r$ of a translate by one of the $k$ row differences or their negatives. Round those differences to the $1/N$ grid. There are at most $N^k$ lists, and the allowed radius becomes $2r+1/N$.
+
+Fix a list and use a Poisson process of intensity $N$ on the unit circle. For a test interval $I$ of length $1/N$, form $S$ from $I$ and all its signed translates enlarged by $2r+1/N$ on each side. Then $|S|\le8kr+(6k+1)/N$. Exactly one point in $I$ and none elsewhere in $S$ rules out the list. Its probability is $\exp(-N|S|)$. Take $r=(1-\eta)\log N/(8kN)$. We can pack at least $c_k N/\log N$ disjoint translates of $S$, since the forbidden translations for each chosen copy lie in a translate of $S-S$, a union of $O_k(1)$ arcs of length $O_k(\log N/N)$. Independence gives a survival probability at most $\exp(-c'_k N^\eta/\log N)$ per list. The union over lists and conditioning on exactly $N$ points cost only polynomial factors. This proves the lower bound. Sections~\ref{sec:10} and~\ref{sec:11} investigate separated rows.
+
+\section{A prescribed two-level factor}\label{sec:10}
+Adjacent pairing allows the two rows to merge. To test a genuinely separated factor, prescribe a difference $\theta$ and require the target to be
+$\{\beta_j,\beta_j+\theta:1\le j\le N/2\}$ with $N$ even. Denote the optimum error by $D_\theta$.
+
+\begin{theorem}[Rational rotations]\label{thm:odd}
+Fix a reduced rational turn $\theta=p/q$ with $q\ge2$. For independent phases the typical order of $D_\theta$ is
+\[
+ \begin{cases}
+ (\log N)/N & q\equiv1\pmod{2},\\
+ N^{-1/2} & q\equiv0\pmod{2}.
+ \end{cases}
+\]
+In the odd case fixed positive lower and upper constants suffice with probability tending to one. In the even case the bounds are in probability, with constants chosen for any prescribed confidence level. For Haar and odd $q$, with probability tending to one,
+\[
+ D_\theta\le C_q\,\frac{\log N}{N\log\log N}.
+\]
+A third of a turn still separates the ensembles at $r_N=\log N/(N\sqrt{\log\log N})$.
+\end{theorem}
+
+\subsection{Even denominators force a trace to vanish}
+Put $k=q/2$. Every exact pair cancels in the $k$th power sum, since $p$ is odd. Therefore
+\[
+ 2\pi k N D_\theta\ \ge\ \left|\sum_{\ell=1}^N \exp(2\pi\ii kx_\ell)\right|.
+\]
+For independent phases the sum divided by $\sqrt N$ converges to a nondegenerate complex Gaussian by the two-dimensional central limit theorem. Its modulus has no atom at zero, giving the lower bound in probability. For the upper bound take the $N/2$ evenly spaced column phases and their translates by $\theta$. The empirical distribution of this target differs uniformly from the uniform distribution by at most $2/N$, since each row is a rotated grid. The Dvoretzky--Kiefer--Wolfowitz inequality~\cite{Massart1990} gives uniform empirical error $O_{\Pr}(N^{-1/2})$ for the sample. Matching in sorted order gives the same bound for the maximum distance, including when target points coincide.
+
+\subsection{Odd denominators allow local repairs}
+The lower bound for independent phases follows from Section~\ref{sec:09} since $D_\theta\ge D_{2,N/2}$. For an upper bound split the circle into $q$ sectors of width $1/q$ in the order of the rotation by $\theta$. Divide each sector into $B$ bins of width $w=1/(qB)$. Bins with the same relative index form a column of $q$ bins. Adjacent sectors in rotation order differ by exactly the required shift. Points in successive sectors and the same column form a pair with difference error at most $w$. If the columns are consecutive the error is at most $2w$. Splitting the correction equally between the two endpoints costs at most $w$ per point.
+
+\section{Matching along an odd rotation cycle}\label{sec:11}
+Write $m=Nw$ for the expected bin count. Suppose all counts differ from $m$ by at most $m/(4q)$ and $m$ is sufficiently large. Scan columns from left to right. Whenever a column has odd remaining total, pair one of its points with one from the next column in the next sector. No bin loses more than two points. The last column has even remaining total since $N$ is even. For each column with remaining counts $v_i$ in rotation order, solve
+\[
+ e_{i-1}+e_i=v_i,\qquad i\pmod q.
+\]
+The solution has $2e_i=v_i-v_{i-1}+\cdots+v_{i-q+1}$ since $q$ is odd. The even total makes each $e_i$ integral. Its doubled value is at least $m-q(m/(4q)+2)>0$. Allocate $e_i$ pairs to the edge from sector $i$ to the next. This uses every point exactly once and proves $D_\theta\le w$.
+
+\subsection{How large must the bins be?}
+Choose $B=\lfloor N/(qM)\rfloor$, so $m\sim M$. For independent phases take $M=A_q\log N$. A binomial Chernoff bound and a union bound over the $qB$ bins give the required event for large enough $A_q$.
+
+For Haar take $M=A_q\log N/\log\log N$. Here are details of the stronger concentration used for these shorter bins. For any bin $J$, its count $X$ has generating function $\det(I+(z-1)K_J)$ by the Gram calculation of Section~\ref{sec:07} with weight $1+(z-1)\mathbf1_J$. Thus $X$ has the law of a sum of independent Bernoulli variables with parameters the eigenvalues of $K_J$. Projection gives
+\[
+ V=\operatorname{Var} X=\int_J\int_{J^c}|K(x,y)|^2\,dy\,dx
+ \ \le\ C\int_0^{1/2}\min(t,w)\min(N^2,t^{-2})\,dt
+ \ \le\ C'(1+\log m).
+\]
+Here the geometric sum bounds the kernel by $\min(N,1/(2\|x-y\|))$. At shift $t$ the set of starting points that exit $J$ has length at most $\min(t,w)$.
+
+A centered Bernoulli variable has absolute moments of orders at least two bounded by its variance. The exponential series thus gives $\log\E \exp(\pm\lambda(X-m))\le V(\e^\lambda-1-\lambda)$ for $\lambda\ge0$. For $t=m/(4q)$ choose $\lambda=\log(1+t/V)$ to obtain
+\[
+ \Pr(|X-m|\ge t)\le 2\exp\{t-(V+t)\log(1+t/V)\}
+ \le 2\exp(-c_q m\log m).
+\]
+A union bound proves the claim for sufficiently large $A_q$. No independence across bins is needed.
+
+\begin{remark}
+For an irrational prescribed angle there is no finite rotation cycle. Odd rational approximations give candidate matchings, while near-cancellation of a trace can obstruct them. The dependence on the approximation denominators is a concrete next problem.
+\end{remark}
+
+\section{A limit law for any prescribed factor}\label{sec:12}
+Fix $a$ row phases and let $\sigma$ be their uniform empirical probability, counting multiplicity. Let $D_\sigma$ be the least matching error to a product of these rows with $b=N/a$ free column phases. Use independent uniform input phases. Call an integer $k\ne0$ missing if
+\[
+ \widehat\sigma(k)=\frac1a\sum_i\exp(-2\pi\ii k\alpha_i)=0.
+\]
+These are precisely the powers where every possible target has zero trace. Let $\mathcal V$ be the real continuous functions on the circle whose Fourier coefficients at all missing frequencies vanish. It includes constants. Write $\operatorname{osc} h=\sup h-\inf h$ and $\rho(h)=\tfrac12\inf_{v\in\mathcal V}\operatorname{osc}(h-v)$, also defined for bounded $h$.
+
+\begin{theorem}[Trace criterion]\label{thm:bridge}
+For fixed rows as $b\to\infty$,
+\[
+ \sqrt N D_\sigma\ \Longrightarrow\ \rho(B),
+\]
+where $B$ is a standard Brownian bridge, made periodic by identifying its zero endpoints. This limit vanishes identically when there are no missing frequencies and is strictly positive almost surely otherwise.
+\end{theorem}
+
+\subsection{From a matching to a lower bound}
+Let $\mu$ denote the observed empirical measure. For any probability $\lambda$ put $H_\lambda(t)=\sqrt N(\lambda([0,t))-t)$ and extend periodically. By the uniform empirical process theorem~\cite{Donsker1952} $H_\mu$ converges to $B$ and is asymptotically uniformly equicontinuous in probability. Continuous interpolation through the ordered observations and endpoints changes it by at most $1/\sqrt N$ almost surely, so one may work in $C(\mathbb T)$. An evenly spaced column grid gives $D_\sigma=O_{\Pr}(N^{-1/2})$ by the sorted matching argument, since each of the $a$ rows has discrepancy at most $1/b$.
+
+Let $\lambda$ be an optimal target measure and $r=D_\sigma$. For every arc $I$, its target mass is at most the observed mass of its $r$-enlargement. This adds length at most $2r$ and, uniformly in $I$, a centered empirical fluctuation $o_{\Pr}(N^{-1/2})$ from the two end pieces. Allowing closed endpoints costs at most $2/N$. Taking all arcs and complements gives
+\[
+ \operatorname{osc}(H_\mu-H_\lambda)\le 2\sqrt N r+o_{\Pr}(1).
+\]
+The derivative of $H_\lambda$ as a distribution is $\sqrt N(\lambda-dt)$ and $\lambda$ is a convolution with $\sigma$. Thus every Fej\'er mean $S_LH_\lambda$ belongs to $\mathcal V$. These means are positive convolution averages of mass one. Hence
+\[
+ 2\rho(H_\mu)\le\operatorname{osc}(H_\mu-S_LH_\mu)+
+ \operatorname{osc}(H_\mu-H_\lambda).
+\]
+The first term tends to zero in probability in the successive limit $N\to\infty$ then $L\to\infty$, by convergence for fixed $L$ and uniform Fej\'er approximation of the continuous bridge.
+
+\section{Construction from the allowed Fourier modes}\label{sec:13}
+\subsection{The converse bound}
+Choose $v\in\mathcal V$ within $1/N$ of the infimum defining $\rho(H_\mu)$, adjusting its constant to give mean zero. It may be chosen measurably from a countable dense set of trigonometric polynomials with allowed frequencies, by Fej\'er approximation. Then $\|v\|_\infty=O_{\Pr}(1)$ by the oscillation triangle inequality and comparison with zero. Put $u=S_Lv$. As above,
+\[
+ \tfrac12\operatorname{osc}(H_\mu-u)
+ \le\rho(H_\mu)+1/N+\tfrac12\operatorname{osc}(H_\mu-S_LH_\mu).
+\]
+For fixed $L$ solve $\sigma*g=u'$ by dividing the finitely many allowed nonzero coefficients by $\widehat\sigma(k)$ and setting all other coefficients of $g$ to zero. This gives a real mean-zero polynomial of sup norm $O_{\Pr,L}(1)$. With probability tending to one the continuous column law $(1+g/\sqrt N)\,dt$ is positive. Its convolution with the rows is a probability $\nu$ of density $1+u'/\sqrt N$ uniformly $1+o_{\Pr}(1)$. Its scaled primitive equals $u-u(0)$.
+
+Discretize the column law at the $b$ midpoint quantiles. Its mass error on every arc is at most $2/b$, so convolving with the rows gives an actual $N$-point target $\lambda'$ within the same arc error of $\nu$. Thus $\operatorname{osc}(H_\mu-H_{\lambda'})$ differs from $\operatorname{osc}(H_\mu-u)$ by $o(1)$.
+
+\subsection{Why half the oscillation is the right cost}
+Write $F,G$ for empirical cumulative functions of the input and discretized target, lifted so $F(t+1)=F(t)+1$ and similarly for $G$. Let $x_i,y_i$ be the sorted points extended by $x_{i+N}=x_i+1$, $y_{i+N}=y_i+1$. Let $h$ be the midpoint of the range of $F-G$ and take $k$ nearest to $Nh$. Then $F(x_i)=(i-1)/N$ almost surely and $G(y_{i-k})=(i-k-1)/N+O(a/N)$ since a point has multiplicity at most $a$. Consequently
+\[
+ |G(x_i)-G(y_{i-k})|\le\tfrac12\operatorname{osc}(F-G)+O(a/N).
+\]
+The lifted $G$ is within $2/b$ of the lifted cumulative function of $\nu$, whose derivative is uniformly $1+o_{\Pr}(1)$. This bounds the maximum distance under this cyclic matching by the same right side up to a factor $1+o_{\Pr}(1)$ and an additive $O(1/b)$. Taking the successive limits proves $\sqrt N D_\sigma-\rho(H_\mu)\to0$ in probability. Continuity of $\rho$ gives the claimed law.
+
+\subsection{A concrete consequence}
+A missing Fourier coefficient of $B$ is nonzero almost surely, since integration by parts expresses it up to a nonzero scalar as a nondegenerate Fourier integral of Brownian increments. Its modulus bounds $\rho(B)$ below by subtracting a constant before taking the coefficient. For two rows the missing frequencies exist exactly at rational gaps of even denominator. Every fixed irrational gap therefore gives $o_{\Pr}(N^{-1/2})$. The proof controls finitely many modes at a time and supplies no uniform rate over irrational angles.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

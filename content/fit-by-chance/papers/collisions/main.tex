@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\title{When do two products of traces agree?}
+\author{Brydon Eastman}
+\date{Working draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={When do two products of traces agree?}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask which conjugacy classes in a symmetric group have the same character values on every cohomology group of the pure braid group. For partitions into ones and prime powers we give a complete criterion with arbitrary multiplicities. It recovers every repeated degree at least three, and replaces the remaining higher degrees by a multiset of totients and a single exponent. The same classification describes equal leading mixed moments for a hyperelliptic trace formula. We give a subfamily where one odd field suffices, the first positive field-dependent coincidence among singles and pairs, and a way to distinguish any positive tie with one additional factor.
+\end{abstract}
+
+\section{The question behind six dots}
+Break six into $3+1+1+1$ or $2+2+1+1$. Over $\mathbb F_3$ each choice leaves $144$ successful assignments out of $729$ in the following experiment. A part $r$ calls for a uniform element of $\mathbb F_{q^r}$. Each element must have full degree, and no two draws of the same degree may be Frobenius conjugates. All draws are independent before the test.
+
+For a partition $\lambda=(1^{m_1}2^{m_2}\cdots)$ of $n$ put
+\begin{equation}\label{eq:poly}
+ A_r(X)=\sum_{d\mid r}\mu(d)X^{r/d},\qquad
+ C_\lambda(X)=\prod_{r\ge1}\prod_{k=0}^{m_r-1}(A_r(X)-rk),
+\end{equation}
+where $\mu$ is the M\"obius function. Partitioning a field by exact degrees gives $q^r=\sum_{d\mid r} A_d(q)$ by inversion. Thus $A_r(q)$ counts the full-degree elements and each previous successful draw excludes $r$ more choices. If the supply is exhausted a zero factor makes the product zero. The probability is $C_\lambda(q)/q^n$.
+
+With $(X)_a=X(X-1)\cdots(X-a+1)$, the initial equality follows from the polynomial identity
+\[
+ (X)_3 A_3(X)=(X)_2 A_2(X)(A_2(X)-2)
+ =X^2(X-1)^2(X-2)(X+1).
+\]
+Our problem is to determine when $C_\lambda=C_\nu$. We call this a universal equality. For fixed $n$ it is equivalent to equality of the probabilities over infinitely many odd fields.
+
+\subsection{Two interpretations}
+Let $z_\lambda=\prod_r r^{m_r}m_r!$. The number of squarefree monic polynomials of factorization type $\lambda$ over $\mathbb F_q$ is $C_\lambda(q)/z_\lambda$, by choosing sets of irreducibles. The permutation probability of cycle type $\lambda$ is $1/z_\lambda$. For $n\ge2$ the ratio of the squarefree probability to the permutation probability is
+\[
+ \frac{C_\lambda(q)}{q^{n-1}(q-1)} ,
+\]
+since the squarefree total is $q^n-q^{n-1}$, obtained by extracting coefficients in $(1-qu^2)/(1-qu)$. The character identity of Hyde and Lagarias~\cite[Theorem~1.1]{Hyde}, after multiplying their cycle polynomial by $z_\lambda$, is
+\begin{equation}\label{eq:braid}
+ C_\lambda(X)=\sum_{i=0}^n (-1)^i
+ \operatorname{Tr}\!\left(\sigma_\lambda\mid H^i(P_n,\mathbb Q)\right)X^{n-i}.
+\end{equation}
+Here $P_n$ is the pure braid group and $\sigma_\lambda$ has cycle type $\lambda$. Consequently the equality problem concerns simultaneous indistinguishability by these particular graded characters. It does not assert equality of all symmetric-group characters.
+
+For the arithmetic interpretation take $f$ uniformly among monic squarefree polynomials of degree $2g+1$ over a fixed odd field. Let $T_r$ be the trace of the $r$th power of normalized Frobenius for $y^2=f(x)$. The matched high-trace formula in~\cite{Trace} gives, for fixed $n\ge1$,
+\begin{equation}\label{eq:limit}
+ L_\lambda(q)=\lim_{g\to\infty}\E_f
+ \left[T_{2g+n}\prod_r T_r^{m_r}\right]
+ =-\frac{C_\lambda(q)}{q^{n-1}(q-1)}.
+\end{equation}
+We use this earlier asymptotic as an input for the trace interpretation only. The algebraic results below are independent of it. Equal limits alone give no identity of finite-genus averages.
+
+\section{Classification}
+From here through Section~\ref{sec:single}, assume that every part is $1$ or a positive power of a prime, unless stated otherwise. For $r=p^s$ the formula simplifies to
+\[
+ A_r(X)=X^r-X^{r/p}=X^{r/p}(X^{\varphi(r)}-1),
+ \qquad \varphi(r)=r-r/p .
+\]
+Write $[S]$ for the indicator of a statement $S$ and $t_+=\max(t,0)$. Let $a=m_1$ and $b=m_2$. Define
+\[
+ \begin{aligned}
+ c&=[a\ge2]+[b=1],& e&=[a\ge3]+[b\ge2],\\
+ D&=[a\ge1]+[b\ge1]+\sum_{\substack{r=p^s\ge3\\m_r>0}}r/p .
+ \end{aligned}
+\]
+Form a multiset $\mathcal D$ using $\varphi(r)$ once for each \emph{distinct} present $r\ge3$, and insert one extra $2$ if $b\ge2$.
+
+\begin{theorem}\label{thm:main}
+Two such partitions have identical $C$ polynomials if and only if they agree in both groups of data below.
+\begin{enumerate}[label=(\roman*)]
+\item $(a-3)_+$, $(b-2)_+$, and the indexed list $((m_r-1)_+)_{r\ge3}$,
+\item $c,e,D$ and the multiset $\mathcal D$.
+\end{enumerate}
+In particular the occurrence of any repeated degree at least three, including its exact multiplicity, is determined by the polynomial.
+\end{theorem}
+
+For example, $4+5+9$ and $3+7+8$ have the same data, with $D=6$ and $\mathcal D=\{2,4,6\}$. The two conjugacy classes in $S_{18}$ have no common cycle length and yet agree on every character in~\eqref{eq:braid}. Adjoining any common partition supported away from these six degrees preserves the identity by~\eqref{eq:poly}. This supplies examples in every degree at least $18$ by adjoining ones.
+
+\subsection{Separating the low degrees}
+The coefficient of $X^{n-1}$ is $-K$, where $K=\binom a2+b$. Each quadratic contributes $-1$, and higher degrees have no term one below the top. Further,
+\[
+ \operatorname{ord}_{1} C_\lambda-\operatorname{ord}_{-1} C_\lambda=c .
+\]
+The first two quadratic factors are $X(X-1)$ and $(X-2)(X+1)$. Higher unshifted factors have simple roots at both signs of one, since their totients are even. Their shifts by $rk$ for $k>0$ vanish at neither.
+
+To detect a factor $X^2-X-2k$ for $k\ge2$ look at its negative root $-t<-1$, where $t(t+1)=2k$. If $k$ is not triangular, this root is irrational and its conjugate is $t+1$. No other quadratic or linear factor vanishes there. An odd higher degree has $A_r(-t)<0$ and cannot contribute. An even higher degree is a power of two at least four. Its polynomial $A_r$ is even and strictly increasing on $(1,\infty)$. If $A_r(X)-rj$ vanished at $-t$, it would vanish at the conjugate $t+1$ as well, an impossibility.
+
+Thus every nontriangular $k\ge2$ detects whether $b>k$. The case $k=2$ detects $b\ge3$. If equal polynomials had $3\le b'<b$, every integer from $b'$ to $b-1$ would have to be triangular. Hence $b=b'+1$. Equality of $K$ would imply $a'=2$ and $a\le1$, contradicting equality of $c$. Therefore $b$ is recovered once it reaches three, and then $K$ fixes $a$ up to the choice between zero and one.
+
+When $b\le2$, the intervals $[\binom a2,\binom a2+2]$ for $a\ge4$ are disjoint from one another and from all smaller cases. For $a\le3,b\le2$ the only ambiguities of $(K,c)$ with differing $b$ are
+\[
+\begin{array}{c|c|c}
+(K,c)&(a,b)&e\\ \hline
+(1,1)&(0,1),\ (1,1),\ (2,0)&0\\
+(3,1)&(2,2),\ (3,0)&1 .
+\end{array}
+\]
+The choice between zero and one singleton alone leaves $e$ unchanged. This proves recovery of the two low-degree excesses in (i), and of $c,e$.
+
+\subsection{A reflection recovers the odd repetitions}
+The full low-degree contribution factors as
+\[
+ X^{[a\ge1]+[b\ge1]}(X-1)^c(X-2)^e(X^2-1)^{[b\ge2]}
+ \prod_{k=3}^{a-1}(X-k)\prod_{k=2}^{b-1}(X^2-X-2k).
+\]
+Empty products equal one. In comparing two identical polynomials cancel the two products and the known factors $(X-1)^c(X-2)^e$. Denote either remaining polynomial by $F$. Parity then gives
+\[
+ (-1)^{\deg F}\frac{F(X)}{F(-X)}
+ =\prod_{\substack{r\ge3\\ r\ {\rm odd}}}
+ \prod_{k=1}^{m_r-1}\frac{A_r(X)-rk}{A_r(X)+rk}.
+\]
+The contribution at a fixed odd $r$ has Laurent expansion at infinity
+\[
+ 1-2r\binom{m_r}{2} X^{-r}+O(X^{-r-1}).
+\]
+If the odd repetition lists differed, take the least differing degree and cancel all lower contributions. Higher terms cannot affect that coefficient. Its value determines $(m_r-1)_+$, a contradiction. We may now remove the common shifted odd factors.
+
+\subsection{A ray recovers the even repetitions}
+Suppose $r=2^s\ge4$ is the largest power of two with differing excesses. Cancel all common shifted factors at this and larger degrees. An unmatched factor $X^r-X^{r/2}-rk$ with $k\ge1$ has the root
+\[
+ z=v^{2/r}\exp(2\pi\ii/r),\qquad v=\frac{\sqrt{1+4rk}-1}{2}>1,
+\]
+since $z^{r/2}=-v$. No other shift at that degree shares the root. For a smaller power of two $r'\ge4$, $z^{r'/2}$ has argument strictly between zero and $\pi$, so it cannot solve the real-rooted quadratic $y^2-y-r'k'=0$. Unshifted factors have roots only at zero or on the unit circle. This contradiction determines all even repetitions.
+
+\subsection{The residual polynomial}
+After cancellation the residual is $X^D\prod_{d\in\mathcal D}(X^d-1)$. Its order at zero gives $D$. The multiplicity at a primitive $h$th root of unity counts members of $\mathcal D$ divisible by $h$. Taking the largest index where two multiplicities differ shows that the entire multiset is determined. Conversely the listed data reconstruct every canceled factor and the residual, proving Theorem~\ref{thm:main}.
+
+The restriction on parts enters twice in the parity and root arguments. For instance $A_6=X(X^2-1)(X^3+X-1)$ already has a nonzero root inside the unit circle without any shift. We give two separate extensions.
+
+\subsection{Adding a double prime}
+\begin{proposition}\label{prop:double}
+Fix an odd prime $p$. In addition to the parts in Theorem~\ref{thm:main}, allow $2p$ with arbitrary multiplicity. Universal equality is equivalent to equality of $m_{2p}$ and agreement in Theorem~\ref{thm:main} after all parts $2p$ are deleted. Taking $p=3$ covers every partition of six.
+\end{proposition}
+\begin{proof}
+The new polynomial satisfies
+\[
+ A_{2p}(X)=X^{2p}-X^p-X^2+X=(X^p-X)(X^p+X-1).
+\]
+Its gap below the leading exponent is at least three. It vanishes simply at $1$ and $-1$. For $t>1$, $A_{2p}(t+1)>A_{2p}(-t)$: indeed the difference is
+\[
+ ((t+1)^p+t^p)((t+1)^p-t^p-1)>0.
+\]
+Thus a shift of this polynomial cannot vanish at both conjugate roots in the low-degree argument. The recovery and cancellation of the low factors still hold.
+
+In the residual polynomial $F$, count roots with multiplicity on the real ray $-t$ for $t>1$, and subtract the count on the imaginary ray $\ii t$ for $t>1$. An unshifted prime-power factor contributes zero. For an odd prime power, any shifted factor also contributes zero, by negativity on the first ray and pure imaginary values of $A_r$ on the second. A shift for $r=2^s\ge4$ contributes one root on each ray. On the first ray solve $t^r-t^{r/2}=rk$. On the second solve the same equation for $r\ge8$ and $t^4+t^2=4k$ for $r=4$. In each case $k\ge1$ and the solution is simple.
+
+Now $A_{2p}(-t)=t^{2p}+t^p-t^2-t$ increases strictly from zero on $t>1$, whereas the imaginary part of $A_{2p}(\ii t)$ is $t\pm t^p\ne0$. Hence the difference of ray counts is $(m_{2p}-1)_+$. To detect presence, the unique root of $x^p+x=1$ in $(0,1)$ is a root of the unshifted factor. Neither a prime-power factor nor any of its shifts vanishes there. Thus $m_{2p}$ is recovered, and canceling its full contribution proves the assertion.
+\end{proof}
+
+\subsection{Adding an odd family of composite degrees}
+There is a useful extension. Write $\operatorname{rad}(r)$ for the product of the distinct prime divisors of $r$.
+
+\begin{proposition}\label{prop:radical}
+Allow every odd part and every power of two. Universal equality still forces equality of all the excesses in Theorem~\ref{thm:main}(i). If the additional odd degrees outside the original theorem all have the same fixed radical $M$, then their full multiplicities are determined. In this larger family equality is equivalent to identical multiplicities at the added degrees and the criterion of Theorem~\ref{thm:main} on deleting them.
+\end{proposition}
+\begin{proof}
+For odd $r>1$, $A_r$ is odd and $A_r(1)=0$. The coefficient of $u^j$ in $A_r(\exp u)$ for $j\ge1$ is
+\[
+ \frac{r^j}{j!}\prod_{p\mid r}(1-p^{-j})>0.
+\]
+Hence $A_r$ is positive on $(1,\infty)$ and has simple roots at $\pm1$. Its second-highest exponent is at most $r/3$. The low-degree argument and the reflection argument therefore go through unchanged.
+
+In the even repetition argument, a nonzero root of any unshifted $A_r$ is an algebraic unit. Indeed, removing the maximal power of $X$ leaves a monic polynomial with constant $\mu(\operatorname{rad}(r))=\pm1$ for $r>1$. The witness $z$ there is a nonunit since $z^{r/2}=-v$ and $v$ is either an integer greater than one or a quadratic integer of norm $-rk$. Thus none of the additional unshifted factors can supply this witness.
+
+Now fix the odd squarefree composite $M$. For each extra degree, $A_r(X)=A_M(X^{r/M})$. The polynomial $A_M(X)/X$ has a root of modulus $R>1$, taking $R$ maximal. To see this, its roots are nonzero and their product has modulus one. If all lay on the unit circle, the real coefficients would imply reciprocity up to sign. Yet the first exponent gap from the bottom is $p-1$, for $p$ the smallest prime divisor of $M$, and the first gap from the top is $M-M/p>p-1$. Both terms have nonzero coefficients because $M$ is squarefree.
+
+Cancel the recovered shifts and all common extra unshifted factors. If any extra degree remains, take the smallest such $r$. Its maximal root modulus $R^{M/r}$ strictly exceeds that of every remaining factor on the other side. This is impossible. Canceling the identical extra parts now leaves exactly the original classification problem.
+\end{proof}
+
+
+\section{How much can one field tell us?}\label{sec:single}
+\begin{theorem}[One-field rigidity]\label{thm:one}
+Suppose $m_1\le2$ and $m_r\le1$ for every $r\ge2$, with parts as in Theorem~\ref{thm:main}. For two such partitions of the same weight and any one odd prime power $q$, equality of $C_\lambda(q)$ implies universal equality.
+\end{theorem}
+\begin{proof}
+Here $C_\lambda(X)=X^D\prod_{d\in E}(X^d-1)$ where $E$ includes $c$ copies of one and all of $\mathcal D$. The valuation at the characteristic of the field determines $D$ since all other factors are units there. Cancel matching exponents from the two multisets. If the largest remaining exponent is $d\ge3$, the primitive divisor theorem of Zsigmondy~\cite{Zsigmondy} gives a prime divisor of $q^d-1$ absent from all smaller positive exponents. Neither exceptional case applies since $q$ is odd and $d>2$. This contradicts equality. The remaining product uses powers of $q-1$ and $q^2-1$. Their total degree $s$ is fixed. Replacing two factors $q-1$ by $q^2-1$ multiplies the product by $(q+1)/(q-1)>1$. Therefore the multiplicities coincide even if $q+1$ is a power of two.
+\end{proof}
+
+\begin{theorem}[First accidental tie for ones and twos]\label{thm:first}
+Fix an odd prime power $q$. Among partitions of $n$ into ones and twos, positive counts for $n<2q+1$ are distinct except for $1+1$ and $2$ at $n=2$. At $n=2q+1$ a positive field-dependent equality occurs between $1^1 2^q$ and $1^3 2^{q-1}$.
+\end{theorem}
+\begin{proof}
+Write $V_r=C_{(1^r2^k)}(q)$ with $k=(n-r)/2$. The positive counts have consecutive admissible $r$ of the prescribed parity since $r\le q$ and $k\le q(q-1)/2$. On this range
+\[
+ \frac{V_{r+2}}{V_r}=\frac{(q-r)(q-r-1)}{q(q-1)-2k+2}.
+\]
+The numerator minus denominator is $n-2-r(2q-r)$, negative for $r\ge1$ and $n<2q+1$. At even $n>2$, $V_2>V_0$ when both occur. If $V_4$ is positive and $n\le2q$, the denominator in $V_4/V_0$ before cancellation is at least
+\[
+ (q-1)(q-2)((q-1)(q-2)+2)>q(q-1)(q-2)(q-3),
+\]
+so $V_4<V_0$. At $n=2q+1$ the ratio for $r=1$ equals one and both entries are positive. With these two partitions fixed, replacing $q$ by another field size changes the equality of numerator and denominator, giving unequal counts whenever both are positive.
+\end{proof}
+
+At weight seven the two counts are $144$ apiece over $\mathbb F_3$, but $28800$ and $21600$, respectively, over $\mathbb F_5$. No positive field-dependent tie occurs at weight six over $\mathbb F_3$ even allowing all parts, as direct evaluation of~\eqref{eq:poly} shows.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Partition & Count & Partition & Count\\ \midrule
+$6$ &696&$5+1$&720\\
+$4+2$&432&$4+1+1$&432\\
+$3+3$&504&$3+2+1$&432\\
+$3+1+1+1$&144&$2+2+1+1$&144\\
+$2+2+2$&48&$2+1+1+1+1$&0\\
+$1+1+1+1+1+1$&0&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The triple tie at 432 has polynomial $X^3(X-1)^2(X+1)$. The double tie at 144 is the opening identity. The zero counts reflect depleted supplies. They separate over the field of five elements.
+
+\section{Breaking a tie with a single extra factor}
+Let $\lambda\cup r$ mean appending a part $r$ without removing any other part. Now allow all degrees and all multiplicities. When $C_\lambda(q)>0$, formula~\eqref{eq:poly} gives
+\begin{equation}\label{eq:probe}
+ \frac{L_{\lambda\cup r}(q)}{L_\lambda(q)}
+ =\frac{A_r(q)-rm_r}{q^r}.
+\end{equation}
+In the numerator the high trace must move from $2g+n$ to $2g+n+r$. Thus a known pair of distinct partitions of the same weight with equal nonzero limits can always be separated by one extra matched measurement. Choose any degree where the multiplicities differ. The gap between the two ratios is exactly $r|m_r-m'_r|/q^r$. Among differing degrees, a smaller degree need not be optimal when multiplicity differences vary. Using the last available orbit makes the next probe of that degree return zero. If the original partition already asks for more orbits than exist in some degree, its count and every extended count vanish, and no ratio is defined.
+
+For the opening pair, appending a singleton at $q=3$ gives ratios zero and $1/3$. A degree-two probe gives $2/3$ and $2/9$, a larger gap of $4/9$. For the triple tie of weight six the same probe gives all three ratios $1,1/3,2/3$ in the order $4+2,4+1+1,3+2+1$. These are ratios of limiting means. The required genus for resolving a small ratio difference remains a separate estimation problem.
+
+\section{Computation and scope}
+The accompanying \texttt{check.py} independently groups partitions by full integer coefficient vectors and by the data of Theorem~\ref{thm:main}. Through weight 36 the two groupings agree in both directions on $47053$ eligible partitions. There are $44079$ classes, of which $2732$ contain more than one partition. The script checks the unrestricted small examples separately and tests Theorem~\ref{thm:first} for odd prime powers through 101. None of these finite checks is used to infer the general classification.
+
+The unrestricted problem in~\eqref{eq:braid} is open in this analysis. The first new obstacle is to distinguish off-circle factors of the unshifted necklace polynomials from those introduced by repeated degrees.
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

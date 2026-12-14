@@ -49,8 +49,8 @@ Curve & \(a\) & \(b\) & \(\#E(k)\) & Trace & \(E[3]\) & \(E[9]\)\\
 
 For reproducibility, the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/examples.md}{order certificates} and the \href{https://brydon.ai/content/what-a-trace-remembers/papers/paper2_beyond_the_cutoff/curves.py}{verification script} use the following tests. Write \(f=x^3+ax+b\) and \(h=3x^2+a\). Summing the quadratic character of \(f(x)\) over \(k\) and adding \(p+1\) counts the points, including infinity. For \(n=3,9\) the doubling formulas give the two conditions
 \[
- 4f(x^p+2x)=h^2,\qquad
- 2f(f^{(p-1)/2}-1)+h(x-x^p)=0
+ 4f(x)\cdot(x^p+2x)=h(x)^2,\qquad
+ 2f(x)\cdot(f(x)^{(p-1)/2}-1)+h(x)\cdot(x-x^p)=0
 \]
 modulo the \(n\)-division polynomial. They test both coordinates of \(F(P)=-2P\). The second identity distinguishes the two signs.
 

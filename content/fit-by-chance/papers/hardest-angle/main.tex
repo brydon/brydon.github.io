@@ -1,0 +1,540 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{o_{\PP}}
+\newcommand{\Op}{O_{\PP}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\law}{\overset{\mathrm{law}}{=}}
+\title{The hardest angle for a Haar unitary}
+\author{Brydon Eastman}
+\date{Working draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={The hardest angle for a Haar unitary}}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Given the eigenphases of an even-dimensional Haar unitary, we fit two copies of a free half-sized spectrum separated by a prescribed angle. We obtain a uniform first-order approximation to the minimum bottleneck cost as a function of the angle. At power $m=o(N)$ the scale in turns is $s_N=\sqrt m\,\log(N/m)/N$. Each reduced rational of even denominator $q$ contributes a triangular peak of height $s_N/(\pi\sqrt q)$ and slope magnitude $1/2$. In particular the half turn is the unique maximizer except on an event of probability $O((m/N)^\kappa)$ for some $\kappa>0$, and every near-maximizer lies within $o_{\mathbb P}(s_N)$ of it. We also determine the width above a fixed scaled threshold and derive a crossover law for the Gaussian model associated with powers of order $N$.
+\end{abstract}
+
+\section{The angular scan}
+Let $U_N$ be Haar distributed on $U(N)$ with $N=2b$. Write $x_i\in\T=\R/\mathbb Z$ for the eigenphases of $U_N^m$ in turns and $d$ for shortest distance on $\T$. For each requested angle $\theta$ define
+\begin{equation}\label{eq:cost}
+ D_N(\theta)=\min_{\beta\in\T^b,\ \sigma}
+ \max_{1\le j\le b,\ l=0,1}d(x_{\sigma(l,j)},\beta_j+l\theta),
+\end{equation}
+where $\sigma$ is bijective. Each request permits a different pairing. An exact fit is spectral compatibility with a tensor product having a prescribed two-level factor. The eigenvectors are unconstrained. For the wider inverse problem see Loizeau and Sels~\cite{Loizeau2025}.
+
+Throughout, $m=m_N\ge1$ is a deterministic integer with $m=o(N)$. Set
+\[
+ n=N/m,\quad S=\sqrt m\,\log n,\quad s_N=S/N,\quad
+ c_q=1/(\pi\sqrt q).
+\]
+Logarithms are natural and $n$ need not be integral. Our result is simultaneous in $\theta$, for any one such sequence of powers.
+
+\begin{theorem}[Uniform profile]\label{thm:profile}
+Let $\mathcal R$ consist of the reduced fractions $p/q\bmod 1$ with $q$ even. Then
+\[
+ \sup_{\theta\in\T}
+ \left|\frac{D_N(\theta)}{s_N}-
+ \sup_{p/q\in\mathcal R}\left(c_q-\frac{d(\theta,p/q)}{2s_N}\right)_+
+ \right|\ \xrightarrow{\PP}\ 0 .
+\]
+\end{theorem}
+The approximation controls additive errors on scale $s_N$. A vanishing prediction does not imply an exact fit. In a window $\theta=p/q+u s_N$ about a fixed center the scaled profile tends to $(c_q-|u|/2)_+$, uniformly for $u$ in compact sets. At any fixed irrational angle or reduced fraction of odd denominator the scaled cost tends to zero.
+
+\begin{corollary}[Extremum and localization]\label{cor:max}
+In probability,
+\[
+ \frac{D_N(1/2)}{s_N},\quad
+ \frac{\max_\theta D_N(\theta)}{s_N}
+ \ \longrightarrow\ \frac{1}{\pi\sqrt2}=0.225079\ldots .
+\]
+With probability tending to one, $\theta=1/2$ is the unique maximizer in $\T$. If a data-dependent angle has cost within $\op(s_N)$ of the maximum, its distance from $1/2$ is $\op(s_N)$.
+\end{corollary}
+\begin{proof}
+All other centers have height at most $c_4<c_2$. Outside distance $\eps s_N$ of $1/2$ the envelope is bounded above by $\max(c_4,c_2-\eps/2)$. This proves the limits and localization using Theorem~\ref{thm:profile}.
+
+To upgrade localization to exact uniqueness, let $a=D_N(1/2)$. A pair of observed points with shorter separation $u$ costs exactly $|u-v|/2$ at requested shorter separation $v\in[0,1/2]$. The triangle inequality gives necessity, and orienting the pair and splitting the mismatch equally gives sufficiency. Thus every pair in an optimal half-turn fit has deficit $1/2-u$ in $[0,2a]$. Reuse these pairs at a detuning $\delta=d(\theta,1/2)\le a$. The worst mismatch is at most $2a-\delta$. Conversely rotating the two copies oppositely shows the cost can drop by at most $\delta/2$. We have the deterministic identity
+\begin{equation}\label{eq:exact}
+ D_N(\theta)=a-\tfrac12\delta\qquad (0\le\delta\le a).
+\end{equation}
+With probability tending to one $a>c_2s_N/2$, and the uniform gap outside $\delta<c_2s_N/2$ puts every maximizer in this exact linear region.
+\end{proof}
+
+\subsection{Relation to existing estimates}
+For independent phases and for powers proportional to $N$, the companion paper~\cite{Angles} gives random heights on the $N^{-1/2}$ scale. For sublinear powers that scale gives zero. Here $s_N/N^{-1/2}=(\log n)/\sqrt n\to0$. The new issue is uniform control of a rapidly varying count process for which the earlier compactness argument no longer applies.
+
+The half-turn count obstruction is the classical maximal semicircle statistic~\cite{ajne}. For a single Haar matrix the leading fixed-length moving-arc count asymptotic is discussed by Lambert, Ostrovsky and Simm~\cite[discussion of (1.16)--(1.17)]{LOS}. Their count is multiplied by $\pi$. The multiscale argument below is related to the study of the characteristic polynomial by Arguin, Belius and Bourgade~\cite{ABB}. We give the needed count estimate directly for sublinear powers. The main step for the angular scan is a positive construction that gives a matching upper bound even at gaps chosen after seeing the spectrum.
+
+\subsection{Two ingredients}
+For the periodic centered count primitive and even $q$ define
+\[
+ H(t)=\#\{i:x_i\in[0,t)\}-Nt,\qquad
+ P_qh(t)=\frac1q\sum_{j=0}^{q-1}(-1)^j h(t-j/q),\qquad
+ A_q(h)=\norm{P_qh}.
+\]
+Define $H$ on $[0,1]$ first and then extend periodically. The operator $P_q$ extracts the frequencies $k\equiv q/2\bmod q$, kills constants and changes sign after translation by $1/q$. In particular $A_q(h)\le\osc(h)/2$ where $\osc h=\sup h-\inf h$.
+
+Proposition~\ref{prop:rate} below gives a polynomial bound on the failure probability for the profile at each fixed tolerance. We first prove $A_q(H)/S\to c_q$ in probability for each fixed even $q$. We then construct a column distribution separately at each $\theta$. A finite alternating sum of rotations leaves a remainder which, near a small rational, is close to a moving average of the corresponding projection. A further adjustment removes as much of this average as positivity allows. That last constraint gives the linear sides of the peaks.
+
+\section{Bounds for traces and short arcs}
+Write $e(t)=\exp(2\pi\ii t)$ and use Fourier coefficients with $e(-kt)$. The nonzero coefficients of $H$ are $\tr(U_N^{-mk})/(2\pi\ii k)$. All statistics below eliminate the arbitrary constant in the primitive.
+
+\begin{lemma}[Exponential moments]\label{lem:mgf}
+For a finitely supported complex sequence $a_k$, $k\ge1$, put
+\[
+ X=2\operatorname{Re}\sum_{k\ge1}a_k\,\frac{\tr(U_N^{mk})}{\sqrt m},
+ \qquad B=\sum_{k\ge1}k|a_k|^2 .
+\]
+Then
+\[
+ 1-\frac1n\sum_{k\ge1}k^2|a_k|^2
+ \ \le\ \e^{-B}\E\exp(X)\ \le\ 1.
+\]
+The Gaussian comparison variable obtained by replacing the scaled traces by independent circular complex normals of second moments $k$ has variance $2B$.
+\end{lemma}
+\begin{proof}
+Expand $\exp(\sum_k a_k\tr(U_N^{mk})/\sqrt m)$ into homogeneous symmetric polynomials in the eigenvalues, assigning degree $mk$ to the corresponding power sum. Different degrees are orthogonal by scalar rotation. At each degree the Haar squared norm is the sum of squares of the Schur coefficients for partitions of length at most $N$. This follows from character orthogonality, as in the calculation of Diaconis and Evans~\cite[proof of Theorem 2.1]{DE}. In the stable scalar product all lengths are retained, and a power-sum monomial with multiplicities $b_j$ has squared norm $\prod_j j^{b_j} b_j!$, with distinct monomials orthogonal. Thus the generating function of stable squared norms by degree is
+\[
+ \exp\left(\sum_k k|a_k|^2 z^{mk}\right).
+\]
+The finite-dimensional norms are no larger, and are identical through degree $N$. The series converges at one, justifying summation, also by the uniform convergence of the original exponential series for fixed $N$. After division by $\exp(B)$ the coefficients are probabilities of mean $m\sum_k k^2|a_k|^2$. Markov's inequality gives the lower bound. The Gaussian assertion follows by taking real parts.
+\end{proof}
+
+We use the upper estimate also for absolutely convergent Fourier series with finite $B$, by truncation. For frequencies $k\le K=o(n)$ and $|a_k|\le C/k$, the relative error in the exponential moment is $O_C(K/n)$. This applies to bounded linear combinations of the blocks used below.
+
+\begin{lemma}[Local discrepancy]\label{lem:short}
+For $w=(\log n)/n$ and any fixed $C>0$,
+\[
+ \sup_{I:\ |I|\le Cw}|\#\{x_i\in I\}-N|I||=\op(S).
+\]
+Here $I$ ranges over arcs. With $h(t)=\int_0^1 H(t-uw)\,du$ one has
+$\norm{H-h}=\op(S)$ and $\operatorname{Lip}(h)=\op(S/w)=\op(N)$.
+\end{lemma}
+\begin{proof}
+The count in $I$ is the number of original eigenphases in the inverse image under multiplication by $m$. For Haar eigenphases a count in any measurable set is a sum in law of independent Bernoulli variables. Indeed integration of the two Weyl determinants gives the generating polynomial $\det(I_N+(z-1)K)$, with $K$ the Gram matrix of the first $N$ Fourier modes restricted to the set~\cite{Meckes2019}. Its eigenvalues lie in $[0,1]$. For the equivalent independent block description of the powered spectrum see Rains~\cite{Rains2003} and Meckes and Meckes~\cite{mm}.
+
+For an arc of length $u$, the trace covariance formula~\cite[Theorem 2.1(b)]{DE} and rotation invariance give the variance bound
+\[
+ V=2\sum_{k\ge1}\min(mk,N)
+          \frac{\sin^2(\pi ku)}{\pi^2k^2}
+ \le C_0 m\log(2+nu).
+\]
+The Fourier calculation follows first for polynomials and then by $L^2$ approximation for fixed $N$, since each phase is uniform. Split at $k=1/u$ and $n$, using $|\sin(\pi ku)|\le\min(1,\pi ku)$. Also $V\le Nu$. For the centered count $Y$, the Bernoulli representation gives
+$\log\E\exp(tY)\le V(\exp(|t|)-1-|t|)$ by applying the exponential series to each centered Bernoulli summand, whose absolute moments of order at least two are bounded by its variance, and adding the log moments.
+
+If $m\le n^2$, round both endpoints inward and outward on a grid of mesh $1/N$. There are $O(n^6)$ grid arcs and the change in expected count is at most two. For arcs of length at most $(C+2)w$, use $t=\pm B_0/\sqrt m$ with $B_0$ fixed. The log moment is $O_{B_0,C}(\log\log n)$. At threshold $\eps S$, taking $B_0>8/\eps$ proves the claim by a union bound.
+
+For $m>n^2$ first use the same moment estimate for arcs with endpoints on the grid of $M=\lceil n\rceil$ cells, using just $M^2$ arcs. To handle the two partial cells without paying their full counts, bisect each cell down to depth $J=\lceil\log_2 m\rceil$. Bernstein's inequality for the Bernoulli count, with variance at most $m2^{-j}$, bounds every centered cell count at level $0\le j\le J$ by
+\[
+ C_1\left(\sqrt{m2^{-j}(\log n+j)}+\log n+j\right)
+\]
+simultaneously with probability tending to one. Indeed $C_1$ can be chosen to give failure probability at most $2\exp(-4(\log n+j))$ per cell, and there are $M2^j$ cells. Each endpoint portion uses at most two cells per level, with final remainders bounded by bottom-cell counts plus one. Summing costs
+\[
+ O\left(\sqrt{m\log n}+(J+1)\log n+(J+1)^2\right)=o(S),
+\]
+since $m>n^2$. This proves the assertion for arbitrary arcs. The smoothing bounds follow from increments of $H$ and $h'(t)=(H(t)-H(t-w))/w$ almost everywhere. Finally $S/w=N/\sqrt m$.
+\end{proof}
+
+
+\section{The height at one denominator}
+\begin{proposition}\label{prop:height}
+For each fixed even $q\ge2$, $A_q(H)/S\to c_q$ in probability.
+\end{proposition}
+
+There is a direct count interpretation. Fold the circle by $x\mapsto(q/2)x\bmod 1$. Then $q A_q(H)$ is the maximum absolute excess over $N/2$ in a semicircle of the folded sample. Indeed the inverse image consists of $q/2$ alternating intervals of length $1/q$. Summing the centered increments over them gives precisely $qP_q H(t)$ as the end point varies. We use half-open arcs throughout.
+
+\begin{proof}
+Write $\mathcal K_q=\{k\ge1:k\equiv q/2\bmod q\}$ and $v_q=1/(2\pi^2 q)$. By the Gaussian comparison in Lemma~\ref{lem:mgf}, $P_q h(t)/\sqrt m$ has exponential moments bounded by those of a centered normal of variance
+\[
+ \frac1{2\pi^2}\sum_{k\in\mathcal K_q}
+       \frac{\operatorname{sinc}^2(\pi kw)}{k}
+ =v_q\log n+o(\log n),\qquad \operatorname{sinc}(z)=\frac{\sin z}{z}.
+\]
+Here and below one may replace the squared sinc by $\ind_{\{k\le 1/w\}}$ at bounded cost in such sums, using the quadratic Taylor error and the inverse square tail. Conjugating traces does not change the bound. A union bound on $\lceil n\rceil$ equally spaced points gives the upper constant $\sqrt{2v_q}=c_q$ by the Gaussian tail bound. Lemma~\ref{lem:short} controls interpolation and replacement of $h$ by $H$.
+
+\paragraph{A bounded frequency range.}
+For the lower bound fix an integer $J\ge5$, put $a=1/J$ and $K=\lfloor n^{1-a}\rfloor$. Convolve $P_q H/\sqrt m$ with the Fej\'er kernel of order $K$, multiplying each frequency $|k|\le K$ by $b_k=1-|k|/(K+1)$ and deleting the rest. This is a positive average and cannot increase the supremum norm. The part with $0<|k|\le n^{2a}$ has norm at most $C a\log n$ except with probability $O(n^{-a})$, with $C$ absolute. Indeed the comparison variance is at most $C_0(1+a\log n)$. Use Lemma~\ref{lem:mgf} on a grid of $\lceil n^{6a}\rceil$ points with a sufficiently large threshold constant. Interpolation loses a relative $o(1)$, since a polynomial $f$ of degree $D$ satisfies $\norm{f'}\le C D^2\norm f$ by bounding each coefficient by $\norm f$.
+
+For $j=2,\dots,J-2$, let $X_j(t)$ be the real contribution of the frequencies
+$n^{ja}<|k|\le n^{(j+1)a}$. Write $X=\sum_j X_j$. In the Gaussian comparison the bands are independent with variances
+\[
+ V_j=\frac1{2\pi^2}\sum_{\substack{k\in\mathcal K_q\\ n^{ja}<k\le n^{(j+1)a}}}
+ \frac{b_k^2}{k}=v_q a\log n+O_q(1).
+\]
+In this comparison, for $t,s$ in $I=[0,1/(2q)]$ and $t\ne s$, the absolute covariance within band $j$ is at most
+\begin{equation}\label{eq:cov}
+ C_q/(n^{ja}|t-s|).
+\end{equation}
+Indeed partial sums of the phases along the progression are bounded by $C_q/|t-s|$ on this interval. Apply summation by parts to the decreasing weights $b_k^2/k$. By Lemma~\ref{lem:mgf}, exponential moments of every fixed bounded linear combination of bands at one or two points agree with the Gaussian moments up to a relative $O(K/n)$, uniformly in the points. Constants below can depend on $J,q$ unless specified.
+
+\paragraph{A barrier on the partial sums.}
+Put $\lambda=\sqrt{2/v_q}$, $\xi=a/4$, $Y_j=\sum_{i=2}^j X_i$, $U_j=\sum_{i=2}^j V_i$ and $V=U_{J-2}$. Consider the weight
+\[
+ W(t)=\exp(\lambda X(t)-\lambda^2 V/2)
+  \prod_{j=2}^{J-2}\ind_{\{|Y_j(t)-\lambda U_j|\le \xi\sqrt{v_q}\log n\}}.
+\]
+Without the indicators its expectation is $1+O(n^{-a})$. Each excluded event costs $O(n^{-\xi^2/2})$ in expectation. Indeed an extra tilt $\pm \xi/\sqrt{v_q}$ on the partial sum gives a bound
+\[
+ 2\exp\left(-\xi^2\log n+\frac{\xi^2}{2v_q}U_j\right)
+ \le C_{q,J} n^{-\xi^2/2}
+\]
+by the upper moment estimate and $U_j\le v_q\log n+O_{q,J}(1)$.
+
+Let $M$ be the integral of $W$ against uniform probability measure on $I$. For $|t-s|\ge n^{-2a}$ omit the indicators in $\E W(t)W(s)$. By~\eqref{eq:cov} the resulting upper bound is at most $\exp(C n^{-2a}/|t-s|)$, since only common bands contribute to the comparison covariance. The exponent is bounded in this region. Integrating gives a contribution to $\E M^2$ at most $1+O(n^{-2a}\log n)$.
+
+For $2\le j<J-2$ consider $n^{-(j+1)a}\le |t-s|<n^{-ja}$. For $j=J-2$ use the entire remaining region $|t-s|<n^{-ja}$. The barrier at $t$ bounds the part through band $j$ by
+\[
+ \exp(\lambda Y_j(t)-\lambda^2 U_j/2)
+ \le \exp(\lambda^2 U_j/2+\sqrt2\,\xi\log n)
+ \le C_{q,J} n^{(j-1)a+\sqrt2\,\xi}.
+\]
+For the remaining bands at $t$ and all bands at $s$ omit the indicators. The expectation of their normalized exponential is $O(1)$ by the upper moment bound and~\eqref{eq:cov} on the remaining common bands $i>j$. Each region thus contributes $O(n^{-a+\sqrt2\,\xi})$. The one-band difference between $ja$ and $(j-1)a$ is the reason for discarding the initial frequencies through $n^{2a}$.
+
+Combining the two moments gives $\PP(M=0)\le\E(M-1)^2=O(n^{-a^2/32})$. If $M>0$ some point satisfies $X(t)\ge\lambda V-\xi\sqrt{v_q}\log n$. Subtract the low frequency bound and use contraction of the Fej\'er average. Since $V=(1-3a)v_q\log n+O_{q,J}(1)$, we obtain
+\begin{equation}\label{eq:lowerheight}
+ \frac{A_q(H)}S\ge (1-3a)c_q-\xi\sqrt{v_q}-Ca-O_{q,J}(1/\log n)
+\end{equation}
+except with probability $O_{q,J}(n^{-a^2/32})$, with $C$ absolute. Taking $J$ arbitrarily large proves the lower bound.
+\end{proof}
+
+\section{A uniform construction for all angles}
+Write $R_\theta f(t)=f(t-\theta)$ and $T_\theta=(I+R_\theta)/2$. A probability law for the columns with density $1+g'/N$ produces a two-copy law of density $1+(T_\theta g)'/N$. Our task is to approximate $H$ by $T_\theta g$ with $g'\ge-N$ almost everywhere.
+
+\subsection{The remainder after finitely many rotations}
+For even $\ell$ define
+\[
+ A_{\ell,\theta}=\frac1\ell\sum_{j=0}^{\ell-1}(-1)^j R_\theta^j .
+\]
+As polynomials in $z$, $1-\ell^{-1}\sum_{j=0}^{\ell-1}(-z)^j$ vanishes at $-1$. Let $B_\ell(z)$ be the quotient upon division by $(1+z)/2$. Thus $I-A_{\ell,\theta}=T_\theta B_\ell(R_\theta)$.
+
+Fix an even integer $L\ge4$. Take disjoint closed neighborhoods of radius $1/(10L^2)$ around all reduced $p/q$ with $1\le q<L$, including $0/1$. Outside these neighborhoods put $\ell=L$ and $F_\theta=0$. Inside a neighborhood write $\theta=p/q+d$ with $d$ signed and set $\ell=2q\lceil L/(2q)\rceil$. Put $F_\theta=0$ for odd $q$, and for even $q$ put
+\[
+ F_\theta(t)=\int_0^1 P_q h(t-ud)\,du .
+\]
+In particular $L\le\ell\le 3L$.
+
+\begin{lemma}\label{lem:uniform}
+There is an absolute constant $C$ such that for each fixed $L$, with probability tending to one,
+\[
+ \sup_{\theta\in\T}\norm{A_{\ell,\theta}h-F_\theta}\le CS/\sqrt L .
+\]
+\end{lemma}
+\begin{proof}
+Divide by $\sqrt m$. At each $(\theta,t)$ the comparison variance is
+\[
+ \frac1{2\pi^2}\sum_{k\ge1}
+ \frac{\operatorname{sinc}^2(\pi kw)}{k}|a_k-b_k|^2,\qquad
+ a_k=\frac1\ell\sum_{j=0}^{\ell-1}(-1)^j e(-kj\theta),
+\]
+where $b_k=\ind_{\{k\in\mathcal K_q\}}\int_0^1 e(-kud)\,du$ in an even neighborhood and $b_k=0$ elsewhere. The zero modes vanish. Both multipliers have modulus at most one, so we can again use the sharp cutoff $1/w$ at cost $O(1)$.
+
+Inside a neighborhood, $a_k=b_k$ at $d=0$ by a full period sum. For even $q$ the reduced numerator is odd, while for odd $q$ the signs cancel after $q$ steps. The remainder thus vanishes at $d=0$. Take $d\ne0$. The part $k\le1/|d|$ costs $O_L(1)$ by $|a_k-b_k|\le C_L k|d|$. For the remaining frequencies the sum with $|b_k|^2$ costs $O(1)$ by $|b_k|\le 1/(\pi k|d|)$. To bound the sum with $|a_k|^2$, expand the square. The diagonal costs at most $(\log n+O(1))/\ell$. Off the diagonal the phases are $e(kr\theta)$, $1\le |r|<\ell$, and
+\[
+ d_{\T}(r\theta,0)\ge |d|.
+\]
+Indeed if $q$ divides $r$, the distance is $|rd|$, while otherwise it is at least $1/q-3L/(10L^2)$. The sum of $e(kr\theta)/k$ above $1/|d|$ up to any cutoff is thus $O(1)$ by summation by parts. Use $|a_k-b_k|^2\le2|a_k|^2+2|b_k|^2$. Outside the neighborhoods, $d_{\T}(r\theta,0)\ge1/(10L^2)$ for $1\le |r|<L$, by reduction of the nearest fraction with denominator $|r|$. The off-diagonal sums over the whole range now cost $O_L(1)$. Here $d_\T$ denotes the circle metric.
+
+We obtain a variance bound $C_0(\log n)/L+O_L(1)$ with $C_0$ absolute. Use grids of mesh at most $1/\lceil n\rceil$ in both variables, dealing with each interval of the angular partition separately, including its one-sided limits. There are $O_L(n^2)$ grid pairs. Lemma~\ref{lem:mgf} and a union bound give the asserted estimate there with a sufficiently large absolute constant. On each piece the unscaled Lipschitz constants in either variable are at most $C_L\operatorname{Lip}(h)$. The interpolation cost is $\op(S)$ by Lemma~\ref{lem:short}, which suffices for each fixed $L$.
+\end{proof}
+
+
+\subsection{Positivity and the sides of a peak}
+Fix $0<\eta<1$. Put $g_0=B_\ell(R_\theta)h$. Its Lipschitz constant is $\op(N)$ uniformly in $\theta$ for fixed $L$, since only finitely many polynomials occur. In an even neighborhood with $d\ne0$ and $A_q(h)>0$, set
+\[
+ \gamma=\min\left(1,\frac{(1-\eta)N|d|}{2 A_q(h)}\right),
+ \qquad g_1'=\frac{2\gamma}{d}P_qh .
+\]
+Take the periodic primitive of mean zero, which exists since $P_qh$ has mean zero. It changes sign under translation by $p/q$, as its derivative does. Consequently
+\[
+ T_\theta g_1(t)=\frac{g_1(t)-g_1(t-d)}2=\gamma F_\theta(t).
+\]
+In all remaining cases take $\gamma=0$ and $g_1=0$. In particular a zero detuning leaves the entire projection in the error.
+
+For $g=g_0+g_1$ we have $\norm{g_1'}\le(1-\eta)N$. With probability tending to one the column density is at least $\eta/2$ almost everywhere, simultaneously for all $\theta$. Also
+\[
+ T_\theta g=h-A_{\ell,\theta}h+\gamma F_\theta .
+\]
+The right side has Lipschitz constant at most $3\operatorname{Lip}(h)=\op(N)$ in $t$, so the two-copy density is uniformly $1+\op(1)$ in essential supremum. By Lemmas~\ref{lem:short} and~\ref{lem:uniform},
+\begin{equation}\label{eq:residual}
+ \norm{H-T_\theta g}
+ \le\norm{H-h}+CS/\sqrt L+
+ \big(A_q(h)-(1-\eta)N|d|/2\big)_+
+\end{equation}
+with probability tending to one, uniformly in $\theta$. The last term is interpreted as zero outside the even neighborhoods. We used $(1-\gamma)\norm{F_\theta}\le(1-\gamma)A_q(h)$ within them.
+
+\subsection{From the column law to a matching}
+We detail the transport step to keep the constant in~\eqref{eq:residual}. Replace the column law by its $b$ midpoint quantiles and include their translates. The mass of an arc changes by at most $2/b$, since an interval can cut at most two quantile cells, also after rotation. The empirical target has atoms of mass at most $2/N$, and almost surely the sample is simple. Write $F,G$ for the cumulative functions of the sample and discrete target, in probability units, lifted by $F(t+1)=F(t)+1$ and likewise for $G$. Order their points $x_i,y_i$ starting at zero, extended by $x_{i+N}=x_i+1$ and likewise for $y_i$.
+
+Let $k$ be the nearest integer to $N$ times the midrange of $F-G$. Since $F(x_i)=(i-1)/N$ and $G(y_{i-k})=(i-k-1)/N+O(1/N)$,
+\[
+ |G(x_i)-G(y_{i-k})|\le\tfrac12\osc(F-G)+O(1/N).
+\]
+The discrete target cumulative function differs from its continuous counterpart by $O(1/N)$ uniformly. The latter increases at rate at least $1-\op(1)$, and its centered primitive in count units is $T_\theta g$ up to a constant. Thus the cyclic matching just constructed gives
+\begin{equation}\label{eq:transport}
+ ND_N(\theta)\le(1+\op(1))\norm{H-T_\theta g}+O(1)
+\end{equation}
+uniformly on the high probability event above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Call the deterministic envelope in the theorem $E_N(\theta)$. For the finitely many even $q<L$, Proposition~\ref{prop:height} and smoothing give $A_q(h)/S=c_q+\op(1)$ simultaneously. For $a,u\ge0$,
+$(a-(1-\eta)u)_+\le(a-u)_++\eta a$.
+Equations~\eqref{eq:residual} and~\eqref{eq:transport} therefore imply
+\[
+ \sup_\theta (D_N(\theta)/s_N-E_N(\theta))
+ \le C/\sqrt L+\eta c_2+\op(1).
+\]
+In particular $\sup_\theta D_N(\theta)=\Op(s_N)$.
+
+Conversely, consider any matched target with cost $r\le C_2s_N$, for fixed $C_2$. Its count in any arc is at most the sample count in the arc enlarged by $r$ at each end. The added pieces have total length at most $2r$. Since $s_N\le w$, Lemma~\ref{lem:short} bounds their count by $2Nr+\op(S)$ uniformly. Endpoint conventions cost at most two extra sample points. If $H_*$ is the target's centered primitive in count units, taking all arcs gives
+\[
+ \osc(H_*-H)\le 2Nr+\op(S).
+\]
+At $\theta=p/q\in\mathcal R$ we have $P_qH_*=0$ because $H_*$ is a column primitive averaged with its translate, up to a constant, and $P_qR_{p/q}=-P_q$. It follows that
+$A_q(H)\le ND_N(p/q)+\op(S)$ for optimal matchings, using tightness to remove the fixed bound $C_2$.
+
+Finally $|D_N(\theta)-D_N(\theta')|\le d(\theta,\theta')/2$, by moving the two copies oppositely through half the change. Applying this at all the centers with $q<L$ gives the desired lower bound up to $\op(1)$ and the discarded heights, which are at most $1/(\pi\sqrt L)$. Letting $L$ be arbitrarily large and $\eta$ arbitrarily small proves the result.
+\end{proof}
+
+\subsection{A probability bound}
+The same argument yields a rate for each fixed tolerance. We keep the prefactor dependent on the tolerance, since several constants in the construction grow with the number of denominators retained.
+
+\begin{proposition}\label{prop:rate}
+There is an absolute $c>0$ such that for every fixed $0<u\le1$ and all sufficiently large $n=N/m$,
+\[
+ \PP\left(\sup_\theta |D_N(\theta)/s_N-E_N(\theta)|>u\right)
+ \le C_u n^{-cu^2}.
+\]
+Here $C_u$ and the lower bound on $n$ may depend on $u$ alone. In particular the probability that the half turn fails to be the unique maximizer is $O(n^{-\kappa})$ for some absolute $\kappa>0$.
+\end{proposition}
+\begin{proof}
+We first track the failure probabilities in the earlier estimates. Lemma~\ref{lem:short} with any fixed positive tolerance in units of $S$ has failure probability $O(n^{-2})$. Increase $B_0$ in the first union bound, and sum the stated dyadic failure bounds in the second case. The deterministic dyadic error divided by $S$ vanishes uniformly for $m>n^2$. The grid union in Lemma~\ref{lem:uniform} also has failure $O_L(n^{-2})$ on increasing its absolute constant. Interpolation uses only a fixed tolerance for the short arcs once $L$ is fixed.
+
+For each fixed even $q$ and $0<z\le1/4$ we claim
+\begin{equation}\label{eq:qrate}
+ \PP\big(|A_q(H)/S-c_q|>z\big)\le C_{q,z} n^{-c' z^2}
+\end{equation}
+with $c'>0$ absolute. For the upper tail use $c_q+z/2$ on the grid in Proposition~\ref{prop:height}. The exponent after the union bound is
+$(c_q+z/2)^2/(2v_q)-1+o(1)$, bounded below by a positive absolute multiple of $z$ for sufficiently large $n$. The remaining errors use Lemma~\ref{lem:short}.
+
+For the lower tail take $J=\lceil C_*/z\rceil$ in~\eqref{eq:lowerheight}, with $C_*$ sufficiently large and absolute. Since $c_q\le c_2$, the right side exceeds $c_q-z$ for large $n$. The failure exponent $a^2/32$ is bounded below by an absolute multiple of $z^2$. This proves~\eqref{eq:qrate}.
+
+To transfer this bound, take $L$ so large that both $C/\sqrt L$ and $1/(\pi\sqrt L)$ are below $u/16$. Take $\eta=u/16$ and apply~\eqref{eq:qrate} with $z=u/16$ to all even $q<L$. In the short-arc estimate take a fixed tolerance small enough, depending only on $L,u$, to ensure
+$\norm{H-h}/S\le u/16$, $\norm{g_0'}\le\eta N/2$ and that the two-copy density is at least $1-u/16$. This is possible because $S/w\le N$ and the polynomials are fixed. Equations~\eqref{eq:residual} and~\eqref{eq:transport} then give the upper error below $u$ for large $n$, with the transport factor bounded by $(1-u/16)^{-1}$. In particular the matching costs are at most $2s_N$. On taking the short-arc tolerance at most $u/16$ also for lengths through $2w$, the two added end pieces in the lower bound contribute at most $2Nr+uS/8+O(1)$. The lower error is likewise below $u$. Combining the failure bounds proves the assertion.
+
+Finally take $u=c_2/16$. Outside distance $c_2s_N/2$ of the half turn the envelope is at most $3c_2/4$. On the good event $D_N(1/2)>(c_2/2)s_N$, so~\eqref{eq:exact} gives strict uniqueness inside that distance too.
+\end{proof}
+
+\section{The width of the exceptional set}
+Write $|\cdot|$ for length in turns, and $\varphi$ for Euler's totient function.
+
+\begin{corollary}\label{cor:width}
+For fixed $x>0$, in probability,
+\[
+ \frac{|\{\theta:D_N(\theta)>x s_N\}|}{s_N}
+ \longrightarrow V(x)=4\sum_{q\ {\rm even}}\varphi(q)(c_q-x)_+ .
+\]
+The limiting function satisfies $V(x)\sim4/(3\pi^6 x^3)$ as $x\downarrow0$.
+\end{corollary}
+\begin{proof}
+Sandwich the set using the envelope at $x\pm\eps$ for $0<\eps<x$. At either level only finitely many centers contribute and their intervals eventually separate. Each interval has length $4s_N(c_q-x\mp\eps)_+$. Now use continuity at $x$.
+
+For real $Q\to\infty$, the M\"obius inversion identity $\varphi(q)/q=\sum_{d\mid q}\mu(d)/d$ gives
+\begin{equation}\label{eq:totient}
+ \sum_{\substack{q\le Q\\q\ {\rm even}}}\frac{\varphi(q)}q
+ =Q\sum_{d\ge1}\frac{\mu(d)}{d\,\lcm(d,2)}+O(\log(2Q))
+ =\frac{2Q}{\pi^2}+O(\log(2Q)).
+\end{equation}
+Indeed the odd $d$ give half the odd Euler product and the even $d$ subtract a quarter of it. The product is $8/\pi^2$. Partial summation gives $\sum\varphi(q)\sim Q^2/\pi^2$ and $\sum\varphi(q)/\sqrt q\sim4Q^{3/2}/(3\pi^2)$ over the same range. Substitute $Q=(\pi x)^{-2}$.
+\end{proof}
+
+This order of limits keeps the countable set of possible angles manageable. It does not control the finite-$N$ width at an arbitrary threshold $x_N\to0$.
+
+
+\section{A crossover in the Gaussian limit}
+For a power ratio tending to a positive $\alpha$, the centered count primitive divided by $\sqrt N$ has a different limit~\cite[Section 5]{Angles}. We now work directly in that Gaussian model. This separates the question of how the two laws fit together from any uniform finite-matrix approximation as the ratio changes.
+
+Let $H_\alpha$ be the real Gaussian process pinned at zero with positive Fourier coefficients
+\[
+ \widehat H_\alpha(k)=\frac{\sqrt{\min(\alpha k,1)}}{2\pi\ii k}\,G_k ,
+\]
+where the $G_k$ are independent standard circular complex normals, $\E|G_k|^2=1$. Use the same normals for all $\alpha>0$. For $\alpha\ge1$ this is a Brownian bridge, by its Fourier covariance. For every $\alpha>0$ the difference from that bridge is a finite polynomial plus a constant, so we use continuous versions. Define
+\[
+ Z_\beta=2A_2(H_\beta),\qquad
+ T_\alpha(x)=4\sum_{q\ {\rm even}}\varphi(q)(A_q(H_\alpha)-x)_+ .
+\]
+Here $Z_\beta=Z_1$ for $\beta\ge1$. The width functional $T_\alpha$ comes from the random peak heights at the $N^{-1/2}$ scale. Reindexing the selected frequencies by $k=(q/2)(2j+1)$ and rescaling the circle gives
+\begin{equation}\label{eq:fold}
+ q A_q(H_\alpha)\ \law\ Z_{\alpha q/2}.
+\end{equation}
+This is a marginal identity. Different $q$ can use the same Gaussian coefficients.
+
+\begin{lemma}\label{lem:gauss}
+As $\beta\downarrow0$,
+\[
+ \frac{Z_\beta}{\sqrt\beta\log(1/\beta)}
+ \longrightarrow \frac{\sqrt2}{\pi}
+ \quad\text{in every }L^p,\quad 1\le p<\infty.
+\]
+Moreover $\|Z_\beta\|_{L^p}\le C_p\sqrt\beta(1+\log^+(1/\beta))$ for all $\beta>0$.
+\end{lemma}
+\begin{proof}
+Set $n=1/\beta$ and $K=\lfloor n\rfloor$. For $P_2 H_\beta/\sqrt\beta$ the part through $K$ is exactly the Gaussian comparison polynomial with odd frequencies and variance $(4\pi^2)^{-1}\log n+O(1)$ at a point. The Fej\'er lower bound in Proposition~\ref{prop:height} applies unchanged through degree $\lfloor n^{1-a}\rfloor$, now with exact exponential moments.
+
+For the sharp upper constant use a grid of $\lceil K\log^2(2K)\rceil$ points. A trigonometric polynomial $f$ of degree $K$ has $\norm{f'}\le C K\log(2K)\norm f$. Indeed convolve with the derivative of the Dirichlet kernel. On $|t|\le1/K$ the derivative is $O(K^2)$ and on $1/K\le |t|\le1/2$ the sine quotient bounds it by $O(K/|t|+1/t^2)$. Thus interpolation loses a relative $o(1)$. The Gaussian union bound gives the upper constant $1/(\pi\sqrt2)$ for this part divided by $\log n$ and bounded moments of every fixed order.
+
+In the unscaled process the band $2^jK<k\le2^{j+1}K$ and its conjugate have variance $O(\beta 2^{-j})$. Using a grid of size $O((2^{j+1}K)^3)$ as in Proposition~\ref{prop:height}, its supremum norm has $L^p$ norm at most
+\[
+ C_p\sqrt{\beta 2^{-j}(\log(2n)+j)} .
+\]
+Both moment estimates follow by integrating the union bound $\min(1,2M\exp(-u^2/(2\sigma^2)))$ for $M$ grid values of variance at most $\sigma^2$. The tail bands have total $L^p$ norm at most $C_p\sqrt{\beta\log(2n)}$. This also gives uniform convergence of the series of bands almost surely. Multiplying by two for $Z_\beta$ gives convergence in probability, and the higher moment bounds give convergence in $L^p$. For bounded $n\ge1$ the same tail estimate and a direct bound on finitely many modes suffice. The law is fixed for $\beta\ge1$.
+\end{proof}
+
+\begin{corollary}\label{cor:gheight}
+As $\alpha\downarrow0$,
+\[
+ \sup_{q\ {\rm even}}
+ \left|\frac{A_q(H_\alpha)}{\sqrt\alpha\log(1/\alpha)}-c_q\right|
+ \longrightarrow0\quad\text{in }L^p,\quad 1\le p<\infty.
+\]
+In particular $q=2$ uniquely attains the largest projected height with probability tending to one.
+\end{corollary}
+\begin{proof}
+For fixed $q$ use~\eqref{eq:fold} and Lemma~\ref{lem:gauss}. For $p>2$ the $p$th moments of the normalized heights are bounded by $C_p q^{-p/2}$ for $\alpha\le 1/2$. Sum these bounds over the tail, then use monotonicity of $L^p$ norms for smaller $p$.
+\end{proof}
+
+\begin{theorem}[Width at the intermediate threshold]\label{thm:cross}
+For every fixed $c>0$,
+\[
+ \alpha T_\alpha(c\alpha)\ \longrightarrow\
+ J(c)=\frac{8}{\pi^2}\int_0^\infty \E(Z_{y/2}-cy)_+\,dy
+ \quad\text{in }L^2\quad(\alpha\downarrow0).
+\]
+The limiting function has the two asymptotics
+\[
+ J(c)\sim\frac{7\zeta(3)}{2\pi^2 c}\quad(c\downarrow0),
+ \qquad
+ J(c)\sim\frac{64\log^4 c}{3\pi^6 c^3}\quad(c\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:fold} the mean is
+$4\alpha\sum_{q\ {\rm even}}(\varphi(q)/q)g_c(\alpha q)$, where
+$g_c(y)=\E(Z_{y/2}-cy)_+$. This function is continuous for $y>0$ since locally only finitely many coefficients vary, and extends continuously by zero at the origin by Lemma~\ref{lem:gauss}. Equation~\eqref{eq:totient} gives the asserted integral on compact intervals by weighted Riemann sums. The tail $q>M/\alpha$ for $M>2$ has $L^2$ norm at most
+\[
+ 4\alpha\sum_{q>M/\alpha}\|(Z_1-c\alpha q)_+\|_{L^2}.
+\]
+This vanishes uniformly as $M\to\infty$ for $0<\alpha\le1$, by the sixth moment bound. The same argument gives finiteness for every positive threshold.
+
+To control fluctuations, the frequency sets for $q,r$ are disjoint if $q$ and $r$ are divisible by different maximal powers of two. Otherwise their intersection is exactly the set for $\ell=\lcm(q,r)$. Condition on these shared modes. Given them, the two remaining sets are independent. The conditional expectation of each positive part changes by at most $\norm{P_\ell H_\alpha}$ on setting the common modes to zero. Hence, by conditional independence and Cauchy--Schwarz, the absolute covariance is at most
+$\E A_\ell(H_\alpha)^2\le C/\ell^2$, using~\eqref{eq:fold} and Lemma~\ref{lem:gauss}. The truncated variance through $Q=\lfloor M/\alpha\rfloor$ is at most
+\[
+ C\alpha^2\sum_{q,r\le Q}\frac{\gcd(q,r)^2}{qr}
+ \le C\alpha^2 Q\sum_{a,b\ge1}\frac{1}{ab\max(a,b)}
+ =O(\alpha M).
+\]
+Here we removed the common greatest divisor and bounded the number of its choices. The series converges by summing first over $a\le b$. This proves $L^2$ convergence.
+
+For small $c$, replacing $Z_{y/2}$ by $Z_1$ changes only $y<2$ and incurs $O(1)$ error in the integral. The resulting integral is $\E Z_1^2/(2c)$. The Brownian semicircle calculation~\cite[Sections 3--4]{Angles} gives
+\[
+ \PP(Z_1>u)=4\sqrt{2/\pi}\,u\sum_{\substack{j\ge1\\j\ {\rm odd}}}\exp(-2j^2 u^2),
+ \qquad \E Z_1^2=\sum_{\substack{j\ge1\\j\ {\rm odd}}}j^{-3}=7\zeta(3)/8,
+\]
+where the second identity follows by integrating the first against $2u\,du$.
+
+For completeness, if $B$ is a standard bridge, the process $B(t+1/2)-B(t)$ for $0\le t\le1/2$ has the same law as $W(2t)-W(1)/2$ for a standard Brownian motion $W$, by covariance. Thus $Z_1$ has the law of $\sup_{s\le1}|W(s)-W(1)/2|$. Condition on $W(1)$ and translate the interval to $(-u,u)$. If $p_1^{(u)}$ is the Brownian transition density killed upon exit from that interval, then $\PP(Z_1<u)=2\int_{-u}^u p_1^{(u)}(z,-z)\,dz$. The Dirichlet sine expansion and alternating parity give $2\sum_{j\ge1}(-1)^{j+1}\exp(-\pi^2 j^2/(8u^2))$ for this probability. Poisson summation gives the displayed tail.
+
+For large $c$ put $b_c=(2\log c/(\pi c))^2$ and set $y=b_c t$. Lemma~\ref{lem:gauss} gives
+\[
+ X_c(t)=\frac{Z_{b_c t/2}}{c b_c}\longrightarrow\sqrt t
+ \quad\text{in }L^p\quad(t>0\text{ fixed}),
+\]
+since $\log(2/b_c)\sim2\log c$. For sufficiently large $c$ the moment bound gives $\|X_c(t)\|_{L^p}\le C_p\sqrt t(1+\log^+(1/t))$. This dominates the expected positive part for $t\le1$. Above one, $\E(X_c(t)-t)_+\le\E X_c(t)^6/t^5\le C t^{-2}$. Thus
+\[
+ \frac{J(c)}{c b_c^2}\longrightarrow
+ \frac8{\pi^2}\int_0^\infty(\sqrt t-t)_+\,dt=\frac4{3\pi^2}.
+\]
+Substituting $b_c$ completes the proof.
+\end{proof}
+
+
+The two threshold exponents have distinct origins. For $c$ small, most of the integral samples $y>2$ where the folded field has already reached the bridge law. For $c$ large, only a neighborhood of $y=0$ contributes at first order. Here the logarithmic extreme at low power reappears. Theorem~\ref{thm:cross} takes $\alpha\downarrow0$ first, then varies $c$. A joint limit for actual matrices with $m/N\to0$ and shrinking thresholds would require additional uniform estimates.
+
+\section{Finite spectra and a numerical comparison}
+\subsection{Two quick exact calculations}
+Index the sorted observations cyclically so that $x_{i+N}=x_i+1$. Write $\Delta_i=x_{i+1}-x_i$. Two useful benchmarks are
+\begin{align*}
+ D_N(1/2)&=\tfrac12\left(\tfrac12-\min_{1\le i\le N}(x_{i+b}-x_i)\right),\\
+ D_N(0)&=\tfrac12\min\left(\max_{i\ {\rm odd}}\Delta_i,\max_{i\ {\rm even}}\Delta_i\right).
+\end{align*}
+For the first identity the shortest arc spanning $b+1$ consecutive ranks has length at most $1/2$. Every pairing places a complete pair inside that arc, and pairing opposite ranks achieves its length as the minimum shorter separation. For the second, suppose all pair distances must be at most $h\le1/2$. If all gaps are at most $h$, either adjacent pairing works. Otherwise cut at a gap greater than $h$. No allowed shorter arc can cross it. On the resulting line every odd cut must be crossed by some pair, forcing every corresponding gap to be at most $h$. Pairing across those cuts suffices.
+
+For small sizes one can also maximize over the full continuum. Each pairing has smallest and largest shorter separations $a,b'$ and cost $\max(\theta-a,b'-\theta)/2$ on $[0,1/2]$. Discard intervals containing another interval, retaining one copy of each survivor. In increasing order both endpoints then increase strictly. The lower envelope switches between neighbors $i$ and $i+1$ at $(a_i+b'_{i+1})/2$, since on the left the latter's decreasing branch dominates its cost and on the right the former's increasing branch dominates its cost. These switches are ordered. It suffices to test them and both endpoints of the half circle.
+
+\subsection{How slowly does the comparison change?}
+We sampled unpowered Haar matrices by phase-corrected complex Gaussian QR~\cite{Mezzadri}. The experiment uses seed $20261214$ and independent streams by dimension. The eigenvalue computation uses double precision. The optimization then uses the exact dyadic representations of the computed phases. This avoids angular discretization error but leaves eigenvalue and sampling errors.
+
+\begin{table}[htbp]
+\centering
+\caption{Costs multiplied by $N/\log N$ at $m=1$. Parentheses give one estimated standard error of the sample mean. The last column is a count of paired comparisons on the same draw.}\label{tab:data}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ $N$ & Draws & Zero & Half turn & $D_N(0)>D_N(1/2)$\\
+\midrule
+ 16 & 1024 & 0.2648 (0.0012) & 0.1784 (0.0017) & 936 \\
+ 32 & 768 & 0.2423 (0.0010) & 0.1817 (0.0018) & 675 \\
+ 64 & 512 & 0.2224 (0.0009) & 0.1838 (0.0018) & 423 \\
+ 128 & 256 & 0.2057 (0.0011) & 0.1846 (0.0024) & 176 \\
+ 256 & 128 & 0.1926 (0.0013) & 0.1864 (0.0029) & 70 \\
+ 512 & 160 & 0.1823 (0.0009) & 0.1890 (0.0022) & 71 \\
+ 1024 & 64 & 0.1713 (0.0013) & 0.1866 (0.0032) & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $N=12$, a full scan put zero at the maximum in $116$ of $128$ trials and the half turn there in $10$. For $N>12$ we evaluated only the two requests in Table~\ref{tab:data}. The ordering of the two sample means reverses between $256$ and $512$. This is a feature of the simulated data. A win against zero gives no guarantee of a global maximum. These finite comparisons illustrate the gap between the asymptotic result and moderate dimensions.
+
+The accompanying programs reproduce the simulation and check the polynomial, moving-average and width calculations. An independent grid calculation optimizes the pair centers directly for $1{,}976$ small spectra, including repeated points, and checks~\eqref{eq:exact}. These finite checks do not determine convergence rates.
+
+\subsection{What remains open}
+An accessible next quantity is the probability that zero beats the half turn. The two exact formulas compare a parity-restricted extreme spacing to the shortest arc covering half the sample plus one point. Either marginal alone misses their dependence. A sharper target is the loss probability for the half turn against \emph{all} angles. Equation~\eqref{eq:exact} removes its immediate neighborhood from that problem. Proposition~\ref{prop:rate} gives polynomial decay, with no sharp exponent or practical prefactor. Can one identify the leading mechanism for a loss and obtain a matching lower bound?
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

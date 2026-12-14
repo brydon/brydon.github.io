@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="Trap five dots in a short arc. Then compare two requests on random matrices up to size 1,024.">
+<title>Why half a turn is hard · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+<style>
+.experiment,details{border:1px solid var(--rule);background:white;border-radius:7px;margin:1.75rem 0;padding:1.15rem 1.25rem}
+.experiment{font-variant-numeric:tabular-nums;font-size:.94rem;line-height:1.44}
+.experiment p{margin:.4rem 0 .75rem}.experiment .tip{font-size:.86rem;color:var(--soft);margin-bottom:0}
+.experiment button{border-radius:5px;border:1px solid #96aac7;color:var(--blue);background:white;cursor:pointer;font:550 .88rem var(--sans);padding:.45rem .68rem;min-height:44px}
+.experiment button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover{box-shadow:0 0 0 2px #bcd0e8}
+:focus-visible{outline:3px solid #2054ad;outline-offset:3px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.45rem 0}
+.chart{display:grid;grid-template-columns:38% 1fr;gap:.5rem;align-items:center;margin:.65rem 0 .4rem}
+.experiment svg{width:100%;height:auto;display:block;overflow:visible}
+input[type=range]{width:100%;margin:0;min-height:36px;accent-color:var(--blue);cursor:pointer}
+#readout,#chance{color:var(--green);font-weight:620}
+#readout{margin-top:.95rem;padding-top:.65rem;border-top:1px solid var(--rule)}
+details{padding:.82rem 1rem}summary{cursor:pointer;font-size:.95rem}
+details p{font-size:.94rem;margin:.7rem 0 0}
+@media(max-width:570px){html{font-size:17px}.experiment{padding:.85rem .8rem;margin-inline:-.32rem}.chart{grid-template-columns:1fr;gap:.1rem}#dial{max-width:195px}}
+@media print{html{background:white}button,input{display:none}.experiment{break-inside:avoid}}
+
+.experiment button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#dial{max-width:244px;margin:auto}
+#bound,#who,#summary{font-weight:620;color:var(--green)}
+#peaks text,#dial text{font-family:var(--sans)}
+#peaks{margin:.35rem auto .5rem;overflow:hidden}
+.flexlabel{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+.flexlabel output{color:var(--blue);font-weight:630}
+p.formula{font:1.08rem/1.6 Georgia,serif;text-align:center;padding:.6rem 0;color:var(--green)}
+#peak-controls{display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:start}
+#power{display:flex;gap:.32rem;margin:.22rem 0}
+#power button{min-width:2.65rem;padding:.4rem}
+#proof .actions{gap:.4rem}
+#proof .actions button{flex-grow:1}
+#guide-note{padding-left:.9rem;border-left:3px solid #96aac7}
+@media(max-width:570px){#dial{max-width:220px}#peak-controls{gap:.6rem}#proof .actions button{padding:.45rem .35rem}}
+
+</style>
+<style>
+#haar-sizes{font-family:"Archivo","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:.94rem;line-height:1.46;color:#17273a;padding:1.12rem 1.25rem;margin:1.75rem 0;background:#fff;border:1px solid #d4dce6;border-radius:7px}
+#haar-sizes *{box-sizing:border-box}
+#haar-sizes h3{font:650 1.13rem/1.25 "Archivo","Segoe UI",system-ui,sans-serif;margin:0 0 .6rem}
+#haar-sizes p{margin:.5rem 0 .72rem}
+#haar-sizes fieldset{min-width:0;border:0;padding:0;margin:.95rem 0 .5rem}
+#haar-sizes legend{font-size:.87rem;color:#516176;padding:0;margin:0 0 .35rem}
+#haar-sizes .hs-controls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem}
+#haar-sizes button{cursor:pointer;color:#1b58af;background:white;border:1px solid #96aac7;border-radius:5px;min-height:44px;font:580 .91rem "Archivo","Segoe UI",system-ui,sans-serif;padding:.4rem .15rem}
+#haar-sizes button[aria-pressed=true]{background:#1b58af;color:white;border-color:#1b58af}
+#haar-sizes button:hover{box-shadow:0 0 0 2px #bcd0e8}
+#haar-sizes :focus-visible{outline:3px solid #1b58af;outline-offset:3px}
+#haar-sizes svg{display:block;width:100%;max-width:30rem;height:auto;margin:.55rem auto}
+#haar-sizes svg text{font:12.8px "Archivo","Segoe UI",system-ui,sans-serif}
+#haar-sizes .hs-stat{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.05rem .7rem;padding:.4rem 0;border-bottom:1px solid #e2e7ef}
+#haar-sizes .hs-stat b{white-space:nowrap}
+#haar-sizes .hs-stat:first-child{color:#1b58af}
+#haar-sizes .hs-stat:nth-child(2){color:#096653}
+#haar-sizes .hs-benchmark{color:#923465}
+#haar-sizes .hs-benchmark span::before{content:"";display:inline-block;width:1.15rem;border-top:2px dashed currentColor;vertical-align:middle;margin-right:.4rem}
+#haar-sizes .hs-note{color:#516176;font-size:.86rem}
+#haar-sizes .hs-note:last-child{margin-bottom:0}
+#haar-sizes a{color:#1b58af;text-underline-offset:.15em}
+@media(max-width:570px){#haar-sizes{padding:.85rem .78rem;margin-inline:-.32rem}#haar-sizes .hs-controls{gap:.26rem;grid-template-columns:repeat(4,minmax(0,1fr))}#haar-sizes .hs-stat{font-size:.88rem}}
+@media print{#haar-sizes{break-inside:avoid}#haar-sizes fieldset{display:none}}
+@media(min-width:571px) and (max-width:680px){#haar-sizes .hs-controls{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note IV</p>
+<h1>Why half a turn is hard</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/hardest-angle/main.pdf" rel="nofollow">Paper (PDF, 14 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>Put eight dots around a circle. Can you move them a little so that every dot has a partner directly opposite it?</p>
+
+<p>Try putting five of the dots in one short arc. Even if you get to choose all four pairs, only three partners are available outside. Somewhere inside that crowd, two dots are going to have to pair up. They have a long way to go to get opposite each other.</p>
+<section class="experiment" id="proof" aria-labelledby="arc-title">
+<h3 id="arc-title">Catch five dots in the shortest arc</h3>
+<p>The shaded arc runs clockwise from one dot to the fifth. The lines pair dots four places apart in circular order. Step around the circle and watch which line forces the biggest move.</p>
+<div class="chart">
+<svg role="img" id="dial" viewBox="0 0 240 240" aria-label="Five of eight dots in a movable arc"></svg>
+<div>
+<div class="row"><span>Start at dot</span><b id="start">1 of 8</b></div>
+<div class="actions">
+<button id="prev" aria-label="Previous dot">Back</button>
+<button id="next" aria-label="Next dot">Next</button>
+<button id="tight" class="primary">Shortest arc</button>
+</div>
+<div role="status" aria-atomic="true">
+<p id="span"></p>
+<p id="bound"></p>
+<p id="detail" class="tip"></p>
+</div>
+</div>
+</div>
+<div class="actions" id="examples" role="group" aria-label="Example spectrum">
+<button aria-pressed="true">Sample A</button><button aria-pressed="false">Sample B</button><button aria-pressed="false">Sample C</button>
+</div>
+<p id="who"></p>
+<p class="tip">These are draws 16, 1 and 114 from the size-eight simulation. They illustrate three different winners. Each winner comes from checking every pairing and every angle. The arc calculation itself answers just the half-turn question.</p>
+</section>
+<noscript><p>In sample A the shortest arc covering five dots spans about 111°. A pair trapped there must make up 69° between its two members. Moving each one about 34.5° suffices.</p></noscript>
+<p>Here’s why “Shortest arc” gives the exact answer. If that arc spans 110°, some pair has to make up at least 70° between its two dots. One has to move at least 35°. Now pair each dot with the one four places farther along. In either direction the arc between them contains five dots, so neither way around can take less than 110°. Each pair can get to 180° by moving its two ends equally, at most 35° apiece.</p>
+<p>The same argument works for a million dots. Sort them, then find the shortest arc containing 500,001. That one measurement tells you exactly how hard a half turn is.</p>
+
+<h2>Who gets to pick the angle?</h2>
+<p>Imagine a friend gets to see all the dots first. They can demand any angle at all. Then you get to choose your pairs and move the dots. Your score is the farthest any single dot has to move, using the best pairing you can find.</p>
+<p>Zero is a surprisingly good choice for your friend. At zero, the two dots of each pair must coincide. When a dot has empty space on both sides, even its nearest partner may be a long way off. The half turn punishes a crowd spread across an entire semicircle.</p>
+<p>To decide which effect wins, we need a rule for drawing the dots. Here they are the eigenvalues of a uniformly random unitary matrix, a distribution called Haar measure. Their angles tend to spread out. You can see how even spacing makes zero tricky by imagining the dots at the corners of a regular octagon. Every dot already has an opposite partner, but no two dots coincide.</p>
+
+<section id="haar-sizes" aria-labelledby="haar-sizes-title">
+
+<h3 id="haar-sizes-title">Which request costs more?</h3>
+<p>Ask for two copies right on top of each other, or put them half a turn apart. Try a small matrix first. What changes between 256 and 1,024?</p>
+<div id="hs-interactive" hidden>
+  <fieldset>
+    <legend>Matrix size <i>N</i></legend>
+    <div class="hs-controls">
+      <button type="button" aria-pressed="true">16</button>
+      <button type="button" aria-pressed="false">32</button>
+      <button type="button" aria-pressed="false">64</button>
+      <button type="button" aria-pressed="false">128</button>
+      <button type="button" aria-pressed="false">256</button>
+      <button type="button" aria-pressed="false">512</button>
+      <button type="button" aria-pressed="false">1024</button>
+    </div>
+  </fieldset>
+  <p class="hs-note">Mean cost in turns, multiplied by <i>N</i> / log <i>N</i>. Each step to the right doubles the matrix size.</p>
+  <svg id="hs-plot" viewBox="0 0 350 164" role="img" aria-label="The average cost at zero falls from 0.265 to 0.171. The average half-turn cost goes from 0.178 to 0.187."></svg>
+  <div role="status" aria-atomic="true">
+    <div class="hs-stat"><span>● Zero turn</span><b id="hs-zero"></b></div>
+    <div class="hs-stat"><span>◆ Half a turn</span><b id="hs-half"></b></div>
+    <div class="hs-stat hs-benchmark"><span>Half-turn limit</span><b>≈ 0.22508</b></div>
+    <p id="hs-summary"></p>
+  </div>
+  <p class="hs-note">The ± values give one estimated standard error of each sample mean. They measure uncertainty from a finite number of draws. They say nothing about how far a finite matrix is from the limit.</p>
+</div>
+<noscript><p>At size 16 the mean scaled costs were 0.2648 for zero and 0.1784 for half a turn. At size 256 they were 0.1926 and 0.1864. At 1,024 they were 0.1713 and 0.1866.</p></noscript>
+<p>Both requests use the same matrix in each trial. At these sizes the experiment checked only those two angles. Another angle could cost more than either of them.</p>
+<p class="hs-note">As the matrix size grows, the paper derives the same limit of 1/(π√2) for the scaled half-turn cost and the scaled maximum over all angles.</p>
+<p class="hs-note"><a href="papers/hardest-angle/simulation.py">Simulation code</a> · <a href="papers/hardest-angle/simulation.json">Data and numerical checks</a></p>
+<script>
+(() => {
+  const root=document.getElementById('haar-sizes');
+  const get=id=>root.querySelector('#hs-'+id);
+  const buttons=[...root.querySelectorAll('button')];
+  // N, draws, zero exceeds half, mean zero, SE zero, mean half, SE half.
+  // Fixed simulation.json output. No network connection is needed.
+  const rows=[[16, 1024, 936, 0.2648267787715006, 0.0011717960363439581, 0.17844375946225963, 0.0017330400288221232], [32, 768, 675, 0.24226084611280715, 0.0009924013436142637, 0.18173131840720766, 0.001762313435552775], [64, 512, 423, 0.2223626903948379, 0.0009353468654374901, 0.18382535494982405, 0.0017814675149502419], [128, 256, 176, 0.205692905933113, 0.0010825085127795385, 0.18459200613455923, 0.0024046946314479852], [256, 128, 70, 0.19255777402304775, 0.0012791034950656087, 0.18641480614506875, 0.0028744977753752754], [512, 160, 71, 0.18228024135828919, 0.0008649499107770366, 0.18896869387434934, 0.0021693629815877787], [1024, 64, 23, 0.1712531253541984, 0.0012986005049246147, 0.18660870404882163, 0.0032124131915651287]];
+  const x=i=>49+46.5*i, y=v=>137-1000*(v-.16);
+  const line=(a,b,c,d,color,width,dash='')=>
+    '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'"/>';
+  function render(index){
+    const [n,m,w,z,sz,h,sh]=rows[index];
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    let chart='<rect x="'+(x(index)-18)+'" y="7" width="36" height="132" rx="5" fill="#eef4fa"/>';
+    for (const tick of [.16,.19,.22,.25,.28]) {
+      chart+=line(38,y(tick),343,y(tick),'#dbe3ec',.9);
+      chart+='<text x="32" y="'+(y(tick)+4)+'" text-anchor="end" fill="#516176">'+tick.toFixed(2)+'</text>';
+    }
+    const ref=y(1/(Math.PI*Math.SQRT2));
+    chart+=line(38,ref,343,ref,'#923465',1.5,'5 4');
+    for(const col of [3,5]){
+      const color=col===3?'#1b58af':'#096653';
+      chart+='<polyline points="'+rows.map((row,i)=>x(i)+','+y(row[col])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.6"/>';
+      rows.forEach((row,i)=>{
+        const u=x(i),v=y(row[col]),r=i===index?4.2:3.1;
+        chart+='<g transform="translate('+u+' '+v+')" fill="'+color+'">';
+        if (i===index) chart+='<circle r="8.5" fill="none" stroke="'+color+'" stroke-width="1.1"/>';
+        chart+=col===3?'<circle r="'+r+'"/>':'<rect x="'+(-r)+'" y="'+(-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" transform="rotate(45)"/>';
+        chart+='</g>';
+      });
+    }
+    rows.forEach((row,i)=>{
+      chart+='<text x="'+x(i)+'" y="158" fill="'+(i===index?'#17273a':'#516176')+'" text-anchor="middle">'+row[0]+'</text>';
+    });
+    get('plot').innerHTML=chart;
+    get('zero').textContent=z.toFixed(4)+' ± '+sz.toFixed(4);
+    get('half').textContent=h.toFixed(4)+' ± '+sh.toFixed(4);
+    get('summary').textContent='At size '+n+', matching the two copies without a turn cost more in '+w.toLocaleString('en-US')+' of '+m.toLocaleString('en-US')+' trials ('+(100*w/m).toFixed(1)+'%).';
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>render(i)));
+  render(0);
+  get('interactive').hidden=false;
+})();
+</script>
+</section>
+
+
+<p>At size 1,024, zero cost more in 23 of 64 trials. That gives us a head-to-head comparison. To say which angle won outright takes extra work.</p>
+<p>Through size 12 we could afford to try every pairing and find all the places where a different pairing takes over. At size 12, zero was a hardest request in 116 of 128 draws. A half turn reached the maximum in just 10. Both lost in the other two.</p>
+<p id="guide-note"><strong>The large-matrix result goes the other way.</strong> As the even size grows, the probability that the half turn is the <em>unique</em> hardest request tends to one. The paper bounds the chance of an upset by a constant times a negative power of the matrix size for the unpowered case. The bound is too loose to tell us when the half turn starts winning most often.</p>
+
+<h2>Why the other peaks are there</h2>
+<p>A half-turn pair contributes one point to every half-open semicircle. If a semicircle holds too many points, some have to cross a boundary. That takes movement.</p>
+<p>For a quarter turn, color four equal sectors alternately light and dark. Moving by a quarter turn flips colors. Every good pair has to supply one point of each color, so a surplus on the light side creates the same problem. Rotate the coloring to find the largest surplus.</p>
+<p>That trick works for a reduced fraction with an even denominator. At three eighths, you move three sectors and switch colors. At one third, three switches would bring you back to the same point with the wrong color. There’s no consistent way to alternate.</p>
+<p>The calculation in the paper gives a height to each of these obstructions. Use turns as units, call the matrix size <i>N</i>, and start with <i>m</i> = 1. The typical scale of the hardest movements is</p>
+<p class="formula"><i>s</i> = √<i>m</i> × log(<i>N</i> / <i>m</i>) / <i>N</i>.</p>
+<p>Raising the matrix to the power <i>m</i> sends each point around the circle <i>m</i> times as fast. The formula still works when <i>m</i> grows more slowly than <i>N</i>. In units of <i>s</i>, the peak at a reduced fraction with even denominator <i>q</i> reaches about 1 / (π√<i>q</i>). The half turn reaches 0.225, the quarter turn 0.159, and the sixth turn 0.130.</p>
+
+<section class="experiment" id="profile" aria-labelledby="profile-heading">
+<h3 id="profile-heading">How much of the circle is hard?</h3>
+<p>Lower the dashed tolerance line. Each time it passes a peak, more angles become difficult. Increase the matrix size while keeping the tolerance fixed in scaled units.</p>
+<div id="peak-controls">
+<div><label for="size" class="flexlabel">Matrix size <output id="size-label" for="size"></output></label>
+<input id="size" type="range" min="5" max="10" value="7" step="1"></div>
+<div>Power <i>m</i><div id="power" role="group" aria-label="Power of the unitary"><button aria-pressed="true">1</button><button aria-pressed="false">4</button></div></div>
+</div>
+<svg role="img" id="peaks" aria-label="Predicted leading peaks and scaled tolerance"></svg>
+<label class="flexlabel" for="tol"><span>Tolerance in units of <i>s</i></span><output id="tol-label" for="tol"></output></label>
+<input id="tol" type="range" min="90" max="240" step="1" value="120">
+<div role="status" aria-atomic="true"><p id="summary"></p><p id="windows"></p></div>
+<p class="tip">This is the leading formula, drawn at a chosen scale. It omits the small peaks with denominators above 12. All of them sit below the slider’s lowest tolerance. The graph shows one half of the circle by symmetry. The percentage counts the entire circle, counting overlaps once.</p>
+</section>
+<noscript><p>At a tolerance of 0.12 in scaled units, the active denominators are 2, 4 and 6. They give five centers around the circle.</p></noscript>
+
+<h2>How “near” becomes “exactly”</h2>
+<p>Knowing the height at a few fractions leaves an obvious loophole. Your friend could pick an angle in between them after looking at the dots. Much of the paper goes into closing that loophole. It constructs a possible distribution of partners for every angle at once, then rounds each distribution to actual dots.</p>
+<p>The result pins every winner close to 180°. A small piece of geometry does the rest. Suppose the best half-turn pairing costs 10° per dot. Its pair separations all lie between 160° and 180°. Ask for 174° instead, and the very same pairs miss by at most 14°. Split that error and you pay at most 7° per dot.</p>
+<p>Could a new pairing do even better? If it could, moving both ends 3° more would turn it into a half-turn fit for less than 10°. That contradicts the starting point. So the cost at 174° is exactly 7°. The same argument works for every sufficiently small change in the request. This is why the summit has straight sides and why only its center can win.</p>
+
+<details><summary>How the result connects to the earlier paper</summary>
+<p>When the power is proportional to the matrix size, the <a href="papers/angles/main.pdf">earlier paper</a> gives a random collection of heights. This paper follows that Gaussian model as the proportion shrinks. The height of the tallest peak settles down relative to its scale. If you also lower the tolerance, many smaller peaks contribute, and the total width follows a different law.</p>
+<p>Section 6 calculates the transition between those two behaviors. It takes the large-matrix limit before decreasing the proportion. A single estimate that works when the matrix size, power and tolerance all change together is still open.</p>
+</details>
+<p>The finite experiment leaves a sharper question. How fast does the chance of upsetting the half turn fall? The shortest crowded arc and the biggest gaps come from the same dots. Understanding how often those two extremes occur together could tell us when to start trusting the limiting picture.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/hardest-angle/main.pdf" rel="nofollow"><cite>The hardest angle for a Haar unitary</cite></a></p>
+<div class="versions"><a href="papers/hardest-angle/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/hardest-angle/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/hardest-angle/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/hardest-angle/check.py" rel="nofollow" download>Python checks</a><a href="papers/hardest-angle/simulation.py" rel="nofollow" download>Simulation</a><a href="papers/hardest-angle/simulation.json" rel="nofollow" download>Data</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="angles.html">← Choosing an angle</a><a href="index.html">All seven notes</a><a rel="next" href="curves.html">One curve →</a></nav></footer>
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), examples=[{"points": [0.02946074120462915, 0.12358934434259745, 0.19010702801727322, 0.2804353878632936, 0.5991827149560511, 0.6497382895853488, 0.8709262685574545, 0.9722948887297085], "theta": 0.5, "cost": 0.09592975043320745}, {"points": [0.2253050163604921, 0.3306617336046912, 0.3593170850018699, 0.45140522536301864, 0.6005882516702197, 0.7213828827987864, 0.7909413375295143, 0.9853406044469425], "theta": 0.0, "cost": 0.09719963345871407}, {"points": [0.051498852930974386, 0.14969529634203024, 0.34331969413439345, 0.4509248092659963, 0.5324234104254957, 0.5761055261668129, 0.8831849547099458, 0.9465978147590535], "theta": 0.24783650274652858, "cost": 0.06132789292285601}];
+  const blue='#1b58af', green='#096653', red='#97355b', ink='#425571';
+  const angle=t=>+(360*t).toFixed(1)+'°';
+  const xy=(t,r)=>[120+r*Math.sin(t*2*Math.PI),120-r*Math.cos(t*2*Math.PI)];
+  const label=(x,y,s,a='middle',color=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+color+'" font-size="13">'+s+'</text>';
+  const line=(a,b,c,w=1,extra='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+  const dot=(a,r,f)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+f+'" stroke="white" stroke-width="1.5"/>';
+  const buttons=(id,fn)=>{
+    const group=Array.from($(id).querySelectorAll('button'));
+    group.forEach((b,i)=>b.onclick=()=>{group.forEach((o,j)=>o.setAttribute('aria-pressed',String(i===j)));fn(i)});
+  };
+  let sample=0, index=0;
+  function arc(tight=false){
+    const {points:p,theta,cost}=examples[sample], spans=p.map((t,i)=>p[(i+4)%8]+(i>=4?1:0)-t);
+    const shortest=spans.indexOf(Math.min(...spans));
+    if(tight)index=shortest;
+    const s=p[index], length=spans[index], h=s+length, large=length>.5?1:0;
+    const path='M'+xy(s,94)+' A94 94 0 '+large+' 1 '+xy(h,94);
+    let scene='<path d="'+path+' L120 120 Z" fill="#e3edf9"/><circle cx="120" cy="120" r="94" stroke="#b8c6d7" stroke-width="1.6" fill="none"/><path d="'+path+'" stroke="'+blue+'" stroke-width="3" fill="none"/>';
+    for(let i=0;i<4;i++)scene+=line(xy(p[i],94),xy(p[i+4],94),i===index%4?red:'#91a5bc',i===index%4?3:1.5);
+    p.forEach((t,i)=>{
+      const within=(i-index+8)%8;
+      scene+=dot(xy(t,94),5.8,within%4===0?red:within<4?blue:'#52657c');
+      const [x,y]=xy(t,111);scene+=label(x,y+4,i+1,'middle',within%4===0?red:ink);
+    });
+    $('dial').innerHTML=scene;
+    $('dial').setAttribute('aria-label','Dots '+(index+1)+' through '+((index+4)%8+1)+' run clockwise across '+angle(length)+'.');
+    $('start').textContent=(index+1)+' of 8';
+    $('span').textContent='Five dots span '+angle(length)+'.';
+    const bound=Math.max(0,(.5-length)/2);
+    $('bound').textContent=length>.5?'Too wide to force a move.':index===shortest?'Best possible cost · '+angle(bound):'At least '+angle(bound)+' of movement.';
+    $('detail').textContent=index===shortest?'The highlighted chord attains the bound. Each end covers half the shortfall.':length>.5?'An opposite pair could fit inside this arc. Try a shorter one.':'Some pair lies in this arc. It falls short of a half turn by at least '+angle(2*bound)+'.';
+    $('who').textContent='Hardest request for sample '+['A','B','C'][sample]+' · '+angle(theta)+' at a cost of '+angle(cost)+' per dot.';
+  }
+  $('prev').onclick=()=>{index=(index+7)%8;arc()};
+  $('next').onclick=()=>{index=(index+1)%8;arc()};
+  $('tight').onclick=()=>arc(true);
+  buttons('examples',i=>{sample=i;index=0;arc()});
+  arc();
+  const gcd=(a,b)=>b===0?a:gcd(b,a%b), peaks=[];
+  for(let q=2;q<=12;q+=2)for(let p=1;p<q;p++)if(gcd(p,q)===1)peaks.push({p,q,t:p/q,v:1/(Math.PI*Math.sqrt(q))});
+  let m=1;
+  function render(){
+    const N=2**Number($('size').value), x=Number($('tol').value)/1000, s=Math.sqrt(m)*Math.log(N/m)/N;
+    $('size-label').textContent=N.toLocaleString('en-US');
+    $('size').setAttribute('aria-valuetext',N+' rows');
+    $('tol-label').textContent=x.toFixed(3);
+    $('tol').setAttribute('aria-valuetext',x.toFixed(3)+' times the scale');
+    const active=peaks.filter(k=>k.v>x), intervals=active.map(k=>[k.t-2*s*(k.v-x),k.t+2*s*(k.v-x)]).sort((a,b)=>a[0]-b[0]);
+    // The furthest support stays within the unit interval for this range of controls.
+    let end=0, length=0;
+    for(const [u,v] of intervals){length+=Math.max(0,v-Math.max(end,u));end=Math.max(v,end)}
+    const w=Math.max(230,Math.floor($('peaks').getBoundingClientRect().width)), l=40,r=w-18,B=190;
+    const X=t=>l+2*(r-l)*t, Y=v=>B-640*v;
+    let svg=label(0,15,'Predicted cost in units of s','start');
+    for(const level of [0,.05,.1,.15,.2,.25]){
+      svg+=line([l,Y(level)],[r,Y(level)],'#dbe3ec')+label(l-6,Y(level)+4,level.toFixed(2),'end');
+    }
+    for(const [t,name] of [[0,'0'],[1/6,'⅙'],[1/4,'¼'],[1/3,'⅓'],[1/2,'½']])svg+=label(X(t),B+22,name);
+    svg+=label((l+r)/2,B+44,'Requested angle in turns');
+    // The upper boundary of the union of the filled triangles is the maximum.
+    for(const {v,t} of peaks.filter(k=>k.t<=.5)){
+      const left=t-2*s*v,right=Math.min(.5,t+2*s*v);
+      svg+='<path d="M'+X(left)+' '+B+' L'+X(t)+' '+Y(v)+' L'+X(right)+' '+Y(v-(right-t)/(2*s))+' L'+X(right)+' '+B+' Z" fill="'+blue+'"/>';
+      if(v>x){
+        const h=2*s*(v-x);
+        svg+='<path d="M'+X(t-h)+' '+Y(x)+' L'+X(t)+' '+Y(v)+' L'+X(Math.min(.5,t+h))+' '+Y(x)+' Z" fill="'+green+'"/>';
+      }
+    }
+    for(const [u,v] of intervals)if(u<=.5)svg+=line([X(u),B+3],[X(Math.min(v,.5)),B+3],green,4);
+    svg+=line([l,Y(x)],[r,Y(x)],red,1.8,'stroke-dasharray="5 4"');
+    $('peaks').setAttribute('viewBox','0 0 '+w+' 239');$('peaks').innerHTML=svg;
+    const pct=(100*length).toFixed(2)+'%';
+    $('summary').textContent=pct+' of the full circle exceeds the tolerance.';
+    const qs=Array.from(new Set(active.map(k=>k.q)));
+    $('windows').textContent=qs.length?(active.length===1?'Only the half turn contributes.':active.length+' centers contribute, with denominators '+qs.join(', ')+'.')+' The actual tolerance is '+(360*s*x).toFixed(3)+'°.':'Even the half-turn peak is below this tolerance.';
+    $('peaks').setAttribute('aria-label','Scaled angle profile. '+$('summary').textContent+' '+$('windows').textContent);
+  }
+  $('size').oninput=render;$('tol').oninput=render;
+  buttons('power',i=>{m=i?4:1;render()});
+  window.addEventListener('resize',render);render();
+})();
+
+</script>
+</div></body></html>

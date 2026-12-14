@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="Turn eight dots into a cube and see how three different pairings can explain the same observation.">
+<title>How many times did we count the same clock? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note II</p>
+<h1>How many times did we count the same clock?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/second/main.pdf" rel="nofollow">Paper (PDF, 7 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>Suppose you’ve made a thousand clocks by sprinkling eight dots at random on each dial. You want to know how many of the clocks could have come from printing the same four dots twice, with a turn in between.</p>
+<p>There are 105 ways to divide eight dots into four pairs. You could try each pairing in turn, tally the clocks on which it works, then add up the tallies. Here’s a clock that would make trouble for your count.</p>
+<h2>One dial, three answers</h2>
+<p>Start at minute zero. Give yourself three switches worth 4, 11 and 23 minutes. Each switch can be on or off. Add up the switches that are on and draw a dot there. The eight settings give eight different dots.</p>
+<section class="widget" id="clock-cube" aria-labelledby="cube-title">
+<h3 id="cube-title">Which switch made the second copy?</h3>
+<label for="cube-axis" style="flex-wrap:wrap;justify-content:space-between">Pair by switch
+<select id="cube-axis" style="min-height:44px"><option value="0">4 minutes</option><option value="1">11 minutes</option><option value="2">23 minutes</option></select></label>
+<svg viewBox="0 0 252 252" style="max-width:16rem" role="img" aria-label="Eight marks paired four minutes apart"></svg>
+<p class="minor">Now slide the dots at 34 and 38 forward together. Try the other switches again.</p>
+<label for="cube-nudge"><span>Shift</span><input id="cube-nudge" type="range" min="0" max="2" value="0" step="1"><output for="cube-nudge" style="min-width:3.4rem">0 min</output></label>
+<div role="status" aria-atomic="true">
+<p class="readout">The four gaps are 4, 4, 4 and 4 minutes. This pairing fits exactly.</p>
+<p class="minor">Of all 105 pairings, 3 fit exactly and 3 fit within a quarter minute per dot.</p>
+</div>
+</section>
+<script>
+(()=>{
+  const box=document.getElementById('clock-cube'), get=s=>box.querySelector(s);
+  const nudge=get('input'), axis=get('select'), svg=get('svg');
+  const xy=(m,r)=>[126+r*Math.sin(m*Math.PI/30),126-r*Math.cos(m*Math.PI/30)];
+  const gap=(a,b)=>Math.min(Math.abs(a-b),60-Math.abs(a-b));
+  const line=(a,b,c,w)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+  function costs(xs,distances=[]){
+    if(!xs.length)return [(Math.max(...distances)-Math.min(...distances))/4];
+    const [a,...rest]=xs;
+    return rest.flatMap((b,i)=>costs(rest.filter((v,j)=>j!==i),distances.concat(gap(a,b))));
+  }
+  function draw(){
+    const step=1<<Number(axis.value), h=Number(nudge.value);
+    const xs=[0,4,11,15,23,27,34+h,38+h], ds=[], names=[];
+    let scene='<circle cx="126" cy="126" r="96" stroke="#b9c8dc" stroke-width="1.6" fill="none"/>', dots='';
+    for(let i=0;i<60;i++)scene+=line(xy(i,i%5?93:90),xy(i,99),'#95a7bf',i%5?0.8:1.6);
+    xs.forEach((m,i)=>{
+      if(!(i&step)){
+        const b=xs[i+step], d=gap(m,b);
+        ds.push(d);names.push(m+' with '+b);
+        scene+=line(xy(m,96),xy(b,96),d===[4,11,23][axis.value]?'#147663':'#9c285c',2);
+      }
+      const [cx,cy]=xy(m,96),[x,y]=xy(m,114),c=i>=6?'#9c285c':'#2459aa';
+      dots+='<circle cx="'+cx+'" cy="'+cy+'" r="5.6" stroke="white" stroke-width="1.6" fill="'+c+'"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="14" fill="'+c+'">'+m+'</text>';
+    });
+    svg.innerHTML=scene+dots;
+    svg.setAttribute('aria-label','Pair '+names.join(', ')+'.');
+    const all=costs(xs), exact=all.filter(c=>c===0).length, near=all.filter(c=>c<=0.25).length;
+    const repair=(Math.max(...ds)-Math.min(...ds))/4;
+    get('output').textContent=h+' min';
+    get('.readout').textContent='The four gaps are '+ds.slice(0,3).join(', ')+' and '+ds[3]+' minutes. '+(repair?'This pairing needs an allowance of '+repair+' minutes per dot.':'This pairing fits exactly.');
+    get('[role="status"] .minor').textContent='Of all '+all.length+' pairings, '+exact+(exact===1?' fits':' fit')+' exactly and '+near+(near===1?' fits':' fit')+' within a quarter minute per dot.';
+  }
+  axis.addEventListener('change',draw);
+  nudge.addEventListener('input',draw);
+  draw();
+})();
+</script>
+<p>At zero shift, pick any switch. With it off, the other two switches give four starting dots. Flip it on and you get a rotated copy of those four. The settings form the corners of a cube, and the three choices of switch give three directions along its edges. The tally counts this clock three times.</p>
+<p>Move the two dots by a minute. Their mutual separation stays at four minutes. That pairing still works exactly. The other two miss by just enough that you can rescue them by allowing a quarter minute of motion per dot. So even if an exact cube is fantastically unlikely, the region around one matters when we count near misses.</p>
+<h2>Where the difference hides</h2>
+<p>Keep the number of dots fixed and turn down the allowed motion. The first term in the probability calculation comes from taking one pairing at a time. The next term corrects for the boundaries of the possible gaps and for overlap between pairings. Eight dots get a special correction from the cube.</p>
+<p>You can see why the extra precision matters on a clock with just six dots. Compare six independent uniform angles with the eigenvalue angles of a uniformly random six-dimensional unitary matrix raised to the fifth power. Raising the matrix to a power sends each angle around the dial that many times, wrapping at twelve o’clock.</p>
+<p>Write <i>t</i> for eight times the allowed motion per dot, measured in turns. Both chances of a fit start with 45<i>t</i>². The next term subtracts 165<i>t</i>³ for independent dots and 154<i>t</i>³ for the fifth power. So at sufficiently small tolerances the fifth power fits a little more often. Here the difference comes from overlap near coincident dots.</p>
+<p>At the sixth power the entire distribution agrees with independent dots, and it stays that way at every higher power. The paper finds the same threshold at the matrix size for every even size from six onward. The <a href="products.html">first walkthrough</a> asked how often an accidental fit happens. Counting the overlaps lets us tell two sources of those accidents apart.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/second/main.pdf" rel="nofollow"><cite>How often is a finite spectrum almost a product?</cite></a></p>
+<div class="versions"><a href="papers/second/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/second/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/second/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/second/check.py" rel="nofollow" download>Python checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="products.html">← A six-dot clock</a><a href="index.html">All seven notes</a><a rel="next" href="angles.html">Choosing an angle →</a></nav></footer>
+
+</div></body></html>

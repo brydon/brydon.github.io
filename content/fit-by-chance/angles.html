@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="Pick an angle after seeing all the dots. Your opponent can change the pairs. Which request costs the most?">
+<title>Can you find the most awkward angle? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+<style>
+.experiment,details{border:1px solid var(--rule);background:white;border-radius:7px;margin:1.75rem 0;padding:1.15rem 1.25rem}
+.experiment{font-variant-numeric:tabular-nums;font-size:.94rem;line-height:1.44}
+.experiment p{margin:.4rem 0 .75rem}.experiment .tip{font-size:.86rem;color:var(--soft);margin-bottom:0}
+.experiment button{border-radius:5px;border:1px solid #96aac7;color:var(--blue);background:white;cursor:pointer;font:550 .88rem var(--sans);padding:.45rem .68rem;min-height:44px}
+.experiment button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover{box-shadow:0 0 0 2px #bcd0e8}
+:focus-visible{outline:3px solid #2054ad;outline-offset:3px}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.45rem 0}
+.chart{display:grid;grid-template-columns:38% 1fr;gap:.5rem;align-items:center;margin:.65rem 0 .4rem}
+.experiment svg{width:100%;height:auto;display:block;overflow:visible}
+#dial{max-width:265px;margin:auto}
+#curve{touch-action:pan-y;cursor:crosshair}
+input[type=range]{width:100%;margin:0;min-height:36px;accent-color:var(--blue);cursor:pointer}
+#readout,#chance{color:var(--green);font-weight:620}
+#readout{margin-top:.95rem;padding-top:.65rem;border-top:1px solid var(--rule)}
+details{padding:.82rem 1rem}summary{cursor:pointer;font-size:.95rem}
+details p{font-size:.94rem;margin:.7rem 0 0}
+@media(max-width:570px){html{font-size:17px}.experiment{padding:.85rem .8rem;margin-inline:-.32rem}.chart{grid-template-columns:1fr;gap:.1rem}#dial{max-width:195px}}
+@media print{html{background:white}button,input{display:none}.experiment{break-inside:avoid}}
+
+</style>
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note III</p>
+<h1>Can you find the most awkward angle?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/angles/main.pdf" rel="nofollow">Paper (PDF, 8 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>Put four marks on a clock face. Make two marks close together. Copy them onto the far side of the clock. If I ask you to join the marks in pairs half a turn apart, you can do it without moving anything.</p>
+<p>Now I get to pick a different angle. You can move the marks and change the pairing. You pay for the mark that moves the farthest. Which angle should I ask for to make you pay the most?</p>
+<section id="scan" class="experiment" aria-labelledby="first" hidden>
+<h3 id="first">Choose the angle of every pair</h3>
+<p>Slide from zero to half a turn. The lines show a cheapest pairing. Watch what happens at the top of the tallest peak.</p>
+<div class="chart">
+<svg viewBox="0 0 226 226" id="dial" role="img" aria-label="Observed points and their best pairing"></svg>
+<svg id="curve" role="img" aria-label="Minimum cost for every requested angle"></svg>
+</div>
+<label class="row" for="angle">Requested gap <b id="gap"></b></label>
+<input type="range" id="angle" min="0" max="360" step="1" value="360">
+<div class="actions"><button type="button" id="worst" class="primary">Find the hardest angle</button><button type="button" id="fresh">Deal eight points</button><button type="button" id="back">Original four</button></div>
+<div id="readout" aria-live="polite"></div>
+<p class="tip">The blue points are the observations. Green rings show one possible repair. The cost curve tests every pairing of these points.</p>
+</section>
+<p>The first four points sit at 0°, 30°, 180° and 210°. Pair them one way and both gaps are 30°. The other choices give 150° or 180°. Ask for 90° and the nearest option misses by 60°. Each endpoint moves 30° to meet you halfway. Ask for just a little more than 90° and the best choice of partners changes.</p>
+<p>Eight points have 105 different pairings. The deal above keeps them at least 11° apart so you can follow the lines. With a thousand points, even writing down the choices is out of reach. But at some angles we can see a problem without looking at a single pair.</p>
+<h2>Counting instead of pairing</h2>
+<p>Ask for a half turn. Each successful pair has one point on each side of a line through the centre of the circle. Count how many marks you can catch in a semicircle. If you catch 57 out of 100, seven have to leave. They can slip out through either end. The distance the seventh one has to travel puts a floor on the cost.</p>
+<p>A quarter turn has a related trick. Double every angle first. A point at 20° becomes a point at 40°, and its intended partner at 110° lands at 220°. They’re now opposite. We can count in semicircles again. And because we doubled all the angles, a given movement in the original picture buys twice as much movement in the new one.</p>
+<p>What if the request is three eighths of a turn? Multiply by four. Three eighths becomes one and a half turns, which is still a half turn on a clock. This works for any reduced fraction whose denominator is even.</p>
+<h2>Why the powers of two win</h2>
+<p>The paper proves that for a large sample of independent uniform points, the cost near each of these fractions looks like a little triangle. The semicircle imbalance after folding sets its height. Along either side of a peak, the predicted cost drops by half the change in the requested angle. This description applies on the scale of one over the square root of the number of points.</p>
+<p>There’s a shortcut if we care only about the biggest peak. To test a sixth of a turn, for instance, we triple the angles and then count in semicircles. Back on the original circle, that count adds up three shorter arcs. Its scaled imbalance is an alternating average of three ordinary semicircle imbalances. It can’t beat the largest one we already had.</p>
+<p>So the sixth-turn peak can’t beat the half-turn peak in the limiting calculation. The twelfth-turn peak can’t beat the quarter-turn one. Strip every odd divisor off the denominator and the only contenders left are a half, a quarter, an eighth and so on. On a finite deal of eight points you can still find exceptions.</p>
+<details><summary>Can I see that alternating average?</summary>
+<p>Split the circle into six equal arcs with counts a, b, c, d, e, f. Three overlapping semicircles catch a+b+c, b+c+d and c+d+e. Take the first count minus the second plus the third. You get a+c+e, exactly the count after tripling. Center each count by subtracting half the sample. The same cancellation still works. Dividing by three accounts for the angle magnification.</p></details>
+<h2>How hard is hard?</h2>
+<p>Each surviving scale uses a different set of Fourier frequencies. In the Gaussian limit these are independent. That lets us multiply the chances of clearing each obstacle to get the chance of clearing all of them.</p>
+<section id="prediction" class="experiment" aria-labelledby="second" hidden>
+<h3 id="second">Will every angle fit?</h3>
+<p>Pick a movement budget. The question is whether it covers every requested angle, allowing a new pairing each time.</p>
+<label class="row" for="budget">Scaled budget <strong id="units"></strong></label>
+<input id="budget" type="range" min="15" max="110" value="50">
+<div class="row"><span>Half turn alone</span><b id="half"></b></div>
+<div class="row"><span>Every angle</span><b id="chance" aria-live="polite"></b></div>
+<p id="degrees" class="tip"></p>
+</section>
+<p>The numbers above concern independent angles. If we take the eigenvalues of a uniformly random unitary matrix, their repulsion makes this particular test easier. At the same scale, the worst cost tends to zero. Raise that matrix to higher powers, however, and the difficulty comes back. The paper describes the whole transition when the power grows in proportion to the matrix size.</p>
+<p>There’s one more twist. Ask how much of the dial is difficult, instead of where it’s hardest, and all those fractions we set aside start to matter again. Counting their combined widths brings in the sum of the inverse cubes of the positive odd integers.</p>
+<p>What happens when the power stays at one? <a href="hardest-angle.html">Why half a turn is hard</a> takes up this smaller scale and asks when the winner is unique.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/angles/main.pdf" rel="nofollow"><cite>Which phase gap is hardest to fit?</cite></a></p>
+<div class="versions"><a href="papers/angles/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/angles/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/angles/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/angles/check.py" rel="nofollow" download>Python checks</a><a href="papers/angles/sample.py" rel="nofollow" download>Simulation</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="second.html">← Counting overlaps</a><a href="index.html">All seven notes</a><a rel="next" href="hardest-angle.html">The half turn →</a></nav></footer>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id), slider=get('angle'), chart=get('curve'), dial=get('dial');
+ const diff=(a,b)=>(a-b+540)%360-180;
+ const cost=(p,x)=>Math.max(x-p.lo,p.hi-x)/2;
+ const angle=x=>Number(x.toFixed(2))+'°';
+ const pol=(x,r)=>[113+r*Math.sin(x*Math.PI/180),113-r*Math.cos(x*Math.PI/180)];
+ const line=(a,b,c,w=1,e='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" '+e+'/>';
+ const dot=(a,r,f,s='none')=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="2"/>';
+ const label=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="13" fill="#4b5f74">'+t+'</text>';
+ let points, pairs, knots, hardest, width=0;
+ function setup(xs){
+   points=xs.slice().sort((a,b)=>a-b);pairs=[];
+   function recurse(ids,edges,lo,hi){
+     if(!ids.length){pairs.push({lo,hi,edges});return}
+     const [a,...rest]=ids;
+     rest.forEach(b=>{
+       const d=Math.abs(diff(points[b],points[a]));
+       recurse(rest.filter(k=>k!==b),edges.concat([[a,b]]),Math.min(lo,d),Math.max(hi,d));
+     });
+   }
+   recurse(points.map((_,i)=>i),[],180,0);
+   // On integer point data each linear segment has slope ±1/2 and a half-integer intercept.
+   // Every switch and minimum is therefore on the half-degree mesh.
+   knots=Array.from({length:361},(_,j)=>Math.min(...pairs.map(p=>cost(p,j/2))));
+   hardest=knots.indexOf(Math.max(...knots));
+   slider.value=360;draw();
+ }
+ function draw(){
+   const ix=+slider.value,x=ix/2,v=knots[ix],p=pairs.find(p=>cost(p,x)===v);
+   get('gap').textContent=angle(x);slider.setAttribute('aria-valuetext',angle(x));
+   let scene=dot([113,113],93,'none','#d4dce6'), original='', target='';
+   for(let i=0;i<12;i++)scene+=line(pol(i*30,89),pol(i*30,100),'#95a7b9');
+   for(const [i,j] of p.edges){
+     const a=points[i],b=points[j],d=diff(b,a),turn=(Math.abs(d)-x)*(d<0?-1:1)/2;
+     scene+=line(pol(a,93),pol(b,93),'#65819e',1.6);
+     for(const [t,h] of [[a,turn],[b,-turn]]){
+       if(h!==0)scene+='<path d="M'+pol(t,93)+' A93 93 0 0 '+(h>0?1:0)+' '+pol(t+h,93)+'" fill="none" stroke="#158571" stroke-width="3"/>';
+       original+=dot(pol(t,93),5,'#2359ab');target+=dot(pol(t+h,93),8,'none','#086550');
+     }
+   }
+   dial.innerHTML=scene+original+target;
+   dial.setAttribute('aria-label','Starting angles '+points.join(', ')+' degrees. Best pairs '+p.edges.map(([a,b])=>points[a]+' with '+points[b]).join(', '));
+   const w=width=Math.max(215,Math.round(chart.getBoundingClientRect().width)),h=196,left=31,right=w-20,top=28,base=h-32;
+   const ymax=10*Math.ceil(Math.max(...knots)/10), X=j=>left+(right-left)*j/360,Y=t=>base-(base-top)*t/ymax;
+   let markup=label(0,15,'Cost per point','start');
+   for(const k of [0,ymax/2,ymax])markup+=line([left,Y(k)],[right,Y(k)],'#dbe2ea')+label(left-5,Y(k)+4,angle(k),'end');
+   for(const t of (w<280?[0,90,180]:[0,45,90,135,180]))markup+=label(X(2*t),base+20,angle(t));
+   markup+='<polyline points="'+knots.map((k,j)=>X(j)+','+Y(k)).join(' ')+'" fill="none" stroke="#1b58af" stroke-width="2.4" stroke-linejoin="round"/>';
+   markup+=line([X(ix),base],[X(ix),Y(v)],'#096653',1.8,'stroke-dasharray="4 3"')+dot([X(ix),Y(v)],5,'#096653');
+   chart.setAttribute('viewBox','0 0 '+w+' '+h);chart.innerHTML=markup;
+   const text=(v===knots[hardest]?'Hardest gap. ':'')+angle(v)+' per point at a requested gap of '+angle(x)+'.';
+   get('readout').textContent=text;
+   chart.setAttribute('aria-label','Minimum movement per point against requested gap from zero to 180 degrees. '+text);
+ }
+ slider.addEventListener('input',draw);
+ get('worst').onclick=()=>{slider.value=hardest;draw()};
+ get('back').onclick=()=>setup([0,30,180,210]);
+ get('fresh').onclick=()=>{
+   const xs=[];while(xs.length<8){const x=Math.floor(Math.random()*360);if(xs.every(a=>Math.abs(diff(a,x))>=11))xs.push(x)}
+   setup(xs);
+ };
+ function pick(e){const rect=chart.getBoundingClientRect();slider.value=Math.round((e.clientX-rect.left-31)*360/(width-51));draw()}
+ chart.addEventListener('pointerdown',e=>{chart.setPointerCapture(e.pointerId);pick(e)});
+ chart.addEventListener('pointermove',e=>{if(chart.hasPointerCapture(e.pointerId))pick(e)});
+ function F(t){
+   let total=0;
+   if(t<1.1){for(let i=1;i<=16;i++)total+=(i%2?2:-2)*Math.exp(-i*i*Math.PI*Math.PI/(8*t*t));return total}
+   for(let i=1;i<=15;i+=2)total+=Math.exp(-2*i*i*t*t);
+   return 1-4*Math.sqrt(2/Math.PI)*t*total;
+ }
+ const pct=x=>x>0.99995?'>99.99%':x<.00005?'<0.01%':(100*x).toFixed(2)+'%';
+ function update(){
+    const x=+get('budget').value/100;let total=1;
+    for(let q=2;q<=64;q*=2)total*=F(q*x);
+    get('units').textContent=x.toFixed(2);
+    get('half').textContent=pct(F(2*x));get('chance').textContent=pct(total);
+    get('degrees').textContent='At 10,000 points this budget means '+(3.6*x).toFixed(2)+'° per point. The percentages use the large-sample limit for independent uniform angles.';
+ }
+ get('budget').oninput=update;
+ get('scan').hidden=get('prediction').hidden=false;get('back').click();update();
+ new ResizeObserver(()=>{if(Math.round(chart.getBoundingClientRect().width)!==width)draw()}).observe(chart);
+})();
+</script>
+</div></body></html>

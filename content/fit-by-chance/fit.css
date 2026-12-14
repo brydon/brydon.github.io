@@ -1,0 +1,37 @@
+/* Reading styles shared with the other research series. */
+:root{--green:#096653;--blue:#1b58af;--sans:"Archivo",system-ui,sans-serif}
+.intro-dial{max-width:35rem;display:block;margin:1rem auto 1.8rem;width:100%;height:auto}
+.intro-dial text{font-family:var(--sans);fill:var(--soft);font-size:14px}
+.jump{margin-top:.5rem}
+.posts li .versions{margin-top:.45rem}
+.posts .ptitle{margin-bottom:.4rem}
+.posts .topic{font-size:.91rem;color:var(--soft)}
+.paper-list li>div{min-width:0}
+.paper-list .length{margin-left:.25rem}
+.read-with,.versions,.exercise,.experiment,.experiment h3{font-family:var(--sans)}
+.read-with a{display:inline-block;padding:.16rem 0}
+.read-with a+a{margin-left:.85rem}
+.byline{font-variant-numeric:lining-nums}
+.versions a,.read-with a,.series a{text-underline-offset:.16em}
+.related{margin:1.45rem 0 0;padding:.95rem 0 0;border-top:1px solid var(--rule);font-size:.94rem}
+.related p{margin:0 0 .6rem}
+.related .versions{margin:.45rem 0}
+.related .minor{font:normal .82rem/1.5 var(--sans)}
+.article-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.55rem 1.4rem}
+.article-nav a{flex:1 1 auto}
+.article-nav a:last-child{margin-left:auto}
+.experiment .note{border:0;padding:0;margin:0}
+.experiment h3{margin:.1rem 0 .6rem}
+.experiment .strip{margin:0}
+.experiment :is(p,button,label){hyphens:none}
+.experiment table{font:inherit;line-height:1.35;margin:.7rem 0}
+.experiment table :is(td,th):not(:first-child){text-align:right}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.35rem .7rem}
+@media(max-width:560px){
+ h1{font-size:2.15rem}
+ .article-nav{display:grid}
+ .article-nav a:last-child{margin-left:0}
+ .read-with a{padding:.35rem 0}
+ .intro-dial text{font-size:18px}
+}
+@media print{.article-nav,.jump{display:none}}

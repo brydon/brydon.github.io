@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{How often is a finite spectrum almost a product?}
+\author{Brydon Eastman}
+\date{Draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={How often is a finite spectrum almost a product?}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compute the first two terms of the small-radius probability that $2m$ points on the circle fit a $2\times m$ product spectrum under bottleneck distance, for $m\ge3$. We treat independent uniform phases and the eigenphases of a Haar unitary matrix. A classification of the lowest-codimension overlaps yields an additional term for $m=4$, arising from the three decompositions of a binary cube. For powers of a Haar unitary, the second coefficient shows that permanent agreement of the distance law with the independent ensemble begins at power $2m$.
+\end{abstract}
+
+\section{The first two coefficients for a two-level factor}
+
+The leading small-radius coefficient depends on a single product manifold. The next coefficient requires a classification of the ways two or more such manifolds can meet. We give this classification for a two-level factor and use it to distinguish consecutive powers of a random unitary matrix.
+
+Use turns throughout, so the circle is \(\mathbb T=\mathbb R/\mathbb Z\) and the largest possible distance is \(1/2\). Given \(2m\) labeled points \(x_i\), let \(D\) be the least possible maximum distance moved in matching them bijectively to the phases of a product \(U_2\otimes V_m\). Both factors are free. Every column of a product spectrum consists of two points at a common distance. If the original column distances are \(d_1,\dots,d_m\), moving each endpoint at most \(r\) changes each distance by at most \(2r\). Conversely, choose each pair's shorter arc midpoint and move its two endpoints symmetrically to attain the midrange of the distances. This proves
+\[
+D=\tfrac14\min_M\big(\max_{e\in M}d_e-\min_{e\in M}d_e\big).
+\]
+Here \(M\) runs over perfect matchings. This is the maximum-error case of the pairing formula in \cite{EastmanInteraction}.
+
+\begin{theorem}\label{thm:second} Fix \(m\ge3\). Write \(t=8r\), \(s=t/2\), \(B_m=(2m-1)!!\) and \(J_m=\mathbf1_{\{m=4\}}\). For \(2m\) independent uniform phases, as \(t\downarrow0\),
+\[
+\Pr_{\rm iid}(D\le r)
+=m B_m t^{m-1}
+-\left[B_m\frac{m^3+7m-4}{4}+525 J_m\right]t^m
++O_m(t^{m+1}).
+\]
+For the eigenphases of one Haar unitary of size \(2m\),
+\[
+\Pr_{\rm Haar}(D\le r)
+=m B_m W_m t^{m-1}
+-\left[B_m(m-1)2^{m-1}+\frac{40375}{8}J_m\right]t^m
++O_m(t^{m+1}).
+\]
+\end{theorem}
+The weight \(W_m\) is the mean Weyl density on a product torus, computed below.
+
+\begin{table}[htbp]
+\centering
+\caption{The first two terms for three factor sizes.}
+\small\begin{tabular}{@{}cccc@{}}\toprule
+\(m\) & \(W_m\) & Independent through \(t^m\) & Haar through \(t^m\) \\
+\midrule
+3 & \(11/5\) & \(45t^2-165t^3\) & \(99t^2-120t^3\) \\
+4 & \(2729/840\) & \(420t^3-2835t^4\) & \((2729/2)t^3-(60535/8)t^4\) \\
+5 & \(32141/7560\) & \(4725t^4-36855t^5\) & \((160705/8)t^4-60480t^5\) \\
+\bottomrule\end{tabular}
+\end{table}
+
+The exceptional term at eight points comes from spectra with a third free binary factor. Generic points of this smaller family have three ways to split off a two-level factor. Ordinary overlaps involving repeated eigenvalues also contribute for independent phases. The Haar density vanishes there.
+
+\section{One matching at a time}
+
+The independent density is \(w=1\). For Haar, label the eigenvalues at random and use Weyl's density~\cite[Chapter~3]{Meckes2019}
+\[
+w(x)=\frac{1}{(2m)!}|\Delta(e^{2\pi i x_1},\ldots,e^{2\pi i x_{2m}})|^2,
+\qquad \Delta(y)=\det(y_i^{j-1})_{i,j=1}^{2m}.
+\]
+Integrals over tori use normalized Lebesgue measure. For a fixed matching put \(u_i=2d_i\in[0,1]\). Its joint density is
+\[
+W(u)=\int_{\mathbb T^m} w(z_1,z_1+u_1/2,\ldots,z_m,z_m+u_m/2)\,dz .
+\]
+Indeed folding each signed distance gives two terms of weight \(1/2\), and swapping labels within its pair makes them equal. This formula extends smoothly to the closed cube. Set \(F(v)=W(v,\ldots,v)\), so \(W_m=\int_0^1 F(v)\,dv\) for Haar.
+
+For the event \(E_M\) that the range of the \(u_i\) is at most \(t\), partition by which entry is the minimum \(v\). The remaining \(m-1\) increments range from zero to \(\min(t,1-v)\). The constant term of Taylor expansion on the full boxes contributes \(m t^{m-1}\int F\). Clipping them at \(v=1-t\) costs \((m-1)t^m F(1)+O_m(t^{m+1})\). Summing the linear terms over choices of the minimum contributes \(\frac{m-1}{2}t^m\int F'\), with the same error bound, since each derivative appears \(m-1\) times. Thus
+\[
+\Pr(E_M)=m t^{m-1}\int_0^1 F(v)\,dv
+-\tfrac{m-1}{2}[F(0)+F(1)]t^m+O_m(t^{m+1}).
+\]
+For independent phases \(F\equiv1\), and the expression is exact without a remainder. For Haar, \(F(0)=0\). At \(v=1\) each pair is antipodal. With \(y_i=e^{2\pi i z_i}\), its density is
+\[
+\frac{4^m}{(2m)!}\prod_{i<j}|y_i^2-y_j^2|^4 .
+\]
+Squaring preserves the uniform measure and the Dyson constant term gives \(F(1)=2^m\).
+
+Here is a short verification of that identity. The constant term of
+\(\prod_{i\ne j}(1-y_i/y_j)^{a_i}\) for nonnegative integers \(a_i\) is \((\sum a_i)!/\prod a_i!\). For all \(a_i>0\), multiply by \(\sum_i\prod_{j\ne i}(1-y_i/y_j)^{-1}=1\), Lagrange interpolation at zero, to get the sum of the constant terms with each \(a_i\) in turn decreased by one. If \(a_i=0\), taking the constant term in \(y_i\) deletes that variable. The multinomial coefficient satisfies the same recursion and initial value. This is Good's proof of the Dyson identity~\cite{Sills2006}. Take all \(a_i=2\).
+
+\section{Which overlaps survive to second order?}
+
+Use inclusion-exclusion on the \(B_m\) \textbf{unoriented} matching events. Only in intersections of distinct matching events do we resolve orientations. An oriented event requires all signed edge differences to lie on a common arc of length \(s\). The union over orientations is precisely \(E_M\). Folding a circular arc by distance to zero cannot increase its diameter, and for the reverse implication orient each edge along a shortest arc. Simultaneous reversal makes no change. There are \(L=2^{m-1}B_m\) oriented matchings up to this reversal.
+
+Each oriented event at \(s=0\) imposes \(m-1\) independent integral linear constraints modulo one. If the equations in any intersection have real rank \(q\), that intersection has mass \(O_m(s^q)\). Indeed \(q\) independent rows map the ambient torus onto \(\mathbb T^q\) and preserve uniform probability after pushforward. The event forces each of the \(q\) components within \(s\) of zero. Both starting densities are bounded.
+
+Fix one oriented matching, denoted by \(M\), and write its exact points as
+\(x_{i,a}=z_i+a d\), \(1\le i\le m,\ a=0,1\).
+For a second oriented matching \(N\), project each signed edge difference onto the \(z\)-coordinates. The resulting vectors are \(e_j-e_i\) for edges between blocks and zero for an edge internal to a block, called a loop here. Equality of signed differences imposes the differences of these vectors, together with their \(d\)-coefficients. A distinct matching adds at least one independent row. All projections could be identical only with all loops or with at most two blocks.
+
+For distinct underlying matchings to have total rank \(m\), the projected vectors must lie on an affine line. The nonzero vectors all have the same length, so there are at most two distinct nonzero vectors.
+
+\begin{itemize}
+\item \textbf{At least one loop.} The line passes through zero. All nonloops run between the same two blocks \(i,j\), which must therefore have two edges between them. Orient the loops with gap \(d\). Opposing loop directions would impose \(2d=0\), an additional independent row. Put \(\delta=z_j-z_i\). If the two cross edges join like endpoints, their differences are signed copies of \(\delta\). Rank one on the product torus requires \(\delta=\pm d\). This makes a chain with a repeated middle point. If the edges join opposite endpoints, their differences are signed copies of \(\delta+d,\delta-d\). Equating both to \(d\) with just one independent equation requires \(\delta=0\). This makes two copies of one pair. All other sign choices impose a further condition on \(d\).
+\item \textbf{No loops.} Two distinct projected vectors must cover all blocks. With three blocks a loopless degree-two multigraph would be a triangle, requiring three vectors. Thus there must be four blocks forming two disjoint doubled edges. Each doubled edge has a common orientation between blocks. Joining opposite endpoints would force \(2d=0\) in addition to the relation across doubled edges. Consequently the two base differences agree, with signs chosen by the orientations. This gives eight points \(x+iA+jB+kC\), \(i,j,k\in\{0,1\}\). Call this a cube.
+\end{itemize}
+
+In all surviving cases the extra equation is primitive with a coefficient \(1\) or \(-1\) on a base variable, giving a single torus. The rank argument already bounds any further torsion cases. Two different orientations of the same matching in an intersection with another matching can be discarded to this order. They force \(2d=0\) in addition to at least one nonzero constraint on the bases. This also justifies adding oriented intersection volumes without counting any order-\(s^m\) mass twice within a given unoriented intersection.
+
+For fixed oriented \(M\), each two-block relation determines one other matching. The repeated-pair and chain tori therefore occur \(L\binom m2/2\) and \(L\binom m2\) times respectively, counting each torus once. The cube has three axes. At generic parameters, only a single-axis difference occurs four times up to sign, since changing \(k\) coordinates with a fixed sign pattern gives \(2^{3-k}\) edges. Thus exactly three matchings occur on a generic cube. Their incidence graph determines the labeling up to independently flipping axes and permuting them. There are \(8!/(2^3 3!)=840\) cube tori. Equivalently, each oriented matching at \(m=4\) lies on three such relations between its four bases and each cube has three matching choices. On fixed oriented \(M\), distinct rank-one relations have nonproportional primitive normals, identifying a normal with its negative. Any further matching that does not induce the very same relation therefore increases the rank. This exhausts the intersections contributing through order \(s^m\).
+
+\section{Local volumes along the two-block overlaps}
+
+Choose one common loop as the reference, with actual gap \(d\). Subtract this gap from every edge difference in the two matchings and divide the signed offsets by \(s\). For sufficiently small \(s\) the offsets relative to the reference are uniquely represented in \([-1,1]\), and the event requires their ordinary range to be at most one. There are \(m-3\) other common loop offsets. Denote their range including zero by \(R\), requiring \(R\le1\).
+
+Let the remaining two original gaps be \(d+s u,d+s v\). In the repeated-pair case write \(z_j-z_i=s\lambda\). The other matching then has offsets \(v+\lambda,u-\lambda\), retaining the sum. In the chain case take \(z_j-z_i=d+s\lambda\). The other offsets are \(\lambda,\lambda+v-u\), retaining the difference. The other sign of the chain follows by exchanging blocks. These coordinates consist of base translations, actual gaps and a base difference, all with unit Jacobian before scaling. The \(m\) scaled variables contribute \(s^m\).
+
+For fixed common offsets, \(u,v\) lie in a common interval of length \(\ell=2-R\), subject to \(|u-v|\le1\). Center that interval at zero. Integrating in \(u,v,\lambda\) gives
+\[
+\begin{aligned}
+\text{repeated pair}\quad&
+\int_{-\ell}^{\ell}\min(1,\ell-|y|)^2\,dy=2\ell-\tfrac43,\\
+\text{chain}\quad&
+\int_{-1}^1(\ell-|y|)^2\,dy=2(\ell^2-\ell+\tfrac13).
+\end{aligned}
+\]
+Indeed \(y\) is the sum or difference, respectively. At fixed \(y\) the allowed interval for one endpoint has the indicated length, and the allowed interval for its replacement has the same length.
+
+The volume with \(R\le h\) is \((m-2)h^{m-3}\) for \(0<h\le1\), by splitting according to which of the common offsets is minimal, including the fixed zero. For \(m=3\) this means a unit mass at zero. Integrating the preceding expressions gives
+\[
+K_{\rm rep}=\frac{2(m+1)}3,\qquad
+K_{\rm chain}=\frac{2(m^2+5)}{3(m-1)}.
+\]
+The independent-phase subtraction is therefore
+\[
+L\binom m2 (K_{\rm rep}/2+K_{\rm chain})s^m
+=B_m\,\frac{m(m^2+3)}4\,t^m.
+\]
+Both configurations contain a repeated phase at \(s=0\). Smoothness of the Weyl density makes their Haar mass \(O_m(s^{m+1})\) or smaller.
+
+\section{The eight-point correction}
+
+Use the following unimodular change of torus coordinates for a labeled cube,
+\[
+x_{ijk}=x+iA+jB+kC+ij u+ik v+jk w+ijk h,\qquad i,j,k\in\{0,1\}.
+\]
+Its inverse takes successive differences. The matching along \(A\) requires the range of \(0,u,v,u+v+h\) to be at most \(s\). The other two replace \((u,v)\) by \((u,w)\) and \((v,w)\). In a two-axis intersection, \(u,v,w\) have representatives bounded by \(s\) and \(h\) by \(3s\), so these are ordinary real inequalities for small \(s\). The four remaining torus variables are free.
+
+Scale the four small coordinates by \(s\), contributing \(s^4\), and reuse their letters. Put \(H=h/2,\ U=u+H,\ V=v+H,\ W=w+H\). The volume element becomes twice that of \(U,V,W,H\). The first event now requires all three pairwise sums of absolute values among \(U,V,H\) to be at most one. The first two together require all six inequalities except \(|V|+|W|\le1\). The triple intersection adds this last inequality.
+
+For the first two events, fix \(\max(|U|,|H|)=x\). The smaller absolute value is at most \(\min(x,1-x)\), while \(|V|,|W|\) are independently at most \(1-x\). In the triple intersection either all four absolute values are below \(1/2\), or exactly one is larger. Including signs and the Jacobian gives
+\[
+\begin{aligned}
+K_2&=64\left(\int_0^{1/2}x(1-x)^2\,dx+
+\int_{1/2}^1(1-x)^3\,dx\right)=14/3,\\
+K_3&=32\left(\tfrac1{16}+4\int_{1/2}^1(1-x)^3\,dx\right)=4 .
+\end{aligned}
+\]
+Inclusion-exclusion subtracts \(3K_2-K_3=10\) per cube. To this order the smooth density may be evaluated at zero small coordinates, incurring error \(O(s^5)\). For independent phases this gives \(840\cdot10\,s^4=525t^4\). For Haar multiply by
+\[
+W_{\rm cube}=\int_{\mathbb T^4} w\big((x+iA+jB+kC)_{i,j,k=0,1}\big)\,dx\,dA\,dB\,dC
+=\frac{387600}{8!}=\frac{1615}{168}.
+\]
+Thus the additional Haar subtraction is \(40375t^4/8\). Combining these terms with the single-matching expansion proves both claimed formulas.
+
+\section{The last power before independent phases}
+
+Let \(P_k(r)\) denote the probability of \(D\le r\) for the eigenphases of \(U^k\), where \(U\) is Haar in dimension \(N=2m\) and \(k\) is a positive integer. Let \(P_{\rm iid}(r)\) denote the corresponding probability for independent uniform phases. \begin{theorem}\label{thm:last}
+For every \(m\ge3\),
+\[
+P_{N-1}(r)-P_{\rm iid}(r)
+=\frac{B_m(m^2+2)}{3(2m-1)}t^m+O_m(t^{m+1}).
+\]
+The leading \(t^{m-1}\) coefficient misses this difference. In particular the least integer \(K\) such that the law of \(D\) agrees with the independent law for every \(k\ge K\) is \(K=N\).
+
+\end{theorem}
+\begin{proof}
+Write \(e(x)=\exp(2\pi i x)\). In the Weyl expansion a frequency vector is a difference of two permutations of \(0,\ldots,N-1\). Multiplying phases by \(k\) modulo one keeps precisely those vectors divisible by \(k\) in each coordinate, and divides the surviving frequencies by \(k\). From \(k=N\) onward only the constant survives, giving the exact independent law. At \(k=N-1\) the only nonconstant possibilities exchange the two extreme exponents. For each ordered pair of distinct positions the remaining \((N-2)!\) choices have negative sign. With \(H=N(N-1)\), the resulting density is
+\[
+w_{N-1}(x)=1-\frac1H\sum_{a\ne b}e(x_a-x_b).
+\]
+This also follows from Rains~\cite[Theorem~1.3]{Rains2003}, which at this power gives one independent Haar \(U(2)\) spectrum and \(N-2\) independent uniform points, followed by random labeling.
+
+For this density the fixed-matching average at common folded distance \(v\) keeps only the two ordered differences within each pair. Thus
+\[
+F(v)=1-\frac{\cos(\pi v)}{N-1},\qquad
+\int_0^1F(v)\,dv=1,\qquad
+F(0)+F(1)=\left(1-\frac1{N-1}\right)+
+\left(1+\frac1{N-1}\right)=2.
+\]
+Both single-matching coefficients agree with the independent ones. On an exact intersection torus the integral of \(e(x_a-x_b)\) vanishes unless the two points coincide identically as functions of the free parameters. The cube has no such ordered pairs, the repeated pair has four and the chain has two. Consequently the cube correction is unchanged, whereas the subtractions for the other two overlaps are multiplied by \(1-4/H\) and \(1-2/H\). All error estimates apply because the new density is smooth and symmetric.
+
+The reduction in the subtraction gives the positive difference
+\[
+\begin{aligned}
+\frac{L\binom m2}{2^m H}\big(2K_{\rm rep}+2K_{\rm chain}\big)t^m
+&= \frac{B_m(m-1)}{8(2m-1)}
+\frac{8(m^2+2)}{3(m-1)}t^m\\
+&= \frac{B_m(m^2+2)}{3(2m-1)}t^m
+\end{aligned}
+\]
+through order \(t^m\).
+\end{proof}
+In particular \(P_5(r)=45t^2-154t^3+O(t^4)\) in dimension six, and \(P_7(r)=420t^3-2745t^4+O(t^5)\) in dimension eight. The threshold statement concerns agreement at every subsequent power. It does not test each earlier power separately.
+
+\section{Exact arithmetic and reproducibility}
+
+For a list of phases \(x_i=v_i\cdot y\) with integer rows \(v_i\) and uniform torus parameter \(y\), the integrated Weyl density has the finite expression
+\[
+\frac1{(2m)!}\sum_{\lambda}
+\left|\sum_{\pi:\,\sum_i\pi_i v_i=\lambda}\operatorname{sgn}(\pi)\right|^2 .
+\]
+Here \(\pi\) orders the exponents \(0,\ldots,2m-1\). Expand the Vandermonde determinant and integrate by orthogonality of the characters. For the cube use rows \((i,j,k)\), since the common translation cancels.
+
+For \(W_m\) the same rule uses rows \((e_i,0),(e_i,1)\), with \(e_i\) a coordinate vector in dimension \(m\). The common offset may run around the full circle by invariance under reversal. A faster version groups exponent matchings \(P\) by their sorted list \(a(P)\) of pair sums. For each signature \(a\) form
+\[
+G_a(y)=\sum_{P:\,a(P)=a}\operatorname{sgn}(P)
+\prod_{(b,c)\in P,\ b<c}(y^c-y^b).
+\]
+The sign comes from concatenating the pairs, smaller entry first. Exchanging whole pairs preserves it. For each signature with multiplicities \(\ell_v\), there are \(m!/\prod_v\ell_v!\) assignments of sums to the labeled blocks. For a fixed assignment each pairing has \(\prod_v\ell_v!\) compatible orders. Squaring the resulting coefficients and summing gives
+\[
+W_m=\frac{m!}{(2m)!}
+\sum_a\left(\prod_v\ell_v!\right)\sum_j |[y^j]G_a(y)|^2 .
+\]
+
+Run \texttt{python check.py} in this folder with Python 3.8 or newer. The script checks the cube weight, compares the two determinant calculations at \(m=3,4\), enumerates rank-one overlaps against one fixed orientation at \(m=3,4,5\), and evaluates the coefficients through \(m=6\). The optional command \texttt{python check.py 7} adds another leading-weight calculation. The finite checks support the arithmetic. The error term relies on the rank and local volume arguments.
+
+\section{Scope and related work}
+
+The error constants depend on \(m\). No large-dimension typical scale follows by substituting a growing \(m\). At \(m=2\) a generic exact product already splits in two ways. Its leading multiplicity differs, so these formulas start at \(m=3\).
+
+The inverse problem is related to spectral factorization in quantum mechanics~\cite{Loizeau2025}. Smaczy\'nski et al.~\cite{Smaczynski2013} study extreme spacings in random tensor products. Their product ensemble begins with independent random factors. Here the random input is a single spectrum and the measurement is its distance to the entire family of products. The Weyl weight, character orthogonality and Dyson identity are standard tools.
+
+\setlength{\bibsep}{3pt}\renewcommand{\bibfont}{\small}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

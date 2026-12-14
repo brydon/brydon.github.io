@@ -111,6 +111,163 @@ footer nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
 <p>Try sorting a list with one energy equal to one and all the rest zero. Only one term survives the Fourier sum, so the hopping magnitude is exactly 1/<i>n</i> at every separation. The bound holds at every site, yet the off-site hopping weight is spread evenly around the ring. How much weight concentrates on nearby sites depends on the actual energy list.</p>
 
+<section id="shuffle-lab" aria-labelledby="shuffle-title" hidden>
+  <style>
+    #shuffle-lab{margin:1.6rem 0;padding:1rem 1.1rem;background:var(--panel,#fff);color:var(--ink,#1b2532);border-radius:6px;line-height:1.45;font-family:Archivo,Arial,sans-serif;font-stretch:90%;font-variant-numeric:tabular-nums}
+    #shuffle-lab *{box-sizing:border-box}
+    #shuffle-lab h3{font-size:1.13rem;line-height:1.24;margin:0 0 .4rem}
+    #shuffle-lab p{font-size:.91rem;margin:0;color:var(--soft,#4a5768);hyphens:none}
+    #shuffle-lab .sl-actions,#shuffle-lab .sl-actions label,#shuffle-lab .sl-radius{display:flex;align-items:center}
+    #shuffle-lab .sl-actions{flex-wrap:wrap;gap:.35rem 1rem;margin:.8rem 0 1rem;font-size:.9rem}
+    #shuffle-lab .sl-actions label{gap:.3rem;min-height:2.3rem;cursor:pointer}
+    #shuffle-lab input{accent-color:var(--x,#2f6fdb);cursor:pointer;margin:0}
+    #shuffle-lab input[type=radio]{height:1rem;width:1rem}
+    #shuffle-lab button{border:1px solid var(--rule,#d5dce5);border-radius:4px;font:inherit;font-weight:600;color:var(--ink,#1b2532);background:var(--paper,#f5f7fa);padding:.45rem .8rem;min-height:2.4rem;cursor:pointer}
+    #shuffle-lab button:hover{border-color:var(--x,#2f6fdb)}
+    #shuffle-lab :is(input,button):focus-visible{outline:3px solid var(--x,#2f6fdb);outline-offset:3px}
+    #shuffle-lab .sl-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1rem}
+    #shuffle-lab .sl-grid{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem}
+    #shuffle-lab .sl-peak{font-size:.78rem;color:#9a266e}
+    #shuffle-lab svg{width:100%;height:auto;display:block;margin:.3rem 0 0}
+    #shuffle-lab circle{transition:transform .55s ease-in-out}
+    #shuffle-lab .sl-ticks{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.75rem;color:var(--soft,#4a5768)}
+    #shuffle-lab .sl-ticks span:nth-child(2){text-align:center}
+    #shuffle-lab .sl-ticks span:last-child{text-align:right}
+    #shuffle-lab .sl-radius{flex-wrap:wrap;gap:.2rem 1rem;margin:1rem 0 .35rem;padding-top:.65rem;border-top:1px solid var(--rule,#d5dce5);font-size:.92rem}
+    #shuffle-lab .sl-radius input{flex:1 0 min(9rem,100%);width:100%;min-width:0;height:2.2rem}
+    #shuffle-lab .sl-meter{display:grid;grid-template-columns:4.2rem 1fr 4.2rem;align-items:center;gap:.35rem;font-size:.9rem;margin:.32rem 0}
+    #shuffle-lab .sl-meter b{text-align:right}
+    #shuffle-lab .sl-track{height:.76rem;background:var(--i,#dce2ea);border-radius:3px;overflow:hidden}
+    #shuffle-lab .sl-track div{height:100%;transition:width .2s ease}
+    #shuffle-lab #sl-note{margin-top:.75rem}
+    #shuffle-lab .sl-sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+    @media(prefers-reduced-motion:reduce){#shuffle-lab circle,#shuffle-lab .sl-track div{transition:none}}
+  </style>
+  <h3 id="shuffle-title">What happens if I shuffle the same 101 energies?</h3>
+  <p>Each dot sits over its momentum. Its height gives the energy. Follow the highest dot, circled in pink, as you shuffle the second list.</p>
+  <div class="sl-actions">
+    <label><input type="radio" name="sl-list" value="steps" checked>Even steps</label>
+    <label><input type="radio" name="sl-list" value="outlier">One outlier</label>
+    <button type="button">Shuffle again</button>
+  </div>
+  <div class="sl-pair">
+    <div style="--sl-dot:var(--x,#2f6fdb)">
+      <div class="sl-grid"><strong>Sorted</strong><span class="sl-peak"></span></div>
+      <svg viewBox="0 0 316 108" aria-hidden="true">
+        <path d="M8 8H308M8 54H308M8 100H308M158 8V100" stroke="var(--rule,#d5dce5)" fill="none"/>
+      </svg>
+      <div class="sl-ticks" aria-hidden="true"><span>−50</span><span>0</span><span>+50</span></div>
+    </div>
+    <div style="--sl-dot:var(--z,#17917a)">
+      <div class="sl-grid"><strong>Shuffled</strong><span class="sl-peak"></span></div>
+      <svg viewBox="0 0 316 108" aria-hidden="true">
+        <path d="M8 8H308M8 54H308M8 100H308M158 8V100" stroke="var(--rule,#d5dce5)" fill="none"/>
+      </svg>
+      <div class="sl-ticks" aria-hidden="true"><span>−50</span><span>0</span><span>+50</span></div>
+    </div>
+  </div>
+  <div class="sl-radius">
+    <label for="sl-cut">Hopping weight within <strong id="sl-distance">2 sites</strong></label>
+    <input type="range" id="sl-cut" min="1" max="50" value="2" aria-label="Maximum hop distance in sites">
+  </div>
+  <div class="sl-meter">Sorted<div class="sl-track"><div style="background:var(--x,#2f6fdb)"></div></div><b></b></div>
+  <div class="sl-meter">Shuffled<div class="sl-track"><div style="background:var(--z,#17917a)"></div></div><b></b></div>
+  <p id="sl-note"></p>
+  <div class="sl-sr" role="status" aria-atomic="true"></div>
+  <script>
+    (() => {
+      const panel = document.getElementById('shuffle-lab');
+      const find = selector => panel.querySelector(selector);
+      const cut = find('#sl-cut');
+      const sorted = Array.from({length:101}, (_, i) => i % 2 ? -(i+1)/2 : i/2);
+      const shuffled = sorted.slice();
+      // Use a repeatable sequence so a reader can reproduce the first comparison.
+      let seed = 42;
+      function shuffle() {
+        for (let i = 100; i > 0; --i) {
+          seed = (1664525 * seed + 1013904223) >>> 0;
+          const j = Math.floor((i + 1) * seed / 4294967296);
+          [shuffled[i],shuffled[j]] = [shuffled[j],shuffled[i]];
+        }
+      }
+      const plots = [sorted,shuffled].map((momenta, index) => {
+        const svg = panel.querySelectorAll('svg')[index];
+        const dots = sorted.map((_, i) => {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          dot.setAttribute('r', i === 100 ? '4.3' : '1.6');
+          dot.setAttribute('fill', i === 100 ? '#fff' : 'var(--sl-dot)');
+          if (i === 100) {
+            dot.setAttribute('stroke','#b8378f');
+            dot.setAttribute('stroke-width','2.5');
+          }
+          svg.appendChild(dot);
+          return dot;
+        });
+        return {momenta, dots, peak:svg.parentElement.querySelector('.sl-peak'),
+          meter:panel.querySelectorAll('.sl-meter')[index]};
+      });
+      function weights(energies, momenta) {
+        // The two directions have equal squared magnitudes. Their factor of two
+        // and the Fourier normalisation cancel in the off-site fraction.
+        const cumulative = [0];
+        for (let r = 1; r <= 50; ++r) {
+          let x = 0, y = 0;
+          energies.forEach((energy, i) => {
+            const a = 2 * Math.PI * momenta[i] * r / 101;
+            x += energy * Math.cos(a);
+            y += energy * Math.sin(a);
+          });
+          cumulative.push(cumulative[r-1] + x*x + y*y);
+        }
+        return cumulative.map(value => 100 * value / cumulative[50]);
+      }
+      function readout() {
+        const r = Number(cut.value);
+        const units = r === 1 ? '1 site' : r + ' sites';
+        find('#sl-distance').textContent = units;
+        cut.setAttribute('aria-valuetext',units);
+        const results = plots.map(plot => {
+          const fraction = plot.values[r];
+          plot.meter.querySelector('.sl-track div').style.width = fraction + '%';
+          const text = fraction.toFixed(2) + '%';
+          plot.meter.querySelector('b').textContent = text;
+          return text;
+        });
+        const n=101, k=2*r;
+        const centered=Array.from({length:n},(_,i)=>i-50);
+        const sum=p=>centered.reduce((s,v)=>s+v**p,0);
+        const s4=sum(4)/sum(2)**2;
+        const variance=2*k*(1-k/(n-1))*(n*n-3*n+3-n*(n-1)*s4)/(n*(n-1)*(n-2)*(n-3));
+        find('#sl-note').textContent = find('[value=outlier]').checked
+          ? 'With one energy at 1 and all the others at 0, every distance gets the same weight. The high dot can move, but the bars stay put. The standard deviation across shuffles is zero.'
+          : r === 50 ? 'At 50 steps you’ve reached all 100 other sites on the ring. Try shortening the distance to two.'
+          : 'The energies run from 0 to 1 in steps of 0.01. Across all shuffles the mean share within this distance is ' + k + '%. The standard deviation is ' + (100*Math.sqrt(variance)).toFixed(2) + ' percentage points.';
+        find('.sl-sr').textContent = 'Shuffled ' + plots[1].peak.textContent + '. Within ' + units +
+          ', sorted ' + results[0] + ', shuffled ' + results[1] + '.';
+      }
+      function draw() {
+        const outlier = find('[value=outlier]').checked;
+        const energies = sorted.map((_, i) => outlier ? Number(i === 100) : i/100);
+        for (const plot of plots) {
+          plot.dots.forEach((dot,i) => {
+            dot.style.transform = 'translate(' + (158 + 3*plot.momenta[i]) + 'px,' + (100 - 92*energies[i]) + 'px)';
+          });
+          const k = plot.momenta[100];
+          plot.peak.textContent = 'Peak at ' + (k > 0 ? '+' : '') + k;
+          plot.values = weights(energies,plot.momenta);
+        }
+        readout();
+      }
+      find('button').addEventListener('click', () => { shuffle(); draw(); });
+      panel.querySelectorAll('input[type=radio]').forEach(input => input.addEventListener('change',draw));
+      cut.addEventListener('input',readout);
+      shuffle();
+      draw();
+      panel.hidden = false;
+    })();
+  </script>
+</section>
+
 <h2>A null test</h2>
 
 <p>I drew 101 independent energies and placed the same numbers on a momentum grid twice, once in the sorted order and once at random. I measured the hopping weight within two sites and followed the width of a Gaussian wave packet. On a ring of this size, a width near 26 means the packet has spread across the ring. I also repeated the test with eleven modes, the size used in the paper.</p>

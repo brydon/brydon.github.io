@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="Different groups give the same count. Can one extra measurement distinguish them?">
+<title>How did I split the six dots? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+<style>
+sub,sup{line-height:0}
+.math{white-space:nowrap;font-family:"Cambria Math",Georgia,serif;font-variant-numeric:lining-nums}
+.equation{font-size:1.12rem;text-align:center;margin:1.2rem 0;line-height:1.75}
+.experiment{margin:1.5rem 0 2rem;background:white;border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.2rem;line-height:1.46;font-variant-numeric:tabular-nums}
+.experiment p{margin:0 0 .6rem}
+.experiment .note{color:var(--soft);font-size:.87rem}
+.experiment button,.experiment input,.experiment label,summary{cursor:pointer}
+.experiment button{font:inherit;font-weight:595;color:var(--blue);background:white;border:1px solid #95a8bf;border-radius:5px;padding:.35rem .5rem;min-height:44px}
+.experiment button[aria-pressed=true]{background:#2359a9;color:white;border-color:#2359a9}
+.experiment button:not([aria-pressed=true]):hover{background:#f0f5fb}
+.experiment .pairs{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.9rem 0}
+.experiment fieldset{min-width:0;margin:0 0 .75rem;padding:0;border:0}
+.experiment legend{font-size:.87rem;color:var(--soft);padding:0 0 .34rem}
+.experiment .buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.36rem}
+.experiment .report{border-left:3px solid var(--green);padding:.52rem 0 .52rem .78rem;margin:.9rem 0 1rem;background:#f2f9f6}
+.experiment .report p:last-child{margin:0}
+.experiment .report strong{color:#075c51}
+.experiment table{border-collapse:collapse;width:100%;text-align:right;font-size:.91rem;line-height:1.18}
+.experiment td,.experiment th{padding:.51rem .32rem;border-bottom:1px solid #e1e7ee;vertical-align:middle}
+.experiment th:first-child{text-align:left}
+.experiment thead th{font-size:.83rem;font-weight:550;color:var(--soft);vertical-align:bottom}
+.experiment tbody th{font-weight:570}
+.experiment tbody td{white-space:nowrap}
+.experiment tbody tr{color:#5b6878}
+.experiment tr.live{background:#eaf7f0;color:#07594e}
+.experiment .split{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.experiment .strip{width:107px;display:block}
+.experiment .name{white-space:nowrap}
+.experiment .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1rem .75rem;margin-top:.45rem;font-size:.86rem}
+.experiment .actions button{border:0;padding-inline:0;text-decoration:underline;text-underline-offset:3px}
+.experiment .actions label{min-height:44px;align-items:center;gap:.4rem}
+.experiment .actions label:not([hidden]){display:flex}
+.experiment input{width:1.05rem;height:1.05rem;accent-color:var(--blue);margin:0}
+.experiment .hint{margin:.5rem 0 0;padding-top:.72rem;border-top:1px solid var(--rule);font-size:.93rem}
+details{margin:1.35rem 0;padding:.82rem 1rem;background:white;border:1px solid var(--rule);border-radius:6px}
+details p{margin:.76rem 0 0}
+summary{font-size:.94rem;font-weight:560}
+@media(max-width:590px){
+ html{font-size:17px}
+
+ .experiment{margin-inline:-.4rem;padding:.9rem .72rem}
+ .experiment .split{flex-direction:column;align-items:flex-start;gap:.23rem}
+ .experiment td,.experiment th{padding:.4rem .18rem}
+ .experiment .strip{width:95px}
+ .experiment .buttons{gap:.25rem}
+ .experiment .buttons button{padding-inline:0}
+ .experiment table{font-size:.86rem}
+ .experiment thead th{font-size:.76rem}
+ .experiment .report{padding:.5rem}
+}
+@media(max-width:345px){
+ .experiment .strip{width:84px}
+ .experiment .name{font-size:.78rem}
+ .experiment .pairs button{font-size:.9rem}
+}
+@media print{html{background:white}button,.experiment .buttons,.experiment .pairs,.experiment fieldset,.experiment .actions{display:none}.experiment{break-inside:avoid}}
+
+</style>
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
+<h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 7 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
+<p>You can ask me how many ways there are to fill the groups. You can even change the size of the number system and ask me again. Sometimes I can give you a perfectly honest answer forever and you’ll never know which grouping I picked.</p>
+<p>But ask me to add one dot in the right way, and I’ll have to give myself away.</p>
+<h2>What goes in a group?</h2>
+<p>Start with a field of three elements. Each lone dot gets one of the three. Use a number once and it’s taken. So two lone dots have three choices for the first and two for the second. That gives six ways.</p>
+<p>A pair plays by a different rule. For a group of size two I draw <em>one</em> number from a field with 3<sup>2</sup> = 9 elements. I have to avoid the three numbers I could already have drawn from the smaller field. How many choices does that leave?</p>
+<p>Six again. A pair and two singletons have just given the same count. Try that calculation with any field size <i>q</i>.</p>
+<p class="equation"><span class="math"><i>q</i><sup>2</sup> − <i>q</i> = <i>q</i>(<i>q</i> − 1).</span></p>
+<p>There’s one more rule. Each of the six suitable numbers for a pair has a partner. In our example, cubing the first number gives its partner, and cubing again brings you home. Once you use either number you’ve used up the whole pair. A second group of size two has only four choices left.</p>
+<p>More generally, a group of size <i>r</i> needs a number whose orbit under raising to the <i>q</i>th power has exactly <i>r</i> members. Using it takes that whole orbit out of play. Groups of different sizes draw from separate pools. Keep the groups in order when counting.</p>
+<section class="experiment" id="challenge" aria-labelledby="challenge-title" hidden>
+  <h3 id="challenge-title">Which split did I pick?</h3>
+  <p class="note" id="task"></p>
+  <div class="pairs" role="group" aria-label="Choose the puzzle">
+    <button type="button" data-size="6" aria-pressed="true">Six dots</button>
+    <button type="button" data-size="7" aria-pressed="false">Seven dots</button>
+  </div>
+  <fieldset><legend>Choose the field size <i>q</i></legend>
+    <div class="buttons">
+      <button type="button" data-q="3" aria-pressed="true">3</button>
+      <button type="button" data-q="5" aria-pressed="false">5</button>
+      <button type="button" data-q="7" aria-pressed="false">7</button>
+      <button type="button" data-q="11" aria-pressed="false">11</button>
+      <button type="button" data-q="13" aria-pressed="false">13</button>
+    </div>
+  </fieldset>
+  <fieldset><legend>Add one more group. Pick its size or go back to the original split.</legend>
+    <div class="buttons" id="more">
+      <button type="button" data-r="0" aria-pressed="true">None</button>
+      <button type="button" data-r="1" aria-pressed="false">+1</button>
+      <button type="button" data-r="2" aria-pressed="false">+2</button>
+      <button type="button" data-r="3" aria-pressed="false">+3</button>
+      <button type="button" data-r="4" aria-pressed="false">+4</button>
+    </div>
+  </fieldset>
+  <div class="report" role="status" aria-atomic="true">
+    <p id="answer"></p>
+    <p id="reading" class="note"></p>
+  </div>
+  <table aria-label="Candidate splits with exact counts">
+    <thead><tr><th scope="col">Original split</th><th scope="col">Ways before</th><th scope="col" id="extra">Fits?</th></tr></thead>
+    <tbody id="candidates"></tbody>
+  </table>
+  <div class="actions">
+    <label id="expand"><input id="all" type="checkbox" autocomplete="off">Show all 11 splits</label>
+    <button type="button" id="next">Pick another split</button>
+  </div>
+  <p id="hint" class="hint"></p>
+</section>
+<noscript><p>With three elements, 4 + 2, 4 + 1 + 1 and 3 + 2 + 1 all give 432 ways. Append one singleton to each and the counts become 1,296, 432 and 864.</p></noscript>
+<h2>Why changing the field can fail</h2>
+<p>We’ve already seen why 4 + 2 and 4 + 1 + 1 agree. The group of four uses the same pool both times. The third way to get the same answer is 3 + 2 + 1. How did a four turn into a three and a one?</p>
+<p>For a group of four, the numbers to exclude are exactly those already available in the field of <i>q</i><sup>2</sup> elements. That includes the original <i>q</i>. For a group of three, you only have to exclude those original <i>q</i>. Now multiply the choices for the three by the choices for the one.</p>
+<p class="equation"><span class="math"><i>q</i><sup>4</sup> − <i>q</i><sup>2</sup> = (<i>q</i><sup>3</sup> − <i>q</i>) <i>q</i>.</span></p>
+<p>We could try every field and never break that tie. The common pair just multiplies both sides by the same number.</p>
+<p>Now give each of the three splits one more lone dot. The first split hasn’t touched the singletons. The second has used two. The third has used one. The new dot gets <i>q</i>, <i>q</i> − 2 or <i>q</i> − 1 choices. One extra question tells all three apart.</p>
+<h2>Once is a coincidence</h2>
+<p>Switch to <a id="try-seven" href="#challenge">seven dots</a>. With a field of size three, the splits 2 + 2 + 2 + 1 and 2 + 2 + 1 + 1 + 1 each give 144 ways. Both start with two pairs and a singleton. What’s left to choose?</p>
+<p>The first split needs another pair. Four of the six suitable numbers have gone, so two remain. The second needs two more singletons. There are two choices and then one. We’ve accidentally got the same answer.</p>
+<p>Change the field size to five. Now the last pair has 20 − 4 = 16 choices, while the two singletons have 4 × 3 = 12. The totals are 28,800 and 21,600. In fact the two final factors differ by 2<i>q</i> − 6. Three was the only field size where those factors agreed.</p>
+<h2>Where are the matrices?</h2>
+<p>The dots keep track of powers. Write <span class="math"><i>T</i><sub>r</sub></span> for the trace of a matrix raised to the <i>r</i>th power. Each group gives you one trace. A four and a pair give <span class="math"><i>T</i><sub>4</sub><i>T</i><sub>2</sub></span>. Then I include one more trace, at a much higher power. For six dots the full product is</p>
+<p class="equation"><span class="math"><i>T</i><sub>2<i>g</i>+6</sub> <i>T</i><sub>4</sub> <i>T</i><sub>2</sub>.</span></p>
+<p>The matrix has size 2<i>g</i>. Over the uniform symplectic ensemble the mean is −1, however we split those six dots. For matrices coming from curves over a finite field, the mean remembers something about the grouping.</p>
+<p>Call the number of ways to fill a split <i>C</i>. With <i>j</i> dots there are <i>q</i><sup><i>j</i></sup> possible draws before excluding short or repeated orbits. As the genus <i>g</i> grows, the mean of the trace product tends to</p>
+<p class="equation"><span class="math">−<i>q</i> / (<i>q</i> − 1) × <i>C</i> / <i>q</i><sup><i>j</i></sup>.</span></p>
+<p>The counts in the puzzle are exact. That last expression is a <em>limit</em>. Individual curves and averages at a specified finite genus can behave differently.</p>
+<details>
+  <summary>Which curves, and which trace?</summary>
+  <p>Fix an odd field size <i>q</i> and the split. Give equal weight to the monic squarefree polynomials <i>f</i> of degree 2<i>g</i> + 1 over that field. Take the smooth projective curve <i>y</i><sup>2</sup> = <i>f</i>(<i>x</i>). If it has <i>N</i><sub>r</sub> points over the field of size <i>q</i><sup><i>r</i></sup>, the normalized Frobenius trace is <span class="math"><i>T</i><sub>r</sub> = (<i>q</i><sup><i>r</i></sup> + 1 − <i>N</i><sub>r</sub>) / <i>q</i><sup><i>r</i>/2</sup></span>. The mixed trace limit comes from the earlier birthday calculation. The companion paper asks when that limit is identical for different products.</p>
+</details>
+<h2>The extra question, written out</h2>
+<p>Adding a group of size <i>r</i> means multiplying by another <i>T</i><sub>r</sub> <em>and</em> raising the high power from <span class="math">2<i>g</i> + <i>j</i></span> to <span class="math">2<i>g</i> + <i>j</i> + <i>r</i></span>. That keeps the excess over the matrix size equal to the number of dots.</p>
+<p>Suppose the original count is positive. There were <i>A</i><sub>r</sub> suitable numbers in that pool before we began, and our split already uses <i>m</i><sub>r</sub> groups of that size. Each group uses up <i>r</i> numbers. So the new limiting mean divided by the old one is exactly</p>
+<p class="equation"><span class="math">(<i>A</i><sub>r</sub> − <i>r m</i><sub>r</sub>) / <i>q</i><sup><i>r</i></sup>.</span></p>
+<p>That ratio tells you how many groups of size <i>r</i> there were. If two different splits give the same positive count, there’s always a size where their multiplicities differ. Ask about that size. When the starting count is zero, every extension still has zero ways and this trick can’t help.</p>
+<h2>Which ties last forever?</h2>
+<p>The <a href="papers/collisions/main.pdf">paper</a> gives a complete test when each group has size one or a prime power. You can repeat any size as often as you like. A separate argument lets us include groups of size six, too. That covers all eleven ways of splitting six dots.</p>
+<p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes within this class. A single three can vanish into a four, as we saw above.</p>
+<p>There’s also a connection with braids. Treat each group as a cycle of a permutation of the dots. A formula of Hyde and Lagarias reads off the coefficients of our counting polynomial from the traces of that permutation on the cohomology of the pure braid group, one degree at a time. Two splits agree over every field exactly when these characters agree in every degree.</p>
+
+<p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
+<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All seven notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const panel = byId('challenge');
+  const six = [[4,2],[4,1,1],[3,2,1],[3,1,1,1],[2,2,1,1]];
+  const rest = [[6],[5,1],[3,3],[2,2,2],[2,1,1,1,1],[1,1,1,1,1,1]];
+  const seven = [[2,2,2,1],[2,2,1,1,1]];
+  const fields = [...panel.querySelectorAll('[data-q]')];
+  const extras = [...panel.querySelectorAll('[data-r]')];
+  const puzzles = [...panel.querySelectorAll('[data-size]')];
+  let size = 6, q = 3, r = 0, index = 0;
+  const format = n => n.toLocaleString('en-US');
+  const gcd = (a,b) => b ? gcd(b,a%b) : a;
+  const frac = (num,den) => {
+    const d = gcd(num,den);
+    return format(num/d)+(den===d ? '' : '/' + format(den/d));
+  };
+  const mean = (c,j) => c ? '−'+frac(c,(q-1)*q**(j-1)) : '0';
+  function trace(k) {
+    return '<i>T</i><sub>'+k+'</sub>';
+  }
+  // Integers through 13^11 fit exactly in the browser's Number arithmetic.
+  function degrees() {
+    const a = [0];
+    for(let n=1;n<=7;n++){
+      a[n]=q**n;
+      for(let d=1;d<n;d++) if(n%d===0) a[n]-=a[d];
+    }
+    return a;
+  }
+  function count(split,a) {
+    const used=Array(8).fill(0);
+    let ways=1;
+    for(const n of split) ways*=Math.max(0,a[n]-n*used[n]++);
+    const extra=r && ways ? a[r]-r*used[r] : 0;
+    return {split,ways,extra,after:r?ways*extra:ways};
+  }
+  function strip(parts) {
+    let x=1, drawing='';
+    for(const n of parts) {
+      const w=14*n-3;
+      drawing+='<rect x="'+x+'" y="1" width="'+w+'" height="14" rx="5" stroke="currentColor" fill="none"/>';
+      for(let i=0;i<n;i++) drawing+='<circle cx="'+(x+5.5+14*i)+'" cy="8" r="2.65" fill="currentColor"/>';
+      x+=w+4;
+    }
+    return '<svg class="strip" aria-hidden="true" viewBox="0 0 107 16">'+drawing+'</svg>';
+  }
+  function mark(items,selected,key){
+    for(const item of items) item.setAttribute('aria-pressed',String(+item.dataset[key]===selected));
+  }
+  function render() {
+    const more=byId('all').checked;
+    const list=size===7?seven:more?six.concat(rest):six;
+    const pools=degrees(), rows=list.map(split=>count(split,pools));
+    const target=rows[index];
+    const matches=row=>row.ways===target.ways && row.after===target.after;
+    const surviving=rows.filter(matches);
+    mark(fields,q,'q');
+    mark(extras,r,'r');
+    mark(puzzles,size,'size');
+    byId('expand').hidden=size===7;
+    byId('task').textContent=size===6 ?
+      'I’ve picked one of the splits below. Try a larger field. Then try adding a single group to every split. Can you leave just one match?' :
+      'At three elements, both splits give 144 ways. Can you break the tie by changing only the field size?';
+    byId('extra').textContent=r?'New choices':'Fits?';
+    const headline=surviving.length===1?'You found it. My split is '+target.split.join(' + ')+'.':
+      surviving.length+' splits still fit.';
+    const total=size+r;
+    const observed=r?format(target.ways)+' × '+format(target.extra)+' = '+format(target.after):format(target.ways);
+    byId('answer').innerHTML='<strong>'+headline+'</strong><br>My count is '+observed+' out of '+format(q**total)+' draws.';
+    const high=trace('2<i>g</i>+'+size);
+    const change=target.extra===q**r ?
+      'The limiting mean stays at '+mean(target.ways,size)+'. The ratio is 1.' :
+      'The limiting mean goes from '+mean(target.ways,size)+' to '+mean(target.after,total)+'. The ratio is '+frac(target.extra,q**r)+'.';
+    byId('reading').innerHTML=r ?
+      'Add '+trace(r)+' and change '+high+' to '+trace('2<i>g</i>+'+total)+'. '+change :
+      'The high trace is '+high+'. The limiting mean is '+mean(target.ways,size)+'.';
+    byId('candidates').innerHTML=rows.map(row=>{
+      const live=matches(row);
+      const status=live?'✓':'–';
+      const label=row.split.join(' + ')+(live?', matches':', excluded');
+      const name='<span class="name">'+row.split.join('+')+'</span>';
+      const cell=r?(row.ways?format(row.extra):'—')+' '+status:status;
+      return '<tr'+(live?' class="live"':'')+'><th scope="row" aria-label="'+label+'"><span class="split">'+strip(row.split)+name+'</span></th><td>'+format(row.ways)+'</td><td>'+cell+'</td></tr>';
+    }).join('');
+    let hint;
+    if(size===7&&q!==3&&!r) hint='One change of field did it. Go back to three elements and try adding a group instead.';
+    else if(surviving.length===1&&r) hint='The extra group had '+format(target.extra)+' choices from a pool that started with '+format(pools[r])+'. Each earlier group of this size used up '+r+'.';
+    else if(r) hint='The matching rows leave the same number of choices for this extra group. Look for a size they use different numbers of times.';
+    else if(size===7) hint='The two splits share two pairs and one singleton. Compare what each split still needs.';
+    else hint='Which group size occurs a different number of times in each of the matching rows?';
+    byId('hint').textContent='A ✓ marks a match. '+hint;
+  }
+  function puzzle(n){
+    size=n; q=3; r=0; index=0;
+    byId('all').checked=false;
+    render();
+  }
+  puzzles.forEach(b=>b.addEventListener('click',()=>puzzle(+b.dataset.size)));
+  fields.forEach(b=>b.addEventListener('click',()=>{q=+b.dataset.q;render()}));
+  extras.forEach(b=>b.addEventListener('click',()=>{r=+b.dataset.r;render()}));
+  byId('all').addEventListener('change',render);
+  byId('next').addEventListener('click',()=>{
+    const options=size===6?six:seven;
+    const alternates=options.map((_,i)=>i).filter(i=>i!==index);
+    index=alternates[Math.floor(Math.random()*alternates.length)];
+    if(size===7) q=3;
+    r=0;
+    render();
+  });
+  byId('try-seven').addEventListener('click',()=>{puzzle(7);puzzles[1].focus({preventScroll:true})});
+  puzzle(6);
+  panel.hidden=false;
+})();
+</script>
+</div></body></html>
