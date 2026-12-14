@@ -67,12 +67,24 @@ summary{font-size:.94rem;font-weight:560}
 @media print{html{background:white}button,.experiment .buttons,.experiment .pairs,.experiment fieldset,.experiment .actions{display:none}.experiment{break-inside:avoid}}
 
 </style>
+<style>
+#repeat-code{font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.45}
+#repeat-code label{display:grid;grid-template-columns:6.5em minmax(2.5rem,1fr) 1em;gap:.7rem;margin:.7rem 0;font-weight:550;align-items:center}
+#repeat-code output{min-width:0;text-align:center}
+#repeat-code input{width:100%;min-width:0;margin:0;accent-color:#2359af}
+#repeat-code p{margin:.7rem 0}
+#repeat-code button{cursor:pointer;font:560 .9rem var(--sans);min-height:44px;padding:.5rem .8rem;color:#2258a6;background:white;border:1px solid #91a8c7;border-radius:5px}
+#repeat-code .slots{display:flex;gap:.28rem;flex-wrap:wrap;align-items:center;min-height:1.9rem}
+#repeat-code .slots i{height:1.4rem;width:1.4rem;background:#245db5;border-radius:.22rem}
+#repeat-code .slots b{width:4.2rem;height:1.4rem;border-radius:.22rem;background:repeating-linear-gradient(90deg,#08705c 0 1.32rem,#d5eee9 1.32rem 1.44rem)}
+#repeat-code .formula{color:#065a4b;font-weight:650}
+</style>
 </head>
 <body><div class="wrap">
 <header class="post">
 <p class="series"><a href="index.html">When a fit happens by chance</a> · Note VI</p>
 <h1>How did I split the six dots?</h1><div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
-<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 7 pages)</a><a href="#files">Source and resources</a></nav>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/collisions/main.pdf" rel="nofollow">Paper (PDF, 12 pages)</a><a href="#files">Source and resources</a></nav>
 </header>
 <main>
 <p>I’ve put six dots into groups. Maybe I made a group of four and a pair. Maybe I made a group of four and left two dots on their own.</p>
@@ -154,14 +166,54 @@ summary{font-size:.94rem;font-weight:560}
 <h2>Which ties last forever?</h2>
 <p>The <a href="papers/collisions/main.pdf">paper</a> gives a complete test when each group has size one or a prime power. You can repeat any size as often as you like. A separate argument lets us include groups of size six, too. That covers all eleven ways of splitting six dots.</p>
 <p>One surprise is that repeated groups of size three or larger leave a precise record. If one split uses two threes, every split tied with it over all odd fields must also use exactly two threes within this class. A single three can vanish into a four, as we saw above.</p>
+<h2 id="two-primes">Can a group of fifteen disappear?</h2>
+<p>Start with a stranger coincidence. A split into 4, 5 and 9 ties a split into 3, 7 and 8 in every finite field. Both splits use eighteen dots. They have no group size in common.</p>
+<p>Give both sides a group of fifteen. The tie survives because you’ve multiplied both counts by the same factor. Could another split make that fifteen disappear, the way the four disappeared in the first example?</p>
+<p>Section 3 of the paper gives a way to recognize the fifteen. It works when every size has at most two distinct prime factors. That permits 15, 21, 35 and 45 together. A size like 30 has three different prime factors, so it lies outside this result.</p>
+<p>Think of the field size as a variable <i>X</i>. For the first group of fifteen, the number of choices is <i>X</i><sup>15</sup> − <i>X</i><sup>5</sup> − <i>X</i><sup>3</sup> + <i>X</i>. Divide out <i>X</i> and you’re left with four coefficients, two positive and two negative, at positions 0, 2, 4 and 14. Read them backwards and their positions change. The part responsible for this asymmetry identifies the original group size. Two different sizes built from two primes cannot trade that part with one another.</p>
+<p>That tells us whether a fifteen was present. To count repeats, the proof looks at a different part of the polynomial. One step in that argument seems to require a limit on repeats. Try breaking it.</p>
+<section class="widget" id="repeat-code" aria-labelledby="repeat-heading">
+
+<h3 id="repeat-heading">How many repeats are hiding in one number?</h3>
+<p>For groups of three and six, one coefficient gives a number. Each pair of three-dot groups contributes three. Each six-dot group after the first adds one.</p>
+<label for="r3">Three-dot groups<input type="range" min="1" max="4" value="2" id="r3"><output for="r3">2</output></label>
+<label for="r6">Six-dot groups<input type="range" min="1" max="3" value="2" id="r6"><output for="r6">2</output></label>
+<div class="slots" aria-hidden="true"></div>
+<div role="status" aria-atomic="true">
+<p class="formula">3 × 1 + 1 = 4</p>
+<p class="reading">Divide 4 by 3. The quotient is 1 and the remainder is 1.</p>
+</div>
+<button type="button" id="r-break">Allow a fourth group of six</button>
+<script>
+(()=>{
+ const root=document.getElementById('repeat-code'),get=s=>root.querySelector(s),a=get('#r3'),b=get('#r6'),btn=get('#r-break');
+ function paint(){
+   const m=+a.value,n=+b.value,pairs=m*(m-1)/2,k=3*pairs+n-1;
+   get('[for=r3] output').textContent=m;get('[for=r6] output').textContent=n;
+   get('.slots').innerHTML='<b></b>'.repeat(pairs)+'<i></i>'.repeat(n-1);
+   get('.formula').textContent='3 × '+pairs+' + '+(n-1)+' = '+k;
+   get('.reading').textContent=n===4?(m===1?'Here 1 three and 4 sixes give 3. So do 2 threes and 1 six. This one coefficient can no longer tell those repeat patterns apart. The full polynomials differ.':'The extra sixes contribute 3. That looks like one more pair of threes in this coefficient, so reading the remainder alone gives the wrong answer.'):'Divide '+k+' by 3. The quotient is '+pairs+' and the remainder is '+(n-1)+'. The remainder counts the extra sixes.';
+ }
+ a.oninput=paint;b.oninput=paint;
+ btn.onclick=()=>{const over=b.max==='3';b.max=over?'4':'3';a.value=over?'1':'2';b.value=over?'4':'2';btn.textContent=over?'Restore the limit':'Allow a fourth group of six';paint()};
+ paint();
+})();
+</script>
+</section>
+<h2>How to tell the repeats apart after all</h2>
+<p>Try allowing that fourth group of six. The one number we just used has lost information. But there’s a second test that takes over exactly when the first can fail.</p>
+<p>Each time we ask for another group of the same size, the choices used by the earlier groups are gone. In the counting polynomial for six dots, the second draw subtracts 6 from the original number of choices, the third subtracts 12 and the fourth subtracts 18.</p>
+<p>The proof looks for a value of <i>X</i> that makes one of these factors zero. We can use complex numbers for this step because we’re comparing entire polynomials. Imagine the complex values as points on a dial with a distance from the center as well as an angle. Cancel the factors shared by the two sides. Among the remaining repeats, pick one with the largest ratio of earlier draws to group size. If this ratio reaches one half, the proof finds a point where that factor vanishes and every competing factor is still nonzero. The angle rules out smaller group sizes. The distance helps rule out larger ones.</p>
+<p>So the limit on repeats disappears. You can use as many groups as you like, provided each size has at most two distinct prime factors. The accompanying <a href="papers/collisions/two_primes.py">checks</a> compare this rule with direct multiplication for all 99,102 eligible splits of totals from 1 to 36. The proof covers arbitrarily large totals.</p>
+
 <p>There’s also a connection with braids. Treat each group as a cycle of a permutation of the dots. A formula of Hyde and Lagarias reads off the coefficients of our counting polynomial from the traces of that permutation on the cohomology of the pure braid group, one degree at a time. Two splits agree over every field exactly when these characters agree in every degree.</p>
 
 <p>For the original experiment, go back to <a href="../what-a-trace-remembers/birthdays.html#six-splits">the birthday problem in a random matrix</a>.</p>
 <aside id="files" class="related"><p>Companion paper · <a href="papers/collisions/main.pdf" rel="nofollow"><cite>When do two products of traces agree?</cite></a></p>
-<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a></div>
-<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 62 pages)</a></p></aside>
+<div class="versions"><a href="papers/collisions/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/collisions/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/collisions/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/collisions/check.py" rel="nofollow" download>Python checks</a><a href="papers/collisions/extra_checks.py" rel="nofollow" download>Further checks</a><a href="papers/collisions/two_primes.py" rel="nofollow" download>Two-prime checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 79 pages)</a></p></aside>
 </main>
-<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All seven notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="curves.html">← One curve</a><a href="index.html">All eight notes</a><a rel="next" href="cycles.html">Hidden cycles →</a></nav></footer>
 <script>
 (() => {
   const byId = id => document.getElementById(id);

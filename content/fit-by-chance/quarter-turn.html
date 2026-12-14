@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Brydon Eastman">
+<meta name="description" content="One dot moves and the winner changes. Explore why a rare win near 90° can also make 30° harder.">
+<title>How does the half turn lose? · Brydon Eastman</title>
+<link rel="stylesheet" href="../what-a-trace-remembers/series.css">
+<link rel="stylesheet" href="../what-a-trace-remembers/editions.css">
+<link rel="stylesheet" href="fit.css">
+<style>
+#six-mark-upset{font-variant-numeric:tabular-nums;line-height:1.45}
+#six-mark-upset .pick{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.75rem 0}
+#six-mark-upset button{font:600 .93rem var(--sans);color:var(--blue);background:white;border:1px solid #9eb1c8;border-radius:4px;min-width:44px;min-height:44px}
+#six-mark-upset button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#six-mark-upset .ruler{display:grid;grid-template-columns:repeat(24,1fr);gap:1px;padding:.3rem 0 .5rem}
+#six-mark-upset .ruler i{height:.52rem;border-radius:2px;background:var(--rule)}
+#six-mark-upset .ruler .fixed{background:#455e78}
+#six-mark-upset .ruler .moving{background:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
+#six-mark-upset .effort{display:grid;grid-template-columns:5.1rem minmax(0,1fr) 2.6rem;align-items:center;gap:.35rem;margin:.32rem 0;font-size:.91rem}
+#six-mark-upset .effort span:last-child{text-align:right}
+#six-mark-upset .effort i{background:#e5ebf2;height:.64rem;border-radius:2px;overflow:hidden}
+#six-mark-upset .effort b{display:block;height:100%;background:#95aac3}
+#six-mark-upset .top{color:var(--green);font-weight:650}
+#six-mark-upset .top b{background:var(--green)}
+#six-mark-upset .readout{font-size:.95rem;margin:.8rem 0 .5rem}
+</style>
+<style>
+#rare-peaks{font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.42}
+#rare-peaks p{margin:.65rem 0}
+#rare-peaks .rp-label{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;font-weight:600;gap:.45rem;flex-wrap:wrap}
+#rare-peaks input{display:block;width:100%;accent-color:#215baa;margin:0}
+#rare-peaks .rp-presets{display:flex;gap:.35rem;flex-wrap:wrap;margin:.25rem 0 .9rem}
+#rare-peaks button{flex:1 1 4rem;background:white;border:1px solid #a3b6ce;border-radius:5px;color:var(--blue);font:600 .86rem var(--sans);min-height:44px}
+#rare-peaks button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+#rare-peaks .rp-row{display:grid;grid-template-columns:3.65em minmax(0,1fr) 3.2em;gap:.55rem;font-size:.9rem;align-items:center;min-height:1.95rem}
+#rare-peaks .rp-row>span:last-child{text-align:right}
+#rare-peaks .rp-rail{height:13px;position:relative;background:#ecf0f5;border-radius:2px}
+#rare-peaks .rp-bar{display:block;height:100%;background:#245bb0;border-radius:2px 0 0 2px}
+#rare-peaks .rp-extra{display:block;background:repeating-linear-gradient(125deg,#08735c 0 4px,#1b866e 4px 7px);position:absolute;top:0;height:100%}
+#rare-peaks .rp-rail::after{content:"";position:absolute;height:19px;width:1px;background:#25344a;left:55.55556%;top:-3px}
+#rare-peaks .rp-on{font-weight:650;color:#07614f}
+#rare-peaks .rp-text{border-top:1px solid var(--rule);margin-top:.65rem;padding-top:.3rem}
+#rare-peaks .minor{display:block;font-size:.86rem}
+#rare-peaks .rp-exponent{font-weight:650;color:var(--ink)}
+#rare-peaks output{color:var(--blue)}
+@media(max-width:400px){#rare-peaks .rp-presets button{flex-basis:32%}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="post">
+<p class="series"><a href="index.html">When a fit happens by chance</a> · Note VIII</p>
+<h1>How does the half turn lose?</h1>
+<div class="byline"><span>Brydon Eastman</span><span>14 December 2026</span><span>Working draft</span></div>
+<nav class="versions" aria-label="Reading options"><span aria-current="page">Walkthrough</span><a href="papers/quarter-turn/main.pdf" rel="nofollow">Paper (PDF, 12 pages)</a><a href="#files">Source and resources</a></nav>
+</header>
+<main>
+<p>In the <a href="hardest-angle.html">previous experiment</a>, I gave you a circle of dots. You got to pair them up and move each dot a little. I got to choose the angle that every pair had to make.</p>
+<p>For a very large random unitary matrix, I should ask for 180°. With probability tending to one, no other request costs you as much movement per dot. But sometimes another angle wins. What does one of those days look like?</p>
+
+<section id="six-mark-upset" class="widget" aria-labelledby="upset-title">
+
+<h3 id="upset-title">Move one dot by a single tick</h3>
+<p>Unroll a 24-tick clock. Five dots sit at 0, 1, 11, 14 and 17. Which turn is hardest if you put the sixth dot at 8?</p>
+<div class="pick" role="group" aria-label="Position of the sixth dot">
+<span>Sixth dot</span>
+<button type="button" aria-pressed="false">7</button>
+<button type="button" aria-pressed="true">8</button>
+<button type="button" aria-pressed="false">9</button>
+</div>
+<div class="ruler" aria-hidden="true"></div>
+<p class="minor">Smallest movement allowance per dot, in ticks</p>
+<div class="scores">
+<div class="effort"><span>No turn</span><i aria-hidden="true"><b style="width:75%"></b></i><span>1.5</span></div>
+<div class="effort"><span>Quarter turn</span><i aria-hidden="true"><b style="width:75%"></b></i><span>1.5</span></div>
+<div class="effort top"><span>6½ ticks</span><i aria-hidden="true"><b style="width:87.5%"></b></i><span>1.75</span></div>
+<div class="effort"><span>Half turn</span><i aria-hidden="true"><b style="width:75%"></b></i><span>1.5</span></div>
+</div>
+<p class="readout" role="status" aria-atomic="true">At 8, the hardest request is 6½ ticks. A quarter turn, a half turn and no turn all tie below it.</p>
+<p class="minor">These clocks are handpicked examples. Each scan checks all 15 pairings. We show four requests and search the whole circle. Opposite directions give the same cost.</p>
+<details><summary>How can a short scan cover every angle?</summary>
+<p class="minor">For each pairing, measure the three shorter gaps. The cost is half the largest mismatch between a gap and the request. Each pair can split the correction equally. A pairing’s cost rises or falls by half a tick per tick between bends. Since all gaps here are whole ticks, every bend and every switch between pairings occurs at a whole or half tick. Checking all 25 positions from 0 to 12 catches the maximum.</p></details>
+<script>
+(()=>{
+  const root=document.getElementById('six-mark-upset');
+  const buttons=[...root.querySelectorAll('button')], bars=[...root.querySelectorAll('.effort')];
+  function pairGaps(xs){
+    if(!xs.length)return [[]];
+    const [a,...rest]=xs;
+    return rest.flatMap((b,i)=>{
+      const d=Math.abs(a-b);
+      return pairGaps(rest.filter((_,j)=>j!==i)).map(other=>[Math.min(d,24-d),...other]);
+    });
+  }
+  function place(tick){
+    const marks=[0,1,11,14,17,tick], fits=pairGaps(marks);
+    const costs=Array.from({length:25},(_,k)=>
+      Math.min(...fits.map(ds=>Math.max(...ds.map(d=>Math.abs(2*d-k)))))/4);
+    const peak=Math.max(...costs), best=costs.indexOf(peak)/2;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.textContent===tick)));
+    root.querySelector('.ruler').innerHTML=Array.from({length:24},(_,j)=>
+      '<i class="'+(j===tick?'moving':marks.includes(j)?'fixed':'')+'"></i>').join('');
+    [0,12,13,24].forEach((i,j)=>{
+      bars[j].querySelector('b').style.width=50*costs[i]+'%';
+      bars[j].lastElementChild.textContent=costs[i];
+      bars[j].classList.toggle('top',costs[i]===peak);
+    });
+    const winner=best===0?'no turn':best===12?'half a turn':'6½ ticks';
+    const lead=peak-costs[24];
+    root.querySelector('.readout').textContent='At '+tick+', the hardest request is '+winner+'. '+
+      (lead?'It costs '+lead+(lead===1?' tick':' ticks')+' more per dot than a half turn.':'It wins by a quarter tick over the 6½-tick request.')+
+      (tick===8?' The other three requests shown tie below it.':'');
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>place(+b.textContent)));
+  place(8);
+})();
+</script>
+</section>
+
+
+<h2>Was 180° too easy, or was a rival too hard?</h2>
+<p>One of those explanations is much more likely. The proof shows that making a half turn unusually easy is extraordinarily expensive in probability. If you ask for a fixed percentage drop below its usual leading cost, that probability eventually falls faster than any fixed inverse power of the matrix size.</p>
+<p>Making another angle unusually hard is cheaper. The best candidate is a quarter turn. To see why, imagine coloring two semicircles alternately light and dark. An opposite pair puts one dot in each color. If you can rotate the coloring until the light side has a big surplus of dots, a lot of dots have to cross a boundary.</p>
+<p>A quarter turn has its own version of that problem. Use four alternating sectors. For a sixth of a turn, use six. In large matrices the biggest surplus, converted into movement per dot, gives a peak whose height falls like one over the square root of the number of sectors. The quarter turn starts higher than every challenger except its mirror, 270°.</p>
+<p>The paper calculates how much it costs in probability to raise each peak. When we allow any angle to compete, the quarter turns still give the leading answer. An angle that beats 180° will very likely be extremely close to 90° or 270°, even if it misses them exactly.</p>
+
+<h2>What “one over the size” means</h2>
+<p>Call the even matrix size <i>N</i>. In an ordinary draw the half-turn cost is close to log(<i>N</i>) / (π√2 <i>N</i>) turns, where log is the natural logarithm. Use this quantity as one unit of movement.</p>
+<p>The upset probability has exponent −1. More precisely, divide the logarithm of the probability by log(<i>N</i>). The answer approaches −1. This leaves room for factors such as powers of log(<i>N</i>). It would be premature to tell someone to expect exactly one upset in a thousand trials at size 1,000.</p>
+<p>Now make the question more demanding. Require the winner to beat 180° by at least a quarter of one unit, say. Among the very rare draws that clear that hurdle, some other angles become harder too.</p>
+
+<section class="widget" id="rare-peaks" aria-labelledby="rare-title">
+
+<h3 id="rare-title">How big a win do you want?</h3>
+<p>Choose the minimum winning margin as a percentage of the usual half-turn cost. The bars show the leading heights among draws that beat this margin.</p>
+<label for="rp-slider" class="rp-label"><span>Required margin</span><output for="rp-slider" id="rp-value">0%</output></label>
+<input type="range" min="0" max="80" step="1" value="0" id="rp-slider">
+<div class="rp-presets" role="group" aria-label="Preset margins">
+<button type="button" aria-pressed="true" value="0">Any win</button>
+<button type="button" aria-pressed="false" value="22">22%</button>
+<button type="button" aria-pressed="false" value="23">23%</button>
+<button type="button" aria-pressed="false" value="60">60%</button>
+</div>
+<p class="minor">Blue shows the usual height. Striped green shows the increase. The vertical line marks one unit. The labels give the requested angles.</p>
+<div id="rp-rows"></div>
+<div class="rp-text" role="status" aria-atomic="true"><p class="rp-exponent" id="rp-rate"></p><p id="rp-explain"></p></div>
+<noscript><p>For an ordinary upset, the 90° peak rises from about 0.707 to 1 unit. Requiring a margin above 22.47% also raises the 30° peak.</p></noscript>
+<p class="minor">This is an asymptotic calculation for an unpowered Haar unitary. It shows selected angles, one example per denominator. Zero margin still requires a strict win.</p>
+<script>
+(()=>{
+ const root=document.getElementById('rare-peaks'),get=k=>root.querySelector('#rp-'+k),slider=get('slider');
+ const presets=Array.from(root.querySelectorAll('button'));
+ const labels=[[2,'180°'],[4,'90°'],[6,'60°'],[8,'45°'],[12,'30°'],[16,'22.5°'],[20,'18°']];
+ function plot(){
+   const percent=Number(slider.value),x=1+percent/100;
+   get('value').textContent=percent+'%';slider.setAttribute('aria-valuetext',percent+' percent of one unit');
+   for(const b of presets)b.setAttribute('aria-pressed',String(+b.value===percent));
+   get('rows').innerHTML=labels.map(([q,name])=>{
+     const base=Math.sqrt(2/q),height=q%8===4?Math.max(base,4*x/q):base;
+     return '<div class="rp-row'+(height>base?' rp-on':'')+'" data-q="'+q+'"><span>'+name+'</span><span class="rp-rail" aria-hidden="true"><span class="rp-bar" style="width:'+(base/1.8*100)+'%"></span><span class="rp-extra" style="left:'+(base/1.8*100)+'%;width:'+((height-base)/1.8*100)+'%"></span></span><span>'+height.toFixed(3)+'</span></div>';
+   }).join('');
+   get('rate').textContent='Probability exponent  −'+(2*x*x-1).toFixed(4);
+   get('explain').textContent=(percent===0?'The half and quarter turns tie at leading order. A smaller difference decides the actual winner.':'The quarter-turn height reaches '+x.toFixed(2)+' units.')+' '+(x>Math.sqrt(2.5)?'Now 30° and 18° both rise with it.':x>Math.sqrt(1.5)?'The first extra increase appears at 30°. It starts small, so try moving the slider farther.':'The 30° peak stays at its usual height. Compare 22% and 23% to catch the change.');
+ }
+ presets.forEach(b=>b.onclick=()=>{slider.value=b.value;plot()});
+ slider.oninput=plot;plot();
+})();
+</script>
+</section>
+
+<h2>Why 30° responds before 45°</h2>
+<p>Color twelve equal sectors alternately light and dark. Label the boundaries like the numbers on a clock. To calculate the surplus, we can add and subtract the running dot counts at the boundaries. An endpoint of a light sector adds a count. Its starting point subtracts one.</p>
+<p>Now read every third boundary. At 12, 3, 6 and 9 the signs alternate, exactly as they do for a quarter turn. The other eight boundaries give two more four-sector readings, rotated by one hour and two hours. In formulas, the twelve-sector score at one alignment is the first quarter-turn score <em>minus</em> the second <em>plus</em> the third, all divided by three. Here a score is the signed surplus divided by the number of sectors.</p>
+<p>If the first reading is exceptionally high, its contribution is a third of that height. With eight sectors, reading every other boundary gives the same sign each time. The alternating quarter-turn pattern cancels out.</p>
+<p>That explains the fractions in the proof. The next step is subtler. At 30°, do we add a third of the exceptional quarter-turn height to the usual 30° height? The answer is to take the <em>larger</em> of the two. To keep the contribution from the exceptional quarter turn, the finer coloring has to stay close to a particular alignment. That leaves fewer chances to find another large surplus by looking elsewhere.</p>
+<p>In the bar chart, the usual 30° height is about 0.408 units. A third of one unit falls short. A third of 1.23 units is 0.410, just enough to lift 30° above its usual height. Every other reduced fraction with denominator twelve gets the same increase.</p>
+
+<details><summary>How the paper rules out an easy half turn</summary>
+<p>The proof separates broad changes around the circle from finer ripples. It looks for a large surplus on several arcs separated by a fixed distance. One arc can disappoint. After removing the broadest changes and tapering the frequency bands at their edges, the remaining ripples on the separated arcs have very little in common.</p>
+<p>For a fixed number of observations the paper compares smooth tests of these ripples with Gaussian calculations using exactly matching trace moments. This lets us bound the chance that <em>every</em> arc disappoints, as strongly as needed for the contest between the two peaks.</p></details>
+<p>The next question is hidden in that six-dot clock. If we know a quarter turn is close to the winner, how much more can we gain by searching a little to its left or right? The exponent is the same whether we search or ask for 90° exactly. The difference between the two probabilities is still open.</p>
+<aside id="files" class="related"><p>Companion paper · <a href="papers/quarter-turn/main.pdf" rel="nofollow"><cite>When a quarter turn beats a half turn</cite></a></p>
+<div class="versions"><a href="papers/quarter-turn/main.tex" rel="nofollow" download>LaTeX</a><a href="papers/quarter-turn/source.zip" rel="nofollow" download>LaTeX source (ZIP)</a><a href="papers/quarter-turn/refs.bib" rel="nofollow" download>BibTeX</a><a href="papers/quarter-turn/check.py" rel="nofollow" download>Python checks</a></div>
+<p class="minor">Unreviewed draft · <a href="papers/fit-by-chance.pdf" rel="nofollow">Collected papers (PDF, 79 pages)</a></p></aside>
+</main>
+<footer><nav class="article-nav" aria-label="Series"><a rel="prev" href="cycles.html">← Hidden cycles</a><a href="index.html">All eight notes</a><a href="hardest-angle.html">The half turn →</a></nav></footer>
+</div></body></html>

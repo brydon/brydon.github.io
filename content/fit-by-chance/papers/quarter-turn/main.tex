@@ -1,0 +1,452 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{o_{\PP}}
+\newcommand{\Op}{O_{\PP}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\law}{\overset{\mathrm{law}}{=}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\operatorname{Var}_{\rm G}}
+\newcommand{\COV}{\operatorname{Cov}_{\rm G}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\wt}{\widetilde}
+\title{When a quarter turn beats a half turn}
+\author{Brydon Eastman}
+\date{Working draft, 14 December 2026}
+\hypersetup{pdfauthor={Brydon Eastman},pdftitle={When a quarter turn beats a half turn}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We match the eigenphases of a powered Haar unitary of even size $N$ to two copies of a free spectrum with prescribed separation. Put $n=N/m\to\infty$, where $m$ is the power. We show that the probability of a larger bottleneck cost somewhere than at half a turn is $n^{-1+o(1)}$. The same exponent holds if the competitor is fixed at a quarter turn. Given an upset, every winning angle lies within $o_{\PP}(\sqrt m\log n/N)$ of a quarter turn or its reflection. We give the exponent for every fixed scaled margin of victory. Conditioning on such a margin changes the entire limiting profile by an explicit rule involving common Fourier modes. In particular an ordinary upset raises only the two quarter-turn peaks at leading order, while a sufficiently large margin also raises peaks of denominator twelve.
+\end{abstract}
+
+\section{A contest between two angles}
+Let $U_N$ be Haar on $U(N)$ with $N=2b$. Write $x_i$ for the eigenphases of $U_N^m$ on $\T=\R/\mathbb Z$ in turns. With $d$ the circle distance define
+\[
+ D(\theta)=\min_{\beta\in\T^b,\,\sigma}
+       \max_{\substack{1\le j\le b\\ l=0,1}}
+         d(x_{\sigma(l,j)},\beta_j+l\theta),
+\]
+where $\sigma$ ranges over bijections onto the observations. We choose the pairs afresh at every angle. Thus $D(\theta)=D(1-\theta)$. We use natural logarithms and set
+\[
+ n=N/m,\quad S=\sqrt m\log n,\quad s=S/N,\quad
+ c_q=\frac{1}{\pi\sqrt q},\quad v_q=\frac{c_q^2}{2}.
+\]
+Throughout $m$ is a deterministic positive integer, possibly depending on $N$, with $n\to\infty$. The case $m=1$ is included.
+
+The companion paper~\cite{Half} gives the typical profile of $D/s$. Each reduced fraction $p/q$ with even $q$ contributes a peak of height $c_q$. Its sides have slope magnitude $1/2$ in the coordinate $(\theta-p/q)/s$. The half turn uniquely wins with probability tending to one. We ask how it loses.
+
+\begin{theorem}[Probability and location]\label{thm:loss}
+Put $M=\max_{\theta\in\T}D(\theta)$ and $a_0=D(1/2)$. For fixed $u\ge0$, let $E_u=\{M>a_0+us\}$ and $x=c_2+u$. Then
+\begin{align}
+ \PP(E_u)&=n^{1-(x/c_4)^2+o(1)},\label{eq:main}\\
+ \PP\big(D(1/4)>a_0+us\big)&=n^{1-(x/c_4)^2+o(1)}.\label{eq:fixed}
+\end{align}
+In probability conditional on $E_u$,
+\[
+ \frac{a_0}{s}\longrightarrow c_2,\qquad
+ \frac{D(1/4)}{s},\ \frac{M}{s}\longrightarrow x,\qquad
+ \sup_{\theta:\,D(\theta)> a_0+us}
+ \frac{d(\theta,\{1/4,3/4\})}{s}\longrightarrow0 .
+\]
+\end{theorem}
+For $u=0$ the exponent is $-1$. An equivalent statement is
+$\log\PP(E_0)/\log n\to-1$. The leading power alone does not specify a prefactor or a useful probability at a particular matrix size. The two events in~\eqref{eq:main} and~\eqref{eq:fixed} need not have asymptotically equal probabilities.
+
+\begin{theorem}[Conditional profile]\label{thm:profile}
+With $x$ as above, for even $q$ define
+\[
+ b_q(x)=
+ \begin{cases}
+  \max(c_q,x/r),&q=4r,\ r\ \text{odd},\\
+  c_q,&\text{otherwise}.
+ \end{cases}
+\]
+For a sequence of heights $b=(b_q)$ write
+\[
+ \mathcal T_s(b)(\theta)=
+ \sup_{\substack{p/q\bmod 1\ {\rm reduced}\\q\ {\rm even}}}
+ \left(b_q-\frac{d(\theta,p/q)}{2s}\right)_+.
+\]
+Conditionally on $E_u$,
+\[
+ \norm{D/s-\mathcal T_s(b(x))}\xrightarrow{\PP}0 .
+\]
+The same convergence holds conditional on the event in~\eqref{eq:fixed}.
+\end{theorem}
+When $u=0$ only $q=4$ changes, since $c_2/r<c_4/\sqrt r$ for $r\ge3$. The first additional change occurs at $q=12$ once
+\[
+ u>c_4\sqrt3-c_2=\frac{\sqrt3-\sqrt2}{2\pi}.
+\]
+At $u=0$ the limiting heights of the half turn and the quarter turns coincide. An exact finite-sample identity near the half turn will resolve this tie for the location assertion.
+
+\paragraph{Method and context.}
+For the moving-arc counting problem see Lambert, Ostrovsky and Simm~\cite[discussion of (1.16)--(1.17)]{LOS}. The frequency decomposition and restricted second moment are related to methods for the characteristic polynomial~\cite{ABB}. Paquette and Zeitouni~\cite{PZ} study the extreme values of the real and imaginary log characteristic polynomial. We use elementary trace moment identities~\cite{DE}, together with a smooth comparison for a fixed number of band sums. For comparison in total variation of growing vectors of individual traces see Johansson and Lambert~\cite{JL}.
+
+Three steps distinguish rare losses from typical behavior. We retain the \emph{observed} heights when approximating the matching cost. We then exclude a downward fluctuation of the half-turn height at every polynomial scale. Finally we determine how a large value of one projection affects all the others. The shared Fourier frequencies are essential in the last step.
+
+\section{Reduction to random peak heights}\label{sec:random}
+Define the periodic centered count $H(t)=\#\{x_i\in[0,t)\}-Nt$ on $0\le t\le1$ and extend periodically. For even $q$ put
+\[
+ P_q f(t)=q^{-1}\sum_{j=0}^{q-1}(-1)^j f(t-j/q),
+ \quad \K_q=\{k\ge1:k\equiv q/2\bmod q\},\quad
+ A_q=\norm{P_qH}/S.
+\]
+Thus $A_q$ is scaled throughout this paper. Multiplying every point by $q/2$ modulo one, the maximum absolute excess above half the sample in a semicircle is $qSA_q$, by summing the count increments on alternate arcs. The positive frequencies selected by $P_q$ are exactly $\K_q$.
+
+We say an estimate holds to \emph{every polynomial order} if for each fixed $B>0$ its failure probability is $O_B(n^{-B})$. Other fixed parameters, such as an error tolerance, may also enter constants. The cutoff in the next lemma is allowed to depend on $B$.
+
+\subsection{Trace comparison and smoothing}
+Use $e(t)=\exp(2\pi\ii t)$, $w=(\log n)/n$ and
+$h(t)=\int_0^1 H(t-uw)\,du$. Write $F_q=P_qh/\sqrt m$ and $T=\log n$. Nonzero Fourier coefficients of $H$ are $\tr(U_N^{-mk})/(2\pi\ii k)$. For linear forms in these coefficients we use a Gaussian comparison in which the positive-index variables $\tr(U_N^{-mk})/\sqrt m$ are replaced by independent circular complex normals of second moments $k$, with conjugates at negative indices. Denote variances and covariances in this comparison by $\V,\COV$.
+
+Two facts will be used throughout. For a real linear form $Y$ without a constant term,
+\begin{equation}\label{eq:mgf}
+ \E \exp(Y)\le \exp(\V(Y)/2).
+\end{equation}
+The moments of forms using frequencies $k\le K$ agree exactly with their Gaussian counterparts through degree $p$ whenever $pK\le n$. For clarity, the exponential bound follows by expanding the squared modulus of the exponential of the positive-frequency half. In each homogeneous degree the Haar norm keeps only Schur functions indexed by partitions of length at most $N$. The full orthogonal sum equals the complex Gaussian norm by the power-sum scalar product. For polynomials of degree $p$ in the traces and their conjugates all required positive and negative weights are at most $mpK\le N$, so the truncation then removes nothing~\cite[Theorem 2.1]{DE}. See also~\cite[Lemma 2.1]{Half} for the exponential argument. Absolutely summable smoothed series follow by truncation.
+
+Uniformly in $t$ the comparison variance of $F_q(t)$ is
+\begin{equation}\label{eq:var}
+ V_q=\frac1{2\pi^2}\sum_{k\in\K_q}\frac{\operatorname{sinc}^2(\pi kw)}{k}
+ =v_q T+o(T),\qquad \operatorname{sinc}(z)=\sin(z)/z .
+\end{equation}
+In sums with bounded multipliers the squared sinc may be replaced by $\ind_{\{k\le1/w\}}$ with $O(1)$ error by Taylor expansion and summing the tail. In particular the error in replacing $\log(1/w)$ by $T$ is of order $\log T$.
+
+\begin{lemma}\label{lem:arc}
+For every fixed $C,\eps>0$, to every polynomial order,
+\[
+ \sup_{I:\, |I|\le Cw}|\#\{x_i\in I\}-N|I||\le\eps S .
+\]
+On this event with $C\ge1$, $\norm{H-h}\le\eps S$ and $\operatorname{Lip}(h)\le\eps S/w$.
+\end{lemma}
+\begin{proof}
+We record the dependence on the failure probability in~\cite[Lemma 2.2]{Half}. Counts for the inverse image of an arc under the power map are sums in law of independent Bernoulli variables by the Haar projection kernel~\cite{Meckes2019}. See also~\cite{Rains2003} for the block decomposition. For length $v$ their variance is
+\[
+ 2\sum_{k\ge1}\min(mk,N)\frac{\sin^2(\pi kv)}{\pi^2 k^2}
+ \le C_0m\log(2+nv),
+\]
+by trace orthogonality and splitting at $1/v$ and $n$. The Bernoulli bound on the log moment of the centered count at $\pm b/\sqrt m$ is $O_{b,C}(\log\log n)$ for such arcs, for each fixed $b$. Indeed multiply the variance by $\exp(b/\sqrt m)-1-b/\sqrt m$. Choose $b$ arbitrarily large before taking $n\to\infty$.
+
+If $m\le n^2$, round endpoints both ways on the $N$-grid. There are at most $O(n^6)$ arcs and rounding costs at most two in expected count. The preceding bound gives any fixed power of decay. Otherwise use the $\lceil n\rceil$-grid and bisect its cells to depth $J_0=\lceil\log_2 m\rceil$. For the partial endpoint cells use Bernstein's inequality with variance at most $m2^{-j}$ at level $j$. Outside probability $O_B(n^{-B})$ every cell at every level has centered count at most
+$C_B(\sqrt{m2^{-j}(T+j)}+T+j)$ in absolute value, by a union bound over $\lceil n\rceil 2^j$ cells per level. Sum at most two cells per level per endpoint, with the final remainder bounded by a bottom-cell count and its mean. This costs $O_B(\sqrt{mT}+(J_0+1)T+(J_0+1)^2)=o(S)$ uniformly for $m>n^2$. The claims about $h$ follow by averaging increments and differencing the endpoints of the smoothing interval.
+\end{proof}
+
+
+\subsection{The uniform estimate at rare probabilities}
+Let $G_n$ be the equally spaced $\lceil n\rceil$-grid on the circle. Lemma~\ref{lem:arc} implies, for any fixed tolerance and to every polynomial order,
+\begin{equation}\label{eq:grid}
+ \left|A_q-T^{-1}\max_{t\in G_n} F_q(t)\right|\le\eps .
+\end{equation}
+Indeed $P_qh$ changes sign under translation by $1/q$, and the interpolation error in units of $S$ is at most $\operatorname{Lip}(h)/(nS)$. By~\eqref{eq:mgf}--\eqref{eq:var} the union bound gives for each fixed even $q$ and $y>c_q$
+\begin{equation}\label{eq:upper}
+ \limsup_{n\to\infty}\frac{\log\PP(A_q\ge y)}{T}
+ \le 1-(y/c_q)^2 ,
+\end{equation}
+by taking the tolerance in~\eqref{eq:grid} arbitrarily small.
+
+\begin{lemma}[Random heights]\label{lem:random}
+For all $\eps,B>0$ and every sufficiently large fixed even $L=L(\eps,B)$, let $\mathcal T_s^{<L}$ denote the envelope restricted to $q<L$. Then
+\[
+ \PP\big(\norm{D/s-\mathcal T_s^{<L}(A)}>\eps\big)=O_{\eps,B,L}(n^{-B}).
+\]
+\end{lemma}
+\begin{proof}
+We give the probability bookkeeping for the deterministic construction of~\cite[Section 4]{Half}, which we recall here. Define $R_\theta f(t)=f(t-\theta)$ and $T_\theta=(I+R_\theta)/2$. Outside the $1/(10L^2)$ neighborhoods of all reduced $p/q$ with $1\le q<L$, take $\ell=L$. Within one take $\ell=2q\lceil L/(2q)\rceil$ and write $\theta=p/q+d_0$ in local coordinates. In even-denominator neighborhoods set $F(t)=\int_0^1 P_qh(t-ud_0)\,du$, elsewhere $F=0$. With $C_B$ independent of $L$,
+\begin{equation}\label{eq:uniform}
+ \sup_\theta\norm{R h-F}\le C_B S/\sqrt L,\qquad
+ R=\ell^{-1}\sum_{j=0}^{\ell-1}(-1)^j R_\theta^j ,
+\end{equation}
+except with probability $O_{B,L}(n^{-B})$. Indeed the comparison variance of $(Rh-F)/\sqrt m$ is at most $C T/L+O_L(1)$ by the multiplier estimate of~\cite[Lemma 4.1]{Half}. At the center the multipliers agree. Below $1/|d_0|$ their difference is $O_L(k|d_0|)$. Above it the squared rotation average has diagonal contribution $O(T/\ell)$ and each off-diagonal harmonic sum is bounded since $d(r\theta,0)\ge |d_0|$ for $1\le r<\ell$. The moving average has bounded contribution there. Outside all neighborhoods the relevant phase distances are bounded below in terms of $L$. Use~\eqref{eq:mgf} on $O_L(n^2)$ grid pairs, increasing $C_B$ as needed. On each piece separately the interpolation error is bounded by $O_L(\operatorname{Lip}(h)/n)$, so Lemma~\ref{lem:arc} suffices.
+
+Here is the role of positivity. Polynomial division gives $I-R=T_\theta B_\ell(R_\theta)$ since the polynomial for $I-R$ vanishes at $-1$. Take $g_0=B_\ell(R_\theta)h$. Fix a small $\eta>0$. Where $F$ is defined by an even projection and $d_0\norm{P_qh}\ne0$, take the periodic mean-zero primitive
+\[
+ g_1'=(2\gamma/d_0)P_q h,\qquad
+ \gamma=\min(1,(1-\eta)N|d_0|/(2\norm{P_qh})).
+\]
+Then $T_\theta g_1=\gamma F$ by the sign change at $p/q$. In the remaining cases set both $g_1$ and $\gamma$ to zero. The column density $1+(g_0+g_1)'/N$ is positive if $\operatorname{Lip}(h)/N$ is sufficiently small depending on $\eta,L$. The averaged density has primitive correction $T_\theta(g_0+g_1)=h-Rh+\gamma F$ with Lipschitz constant at most $3\operatorname{Lip}(h)$.
+
+In the transport argument of~\cite[Section 4.3]{Half}, midpoint quantiles of the column law discretize the target to arc error $O(1/N)$. Cyclically aligning the two sorted lists at the midrange of their cumulative difference bounds $ND$ by the supremum norm of the primitive error plus $O(1)$, divided by the minimum density of the continuous target. Thus, when $\norm{H-h}\le\zeta S$ and $\operatorname{Lip}(h)\le\zeta N$, one obtains
+\[
+ (1-3\zeta)D/s\le
+ 2\zeta+C_B/\sqrt L+\big(A_q-(1-\eta)|d_0|/(2s)\big)_++O(1/S),
+\]
+where the last positive part is zero outside even neighborhoods. By~\eqref{eq:upper} all $q<L$ satisfy $A_q\le K_B$ outside probability $O_{B,L}(n^{-B})$ for $K_B$ sufficiently large. First choose $L$ large, then $\eta,\zeta$ sufficiently small, using $(a-(1-\eta)b)_+\le(a-b)_++\eta a$ for $a,b\ge0$. All required bounds on $h$ follow from Lemma~\ref{lem:arc}, since $S/w\le N$.
+
+For the converse a target at $p/q$ has zero $P_q$ projection of its centered primitive. Each matched arc count is bounded by the observed count in the arc enlarged at both ends by the matching cost. That cost is at most $(K_B+1)s$ by the preceding upper bound with small enough error. Lemma~\ref{lem:arc} on the two end pieces bounds the oscillation of the primitive difference by $2ND+2\zeta S+O(1)$. Since $P_q$ has norm at most half the oscillation, $D(p/q)/s\ge A_q-\zeta-O(1/S)$. Moving both copies oppositely shows that $D$ is $1/2$-Lipschitz, giving the lower envelope. This proves the claim.
+\end{proof}
+
+In particular, for a fixed center and tolerance, $D(p/q)/s$ agrees with $A_q$ up to that tolerance to every polynomial order. Indeed for a fixed cutoff all other bounded-height triangles eventually vanish at this center.
+
+\section{Sharp deviations for the count projections}
+\begin{theorem}\label{thm:height}
+For each fixed even $q$ and each fixed $\delta>0$,
+\[
+ \PP(A_q<c_q-\delta)=O_B(n^{-B})\quad\text{for all }B>0.
+\]
+For every $y>c_q$,
+\[
+ \lim_{n\to\infty}\frac{\log\PP(A_q\ge y)}{T}=1-(y/c_q)^2 .
+\]
+The statements also hold with $A_q$ replaced by $D(p/q)/s$ at a fixed reduced center.
+\end{theorem}
+We need the lower tail on a smaller probability scale than a rare upward fluctuation at a different denominator. A second moment on one interval alone gives a fixed power bound. We will combine arbitrarily many separated intervals without assuming independence of the Haar field.
+
+\subsection{A smooth comparison}
+\begin{lemma}\label{lem:smooth}
+Fix $a>0$ with $a<1$ and a fixed dimension $d$. Let $Y\in\R^d$ consist of real linear forms in the scaled traces through frequency $K\le n^{1-a}$, with comparison variances $O(T)$. Let $f_n$ be smooth, supported in $[-CT,CT]^d$, and suppose each derivative of order $r$ is bounded by $C_r n^C$ with the same exponent $C$ at every order. If $Y^{\rm G}$ is the comparison vector, then
+\[
+ |\E f_n(Y)-\E f_n(Y^{\rm G})|=O_B(n^{-B})
+\]
+for every $B>0$. This is uniform over families with common bounds, including singular comparisons.
+\end{lemma}
+\begin{proof}
+Choose an even $p\asymp n^{a/2}$ with $pK\le n$. On $|\tau|\le n^{a/8}$ the Taylor expansions of the characteristic functions through degree $p-1$ agree by exact trace moments. The sum of the absolute remainders is bounded by
+\[
+ 2\E|\tau\cdot Y^{\rm G}|^p/p!\le
+ 2(C'|\tau|\sqrt{T/p})^p
+\]
+by the even moment identity. This is smaller than every fixed inverse power. By integration by parts the Fourier transform of $f_n$ is at most $C'_r T^d n^C(1+|\tau|)^{-r}$ for every $r$. Integrate against the characteristic functions and choose $r$ sufficiently large for the region $|\tau|>n^{a/8}$.
+\end{proof}
+
+\subsection{Band sums and a barrier}
+Take $J\ge5$ fixed, $a=1/J$, $K=\lfloor n^{1-a}\rfloor$. Apply the Fej\'er multiplier $b_k=1-k/(K+1)$ for $1\le k\le K$ to $P_q H/\sqrt m$, deleting higher frequencies. Use the same weights at negative frequencies. Its supremum norm is at most $A_q T$ by positivity. Fix a smooth function $\psi$ on $[0,\infty)$ between zero and one, zero through one and one from two on. For $j=2,\ldots,J-2$ let $X_j$ be the real band obtained by multiplying the positive and corresponding negative frequencies by
+\[
+ \psi(k/n^{ja})\,\psi(n^{(j+1)a}/k)\qquad(k>0).
+\]
+Write $X=\sum_jX_j$. For every $\delta,B>0$, choosing $a$ sufficiently small and fixed gives
+\begin{equation}\label{eq:fejer}
+ A_q T\ge \sup_t X(t)-\delta T
+ \quad\text{except with probability }O_B(n^{-B}).
+\end{equation}
+Indeed the omitted part of the Fej\'er polynomial has comparison variance at most $C a T+O_{q,J}(1)$. The frequencies up to $n^{2a}$ give this leading term, and the discarded bands within a factor two of the cutoffs have bounded harmonic mass for fixed $J$. On a grid of $\lceil n^3\rceil$ points apply~\eqref{eq:mgf}, then interpolate by $\norm{f'}\le C K^2\norm f$ for degree $K$, obtained by bounding each Fourier coefficient by $\norm f$. The failure exponent can be made arbitrarily large since $\delta^2/a$ can.
+
+In the comparison the bands are independent with variances $V_j=v_q a T+O_{q,J}(1)$. For $t,s'$ in $I=[0,1/(2q)]$,
+\begin{equation}\label{eq:band}
+ |\COV(X_j(t),X_j(s'))|\le C_{q,J,D}(1+n^{ja}|t-s'|)^{-D}
+ \quad\text{if }n^{ja}|t-s'|\ge1
+\end{equation}
+for each fixed positive integer $D$. Indeed the smooth weights in the covariance sum are a constant times $b_k^2/k$ multiplied by the squared cutoffs. Their derivatives of order $D$ are $O_D(k^{-1-D})$ on the support, using the linear extension of $b_k$ there. The sum of the absolute $D$th differences with step $q$ is $O_{q,J,D}(n^{-jaD})$. Summing by parts $D$ times introduces the factor $|1-e(q(t-s'))|^{-D}$. This proves~\eqref{eq:band} and gives decorrelation to every polynomial order at fixed nonzero distances inside $I$.
+
+For $r\ge c_q$ put $\lambda=r/v_q$, $\beta=\lambda^2v_q/2=(r/c_q)^2$, $\xi=a/4$. Set $Y_j=\sum_{i=2}^jX_i$, $U_j=\sum_{i=2}^j V_i$, $V=\sum_i V_i$. Take a smooth cutoff $\chi$ supported on $[-1,1]$, equal to one on $[-1/2,1/2]$, with values in $[0,1]$. Put
+\[
+ W(t)=\exp(\lambda X(t)-\lambda^2 V/2)
+ \prod_{j=2}^{J-2}\chi\left(\frac{Y_j(t)-\lambda U_j}{\xi\sqrt{v_q}\,T}\right).
+\]
+For an interval $I_0\subset I$ of fixed positive length write $M_0$ for the average of $W$ over $I_0$. Whenever $M_0>0$,
+\begin{equation}\label{eq:point}
+ \sup X\ge \lambda V-\xi\sqrt{v_q}T
+ =\big(r(1-3a)-\xi\sqrt{v_q}\big)T+O_{q,J,r}(1).
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+For the Gaussian comparison,
+\[
+ \E_{\rm G}M_0=1+O(n^{-a^2/128}),\qquad
+ \begin{cases}
+ \E_{\rm G}(1-M_0)^2=O(n^{-a^2/128}),&r=c_q,\\
+ \E_{\rm G} M_0^2\le C n^{\beta-1+C_{q,r}a},&r>c_q .
+ \end{cases}
+\]
+The multiplicative constants may depend on $J$ and $I_0$. The exponent constant $C_{q,r}$ is independent of $J$.
+\end{lemma}
+\begin{proof}
+Under the exponential tilt at a single point, each $Y_j$ has mean $\lambda U_j$ and variance $U_j\le v_qT+O(1)$. The Gaussian cost of leaving the inner half of a cutoff is $O(n^{-\xi^2/8})$. This proves the first moment.
+
+For two points a distance $d_0\ge n^{-2a}$ apart, omit the cutoffs. Their normalized exponential moment is bounded by $\exp(C n^{-2a}/d_0)$ by~\eqref{eq:band}. Its integrated contribution is at most $1+O(n^{-2a}T)$ since the exponent is bounded there.
+
+For $n^{-(j+1)a}\le d_0<n^{-ja}$, $2\le j<J-2$, bound the first point's exponential through band $j$ on the support of $W$ by
+\[
+ \exp(\lambda^2U_j/2+\lambda\xi\sqrt{v_q}\,T)
+ \le C n^{\beta(j-1)a+\lambda\xi\sqrt{v_q}}.
+\]
+Omit all remaining cutoffs. The normalized factors for the later bands at that point against all bands at the other point have bounded expectation by~\eqref{eq:band}, since only bands $i>j$ are shared. For $j=J-2$ use the same bound throughout $d_0<n^{-ja}$, with no later bands. Each region contributes at most
+$C n^{\beta(j-1)a-ja+\lambda\xi\sqrt{v_q}}$. At $\beta=1$ the exponent is $-a+\sqrt2\,\xi$. For $\beta>1$ it is largest at $j=J-2$, where it is $\beta(1-3a)-(1-2a)+\lambda\xi\sqrt{v_q}$. Combining the bounds proves both claims.
+\end{proof}
+
+
+\subsection{Amplification on separated intervals}
+\begin{proof}[Proof of Theorem~\ref{thm:height}]
+Fix a finite list of points in $I$, allowing repetitions. A product of their weights is a smooth function of the individual band variables with compact support of size $O(T)$ in each coordinate. This follows from the bounds on the partial sums. All fixed derivatives are bounded by $C_d n^{C'}$ with the same $C'$ for every derivative order $d$. We may therefore use Lemma~\ref{lem:smooth} with error smaller than any prescribed inverse power, uniformly in the points.
+
+For $r=c_q$ choose $a$ so small that~\eqref{eq:fejer} holds with tolerance $\delta/3$ and desired order $B$, and the right side of~\eqref{eq:point} exceeds $(c_q-2\delta/3)T$ for large $n$. Now take $R$ fixed disjoint closed intervals of positive length within $I$ with positive separation. Let $M_i$ denote their respective average weights. For any $D>0$,
+\begin{equation}\label{eq:amplify}
+ \E\prod_{i=1}^R(1-M_i)^2
+ =\prod_{i=1}^R\E_{\rm G}(1-M_i)^2+O_D(n^{-D}).
+\end{equation}
+To see this, expand the product and apply the preceding comparison before integration to at most two points per interval. In the Gaussian calculation replace the covariance matrix by its block diagonal part, one block per interval. Every deleted covariance is $O_F(n^{-F})$ for arbitrary $F$ by~\eqref{eq:band}. The two characteristic functions differ by at most $C_F|\tau|^2 n^{-F}$, by the Lipschitz bound for the exponential on the negative real axis. The Fourier estimate of Lemma~\ref{lem:smooth} allows this replacement at the claimed cost by taking $F$ sufficiently large. The blocks are now independent. No uniformity as $R\to\infty$ is required.
+
+If all the masses vanish the nonnegative product on the left of~\eqref{eq:amplify} equals one. By Lemma~\ref{lem:second} the probability of this event is $O(n^{-Ra^2/128})+O_D(n^{-D})$. Choose $R>128B/a^2$ and $D>B$. Together with~\eqref{eq:fejer} and~\eqref{eq:point} this proves the lower tail bound.
+
+For $y>c_q$ take $r>y$. Fix $B>\beta+2$ and a tolerance strictly less than $(r-y)/3$ in~\eqref{eq:fejer}. Take $a$ sufficiently small for~\eqref{eq:point} to give the required height even after this loss. On a single interval Lemma~\ref{lem:smooth} transfers both moments in Lemma~\ref{lem:second} to the actual traces with arbitrary polynomial accuracy. Hence
+\[
+ \PP(M_0>0)\ge\frac{(\E M_0)^2}{\E M_0^2}
+ \ge C_{q,J,r}^{-1} n^{1-\beta-C_{q,r}a}.
+\]
+The exceptional probability in~\eqref{eq:fejer} is negligible once $a$ is small enough. Let $a\downarrow0$ through reciprocals and then $r\downarrow y$. This matches~\eqref{eq:upper}. Lemma~\ref{lem:random} transfers both bounds to a fixed reduced angle by taking arbitrarily small fixed tolerances.
+\end{proof}
+
+\section{What one exceptional height forces}
+For fixed even $q,Q$ put $\ell=\lcm(q,Q)$ and
+\[
+ \rho_{qQ}=
+ \begin{cases}
+ Q/\ell,&\nu_2(q)=\nu_2(Q),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Here $\nu_2$ is the exponent of two in an integer. The positive frequencies shared by $P_q$ and $P_Q$ are precisely $\K_\ell$ in the first case, and there are none in the second. Indeed the selected frequencies are odd multiples of half the respective denominators.
+
+\begin{theorem}[Conditional heights]\label{thm:conditional}
+Let $x>c_Q$ and $\beta=(x/c_Q)^2$. Suppose events $B_n$ satisfy
+\[
+ \PP(B_n)=n^{1-\beta+o(1)},\qquad
+ \PP(A_Q\ge x-\delta\mid B_n)\longrightarrow1
+ \quad\text{for every }\delta>0 .
+\]
+Then, conditionally on $B_n$, for each fixed even $q$,
+\[
+ A_q\xrightarrow{\PP}\max\{c_q,\rho_{qQ}x\}.
+\]
+In particular this holds for $B_n=\{A_Q\ge x\}$. It also holds with $D(p/q)/s$ in place of $A_q$ for any fixed reduced fraction with denominator $q$.
+\end{theorem}
+The lower bound from the shared modes might suggest adding a second, independent maximum on top. The proof gives a maximum of the two heights. A point retaining a large proportion of the shared fluctuation has fewer nearby locations available to realize another extreme.
+
+\begin{proof}
+For $t\in G_n$ put $Z=F_Q(t)$, $\lambda=x/v_Q$ and
+$W_t=\exp(\lambda Z-\lambda^2 V_Q/2)$. We do not assume that $W_t$ has expectation one. By~\eqref{eq:mgf} every real linear form $Y$ with no constant term satisfies, for $h_0\in\R$,
+\begin{equation}\label{eq:tilt}
+ \E W_t \exp\big(h_0(Y-\lambda\COV(Z,Y))\big)
+ \le \exp(h_0^2\V(Y)/2).
+\end{equation}
+The weighted mass of deviations of size at least $z>0$ is at most $2\exp(-z^2/(2\V(Y)))$. For zero variance the weighted mass of any positive deviation is zero.
+
+Here is the transfer rule. If a bad event $\bad_t$ has $\E W_t\ind_{\bad_t}=O(n^{-b})$ for some fixed $b>0$ uniformly in $t$, then
+\begin{equation}\label{eq:rule}
+ \PP\big(\exists t\in G_n:F_Q(t)\ge(x-\delta)T,\ \bad_t\big)
+ \le n^{1-\beta+\lambda\delta-b+o(1)} .
+\end{equation}
+Indeed at the displayed level $W_t\ge n^{\beta-\lambda\delta+o(1)}$. Take $\delta$ small compared with $b/\lambda$. After conditioning, the exceptional probability tends to zero, and a point at the stated level exists with conditional probability tending to one by using tolerance $\delta/2$ both in~\eqref{eq:grid} and in the conditioning hypothesis. The rule needs neither independence from $B_n$ nor a choice of a particular maximizing point.
+
+By Theorem~\ref{thm:height}, $A_q\ge c_q-\eps$ with conditional probability tending to one. At the high point $t$, $\lambda\COV(Z,F_q(t))=\rho_{qQ} x T+o(T)$ by~\eqref{eq:var} on the common modes. Its variance is $O(T)$. Equations~\eqref{eq:tilt}--\eqref{eq:rule} and smoothing give the lower bound $\rho_{qQ}x-\eps$ as well. If there are no common modes, the comparison mean at every point is zero and the union bound over $G_n$ at $(c_q+\eps)T$ has weighted mass $O(n^{-b})$ for some $b>0$. This settles that case.
+
+Suppose now that the two projections have common modes. We give the upper bound with a fixed small error. Choose $\eta>0$ the reciprocal of an integer, to be specified in terms of this error. For a fixed $t$ split the grid positions $z$ according to $d(\ell(z-t),0)$. A bin indexed by $\tau=0,\eta,\ldots,1-\eta$ has
+\[
+ n^{-\tau-\eta}<d(\ell(z-t),0)\le n^{-\tau},
+\]
+including all smaller distances in the last bin. There are $O_\ell(n^{1-\tau})$ positions in each bin. Each position has an image point $z_0=t+j/\ell$ within $n^{-\tau}/\ell$ for an integer $j$ modulo $\ell$.
+
+Split $F_q=F_q^{\rm lo}+F_q^{\rm hi}$ at frequency $n^\tau$, including both signs. At the image points all shared phases have sign $(-1)^j$, so
+\begin{equation}\label{eq:low}
+ \lambda\COV(Z,F_q^{\rm lo}(z_0))=(-1)^j \rho_{qQ}x\,\tau T+O(1).
+\end{equation}
+Indeed $n^\tau\le n^{1-\eta}$ is below $1/w$ for large $n$. There are only $\ell$ such points. Their low parts have comparison variance $O(T)$. The variance of the low increment from $z_0$ to $z$ is $O(1)$, by summing $O(k\,d(z,z_0)^2)$ up to $n^\tau$. Thus its comparison mean under~\eqref{eq:tilt} is $O(\sqrt T)$ by Cauchy--Schwarz. At any fixed tolerance $\eps T$ the increment failures have weighted mass smaller than every inverse power even after the grid union. Together with~\eqref{eq:low}, except on weighted mass $O(n^{-b})$, the absolute low part is bounded by $(\rho_{qQ}x\,\tau+2\eps)T$ throughout the bin.
+
+For the higher part,
+\[
+ \V(F_q^{\rm hi}(z))\le v_q(1-\tau)T+O(1),\qquad
+ |\lambda\COV(Z,F_q^{\rm hi}(z))|\le C_{q,Q,x}\eta T+O(1).
+\]
+For the covariance replace the squared sinc by the sharp cutoff as in~\eqref{eq:var}. The frequencies from $n^\tau$ to $n^{\tau+\eta}$ cost $O(\eta T+1)$. Above that range, unless in the last bin, partial sums of the common phases are bounded by $C/d(\ell(z-t),0)$. Summation by parts gives $O(1)$ for the harmonic tail. In the last bin the sharp cutoff lies below $n^{\tau+\eta}=n$.
+
+Choose $\eta$ so the comparison mean in absolute value is at most $\eps T$ for large $n$. For a deviation of size $(c_q(1-\tau)+\eps)T$, the tail exponent in~\eqref{eq:tilt} exceeds the grid exponent $1-\tau$ by at least $2\eps/c_q+o(1)$, since $c_q^2=2v_q$. The absolute high part is therefore at most $(c_q(1-\tau)+2\eps)T$ on the bin except on weighted mass $O(n^{-b})$, for a possibly smaller $b>0$.
+
+There are finitely many bins. Their combined bound after division by $T$ is
+\[
+ \rho_{qQ}x\,\tau+c_q(1-\tau)+4\eps
+ \le\max(\rho_{qQ}x,c_q)+4\eps .
+\]
+Apply~\eqref{eq:rule} with $\delta$ chosen last and use~\eqref{eq:grid}. Sending $\eps$ to zero proves the upper bound. The fixed-angle version follows from Lemma~\ref{lem:random}.
+\end{proof}
+
+
+\section{Which peak wins?}
+We finish the proofs of the results in Section 1. First note a deterministic fact for every sample. A pair of shorter separation $v$ costs exactly $|v-d(\theta,0)|/2$ by splitting the discrepancy equally. Thus for $\Delta=d(\theta,1/2)$,
+\begin{equation}\label{eq:exact}
+ D(\theta)=a_0-\Delta/2\qquad(0\le\Delta\le a_0).
+\end{equation}
+Indeed a pairing optimal at the half turn has all deficits $1/2-v$ between zero and $2a_0$. Reusing it gives the upper bound, and the Lipschitz inequality gives the reverse~\cite[Corollary 1.2]{Half}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:loss}, probability estimates]
+Fix $u\ge0$, $x=c_2+u$. For a lower bound condition on $A_4\ge x+\delta$ with $\delta>0$. This event has probability $n^{1-((x+\delta)/c_4)^2+o(1)}$ by Theorem~\ref{thm:height}. In this conditioning $a_0/s\to c_2$ and $D(1/4)/s\to x+\delta$ in probability by Theorem~\ref{thm:conditional}, since the two frequency sets are disjoint. Hence even the fixed quarter turn wins by the required margin with conditional probability tending to one. Take $\delta\downarrow0$ after the logarithmic limit.
+
+For an upper bound take $\eps>0$ small relative to $c_2-c_4$ and $c_2$, and $B>(x/c_4)^2+2$. Outside probability $O(n^{-B})$ we have the approximation of Lemma~\ref{lem:random} with error $\eps$, $A_2\ge c_2-\eps$ and $|a_0/s-A_2|\le\eps$. If $\theta$ wins by more than $us$, then $\Delta>a_0$ by~\eqref{eq:exact}. At this distance the half-turn triangle is bounded by $(A_2-a_0/(2s))_+$, too small to account for the win even allowing the approximation error. Thus some even $4\le q<L$ must satisfy
+\[
+ A_q\ge a_0/s+u-\eps\ge x-3\eps .
+\]
+By~\eqref{eq:upper} and a finite union bound, the limsup of the logarithmic probability divided by $T$ is at most $1-((x-3\eps)/c_4)^2$. Send $\eps$ to zero. This gives~\eqref{eq:main} and~\eqref{eq:fixed}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile} and the location assertions]
+Choose $\eps$ still smaller if necessary so $(x-3\eps)/c_6>x/c_4$. The preceding argument with $q\ge6$ gives probability negligible compared with $\PP(E_u)$ or the probability in~\eqref{eq:fixed}. Hence for either conditioning $A_4\ge x-\delta$ with conditional probability tending to one for every $\delta>0$. Theorem~\ref{thm:conditional} applies with $Q=4$. Its coefficient $\rho_{q4}$ equals $1/r$ when $q=4r$ with $r$ odd and vanishes otherwise. This gives exactly $b_q(x)$.
+
+Apply Lemma~\ref{lem:random} with $B$ as above and the cutoff sufficiently large. For each fixed cutoff the finitely many heights converge jointly in conditional probability. The discarded deterministic heights are bounded by $\max(c_L,4x/L)$, so the full profile follows. Its supremum is $x$, and its values at $1/2$ and $1/4$ tend to $c_2$ and $x$.
+
+Finally, for any fixed $\delta>0$, outside distance $\delta s$ of the quarter turns, the two triangles of denominator four are at most $(x-\delta/2)_+$. All denominators $q\ge6$ have heights at most $\max(c_6,x/3)<x$. By~\eqref{eq:exact} every strict winner is farther than $a_0$ from the half turn, where the half-turn triangle is at most $(c_2-a_0/(2s))_+$. These bounds leave a strictly positive limiting gap from $x$. The conditional uniform approximation proves the localization claim.
+\end{proof}
+
+\begin{remark}[Ties]
+For Haar input the event $E_0$ agrees almost surely with failure of unique maximization at the half turn. To see this, work on $[0,1/2]$. The curve is a finite minimum over pairings of maxima of affine functions of slopes $\pm1/2$. At an interior maximum its value times four is the difference of two shorter pair distances, say $v_i-v_j$. At the half turn it is $1-2v_k$ for some pair $k$. On each open cell of fixed shorter orientations, the distances are affine functions of the observations, with gradients of the form $e_a-e_b$ for coordinate vectors $e_a,e_b$. The gradient of $v_i-v_j$ cannot equal $-2\nabla v_k$, since this would require the same unordered edge in both orientations on one cell. At zero a tie would require $v_i+v_k=1/2$, again a nonconstant affine condition. The cell boundaries and all these exceptional hyperplanes have probability zero by absolute continuity, which survives the integer power map.
+\end{remark}
+
+\section{What can be checked at finite size?}
+Consider six points on a circle divided into 24 ticks. Fix five at $0,1,11,14,17$ and move the other point. For each of the 15 pairings, let $a,b$ be its smallest and largest shorter distances in ticks. At requested separation $t\in[0,12]$ the pairing costs $\max(t-a,b-t)/2$. The minimum over pairings is piecewise linear. All possible changes of slope are at half ticks, because the intercepts are half integers. Thus the following table is exact.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Moving point & $D(0)$ & $D(1/4)$ & $D(1/2)$ & Maximum & A hardest request\\
+\midrule
+7 & 2 & 1.5 & 1 & 2 & $0^\circ$ \\
+8 & 1.5 & 1.5 & 1.5 & 1.75 & $97.5^\circ$ \\
+9 & 1.5 & 1.5 & 2 & 2 & $180^\circ$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Costs are in ticks and requests in the last column are in degrees. The middle row illustrates why the fixed-quarter and optimized events merit separate statements. A competitor close to a quarter turn can win even though a quarter turn itself does not strictly beat a half turn.
+
+The accompanying script tests the projection identities by exact arithmetic on finite periods, checks the division into frequency ranges and compares two matching algorithms on small grids. Repeated points and exact ties occur on these grids. Such checks address the finite identities only. In particular, neither the table nor the 6,624 draws in~\cite{Half} estimates the rare-event exponent. Most of the larger simulations there compared zero and a half turn without optimizing the intervening angles.
+
+\paragraph{Open questions.}
+The leading logarithmic rate leaves open the ratio between the two probabilities in~\eqref{eq:main}--\eqref{eq:fixed}. One would need to resolve the gain from optimizing in a window of width $o(s)$ around a quarter turn. A second question concerns the fluctuations of that gain and its dependence on the two competing extremes. At ordinary upset size the conditional profile has a tie at leading order. A finer law must distinguish those two heights.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
