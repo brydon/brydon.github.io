@@ -29,7 +29,6 @@
 #dice-game.diner-mode::backdrop{background:#060b0dd9;backdrop-filter:blur(2px)}
 #diner-scene{min-height:100%;padding:clamp(28px,8vw,100px);display:flex;flex-direction:column;justify-content:center}
 #diner-scene[hidden],#dice-content[hidden],#diner-static[hidden]{display:none}
-#diner-title{font-size:10px;font-weight:400;letter-spacing:5px;color:#b4a582;margin:0 0 36px}
 #diner-text{font:clamp(18px,3.4vw,32px)/1.65 Georgia,serif;max-width:860px;min-height:9em;margin:0;white-space:pre-wrap;text-shadow:0 2px 15px #000}
 .diner-paragraph{display:block;margin-top:1em}
 #diner-text strong{color:#f4c77c;font-weight:400}

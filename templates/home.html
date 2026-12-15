@@ -94,7 +94,7 @@
     <button type="button" class="scene-secret" id="wedding-ring" aria-label="Inspect the gold wedding band" hidden></button>
     <button type="button" class="scene-secret" id="bookshelf-die" aria-label="Pick up the twenty-sided die" aria-haspopup="dialog" aria-controls="dice-game" hidden></button>
     <button type="button" class="scene-secret" id="shelf-cradle" aria-label="Set Newton’s cradle swinging" hidden></button>
-    <button type="button" class="scene-secret" id="bookshelf-cube" aria-label="Pick up the Rubik’s cube" hidden></button>
+    <button type="button" class="scene-secret" id="bookshelf-cube" aria-label="Pick up the Rubik’s cube" aria-haspopup="dialog" aria-controls="cube-game" hidden></button>
     <button type="button" class="scene-secret" id="receipt" aria-label="Inspect the desk mug" hidden></button>
     <button type="button" class="scene-secret" id="feynman-book" aria-label="Take down Feynman’s Lectures on Physics, volume II" hidden></button>
     <button type="button" class="scene-secret" id="service-note" aria-label="Read the fallen scrap of paper" aria-haspopup="dialog" aria-controls="discovery" hidden></button>
@@ -116,38 +116,49 @@
     <a id="replacement-search" href="https://www.google.com/search?q=buy%20a%20new%20computer%20and%20idyllic%20log%20cabin" target="_blank" rel="noopener noreferrer" hidden>Shop for replacements ↗</a>
     <div class="cabin-settings"><button type="button" id="sound-toggle" aria-pressed="false" aria-label="Turn ambient sound on">Sound off</button><button type="button" id="night-toggle" aria-pressed="false" aria-label="Switch to evening">Daylight</button></div>
   </footer>
-  <dialog id="discovery" aria-label="Cabin detail">
-    <button type="button" data-close="discovery" aria-label="Close discovery">×</button>
+  <dialog id="discovery" class="object-viewer" aria-label="Cabin detail">
+    <button type="button" data-close="discovery" class="put-back" aria-label="Close discovery">×</button>
     <figure></figure>
   </dialog>
-  <dialog id="dice-game" aria-label="Twenty-sided die">
+  <dialog id="dice-game" class="object-viewer" aria-label="Twenty-sided die">
     <div id="dice-content">
-      <button type="button" id="dice-close" aria-label="Put the die back">×</button>
+      <button type="button" id="dice-close" class="put-back" aria-label="Put the die back">×</button>
       <button type="button" id="dice-roll" aria-label="Roll the twenty-sided die">
         <canvas id="dice-canvas" aria-hidden="true"></canvas>
       </button>
       <span id="dice-status" class="diner-sr" role="status"></span>
     </div>
     <section id="diner-scene" aria-labelledby="diner-title" hidden>
-      <h2 id="diner-title">SOMEWHERE ELSE</h2><p id="diner-text" aria-hidden="true"></p><p id="diner-announcement" class="diner-sr" role="status"></p>
+      <h2 id="diner-title" class="diner-sr">Diner</h2><p id="diner-text" aria-hidden="true"></p><p id="diner-announcement" class="diner-sr" role="status"></p>
       <canvas id="diner-static" aria-hidden="true" hidden></canvas><button type="button" id="diner-return">Back to the cabin</button>
     </section>
   </dialog>
-  <dialog id="cube-game" aria-labelledby="cube-title" aria-describedby="cube-instructions">
-    <div class="cube-header"><div><span class="eyebrow">FROM THE BOOKSHELF</span><h2 id="cube-title">One more turn.</h2></div><button type="button" id="cube-close" aria-label="Put the cube back">×</button></div>
+  <dialog id="cube-game" class="object-viewer" aria-label="Rubik’s cube" aria-describedby="cube-instructions">
+    <button type="button" id="cube-close" class="put-back" aria-label="Put the cube back">×</button>
     <div class="cube-layout">
       <div class="cube-play">
         <div class="cube-stage"><canvas id="cube-canvas" tabindex="0" role="img" aria-label="Interactive Rubik’s cube"></canvas></div>
-        <div class="cube-play-footer"><p id="cube-status" role="status">Six colours. A little patience.</p><div class="cube-stats"><span id="cube-moves">0 turns</span><span id="cube-time" role="timer" aria-label="Time spent solving">00:00</span></div><p id="cube-history">Your turns will appear here.</p><p class="cube-instructions" id="cube-instructions">Drag to look around. Tap a face to turn it.<br><kbd>U R F D L B</kbd> turn faces. <kbd>Shift</kbd> reverses, <kbd>Z</kbd> undoes. Arrows rotate the view.<br>Practice starts solved. Your progress stays until you reload.</p></div>
+        <p id="cube-status" role="status"></p>
+        <div class="cube-stats" hidden><span id="cube-moves"></span><span id="cube-time" role="timer" aria-label="Time spent solving">00:00</span></div>
       </div>
-      <section class="cube-controls" aria-labelledby="cube-controls-title">
-        <h3 id="cube-controls-title">Turn a face</h3><p class="cube-help">↺ counterclockwise &nbsp; ↻ clockwise<br>As seen looking straight at that face.</p>
+      <details class="cube-controls">
+        <summary>Controls</summary>
+        <div class="cube-actions">
+          <button type="button" id="cube-undo" aria-disabled="true">Undo</button>
+          <button type="button" id="cube-scramble">Scramble</button>
+          <button type="button" id="cube-practice" aria-label="Practice with a solved cube">Practice</button>
+          <button type="button" id="cube-view">Reset view</button>
+        </div>
+        <p id="cube-history"></p>
         <div class="cube-faces"></div>
-        <div class="cube-actions"><button type="button" id="cube-undo" aria-disabled="true">Undo</button><button type="button" id="cube-scramble">Scramble</button><button type="button" id="cube-practice" aria-label="Practice with a solved cube">Practice</button><button type="button" id="cube-view">Reset view</button></div>
-
-      </section>
+        <p class="cube-instructions" id="cube-instructions">Drag to look around. Tap a face or press <kbd>U R F D L B</kbd> to turn it. Hold <kbd>Shift</kbd> to reverse. <kbd>Z</kbd> undoes. Arrow keys rotate the view.</p>
+        <details class="cube-reference">
+          <summary>Sticker map &amp; colours</summary>
+          <p>Each face viewed from the outside, top row first. U white · R red · F green · D yellow · L orange · B blue.</p>
+          <div class="cube-map"></div>
+        </details>
+      </details>
     </div>
-    <details class="cube-reference"><summary>Sticker map &amp; colours</summary><p>Each face viewed from the outside, top row first. Letters identify sticker colours: U white · R red · F green · D yellow · L orange · B blue.</p><div class="cube-map"></div></details>
   </dialog>
   <div id="toast" role="status" hidden></div>
   <!-- A service manual is tucked away at /.well-known/switchback.txt. -->

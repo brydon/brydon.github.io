@@ -1,5 +1,5 @@
 /* The cabin stays behind the object. The dialog itself has no visible surface. */
-#discovery, #dice-game {
+.object-viewer {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -13,12 +13,12 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
-#discovery[open], #dice-game[open]:not(.diner-mode) { display: grid; place-items: center; }
-#discovery::backdrop, #dice-game::backdrop {
+.object-viewer[open]:not(.diner-mode) { display: grid; place-items: center; }
+.object-viewer::backdrop {
   background: radial-gradient(ellipse, #0e201e66, #081616ce);
   backdrop-filter: blur(6px);
 }
-#discovery > button, #dice-close {
+.put-back {
   position: fixed;
   z-index: 1;
   top: max(10px, env(safe-area-inset-top));
@@ -32,7 +32,7 @@
   border: 0;
   border-radius: 50%;
 }
-:is(#discovery > button, #dice-close):is(:hover, :focus-visible) { background: #102725ab; }
+.put-back:is(:hover, :focus-visible) { background: #102725ab; }
 #discovery figure {
   position: relative;
   margin: 0;
@@ -42,7 +42,7 @@
 #discovery :is(img, canvas) { display: block; width: 100%; height: auto; }
 #discovery a:has(img) { display: block; }
 @media (prefers-reduced-motion: no-preference) {
-  #discovery[open] figure, #dice-game[open] #dice-roll { animation: pick-up .24s cubic-bezier(.2,.72,.2,1); }
+  #discovery[open] figure, #dice-game[open] #dice-roll, #cube-game[open] .cube-stage { animation: pick-up .24s cubic-bezier(.2,.72,.2,1); }
   @keyframes pick-up { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 }
 

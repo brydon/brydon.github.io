@@ -36,9 +36,10 @@ export function createCubeGame(dialog,{initialState,onChange}){
   function update(){
     const solved=session.solved&&session.started&&!animation;
     dialog.classList.toggle('cube-solved',solved);
-    $('#cube-status').textContent=animation?'Turning…':solved?'Solved. Nicely done.':session.solved?'A clean slate. Try a few turns.':'Six colours. A little patience.';
+    $('#cube-status').textContent=solved?'Solved!':'';
+    $('.cube-stats').hidden=!session.started;
     $('#cube-moves').textContent=session.history.length+' '+(session.history.length===1?'turn':'turns');
-    $('#cube-history').textContent=session.history.length?'Last turns: '+session.history.slice(-9).map(moveLabel).join('  '):'Your turns will appear here.';
+    $('#cube-history').textContent=session.history.length?'Last turns: '+session.history.slice(-9).map(moveLabel).join('  '):'';
     $('#cube-undo').setAttribute('aria-disabled',String(!session.history.length||!!animation||contextLost));
     for(const button of faceButtons)button.setAttribute('aria-disabled',String(!!animation||contextLost));
     for(const face of FACE_KEYS){
@@ -117,12 +118,11 @@ export function createCubeGame(dialog,{initialState,onChange}){
   $('#cube-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{shown=false;pause();observer.disconnect();});
   dialog.addEventListener('click',event=>{
-    if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();
-    if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();
+    if(event.target===dialog)dialog.close();
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else resume();});
   canvas.addEventListener('webglcontextlost',event=>{
-    event.preventDefault();contextLost=true;pause();update();$('#cube-status').textContent='Your puzzle is safe. Waiting for graphics to recover.';
+    event.preventDefault();contextLost=true;pause();update();$('#cube-status').textContent='Waiting for graphics to recover.';
   });
   canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;update();resize();resume();});
   update();
