@@ -92,10 +92,10 @@ export function createCabinAudio(context,samples){
       tone(heavy?155:195+random()*35,at,heavy?.05:.032,heavy?.035:.022,'sine',master,.003);
       burst(at+.025,.016,.004,2400,'highpass');return true;
     },
-    dice(){
+    dice(impacts){
       if(!enabled||context.state!=='running'||!state.inside||state.burning)return ()=>{};
       const nodes=[];
-      for(const [i,offset]of [0,.09,.21,.38,.61,.91,1.28].entries()){
+      for(const [i,offset]of impacts.entries()){
         const at=context.currentTime+offset,level=.043*(1-i*.115);
         nodes.push(burst(at,.028,level,2100),tone(330+random()*200,at,.045,level,'triangle',master,.002));
       }

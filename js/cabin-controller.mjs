@@ -140,7 +140,7 @@ $('bookshelf-die').addEventListener('click',async()=>{
   try{
     if(!diceGame){
       const {createDiceGame}=await import('./dice-game.mjs');
-      diceGame=createDiceGame($('dice-game'),{onRoll:()=>audio?.dice(),onResult:value=>scene.setDieResult(value),onDim:amount=>scene.dramaticDim(amount),onStatic:()=>audio?.static()});
+      diceGame=createDiceGame($('dice-game'),{onRoll:impacts=>audio?.dice(impacts),onResult:value=>scene.setDieResult(value),onDim:amount=>scene.dramaticDim(amount),onStatic:()=>audio?.static()});
     }
     if(view==='inside'&&!melting&&!document.querySelector('dialog[open]'))diceGame.open();
   }catch(error){console.error('Die failed to load:',error);$('toast').textContent='The die couldn’t load. Please try again.';$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,4000);}

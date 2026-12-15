@@ -92,7 +92,7 @@
     <button type="button" class="scene-secret" id="couple-portrait" aria-label="Look at the framed picture" hidden></button>
     <button type="button" class="scene-secret" id="desk-notebook" aria-label="Inspect the drawing in the desk notebook" aria-haspopup="dialog" aria-controls="discovery" hidden></button>
     <button type="button" class="scene-secret" id="wedding-ring" aria-label="Inspect the gold wedding band" hidden></button>
-    <button type="button" class="scene-secret" id="bookshelf-die" aria-label="Pick up the twenty-sided die" hidden></button>
+    <button type="button" class="scene-secret" id="bookshelf-die" aria-label="Pick up the twenty-sided die" aria-haspopup="dialog" aria-controls="dice-game" hidden></button>
     <button type="button" class="scene-secret" id="shelf-cradle" aria-label="Set Newton’s cradle swinging" hidden></button>
     <button type="button" class="scene-secret" id="bookshelf-cube" aria-label="Pick up the Rubik’s cube" hidden></button>
     <button type="button" class="scene-secret" id="receipt" aria-label="Inspect the desk mug" hidden></button>
@@ -120,11 +120,13 @@
     <button type="button" data-close="discovery" aria-label="Close discovery">×</button>
     <figure></figure>
   </dialog>
-  <dialog id="dice-game" aria-labelledby="dice-title">
+  <dialog id="dice-game" aria-label="Twenty-sided die">
     <div id="dice-content">
-      <div class="dice-header"><div><span class="eyebrow">FROM THE BOOKSHELF</span><h2 id="dice-title">A little luck.</h2></div><button type="button" id="dice-close" aria-label="Put the die back">×</button></div>
-      <div class="dice-stage"><canvas id="dice-canvas" role="button" tabindex="0" aria-label="Roll the twenty-sided die"></canvas></div>
-      <div class="dice-footer"><p id="dice-status" role="status">Twenty possibilities.</p><button type="button" id="dice-roll">Roll it</button><p class="dice-hint">Sound follows the cabin’s sound switch.</p></div>
+      <button type="button" id="dice-close" aria-label="Put the die back">×</button>
+      <button type="button" id="dice-roll" aria-label="Roll the twenty-sided die">
+        <canvas id="dice-canvas" aria-hidden="true"></canvas>
+      </button>
+      <span id="dice-status" class="diner-sr" role="status"></span>
     </div>
     <section id="diner-scene" aria-labelledby="diner-title" hidden>
       <h2 id="diner-title">SOMEWHERE ELSE</h2><p id="diner-text" aria-hidden="true"></p><p id="diner-announcement" class="diner-sr" role="status"></p>

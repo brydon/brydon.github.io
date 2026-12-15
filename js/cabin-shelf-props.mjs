@@ -2,12 +2,13 @@ import * as THREE from './vendor/three.module.min.js';
 import {d20Faces,cradlePose} from './d20-state.mjs';
 import {finishGearMaterials} from './gear-materials.mjs';
 
-export function createD20(){
+export function createD20(textureScale=1){
   const die=new THREE.Group();die.name='Purple twenty-sided die';
   const geometry=new THREE.IcosahedronGeometry(.083,0),faces=d20Faces(geometry);
   die.userData.faces=faces;
   const values=faces.map(face=>face.value);
-  const image=document.createElement('canvas');image.width=640;image.height=128;const c=image.getContext('2d');
+  const image=document.createElement('canvas');image.width=640*textureScale;image.height=128*textureScale;const c=image.getContext('2d');
+  c.scale(textureScale,textureScale);
   c.fillStyle='#57335e';c.fillRect(0,0,640,128);c.textAlign='center';c.fillStyle='#ecd390';c.font='bold 21px Georgia';
   const uv=[];for(let i=0;i<20;i++){
     const x=(i%10)*64,y=Math.floor(i/10)*64;c.fillText(String(values[i]),x+32,y+40);
