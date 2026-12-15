@@ -8,4 +8,4 @@ export const PLACES = [
   {id:'contact',short:'Contact',category:'The mailbox',title:'Say hello.',page:'contact'},
 ];
 export const byId=id=>PLACES.find(p=>p.id===id);
-export const NAV=[['research','Research'],['code','Code'],['teaching','Teaching'],['blog','Writing'],['about','About'],['contact','Contact']];
+export const NAV=[['research','Research'],['code','Code'],['teaching','Teaching'],['blog','Blog'],['about','About'],['contact','Contact']];

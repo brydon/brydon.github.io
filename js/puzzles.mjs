@@ -11,7 +11,7 @@ export async function command(input){
   case'help':return{text:'help                 this page\nls [-a]              look around\ncat <file>           read a file\nbase64 -d <file>      decode a note\nsha256 <words>       hash a phrase\nclear                clear the screen\nexit                 back to the valley'};
   case'ls':return{text:arg==='-a'?'README.txt   friend.b64   .route.sha256   .service.png':'README.txt   friend.b64'};
   case'cat':
-   if(arg==='README.txt')return{text:'SWITCHBACK / CABIN\n\nSpare cables in the bottom drawer.\nClose the door behind you.\nThe dog has already picked a spot.'};
+   if(arg==='README.txt')return{text:'Spare cables in the bottom drawer.\nClose the door behind you.\nThe dog has already picked a spot.'};
    if(arg==='friend.b64')return{text:FRIEND_NOTE};
    if(arg==='.service.png')return{image:'/images/switchback/service-064.png'};
    if(arg==='.route.sha256')return{text:ROUTE_DIGEST};

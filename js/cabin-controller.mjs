@@ -29,12 +29,11 @@ function soundState(values){
 const storage={get(key){try{return localStorage.getItem('switchback:'+key);}catch{return null;}},set(key,value){try{localStorage.setItem('switchback:'+key,value);}catch{/* Preferences are optional. */}}};
 const pages=new Set(['home','research','code','about','teaching','blog','contact','terminal']);
 function engage(){if(engaged)return;engaged=true;document.body.classList.add('has-arrived');setTimeout(()=>$('cabin-intro').hidden=true,450);}
-function enter(){if(melting)return;if(!scene){location.href='/home.html';return;}if(view!=='outside')return;engage();view='entering';document.body.classList.add('is-entering');$('enter-cabin').disabled=true;$('cabin-location').textContent='';scene.enter();}
+function enter(){if(melting)return;if(!scene){location.href='/home.html';return;}if(view!=='outside')return;engage();view='entering';document.body.classList.add('is-entering');$('enter-cabin').disabled=true;scene.enter();}
 function outside(){
   soundState({inside:false});
   const revealed=view==='revealing';view='outside';computerRequested=false;document.body.classList.remove('is-entering','is-inside','at-computer','is-revealing');
   $('cabin-intro').hidden=engaged||melting;$('enter-cabin').disabled=false;$('cabin-camera').hidden=false;$('leave-cabin').hidden=true;$('computer-back').hidden=true;
-  $('cabin-location').textContent=melting?'DOG SAFE. CABIN WARRANTY VOID.':revealed?'THE LONG WAY HOME':'A LITTLE PLACE IN THE MOUNTAINS';
   if(melting){
     $('rebuild-cabin').hidden=false;
     if(!replacementQueued){replacementQueued=true;scene.evacuate(()=>setTimeout(()=>{
@@ -42,9 +41,9 @@ function outside(){
     },3000));}
   }
   else if(!engaged)$('enter-cabin').focus({preventScroll:true});
-  if(revealed){$('toast').textContent='You took the long way. Welcome to the midnight valley.';$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,8000);}
+  if(revealed){$('toast').textContent='Midnight valley unlocked.';$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,3000);}
 }
-function entered(){soundState({inside:true});view=computerRequested?'focusing':'inside';document.body.classList.add('is-inside');$('cabin-intro').hidden=true;$('cabin-camera').hidden=computerRequested;$('leave-cabin').hidden=false;$('leave-cabin').disabled=false;$('cabin-location').textContent='AFTER HOURS';}
+function entered(){soundState({inside:true});view=computerRequested?'focusing':'inside';document.body.classList.add('is-inside');$('cabin-intro').hidden=true;$('cabin-camera').hidden=computerRequested;$('leave-cabin').hidden=false;$('leave-cabin').disabled=false;}
 function leave(){if(view==='computer'||view==='focusing'){room();return;}if(view!=='inside'||!scene)return;view='exiting';$('leave-cabin').disabled=true;document.body.classList.remove('is-inside');scene.exit();}
 function computer(page){
   if(melting||view==='revealing'||(page!==undefined&&!pages.has(page)))return;
@@ -59,7 +58,6 @@ function computerChanged(focused){
   if(view==='revealing'||melting)return;
   view=focused?'computer':'inside';computerRequested=focused;
   document.body.classList.toggle('at-computer',focused);$('cabin-camera').hidden=focused;$('computer-back').hidden=!focused;$('leave-cabin').hidden=focused;
-  $('cabin-location').textContent=focused?'SWITCHBACK OS / ONLINE':'AFTER HOURS';
   if(!focused)$('desk-terminal').focus({preventScroll:true});
 }
 function room(){if(!scene)return;scene.room();computerRequested=false;view='unfocusing';}
@@ -173,13 +171,13 @@ window.addEventListener('message',event=>{
   if(event.data.type==='key'&&view==='computer'&&!melting&&(event.data.value==='tap'||event.data.value==='enter'))audio?.key(event.data.value==='enter');
   if(event.data.type==='discovery'&&scene&&!melting){
     soundState({aurora:true});
-    storage.set('overlook','found');scene.unlock();evening(true,false);view='revealing';computerRequested=false;document.body.classList.add('is-revealing');$('computer-back').hidden=true;$('leave-cabin').hidden=true;$('cabin-camera').hidden=true;$('cabin-location').textContent='THE VALLEY HAS ONE MORE THING TO SHOW YOU';scene.reveal();
+    storage.set('overlook','found');scene.unlock();evening(true,false);view='revealing';computerRequested=false;document.body.classList.add('is-revealing');$('computer-back').hidden=true;$('leave-cabin').hidden=true;$('cabin-camera').hidden=true;scene.reveal();
   }
   if(event.data.type==='effect'&&scene&&!melting){
     if(event.data.value==='pet'){scene.pet();audio?.pet();}
     if(event.data.value==='administrator'){storage.set('administrator','found');scene.administrator();room();}
     if(event.data.value==='meltdown'){
-      melting=true;view='burning';scene.clearKeys();$('computer-back').hidden=true;$('leave-cabin').hidden=true;$('cabin-camera').hidden=true;$('cabin-location').textContent='DOG EVACUATED. CABIN WARRANTY VOID.';
+      melting=true;view='burning';scene.clearKeys();$('computer-back').hidden=true;$('leave-cabin').hidden=true;$('cabin-camera').hidden=true;
       setTimeout(()=>{soundState({burning:true,boiling:false});scene?.explode();audio?.explode();},650);
     }
   }
