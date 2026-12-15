@@ -4,9 +4,9 @@ import {prepareAudioSamples} from './audio-preload.mjs';
 import {createSoundPreference,isSoundRestoreGesture} from './sound-preference.mjs';
 import {CABIN_NOTES} from './cabin-notes.mjs';
 import {projectedVolumeBounds} from './hit-area.mjs';
-import {REWARD_CODE} from './cabin-reward.mjs';
-import {RED_HERRING_FACT,RED_HERRING_ASIDE} from './poster-history.mjs';
+import {createDiscoveryViewer} from './cabin-discoveries.mjs';
 const $=id=>document.getElementById(id);
+const discover=createDiscoveryViewer($('discovery'));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let scene,view='outside',computerRequested=false,audio,melting=false,engaged=false,replacementQueued=false;
 let audioContext,audioReady;
@@ -67,7 +67,7 @@ $('enter-cabin').addEventListener('click',enter);$('leave-cabin').addEventListen
 $('rebuild-cabin').addEventListener('click',()=>location.assign('/'));
 $('cabin-door').addEventListener('click',()=>view==='inside'?leave():enter());
 $('wall-poster').addEventListener('click',()=>{
-  if(view==='inside'&&!melting&&scene?.posterTap()==='note')discover('A fish fact',`<p>${RED_HERRING_FACT}</p><p>${RED_HERRING_ASIDE}</p><p><small><a href="https://fishbase.se/glossary/Glossary.php?language=english&q=Red+herring&sc=is" target="_blank" rel="noopener noreferrer">FishBase</a></small></p>`);
+  if(view==='inside'&&!melting&&scene?.posterTap()==='note')discover('wall-poster',scene);
 });
 $('wall-poster').addEventListener('keydown',event=>{if(event.repeat&&(event.key==='Enter'||event.key===' '))event.preventDefault();});
 $('pet-dog').addEventListener('click',()=>{if(view==='inside'){scene?.pet();audio?.pet();}});
@@ -119,34 +119,9 @@ for(const type of ['pointerdown','keydown'])document.addEventListener(type,event
   if(isSoundRestoreGesture(event))soundPreference.gesture();
 },{capture:true});
 document.addEventListener('visibilitychange',()=>{scene?.clearKeys();audio?.visibility(!document.hidden).catch(()=>{});});
-function discover(title,copy){scene?.clearKeys();$('discovery').classList.remove('chalkboard-discovery','bitmap-discovery','recipe-discovery','portrait-discovery','notebook-discovery');$('discovery-title').textContent=title;$('discovery-copy').innerHTML=copy;if(!$('discovery').open)$('discovery').showModal();}
-for(const note of CABIN_NOTES)$(note.id).addEventListener('click',()=>{if(view==='inside'&&!melting){discover(note.title,note.copy);if(note.id==='coffee-recipe')$('discovery').classList.add('recipe-discovery');}});
-$('chalkboard').addEventListener('click',()=>{
-  if(view!=='inside'||!scene)return;
-  discover('Working notes','');$('discovery').classList.add('chalkboard-discovery');
-  const board=document.createElement('img');board.className='chalkboard-study';board.src=scene.chalkboardImage();board.width=1536;board.height=1220;
-  board.alt='Chalk diagrams of Delaney chambers and a hexagonal tiling, the circulant C12(1,3,4), a sparse companion matrix with its matching intercyclic digraph, and a schematic supercritical Hopf bifurcation for the chemostat.';
-  $('discovery-copy').append(board);
-});
-$('wedding-ring').addEventListener('click',()=>{
-  if(view==='inside'&&!melting)discover('A most precious item','<p>You have the overwhelming sense that this is a most precious item. That you should keep it secret, and keep it safe.</p>');
-});
-$('couple-portrait').addEventListener('click',()=>{
-  if(view!=='inside'||melting||!scene)return;
-  discover('A Lovely Coufle','');$('discovery').classList.add('portrait-discovery');
-  const portrait=document.createElement('img');portrait.className='couple-portrait';
-  portrait.src='/images/switchback/brydon-and-wife.png';portrait.width=1448;portrait.height=1086;
-  portrait.alt='Pixel-art selfie of Brydon and his wife at sunset in front of the Toronto skyline and the CN Tower.';
-  $('discovery-copy').append(portrait);
-});
-$('desk-notebook').addEventListener('click',()=>{
-  if(view!=='inside'||melting||!scene)return;
-  discover('Drawing hands','');$('discovery').classList.add('notebook-discovery');
-  const sketch=document.createElement('img');sketch.className='notebook-study';
-  sketch.src='/images/switchback/robot-drawing-hands.png';
-  sketch.alt='A graphite sketch of two robot hands drawing one another, with articulated fingers and unfinished pencil lines fading into the paper.';
-  $('discovery-copy').append(sketch);
-});
+for(const id of [...CABIN_NOTES.map(note=>note.id),'chalkboard','wedding-ring','couple-portrait','desk-notebook']){
+  $(id).addEventListener('click',()=>{if(view==='inside'&&!melting&&scene)discover(id,scene);});
+}
 let cubeGame,cubeLoading=false;
 $('bookshelf-cube').addEventListener('click',async()=>{
   if(view!=='inside'||melting||!scene||cubeLoading)return;
@@ -172,29 +147,26 @@ $('bookshelf-die').addEventListener('click',async()=>{
   finally{diceLoading=false;}
 });
 $('shelf-cradle').addEventListener('click',()=>{if(view==='inside'&&!melting)scene?.releaseCradle();});
-function readMug(){discover('The warm mug','<p>Letters have appeared in the glaze:</p><p><code>take the</code></p>');}
 $('receipt').addEventListener('click',()=>{
   if(view!=='inside'||melting||!scene)return;
-  if(scene.coffeeClueRevealed())readMug();
-  else if(!scene.coffeeAction('mug'))discover('The desk mug','<p>An empty mug. The glaze feels cool.</p>');
+  if(scene.coffeeClueRevealed())discover('warm-mug',scene);
+  else if(!scene.coffeeAction('mug'))discover('empty-mug',scene);
 });
-function visit(place,title,copy){if(!scene||view!=='outside'||melting)return;engage();view='walking';scene.visit(place,()=>{view='outside';discover(title,copy);});}
-$('bridge-note').addEventListener('click',()=>visit('bike','The luggage tag','<p>Pressed into the leather:</p><p><code>long way</code></p>'));
-$('camp-note').addEventListener('click',()=>visit('fire','A carving in the stone','<p><code>home</code></p>'));
-$('reward-sign').addEventListener('click',()=>{
-  if(!scene?.rewardVisible())return;
-  visit('sign','The long way home',`<p><code style="overflow-wrap:anywhere">${REWARD_CODE}</code></p><p><a href="/contact.html" target="_blank" rel="noopener noreferrer">Contact me</a> with this code and thanks for taking the time to look around!</p>`);
-});
+function visit(place,id){
+  if(!scene||view!=='outside'||melting)return;
+  engage();view='walking';
+  scene.visit(place,()=>{view='outside';discover(id,scene);});
+}
+$('bridge-note').addEventListener('click',()=>visit('bike','bridge-note'));
+$('camp-note').addEventListener('click',()=>visit('fire','camp-note'));
+$('reward-sign').addEventListener('click',()=>{if(scene?.rewardVisible())visit('sign','reward-sign');});
 $('feynman-book').addEventListener('click',()=>{
   if(view==='inside'&&!melting&&scene){scene.clearKeys();scene.releaseBookNote();}
 });
 $('service-note').addEventListener('click',()=>{
   if(view!=='inside'||melting||!scene?.canReadFallenNote())return;
-  discover('A scrap of paper','<a href="/images/switchback/service-064.png" target="_blank" rel="noopener noreferrer"><img class="service-scan" src="/images/switchback/service-064.png" width="384" height="176" alt="A scrap of paper with printed characters"></a>');
-  $('discovery').classList.add('bitmap-discovery');
+  discover('service-note',scene);
 });
-document.querySelector('[data-close="discovery"]').addEventListener('click',()=>$('discovery').close());
-$('discovery').addEventListener('click',event=>{const dialog=$('discovery');if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)dialog.close();});
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin||event.source!==$('computer-frame')?.contentWindow||event.data?.source!=='switchback-desktop')return;
   if(event.data.type==='room')room();
@@ -216,7 +188,7 @@ function sceneError(){$('scene-loading').hidden=true;$('scene-fallback').hidden=
 async function init(){
   try{
     const {createCabinScene}=await import('./cabin-scene.mjs');
-    scene=await createCabinScene($('cabin-canvas'),{reducedMotion,onEnter:entered,onExit:outside,onComputer:computerChanged,onError:sceneError,onCradle:strength=>audio?.cradle(strength),onKettle:boiling=>soundState({boiling}),onCoffee:(coffee,coffeeWater)=>{soundState({coffee,coffeeWater});if(coffee==='served'&&view==='inside'&&!melting)readMug();}});
+    scene=await createCabinScene($('cabin-canvas'),{reducedMotion,onEnter:entered,onExit:outside,onComputer:computerChanged,onError:sceneError,onCradle:strength=>audio?.cradle(strength),onKettle:boiling=>soundState({boiling}),onCoffee:(coffee,coffeeWater)=>{soundState({coffee,coffeeWater});if(coffee==='served'&&view==='inside'&&!melting)discover('warm-mug',scene);}});
     $('scene-loading').hidden=true;if(storage.get('overlook')==='found')scene.unlock();if(storage.get('administrator')==='found')scene.administrator();const preference=storage.get('eveningOverride');evening(preference===null?isEvening():preference==='true',false);
     function area(id,vertices,enabled,volume=false){
       const button=$(id);button.hidden=!enabled;if(!enabled)return;

@@ -53,11 +53,11 @@ export function createCoffeeStation(cabin,onChange=()=>{}){
   stoneware([[0,0],[.075,0],[.086,.002],[.093,.008],[.097,.017],[.100,.035],[.102,.050],[.098,.055]],clay,'Unglazed clay foot');
   stoneware([[.1018,.047],[.106,.051],[.107,.058],[.108,.075],[.109,.11],[.110,.17],[.111,.221],[.111,.228],[.102,.228],[.101,.216],[.093,.075],[.087,.032],[.080,.026],[0,.026]],ceramic,'Cream glazed hollow mug');
   stoneware([[.111,.2265],[.1115,.229],[.1105,.231],[.103,.231],[.1018,.229],[.102,.2265]],clay,'Thin unglazed rim');
-  const handlePath=new THREE.CatmullRomCurve3([[-.113,.179,0],[-.157,.190,0],[-.196,.178,0],[-.212,.148,0],[-.205,.116,0],[-.172,.089,0],[-.113,.078,0]].map(p=>new THREE.Vector3(...p)));
-  const handle=mesh(new THREE.TubeGeometry(handlePath,40,.013,8,false),'#ece8df',0,0,0,mug);handle.material=ceramic;handle.name='Smooth oval mug handle';
-  const mugCoffee=cylinder(.09,.082,.16,0,.106,0,'#533322',20,mug);mugCoffee.name='Coffee in the desk mug';mugCoffee.visible=false;
+  const handlePath=new THREE.CatmullRomCurve3([[-.104,.177,0],[-.157,.190,0],[-.196,.178,0],[-.212,.148,0],[-.205,.116,0],[-.172,.089,0],[-.104,.078,0]].map(p=>new THREE.Vector3(...p)));
+  const handle=mesh(new THREE.TubeGeometry(handlePath,40,.013,16,false),'#ece8df',0,0,0,mug);handle.material=ceramic;handle.name='Smooth oval mug handle';
+  const mugCoffee=cylinder(.101,.082,.16,0,.106,0,'#533322',32,mug);mugCoffee.name='Coffee in the desk mug';mugCoffee.visible=false;
   const ink=label(320,90,'#35463c','rgba(0,0,0,0)');ink.material.transparent=true;ink.material.depthWrite=false;ink.draw('take the');
-  const lettering=new THREE.Mesh(new THREE.CylinderGeometry(.111,.1102,.038,20,1,true,-.61,1.22),ink.material);lettering.name='Warm mug lettering';lettering.position.set(0,.13,0);lettering.visible=false;mug.add(lettering);
+  const lettering=new THREE.Mesh(new THREE.CylinderGeometry(.111,.1102,.054,28,1,true,-.86,1.72),ink.material);lettering.name='Warm mug lettering';lettering.position.set(0,.13,0);lettering.visible=false;mug.add(lettering);
   const mugSteam=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,0),new THREE.MeshBasicMaterial({color:'#e6ddc6',transparent:true,opacity:.2,depthWrite:false}),10);mugSteam.visible=false;mug.add(mugSteam);
   const servingStream=new THREE.Mesh(new THREE.CylinderGeometry(.004,.003,1,7),new THREE.MeshStandardMaterial({color:'#785136',roughness:.3}));servingStream.name='Coffee into the desk mug';servingStream.visible=false;cabin.add(servingStream);
 
@@ -124,6 +124,7 @@ export function createCoffeeStation(cabin,onChange=()=>{}){
   function worldPoint(x,y,z){return station.localToWorld(new THREE.Vector3(x,y,z));}
   function quad(x,y,z,w,h){return [[x-w/2,y+h/2,z],[x+w/2,y+h/2,z],[x+w/2,y-h/2,z],[x-w/2,y-h/2,z]].map(p=>worldPoint(...p).toArray());}
   return {
+    mug,
     action(object,options){const accepted=coffeeAction(state,object,options);if(accepted)notify();return accepted;},
     get phase(){return state.phase;},get progress(){return coffeeProgress(state);},
     get filling(){return state.water==='filling';},get fillProgress(){return fillProgress(state);},
@@ -131,7 +132,7 @@ export function createCoffeeStation(cabin,onChange=()=>{}){
     fillTarget(){return worldPoint(.27,.24,.025);},
     hitAreas(){return {grinder:quad(.54,.185,.285,.27,.37),v60:quad(-.21,.414,.17,.33,.25),gooseneck:quad(.18,.172,.14,.44,.345)};},
     animate(time,seconds,reduced=false,burning=false){
-      advanceCoffee(state,seconds,{burning});notify();const phase=state.phase,p=coffeeProgress(state),pour=phase==='pouring',fill=state.water==='filling',loading=phase==='loading';
+      advanceCoffee(state,seconds,{burning});const phase=state.phase,p=coffeeProgress(state),pour=phase==='pouring',fill=state.water==='filling',loading=phase==='loading';
       const serving=phase==='serving',served=phase==='served',finished=['brewed','serving','served'].includes(phase),cupFill=served?1:serving?servingFraction(p):0;
       const volume=finished?300-cupFill*240:pour?brewWater(p):0;
       crank.rotation.y=phase==='grinding'?(reduced?0:state.elapsed*15):0;
@@ -163,7 +164,7 @@ export function createCoffeeStation(cabin,onChange=()=>{}){
         const from=cabin.worldToLocal(server.localToWorld(new THREE.Vector3(-.079,.23,0))),to=cabin.worldToLocal(mug.localToWorld(new THREE.Vector3(0,.04+cupFill*.17,0)));
         direction.subVectors(to,from);servingStream.position.copy(from).add(to).multiplyScalar(.5);servingStream.scale.y=direction.length();servingStream.quaternion.setFromUnitVectors(up,direction.normalize());
       }
-      mugCoffee.visible=cupFill>0;mugCoffee.scale.y=Math.max(.001,cupFill);mugCoffee.position.y=.027+.08*cupFill;
+      mugCoffee.visible=cupFill>0;mugCoffee.scale.set(.9+.1*cupFill,Math.max(.001,cupFill),.9+.1*cupFill);mugCoffee.position.y=.027+.08*cupFill;
       lettering.visible=coffeeClueRevealed(state);mugSteam.visible=cupFill>0;
       if(mugSteam.visible)for(let i=0;i<10;i++){const f=reduced?i/10:(time*.0005+i/10)%1;dummy.position.set(Math.sin(i+f*3)*.045*f,.23+f*.25,Math.cos(i*2)*.04*f);dummy.scale.setScalar(.006+Math.sin(f*Math.PI)*.02);dummy.updateMatrix();mugSteam.setMatrixAt(i,dummy.matrix);}mugSteam.instanceMatrix.needsUpdate=mugSteam.visible;
       const fraction=volume/300;coffee.visible=coffeeSurface.visible=volume>0;coffee.scale.y=Math.max(.015,fraction);coffee.position.y=.007+.043*fraction;coffeeSurface.position.y=.010+.085*fraction;coffeeSurface.scale.setScalar(.84+.16*fraction);
@@ -171,6 +172,8 @@ export function createCoffeeStation(cabin,onChange=()=>{}){
       if(steam.visible)for(let i=0;i<14;i++){const f=reduced?i/14:(time*.00045+i/14)%1;dummy.position.copy(origin).add(new THREE.Vector3(Math.sin(i*2+f*3)*.055*f,f*.36,Math.cos(i*3)*.045*f));dummy.scale.setScalar(.008+Math.sin(f*Math.PI)*.032);dummy.updateMatrix();steam.setMatrixAt(i,dummy.matrix);}steam.instanceMatrix.needsUpdate=steam.visible;
       const mass=serving?0:finished?volume:pour?volume:grounds.visible?18:0,clock=pour?Math.floor(state.elapsed):finished?16:0;
       const text=mass.toFixed(1).padStart(5,'0')+'g  0:'+String(clock).padStart(2,'0');if(text!==lastReadout){readout.draw(text);lastReadout=text;}
+      // The served callback takes a close-up of this frame, including the revealed ink.
+      notify();
     }
   };
 }

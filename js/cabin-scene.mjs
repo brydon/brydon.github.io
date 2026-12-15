@@ -14,6 +14,7 @@ import {createNotebookSketch,notebookHitArea} from './cabin-notebook.mjs';
 import {createPersonalDetails} from './cabin-personal-details.mjs';
 import {createGearWall} from './cabin-gear.mjs';
 import {createCoffeeStation} from './cabin-coffee.mjs';
+import {renderCloseup} from './cabin-closeup.mjs';
 import {createTeaMug} from './cabin-tea.mjs';
 import {createMonitorDisplay,createMonitorStand,createDeskKeyboard} from './cabin-desk-computer.mjs';
 import {createRewardSign} from './cabin-reward.mjs';
@@ -427,6 +428,8 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
     kettleArea(){return hearthKettle.hitArea();},
     kettleOffHeat(){return hearthKettle.isOffHeat();},
     chalkboardImage(){return chalkCanvas.toDataURL('image/png');},
+    mugImage(){return renderCloseup(renderer,coffeeStation.mug,{pitch:.47,height:840});},
+    ringImage(){return renderCloseup(renderer,personalDetails.ring,{pitch:.58,roll:.20,height:720});},
     ringArea(){return personalDetails.ringArea();},
     feynmanBookArea(){return brokenComputer?[]:interiorDetails.feynmanBookArea();},
     fallenNoteArea(){return brokenComputer?[]:interiorDetails.fallenNoteArea();},

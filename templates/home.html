@@ -57,6 +57,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles/switchback.css">
   <link rel="stylesheet" href="/styles/cabin.css">
+  <link rel="stylesheet" href="/styles/discoveries.css">
   <link rel="stylesheet" href="/styles/cube.css">
   <link rel="stylesheet" href="/styles/dice.css">
 </head>
@@ -115,7 +116,10 @@
     <a id="replacement-search" href="https://www.google.com/search?q=buy%20a%20new%20computer%20and%20idyllic%20log%20cabin" target="_blank" rel="noopener noreferrer" hidden>Shop for replacements ↗</a>
     <div class="cabin-settings"><button type="button" id="sound-toggle" aria-pressed="false" aria-label="Turn ambient sound on">Sound off</button><button type="button" id="night-toggle" aria-pressed="false" aria-label="Switch to evening">Daylight</button></div>
   </footer>
-  <dialog id="discovery" aria-labelledby="discovery-title"><div class="reader-bar"><span class="eyebrow">A SMALL DISCOVERY</span><button type="button" data-close="discovery" aria-label="Close discovery">×</button></div><div class="discovery-body"><h2 id="discovery-title">A small discovery</h2><div id="discovery-copy"></div></div></dialog>
+  <dialog id="discovery" aria-label="Cabin detail">
+    <button type="button" data-close="discovery" aria-label="Close discovery">×</button>
+    <figure></figure>
+  </dialog>
   <dialog id="dice-game" aria-labelledby="dice-title">
     <div id="dice-content">
       <div class="dice-header"><div><span class="eyebrow">FROM THE BOOKSHELF</span><h2 id="dice-title">A little luck.</h2></div><button type="button" id="dice-close" aria-label="Put the die back">×</button></div>

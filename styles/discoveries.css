@@ -1,0 +1,189 @@
+/* The cabin stays behind the object. The dialog itself has no visible surface. */
+#discovery {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#discovery[open] { display: grid; place-items: center; }
+#discovery::backdrop {
+  background: radial-gradient(ellipse, #0e201e66, #081616ce);
+  backdrop-filter: blur(6px);
+}
+#discovery > button {
+  position: fixed;
+  z-index: 1;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  font: 300 32px/1 system-ui, sans-serif;
+  text-shadow: 0 1px 5px #000;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+#discovery > button:is(:hover, :focus-visible) { background: #102725ab; }
+#discovery figure {
+  position: relative;
+  margin: 0;
+  width: min(90vw, var(--size));
+  filter: drop-shadow(1px 4px 4px #070d0d42) drop-shadow(5px 24px 24px #030a0a80);
+}
+#discovery :is(img, canvas) { display: block; width: 100%; height: auto; }
+#discovery a:has(img) { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  #discovery[open] figure { animation: pick-up .24s cubic-bezier(.2,.72,.2,1); }
+  @keyframes pick-up { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+}
+
+.camp-note { --size: min(600px, 108dvh); }
+.bridge-note { --size: min(650px, 130dvh); rotate: -7deg; translate: 0 -6%; }
+.gear-list { --size: min(460px, 65dvh); rotate: 2deg; }
+.book-margin { --size: min(870px, 120dvh); rotate: -1deg; }
+.empty-mug, .warm-mug { --size: min(480px, 82dvh); }
+.wedding-ring { --size: min(480px, 88dvh); }
+.wedding-ring canvas { max-width: min(340px, 62dvh); margin: auto; }
+.wedding-ring figcaption {
+  margin-top: 1em;
+  text-align: center;
+  text-wrap: balance;
+  font: italic clamp(17px, 2.4vmin, 22px)/1.55 Georgia, serif;
+  text-shadow: 0 1px 5px #000, 0 1px 18px #000;
+}
+
+/* The original prints, with their own backing, folds and edges. */
+.coffee-recipe { --size: min(950px, 85dvh); rotate: -1.5deg; }
+.coffee-recipe img { box-shadow: 0 2px #b44f66; }
+.service-note { --size: min(592px, 148dvh); rotate: -4deg; }
+.service-note img {
+  image-rendering: pixelated;
+  clip-path: polygon(0 1%, 24% 0, 36% 1%, 65% 0, 83% 1%, 100% 0, 99.6% 55%, 100% 99%, 78% 100%, 52% 99%, 34% 100%, 1% 99%, 0 72%, .5% 36%);
+}
+.service-note::after, .wall-poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.service-note::after {
+  background: linear-gradient(92deg, transparent 20%, #462f1112 48%, #ffefc328 49%, transparent 55%);
+}
+.wall-poster {
+  --size: min(416px, 70dvh);
+  rotate: -4deg;
+  color: #633622;
+  border-bottom-right-radius: 45% 4%;
+  overflow: hidden;
+}
+.wall-poster::after {
+  background: linear-gradient(175deg, #885f181c, transparent 25%, #fff6b838 80%, #74471a1c 96%, #fff2a070);
+}
+.wall-poster a {
+  position: absolute;
+  z-index: 1;
+  bottom: 8%;
+  right: 6%;
+  padding: 6px;
+  font-size: clamp(13px, 2vmin, 16px);
+}
+.desk-notebook {
+  --size: min(760px, 72dvh);
+  rotate: 1.5deg;
+  border: 5px solid #f2e8cd;
+  box-shadow: 1px 2px #bfae88, 2px 4px #eddfbe, 3px 5px #9e8965, 4px 8px #ccaf75;
+}
+
+/* Walnut with a gold fillet and a cream mat, like the frame above the desk. */
+.couple-portrait, .chalkboard, .reward-sign {
+  --edge: clamp(9px, 2.2vmin, 24px);
+  border: var(--edge) solid;
+  border-color: #986941 #755032 #63432c #855839;
+  outline: 2px solid #4f3625;
+  box-shadow: inset 0 0 12px #160d058c, 0 6px 0 1px #402b1d;
+}
+.couple-portrait {
+  --size: min(1100px, 98dvh);
+  background: #ece0c8;
+  color: #533f2a;
+  padding: var(--edge) var(--edge) 0;
+}
+.couple-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px ridge #bd955c;
+  pointer-events: none;
+}
+.couple-portrait img { image-rendering: pixelated; outline: 1px solid #baa889; }
+.couple-portrait figcaption {
+  text-align: center;
+  font: italic clamp(16px, 2.6vmin, 24px)/2.2 Georgia, serif;
+}
+.chalkboard {
+  --size: min(1250px, 106dvh);
+  background: #203932;
+  border-color: #b9945f #926d3e #785632 #a07c46;
+}
+.chalkboard::after {
+  content: '';
+  position: absolute;
+  bottom: calc(-1 * var(--edge));
+  left: calc(-1.5 * var(--edge));
+  right: calc(-1.5 * var(--edge));
+  height: var(--edge);
+  background: #87623c;
+  box-shadow: inset 0 4px #c9a56f, 0 3px #503921;
+}
+.chalkboard::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 12%;
+  width: 10%;
+  height: 1.45%;
+  border-radius: 2px;
+  background: linear-gradient(#f8f6e2, #aeaf99);
+}
+
+/* Match the pinned paper sign beside the path, with live text and contact link. */
+.reward-sign {
+  --size: min(740px, 123dvh);
+  color: #304b40;
+  background: #76563a;
+  container-type: inline-size;
+}
+.reward-sign > div {
+  --pin: radial-gradient(circle, #858273 0 19%, #4f5246 23% 37%, #59482b4d 40%, transparent 54%);
+  background:
+    var(--pin) top left, var(--pin) top right, var(--pin) bottom left, var(--pin) bottom right,
+    linear-gradient(125deg, #f8ebc9, #e5d6b1 64%, #d3bf92);
+  background-size: 5cqi 5cqi, 5cqi 5cqi, 5cqi 5cqi, 5cqi 5cqi, cover;
+  background-repeat: no-repeat;
+  padding: 7cqi 5cqi;
+  outline: 2px solid #526a58;
+  outline-offset: -2.5cqi;
+  text-align: center;
+  font-size: max(14px, 3cqi);
+  line-height: 1.45;
+}
+.reward-sign h2 { margin: 0; text-transform: uppercase; font-size: 1.4em; }
+.reward-sign code {
+  display: block;
+  max-width: 32ch;
+  margin: 6cqi auto;
+  font: 500 max(13px, 3.6cqi)/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.reward-sign p { margin: 0 0 3cqi; }
+.reward-sign em { font-family: Georgia, serif; }
