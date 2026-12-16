@@ -41,6 +41,9 @@
 .cabin-intro{transition:opacity .45s ease}.has-arrived .cabin-intro{opacity:0;pointer-events:none}.has-arrived .site-header nav,.has-arrived #menu-toggle,.has-arrived #mobile-menu{display:none!important}.cabin-page .scene-secret{transform:none;background:none!important;border:0!important;color:transparent!important;cursor:pointer;box-shadow:none!important;min-width:0!important;min-height:0!important;padding:0!important}.cabin-page .scene-secret:hover{background:none!important;border:0!important}.cabin-page .scene-secret:focus-visible{outline:2px solid #e0c387;outline-offset:-2px}.cabin-page #desk-terminal:hover{background:none!important;outline:0}.cabin-page #leave-cabin,.cabin-page #computer-back{display:none!important}.has-arrived .cabin-footer{justify-content:space-between}
 /* Projected controls must never scroll the scene when they receive focus. */
 #cabin-stage{overflow:clip}.cabin-page{overflow:clip}
+#cabin-stage.can-drag{cursor:grab;touch-action:pinch-zoom}
+#cabin-stage.can-drag .cabin-intro{cursor:auto}
+#cabin-stage.is-dragging{cursor:grabbing;user-select:none}
 /* The hand grinder sits in front of the gooseneck on the counter. */
 .cabin-page #coffee-grinder{z-index:3}
 

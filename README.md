@@ -16,7 +16,7 @@ Open `http://127.0.0.1:8765`. After changing templates or shared reading content
 ## Interactions
 
 - **Come on in** dismisses the welcome. From then on, click the door to enter or leave. The banner stays dismissed.
-- Hold **WASD** or **arrow keys** to look around. On-screen arrow buttons also work.
+- Drag the scene to look around, or use **WASD**, the **arrow keys**, or the on-screen arrows.
 - Click the physical monitor / **E** to approach it. Its website is real, selectable HTML, with page navigation and a terminal.
 - With sound enabled, computer navigation and terminal typing have soft mechanical key clicks; Enter has a slightly deeper tap.
 - The computer’s **Room** button / **Escape** leaves the monitor. Pan around and click the door to leave the cabin; Escape also works.

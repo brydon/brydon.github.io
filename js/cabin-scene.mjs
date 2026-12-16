@@ -294,7 +294,7 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
   // Subtle ground-contact shadows supplement the models' cast shadows.
   for(const [x,z,sx,sz,angle=0]of[[1.5,3.45,.38,.18],[3.9,2.3,.55,2.1,-.4]]){const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,16),new THREE.MeshBasicMaterial({color:'#1f3028',transparent:true,opacity:.28,depthWrite:false}));shadow.rotation.set(-Math.PI/2,0,angle);shadow.scale.set(sx,sz,1);shadow.position.set(x,.045,z);scene.add(shadow);}
 
-  let width=1,height=1,inside=false,progress=0,desired=0,angleStep=0,orbit=0,night=false,disposed=false,last=0;
+  let width=1,height=1,inside=false,progress=0,desired=0,targetOrbit=0,orbit=0,night=false,disposed=false,last=0;
   let focusProgress=0,focusDesired=0,panX=0,panY=0,targetPanX=0,targetPanY=0,computerNotified=false;const panKeys=new Set();
   let entryNotified=false;
   const resetFrameClock=()=>{last=0;};document.addEventListener('visibilitychange',resetFrameClock);
@@ -312,15 +312,24 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
     const frameWidth=width<600?430:800;screenElement.style.width=frameWidth+'px';screenElement.style.height=frameWidth/1.6+'px';htmlScreen.scale.setScalar(1.16/frameWidth);
   }
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);resize();
+  const lookDistance=3.05,eyeLift=.12,targetLift=.95;
+  function pan(horizontal,vertical,direct=false){
+    if(focusDesired||(!inside&&desired!==0))return;
+    // A drag takes over from the visible pose, even midway through a key turn.
+    if(inside)targetPanX=THREE.MathUtils.clamp((direct?panX:targetPanX)+horizontal,-1,1);
+    else targetOrbit=THREE.MathUtils.clamp((direct?orbit:targetOrbit)+horizontal,-1.2,1.2);
+    targetPanY=THREE.MathUtils.clamp((direct?panY:targetPanY)+vertical,inside?-.6:-.5,inside?.7:.5);
+    if(direct){panX=targetPanX;panY=targetPanY;orbit=targetOrbit;}
+  }
   function positionCamera(){
     const mobile=width<650,far=mobile?1.58:1;
     const base=new THREE.Vector3(10*far,(7.6+panY*2)*far,13.5*far).applyAxisAngle(new THREE.Vector3(0,1,0),orbit);
     const p=ease(progress),entry=THREE.MathUtils.smoothstep(p,.25,1);
     // First approach the door, then cross its threshold at eye level.
-    const porch=new THREE.Vector3(.45,2.05,5.8),interior=new THREE.Vector3(.2+panX*.12,2.0+panY*.12,1.65);
+    const porch=new THREE.Vector3(.45,2.05,5.8),interior=new THREE.Vector3(.2+panX*.12,2.0+panY*eyeLift,1.65);
     if(p<.48)camera.position.lerpVectors(base,porch,ease(p/.48));
     else camera.position.lerpVectors(porch,interior,ease((p-.48)/.52));
-    target.set(mix(0,Math.sin(panX*Math.PI)*3.05,entry),mix(afterglow?3:1.65,1.55+panY*.95,entry),mix(0,1.65-Math.cos(panX*Math.PI)*3.05,entry));
+    target.set(mix(0,Math.sin(panX*Math.PI)*lookDistance,entry),mix(afterglow?3:1.65,1.55+panY*targetLift,entry),mix(0,1.65-Math.cos(panX*Math.PI)*lookDistance,entry));
     const focused=ease(focusProgress);camera.fov=mix(mix(afterglow?47:42,65,p),42,focused);
     const tangent=Math.tan(THREE.MathUtils.degToRad(42)/2);
     const fit=Math.max(.725/(2*tangent*.8),1.16/(2*tangent*camera.aspect*.9));
@@ -363,11 +372,10 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
       if(!focusDesired){
         const horizontal=(panKeys.has('d')||panKeys.has('arrowright')?1:0)-(panKeys.has('a')||panKeys.has('arrowleft')?1:0);
         const vertical=(panKeys.has('w')||panKeys.has('arrowup')?1:0)-(panKeys.has('s')||panKeys.has('arrowdown')?1:0);
-        if(inside){targetPanX=THREE.MathUtils.clamp(targetPanX+horizontal*dt*.44,-1,1);targetPanY=THREE.MathUtils.clamp(targetPanY+vertical*dt*.8,-.6,.7);}
-        else if(desired===0){angleStep=THREE.MathUtils.clamp(angleStep+horizontal*dt*2.5,-4,4);targetPanY=THREE.MathUtils.clamp(targetPanY+vertical*dt*.7,-.5,.5);}
+        pan(horizontal*dt*(inside?.44:.75),vertical*dt*(inside?.8:.7));
       }
       panX+=(targetPanX-panX)*(reducedMotion.matches?1:.09);panY+=(targetPanY-panY)*(reducedMotion.matches?1:.09);
-      orbit+=(angleStep*.3-orbit)*(reducedMotion.matches?1:.055);
+      orbit+=(targetOrbit-orbit)*(reducedMotion.matches?1:.055);
       if(progress===1)focusProgress=advanceEntrance(focusProgress,focusDesired,dt*2.2,reducedMotion.matches);
       if(revealing&&focusProgress===0){desired=0;revealing=false;}
       positionCamera();
@@ -406,7 +414,13 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
     room(){focusDesired=0;panKeys.clear();},
     key(key,down){down?panKeys.add(key):panKeys.delete(key);},
     clearKeys(){panKeys.clear();},
-    turn(direction,axis='x'){if(focusDesired)return;if(inside){if(axis==='y')targetPanY=THREE.MathUtils.clamp(targetPanY+direction*.3,-.6,.7);else targetPanX=THREE.MathUtils.clamp(targetPanX+direction*.16,-1,1);}else if(desired===0)angleStep=THREE.MathUtils.clamp(angleStep+direction*.7,-4,4);},
+    turn(direction,axis='x'){pan(axis==='x'?direction*(inside?.16:.21):0,axis==='y'?direction*.3:0);},
+    drag(dx,dy){
+      if(!inside)return pan(-3*dx/height,2*dy/height,true);
+      // Convert CSS pixels at the centre of the view to yaw and relative eye/target pitch.
+      const scale=2*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2)/height;
+      pan(-dx*scale/Math.PI,dy*scale*lookDistance/(targetLift-eyeLift),true);
+    },
     night(on){night=on;windowNight.visible=night;sun.intensity=night?(afterglow?.14:.5):3.4;hemisphere.intensity=night?(afterglow?.78:1.2):2.4;renderer.toneMappingExposure=night?1.1:1.35;worldEffects.night(on);raccoon.night(on);},
     unlock(){afterglow=true;worldEffects.unlock();rewardSign.unlock();scene.fog.color.set('#172a39');},
     rewardArea(){return rewardSign.hitArea();},

@@ -5,7 +5,9 @@ import {createSoundPreference,isSoundRestoreGesture} from './sound-preference.mj
 import {CABIN_NOTES} from './cabin-notes.mjs';
 import {projectedVolumeBounds} from './hit-area.mjs';
 import {createDiscoveryViewer} from './cabin-discoveries.mjs';
+import {bindCameraDrag} from './cabin-camera-drag.mjs';
 const $=id=>document.getElementById(id);
+const stage=$('cabin-stage');
 const discover=createDiscoveryViewer($('discovery'));
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let scene,view='outside',computerRequested=false,audio,melting=false,engaged=false,replacementQueued=false;
@@ -75,6 +77,10 @@ $('desk-terminal').addEventListener('click',()=>computer());
 $('blue-jay').addEventListener('click',engage);
 for(const event of ['pointerenter','focus'])$('blue-jay').addEventListener(event,()=>{if(view==='outside'&&!melting)audio?.chirp();});
 for(const[button,direction,axis]of[['look-left',-1,'x'],['look-right',1,'x'],['look-up',1,'y'],['look-down',-1,'y']])$(button).addEventListener('click',()=>scene?.turn(direction,axis));
+bindCameraDrag(stage,
+  ()=>scene&&!melting&&(view==='outside'||view==='inside')&&$('mobile-menu').hidden&&!document.querySelector('dialog[open]'),
+  (dx,dy)=>scene.drag(dx,dy)
+);
 $('menu-toggle').addEventListener('click',()=>{const show=$('mobile-menu').hidden;$('mobile-menu').hidden=!show;$('menu-toggle').setAttribute('aria-expanded',String(show));});
 document.addEventListener('click',event=>{const link=event.target.closest('[data-place]');if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();$('mobile-menu').hidden=true;$('menu-toggle').setAttribute('aria-expanded','false');computer(link.dataset.place);});
 const movement=new Set(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright']);
@@ -185,7 +191,7 @@ window.addEventListener('message',event=>{
     }
   }
 });
-function sceneError(){$('scene-loading').hidden=true;$('scene-fallback').hidden=false;$('cabin-camera').hidden=true;$('enter-cabin').disabled=false;scene=null;}
+function sceneError(){$('scene-loading').hidden=true;$('scene-fallback').hidden=false;$('cabin-camera').hidden=true;$('enter-cabin').disabled=false;stage.classList.remove('can-drag');scene=null;}
 async function init(){
   try{
     const {createCabinScene}=await import('./cabin-scene.mjs');
@@ -205,6 +211,7 @@ async function init(){
       if(!scene)return;
       audio?.update();
       const inside=view==='inside',outside=view==='outside'&&!melting;
+      stage.classList.toggle('can-drag',inside||outside);
       area('desk-terminal',[[-.02,2.0025,-1.291],[1.14,2.0025,-1.291],[1.14,1.2775,-1.291],[-.02,1.2775,-1.291]],inside);
       area('cabin-door',[[-.15,2.62,2.18],[1.15,2.62,2.18],[1.15,.43,2.18],[-.15,.43,2.18]],inside||outside);
       area('porch-helmet',scene.helmetArea(),outside,true);
