@@ -51,3 +51,19 @@
 .cabin-page.has-arrived .site-header{top:0;justify-content:center;pointer-events:none}
 .cabin-page.has-arrived .wordmark{pointer-events:auto}
 .cabin-page.has-arrived .cabin-footer{bottom:0}
+
+/* On shorter phones the first line of the greeting sits over the lit path. */
+@media (max-width: 600px) {
+  .cabin-intro::before {
+    content: '';
+    position: absolute;
+    inset: -40px -24px -24px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(transparent, #122c30a6 24%, #122c30cc 70%);
+  }
+}
+@media (max-width: 359px) {
+  .cabin-intro h1 { font-size: 8vw; }
+  #enter-cabin { gap: 8px; padding-inline: 10px; }
+}

@@ -7,6 +7,26 @@ function link(href,content){
   return a;
 }
 
+// Keep the tapped diagram or line of handwriting in view when enlarging it.
+function magnifier(dialog,art){
+  const button=document.createElement('button');
+  button.type='button';button.className='magnify';
+  button.setAttribute('aria-label','Magnify');button.setAttribute('aria-description',art.alt);
+  button.setAttribute('aria-pressed','false');
+  button.append(art);
+  button.addEventListener('click',event=>{
+    const enlarge=button.getAttribute('aria-pressed')==='false';
+    const before=art.getBoundingClientRect();
+    const x=event.detail?(event.clientX-before.left)/before.width:.5;
+    const y=event.detail?(event.clientY-before.top)/before.height:.5;
+    button.setAttribute('aria-pressed',String(enlarge));
+    if(!enlarge)return;
+    const after=art.getBoundingClientRect();
+    dialog.scrollBy(after.left+x*after.width-dialog.clientWidth/2,after.top+y*after.height-dialog.clientHeight/2);
+  });
+  return button;
+}
+
 // Keep the sign's two lines of type selectable as one continuous code.
 function signFace(title){
   const paper=document.createElement('div'),heading=document.createElement('h2');
@@ -41,7 +61,9 @@ export function createDiscoveryViewer(dialog){
         art.alt=item.alt;
         art.src=typeof item.src==='function'?item.src(scene):item.src;
       }
-      object.replaceChildren(item.linkOriginal?link(item.src,art):art);
+      if(item.linkOriginal)object.replaceChildren(link(item.src,art));
+      else if(id==='book-margin'||id==='chalkboard')object.replaceChildren(magnifier(dialog,art));
+      else object.replaceChildren(art);
       if(id==='wall-poster')object.append(link('https://fishbase.se/glossary/Glossary.php?language=english&q=Red+herring&sc=is','FishBase'));
       if(item.caption||id==='couple-portrait'){
         const caption=document.createElement('figcaption');
