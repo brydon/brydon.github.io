@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /** Photograph a prop with the cabin's renderer without moving it or the player's camera. */
-export function renderCloseup(renderer,prop,{pitch,roll=0,height}){
+export function renderCloseup(renderer,prop,{pitch,yaw=0,roll=0,height}){
   const width=960,scene=new THREE.Scene(),model=new THREE.Group();
   // The mug's drifting steam particles don't belong in a still exposure.
   for(const part of prop.children)if(part.visible&&!part.isInstancedMesh){
@@ -12,7 +12,7 @@ export function renderCloseup(renderer,prop,{pitch,roll=0,height}){
     }
     model.add(copy);
   }
-  model.rotation.set(pitch,0,roll,'ZXY');
+  model.rotation.set(pitch,yaw,roll,'ZXY');
   const bounds=new THREE.Box3().setFromObject(model,true),size=bounds.getSize(new THREE.Vector3());
   model.position.copy(bounds.getCenter(new THREE.Vector3())).negate();
   const scale=Math.max(size.x/width,size.y/height)*.54;

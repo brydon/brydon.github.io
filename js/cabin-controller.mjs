@@ -155,6 +155,9 @@ function visit(place,id){
   engage();view='walking';
   scene.visit(place,()=>{view='outside';discover(id,scene);});
 }
+$('porch-helmet').addEventListener('click',()=>{
+  if(view==='outside'&&!melting&&scene)discover('porch-helmet',scene);
+});
 $('bridge-note').addEventListener('click',()=>visit('bike','bridge-note'));
 $('camp-note').addEventListener('click',()=>visit('fire','camp-note'));
 $('reward-sign').addEventListener('click',()=>{if(scene?.rewardVisible())visit('sign','reward-sign');});
@@ -204,6 +207,7 @@ async function init(){
       const inside=view==='inside',outside=view==='outside'&&!melting;
       area('desk-terminal',[[-.02,2.0025,-1.291],[1.14,2.0025,-1.291],[1.14,1.2775,-1.291],[-.02,1.2775,-1.291]],inside);
       area('cabin-door',[[-.15,2.62,2.18],[1.15,2.62,2.18],[1.15,.43,2.18],[-.15,.43,2.18]],inside||outside);
+      area('porch-helmet',scene.helmetArea(),outside,true);
       area('bridge-note',[[4.49,1.72,.9],[3.31,1.72,3.7],[3.31,.08,3.7],[4.49,.08,.9]],outside);
       area('camp-note',[[-4.3,1.2,3.7],[-2.8,1.2,3.7],[-2.8,.1,3.7],[-4.3,.1,3.7]],outside);
       area('reward-sign',scene.rewardArea(),outside&&scene.rewardVisible());

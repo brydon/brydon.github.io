@@ -46,6 +46,7 @@
   @keyframes pick-up { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 }
 
+.porch-helmet { --size: min(610px, 97dvh); }
 .camp-note { --size: min(600px, 108dvh); }
 .bridge-note { --size: min(650px, 130dvh); rotate: -7deg; translate: 0 -6%; }
 .gear-list { --size: min(460px, 65dvh); rotate: 2deg; }

@@ -13,6 +13,10 @@ export const DISCOVERIES={
     title:'A carving in the stone',src:'/images/switchback/discoveries/fire-stone.webp',
     alt:'A stone from the fire ring with “home” carved into it.'
   },
+  'porch-helmet':{
+    title:'Shoei Neotec 3',canvas:scene=>scene.helmetImage(),
+    alt:'A charcoal modular riding helmet with a closed black visor.'
+  },
   'bridge-note':{
     title:'The luggage tag',src:'/images/switchback/discoveries/luggage-tag.webp',
     alt:'A stitched luggage tag with “long way” pressed into the leather.'

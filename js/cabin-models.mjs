@@ -129,14 +129,7 @@ export function createBrydon(){
   return person;
 }
 
-export function createHelmet(){
-  const helmet=new THREE.Group();helmet.name='Riding helmet on the porch';
-  ellipsoid(helmet,[.192,.204,.18],[0,0,0],'#252e2c');
-  box(helmet,[.27,.088,.032],[0,.012,.17],'#151f1c');
-  const rim=mesh(helmet,new THREE.TorusGeometry(.142,.019,6,18),'#647169',[0,-.04,.13]);rim.scale.y=.75;
-  ellipsoid(helmet,[.051,.025,.027],[.025,.141,.13],'#81897d');
-  return helmet;
-}
+export {createHelmet} from './riding-helmet.mjs';
 
 /** A resting Bernese mountain dog, modelled from volumes rather than a billboard. */
 export function createDog(){

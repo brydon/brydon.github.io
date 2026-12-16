@@ -289,7 +289,8 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
   const worldEffects=createCabinEffects(scene,cabin,dog);
   const rewardSign=createRewardSign(scene);
   const person=createBrydon();scene.add(person);person.position.set(1.5,.41,3.45);const arms=person.userData.arms;
-  const porchHelmet=createHelmet();porchHelmet.position.set(1.7,.62,2.7);porchHelmet.rotation.y=.35;scene.add(porchHelmet);
+  const porchHelmet=createHelmet();porchHelmet.position.set(2,.435,2.47);porchHelmet.rotation.y=-.12;scene.add(porchHelmet);
+  const helmetBounds=propArea(porchHelmet);
   // Subtle ground-contact shadows supplement the models' cast shadows.
   for(const [x,z,sx,sz,angle=0]of[[1.5,3.45,.38,.18],[3.9,2.3,.55,2.1,-.4]]){const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,16),new THREE.MeshBasicMaterial({color:'#1f3028',transparent:true,opacity:.28,depthWrite:false}));shadow.rotation.set(-Math.PI/2,0,angle);shadow.scale.set(sx,sz,1);shadow.position.set(x,.045,z);scene.add(shadow);}
 
@@ -428,6 +429,8 @@ export async function createCabinScene(canvas, {reducedMotion, onEnter, onExit, 
     kettleArea(){return hearthKettle.hitArea();},
     kettleOffHeat(){return hearthKettle.isOffHeat();},
     chalkboardImage(){return chalkCanvas.toDataURL('image/png');},
+    helmetArea(){return helmetBounds;},
+    helmetImage(){return renderCloseup(renderer,porchHelmet,{pitch:.21,yaw:-.76,height:840});},
     mugImage(){return renderCloseup(renderer,coffeeStation.mug,{pitch:.47,height:840});},
     ringImage(){return renderCloseup(renderer,personalDetails.ring,{pitch:.58,roll:.20,height:720});},
     ringArea(){return personalDetails.ringArea();},
